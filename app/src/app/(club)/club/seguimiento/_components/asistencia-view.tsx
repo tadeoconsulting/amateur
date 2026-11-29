@@ -123,7 +123,7 @@ function Averages({ clubId }: { clubId: string }) {
         />
       )}
 
-      <h2 className="mt-5 font-heading text-xs font-bold uppercase tracking-wide text-text-secondary">Por jugador · menor asistencia primero</h2>
+      <h2 className="mt-5 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">Por jugador · menor asistencia primero</h2>
       <ul className="mt-1">
         {data.players.map((p) => (
           <li key={p.playerId} className="border-b border-brand-200 py-3 last:border-0">

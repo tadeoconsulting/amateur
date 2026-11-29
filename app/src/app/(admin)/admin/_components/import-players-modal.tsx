@@ -310,7 +310,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                       <tr key={r.row} className={`border-b border-border-primary last:border-0 ${r.status === "problem" ? "bg-red-50/60" : ""}`}>
                         <td className="px-3 py-2 font-body text-xs tabular-nums text-text-secondary">{r.row}</td>
                         <td className="px-3 py-2">
-                          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-bold ${STATUS[r.status].tone}`}>
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${STATUS[r.status].tone}`}>
                             <span aria-hidden="true">{STATUS[r.status].mark}</span>
                             {STATUS[r.status].label}
                           </span>
@@ -320,7 +320,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                         <td className="px-3 py-2 font-body text-sm tabular-nums text-text-secondary">{r.dni ?? "—"}</td>
                         <td className="px-3 py-2 font-body text-sm tabular-nums text-text-secondary">
                           {dmy(r.birthDate)}
-                          {r.minor && <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 font-heading text-xs font-bold text-amber-900">Menor</span>}
+                          {r.minor && <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 font-heading text-xs font-semibold text-amber-900">Menor</span>}
                         </td>
                         <td className="px-3 py-2 font-body text-xs text-text-secondary">{r.reason ?? ""}</td>
                       </tr>

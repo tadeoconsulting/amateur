@@ -88,7 +88,7 @@ export default function AsignarGruposPage() {
               <button
                 onClick={() => save(team.club.id)}
                 disabled={drafts[team.club.id] === undefined || savingId === team.club.id}
-                className="shrink-0 cursor-pointer font-heading text-xs font-bold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
+                className="shrink-0 cursor-pointer font-heading text-xs font-semibold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
               >
                 {savingId === team.club.id ? "..." : "Guardar"}
               </button>

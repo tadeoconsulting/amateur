@@ -142,7 +142,7 @@ export function LigaBracketBuilder({
 function PairLine({ row, seed }: { row: StandingsRow; seed: number }) {
   return (
     <div className="flex items-center gap-2.5 py-1">
-      <span className="w-6 shrink-0 text-center font-heading text-xs font-bold text-text-secondary">{seed}.º</span>
+      <span className="w-6 shrink-0 text-center font-heading text-xs font-semibold text-text-secondary">{seed}.º</span>
       <ClubCrest club={{ shortName: row.shortName, logoUrl: row.logoUrl, color: row.color }} size="h-6 w-6" textSize="text-[10px]" />
       <span className="flex-1 truncate font-body text-sm text-text-primary">{row.clubName}</span>
     </div>

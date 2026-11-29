@@ -137,7 +137,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
   const qualifies = qualifyCount !== null ? standing.rank <= qualifyCount : null;
   return (
     <section className="rounded-xl border border-border-primary p-4">
-      <h2 className="flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-text-secondary">
+      <h2 className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
         Posición en la tabla
         {standing.live && (
           <span className="inline-flex items-center gap-1 rounded-full bg-red/10 px-2 py-0.5 text-xs text-red">
@@ -154,7 +154,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
         <strong className="font-heading">{standing.points}</strong> {standing.points === 1 ? "punto" : "puntos"} · {standing.played} PJ
       </p>
       {qualifies !== null && (
-        <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-heading text-xs font-bold ${qualifies ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+        <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-heading text-xs font-semibold ${qualifies ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
           <span aria-hidden="true">{qualifies ? "✓" : "✕"}</span>
           {qualifies ? "Clasifica a las llaves" : "Fuera de los clasificados"}
         </p>
@@ -212,7 +212,7 @@ function PlayersTab({ players }: { players: ClubInTournament["players"] }) {
           <li key={p.id} className="flex items-center gap-3 border-b border-border-primary px-4 py-3 last:border-0">
             <span
               aria-label={p.number != null ? `Número ${p.number}` : undefined}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-alt font-heading text-xs font-bold tabular-nums text-text-primary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-alt font-heading text-xs font-semibold tabular-nums text-text-primary"
             >
               {p.number ?? "–"}
             </span>

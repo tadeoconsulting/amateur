@@ -26,7 +26,7 @@ function LogoThumb({ url, name }: { url: string | null; name: string }) {
     return <img src={url} alt="" className="h-9 w-9 shrink-0 rounded-lg border border-border-primary object-contain" />;
   }
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-200 font-heading text-xs font-bold text-text-primary">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-200 font-heading text-xs font-semibold text-text-primary">
       {name.slice(0, 2).toUpperCase()}
     </div>
   );

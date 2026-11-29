@@ -760,7 +760,7 @@ function AdminClubesContent() {
         </div>
         <Picklist variant="multi" className="max-w-[260px]" allLabel="Todos los delegados" noun="delegados" options={ownerOptions} selected={ownerFilter} onChange={setOwnerFilter} searchPlaceholder="Buscar delegado u organizador..." />
         {ownerFilter.length > 0 && (
-          <button type="button" onClick={() => setOwnerFilter([])} className="cursor-pointer font-heading text-xs font-bold text-text-primary underline">
+          <button type="button" onClick={() => setOwnerFilter([])} className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline">
             Quitar filtros
           </button>
         )}
@@ -832,7 +832,7 @@ function AdminClubesContent() {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex rounded bg-brand-100 px-2 py-0.5 font-heading text-xs font-bold text-text-primary">
+                    <span className="inline-flex rounded bg-brand-100 px-2 py-0.5 font-heading text-xs font-semibold text-text-primary">
                       {displayShortName(club.shortName)}
                     </span>
                   </td>

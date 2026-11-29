@@ -412,7 +412,7 @@ export default function EnVivoPage() {
       {/* Match card with scores */}
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-bold text-text-primary">
+          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>
@@ -652,7 +652,7 @@ export default function EnVivoPage() {
                       type="button"
                       onClick={() => setPenalResult(o)}
                       aria-pressed={penalResult === o}
-                      className={`flex-1 cursor-pointer rounded-lg py-2 font-heading text-xs font-bold transition-colors ${
+                      className={`flex-1 cursor-pointer rounded-lg py-2 font-heading text-xs font-semibold transition-colors ${
                         penalResult === o ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
                       }`}
                     >
@@ -798,7 +798,7 @@ export default function EnVivoPage() {
                               value={editMinute}
                               onChange={(e) => setEditMinute(e.target.value)}
                               autoFocus
-                              className={`w-12 rounded border border-current/40 bg-transparent px-1 py-0.5 font-heading text-xs font-bold ${minuteStyle}`}
+                              className={`w-12 rounded border border-current/40 bg-transparent px-1 py-0.5 font-heading text-xs font-semibold ${minuteStyle}`}
                             />
                             <button
                               onClick={() => saveEditedMinute(event.id)}
@@ -824,7 +824,7 @@ export default function EnVivoPage() {
                           <button
                             onClick={() => live && startEditMinute(event)}
                             disabled={!live}
-                            className={`font-heading text-xs font-bold ${minuteStyle} ${live ? "cursor-pointer underline decoration-dotted underline-offset-2" : ""}`}
+                            className={`font-heading text-xs font-semibold ${minuteStyle} ${live ? "cursor-pointer underline decoration-dotted underline-offset-2" : ""}`}
                           >
                             {event.minute}&apos;
                           </button>

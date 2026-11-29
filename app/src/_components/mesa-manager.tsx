@@ -137,7 +137,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
               </div>
               {removing === m.userId ? (
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => void remove(m.userId)} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-3 font-heading text-xs font-bold text-white disabled:opacity-50">Sí, quitar</button>
+                  <button type="button" onClick={() => void remove(m.userId)} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-3 font-heading text-xs font-semibold text-white disabled:opacity-50">Sí, quitar</button>
                   <button type="button" onClick={() => setRemoving(null)} className="min-h-10 cursor-pointer px-2 font-heading text-xs font-semibold text-text-secondary underline">No</button>
                 </div>
               ) : (

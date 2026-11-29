@@ -106,7 +106,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
                 <button
                   type="button"
                   onClick={() => setShowCustom((v) => !v)}
-                  className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-xs font-bold text-text-primary"
+                  className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary"
                 >
                   {showCustom ? "Ocultar" : "Mostrar"}
                 </button>

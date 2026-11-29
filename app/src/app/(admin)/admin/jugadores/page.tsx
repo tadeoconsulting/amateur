@@ -626,7 +626,7 @@ export default function AdminJugadoresPage() {
           <option value="provisional">Provisionales (sin cuenta)</option>
         </Picklist>
         {(clubFilter.length > 0 || kind !== "all") && (
-          <button type="button" onClick={() => { setClubFilter([]); setKind("all"); }} className="cursor-pointer font-heading text-xs font-bold text-text-primary underline">
+          <button type="button" onClick={() => { setClubFilter([]); setKind("all"); }} className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline">
             Quitar filtros
           </button>
         )}
@@ -672,7 +672,7 @@ export default function AdminJugadoresPage() {
                         {player.user.avatarUrl ? (
                           <PlayerAvatar avatarUrl={player.user.avatarUrl} size="h-9 w-9" />
                         ) : (
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-heading text-xs font-bold text-blue-700">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-heading text-xs font-semibold text-blue-700">
                             {player.user.firstName[0]}{player.user.lastName[0]}
                           </div>
                         )}
@@ -680,7 +680,7 @@ export default function AdminJugadoresPage() {
                           <p className="font-heading text-sm font-semibold text-text-primary">
                             {player.user.firstName} {player.user.lastName}
                             {player.provisional && (
-                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-heading text-xs font-bold text-text-secondary">Provisional</span>
+                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-heading text-xs font-semibold text-text-secondary">Provisional</span>
                             )}
                           </p>
                           {player.provisional ? (
@@ -704,7 +704,7 @@ export default function AdminJugadoresPage() {
                     <td className="px-4 py-3">
                       {player.club ? (
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-heading text-xs font-bold text-text-primary">
+                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-heading text-xs font-semibold text-text-primary">
                             {displayShortName(player.club.shortName)}
                           </span>
                           <span className="font-body text-sm text-text-secondary">{player.club.name}</span>

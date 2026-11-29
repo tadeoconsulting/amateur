@@ -34,6 +34,8 @@ Es una deducción para revisar; no se aplica sola.
 
 **H2 alineado (2026-11-29):** `font-heading text-xl md:text-2xl font-bold`, `font-heading text-2xl font-bold` (cifras y textos destacados de los dashboards de club y admin, «Estás al día», goleador destacado, el «vs» de la planilla) y `lc-display text-xl sm:text-2xl` (la franja de la landing, y el texto del hero) eran tres estilos para lo mismo. Ahora todos son el H2: 20 px celular, 24 px escritorio (`text-xl md:text-2xl`, con `leading-tight` en la plataforma). 24 px solo existe como escritorio del H2 o celular del H1; lo cuida una prueba.
 
+**Etiqueta en letra de títulos (2026-11-29):** `font-heading text-xs font-bold` y `font-heading text-xs font-semibold` eran dos pesos para lo mismo; ahora todo es **seminegrita** (67 cadenas en 40 archivos). Los ajustes `cancha:font-bold` del organizador quedan. Las pruebas del encabezado del día y de la franja del partido conservan los 14 px del organizador y pasan a seminegrita. Lo cuida una prueba.
+
 **Display (2026-11-29):** el usuario pidió que `text-5xl` y `text-6xl` sean uno solo: `text-5xl md:text-6xl leading-none`, en la plataforma (porcentaje del Dashboard del club, marcador de la planilla) y en la landing (marcador del hero, números de «Cómo funciona»). Los titulares de la landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan. Lo cuida una prueba en `tipografia-escala.test.mjs`.
 | Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
 | Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |

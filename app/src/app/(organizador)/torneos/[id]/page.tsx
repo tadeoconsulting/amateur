@@ -348,7 +348,7 @@ export default function TournamentDetailPage() {
             {tournament.seasonStage ? STAGE_LABEL[tournament.seasonStage] : "Torneo"} de{" "}
             <span className="font-heading font-bold text-text-primary">{tournament.season.name}</span>
           </span>
-          <span className="shrink-0 font-heading text-xs font-bold text-text-primary underline">Ver temporada</span>
+          <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Ver temporada</span>
         </Link>
       )}
 

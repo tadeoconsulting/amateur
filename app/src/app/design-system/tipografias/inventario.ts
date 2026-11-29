@@ -40,12 +40,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xs",
     "peso": "semibold",
     "variantes": "",
-    "usos": 41,
-    "nArchivos": 25,
+    "usos": 56,
+    "nArchivos": 31,
     "archivos": [
       "app/(admin)/admin/usuarios/page.tsx",
-      "app/(admin)/admin/contenido/_components/content-editor.tsx",
-      "app/(admin)/admin/jugadores/page.tsx"
+      "app/(admin)/admin/jugadores/page.tsx",
+      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx"
     ]
   },
   {
@@ -60,20 +60,6 @@ export const inventario: EstiloEnUso[] = [
       "app/(organizador)/torneos/[id]/configurar/[matchId]/page.tsx",
       "app/(organizador)/torneos/[id]/fixture/page.tsx",
       "_components/avatar-cropper.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 15,
-    "nArchivos": 13,
-    "archivos": [
-      "app/(admin)/admin/torneos/_components/equipos.tsx",
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "_components/mesa-manager.tsx"
     ]
   },
   {
@@ -366,26 +352,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xs",
     "peso": "semibold",
     "variantes": "",
-    "usos": 55,
-    "nArchivos": 24,
+    "usos": 98,
+    "nArchivos": 40,
     "archivos": [
       "_components/tournament-results.tsx",
       "app/(admin)/admin/clubes/page.tsx",
-      "app/(jugador)/jugador/ajustes/perfil/page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 43,
-    "nArchivos": 25,
-    "archivos": [
-      "_components/match-detail.tsx",
-      "_components/match-sheet.tsx",
-      "_components/match-row.tsx"
+      "app/(admin)/admin/jugadores/page.tsx"
     ]
   },
   {
@@ -448,7 +420,7 @@ export const inventario: EstiloEnUso[] = [
     "rol": "etiqueta",
     "familia": "font-heading",
     "tamano": "xs",
-    "peso": "bold",
+    "peso": "semibold",
     "variantes": "cancha:text-sm",
     "usos": 4,
     "nArchivos": 4,
@@ -686,6 +658,20 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "titulo",
+    "familia": "font-heading",
+    "tamano": "xs",
+    "peso": "semibold",
+    "variantes": "",
+    "usos": 7,
+    "nArchivos": 5,
+    "archivos": [
+      "_components/mesa-manager.tsx",
+      "_components/club-page.tsx",
+      "app/(club)/club/seguimiento/_components/asistencia-view.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
     "familia": "lc-display",
     "tamano": null,
     "peso": "normal",
@@ -696,20 +682,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/type-styles.ts",
       "app/(landing)/_components/cta-final.tsx",
       "app/(landing)/_components/effort.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 4,
-    "nArchivos": 4,
-    "archivos": [
-      "_components/club-page.tsx",
-      "app/(club)/club/seguimiento/_components/asistencia-view.tsx",
-      "app/(club)/club/seguimiento/_components/sesiones-view.tsx"
     ]
   },
   {
@@ -738,18 +710,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/match-timeline.tsx",
       "app/(admin)/admin/layout.tsx",
       "app/(admin)/admin/page.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/mesa-manager.tsx"
     ]
   },
   {
@@ -833,7 +793,7 @@ export const inventario: EstiloEnUso[] = [
     "rol": "titulo",
     "familia": "font-heading",
     "tamano": "xs",
-    "peso": "bold",
+    "peso": "semibold",
     "variantes": "cancha:text-sm",
     "usos": 1,
     "nArchivos": 1,

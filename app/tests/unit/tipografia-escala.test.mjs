@@ -32,6 +32,19 @@ test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
   assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
 });
 
+// Etiqueta en letra de títulos (2026-11-29): «font-heading text-xs» va siempre en seminegrita, nunca en negrita. Los ajustes
+// `cancha:font-bold` del organizador quedan.
+test("font-heading text-xs va en seminegrita", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
+      const clases = m[1].split(/\s+/);
+      if (clases.includes("font-heading") && clases.includes("text-xs") && clases.includes("font-bold")) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa font-heading text-xs font-semibold");
+});
+
 // Display (2026-11-29): 48 y 60 px son un solo estilo, `text-5xl md:text-6xl`, también en la landing. Los titulares de la
 // landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan.
 test("las cifras grandes usan el display único (48 px celular, 60 px escritorio)", () => {

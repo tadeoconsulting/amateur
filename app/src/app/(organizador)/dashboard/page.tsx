@@ -152,7 +152,7 @@ function SolicitudesPendientes({ tournaments }: { tournaments: TournamentListIte
             </Link>
           ))}
           {items.length > preview.length && (
-            <Link href="/notificaciones" className="text-center font-heading text-xs font-bold text-text-primary underline">
+            <Link href="/notificaciones" className="text-center font-heading text-xs font-semibold text-text-primary underline">
               Ver las {items.length} solicitudes
             </Link>
           )}
@@ -204,7 +204,7 @@ function Goleadores({ tournaments }: { tournaments: TournamentListItem[] }) {
         <div className="flex flex-col gap-2">
           {items.map((s, i) => (
             <div key={`${s.playerId}-${s.tournamentName}`} className="flex items-center gap-3 rounded-xl border border-border-primary p-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-300 font-heading text-xs font-bold text-text-primary">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-300 font-heading text-xs font-semibold text-text-primary">
                 {i + 1}
               </span>
               <div className="min-w-0 flex-1">

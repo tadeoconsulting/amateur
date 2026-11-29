@@ -748,7 +748,7 @@ function AdminUsuariosContent() {
                 <tr key={user.id} className="border-b border-border-primary last:border-0 hover:bg-brand-50/50 transition-colors">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-heading text-xs font-bold text-text-primary">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-heading text-xs font-semibold text-text-primary">
                         {user.firstName[0]}{user.lastName[0]}
                       </div>
                       <div>

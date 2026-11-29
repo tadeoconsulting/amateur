@@ -15,7 +15,7 @@ const STATUS_TONE: Record<SeasonStatus, string> = {
 
 export function SeasonStatusChip({ status }: { status: SeasonStatus }) {
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-heading text-xs font-bold ${STATUS_TONE[status]}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${STATUS_TONE[status]}`}>
       {SEASON_STATUS_LABEL[status]}
     </span>
   );
@@ -38,7 +38,7 @@ export function SeasonStages({ season, hrefFor }: { season: SeasonSummary; hrefF
           <>
             <span
               aria-hidden="true"
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-heading text-xs font-bold ${
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-heading text-xs font-semibold ${
                 t?.status === "finalizado" ? "bg-verification text-ink" : t ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-secondary"
               }`}
             >

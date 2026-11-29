@@ -168,7 +168,7 @@ function AdminTorneosContent() {
           <button
             type="button"
             onClick={() => { setSearch(""); setStatusFilter([]); setOrganizerFilter([]); setFormatFilter([]); }}
-            className="cursor-pointer font-heading text-xs font-bold text-text-primary underline"
+            className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline"
           >
             Quitar filtros
           </button>

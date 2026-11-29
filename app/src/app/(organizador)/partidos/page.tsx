@@ -54,17 +54,17 @@ function PartidoRow({ m }: { m: MatchListItem }) {
       <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border-primary" />
       <div className="w-[92px] shrink-0 text-right">
         {m.status === "en_curso" ? (
-          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-bold ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
             <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(m.status, m.period)].dot}`} aria-hidden="true" />
             {m.period === "descanso" ? "Descanso" : "En vivo"}
           </span>
         ) : m.status === "finalizado" ? (
           <span className={`font-heading text-xs font-semibold ${MATCH_TONE.finished.text}`}>Final</span>
         ) : (
-          <span className="font-heading text-xs font-bold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
+          <span className="font-heading text-xs font-semibold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
         )}
         {m.time !== "" && <p className="mt-0.5 font-body text-xs text-text-secondary">{formatMatchDate(m.date)}</p>}
-        {m.status === "programado" && <p className="mt-0.5 font-heading text-xs font-bold text-brand-500">Iniciar</p>}
+        {m.status === "programado" && <p className="mt-0.5 font-heading text-xs font-semibold text-brand-500">Iniciar</p>}
       </div>
     </Link>
   );

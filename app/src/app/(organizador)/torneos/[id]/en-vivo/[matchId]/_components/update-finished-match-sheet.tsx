@@ -184,7 +184,7 @@ export function UpdateFinishedMatchSheet({
                       type="button"
                       onClick={() => setWinner(side)}
                       aria-pressed={winner === side}
-                      className={`min-h-11 flex-1 cursor-pointer rounded-lg px-2 font-heading text-xs font-bold leading-tight transition-colors ${winner === side ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}
+                      className={`min-h-11 flex-1 cursor-pointer rounded-lg px-2 font-heading text-xs font-semibold leading-tight transition-colors ${winner === side ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}
                     >
                       Avanza {name}
                     </button>

@@ -218,7 +218,7 @@ export default function ResultadoPage() {
           event.type === "fase" ? (
             <div key={i} className="my-1 flex items-center gap-3">
               <div className="h-px flex-1 bg-border-primary" />
-              <span className="shrink-0 font-heading text-xs font-bold uppercase tracking-wide text-text-secondary">
+              <span className="shrink-0 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">
                 {event.title}
               </span>
               <div className="h-px flex-1 bg-border-primary" />
@@ -235,7 +235,7 @@ export default function ResultadoPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className={`font-heading text-xs font-bold ${getMinuteStyle(event.type)}`}>
+                  <span className={`font-heading text-xs font-semibold ${getMinuteStyle(event.type)}`}>
                     {event.minute}
                   </span>
                   <span className="font-heading text-sm font-bold">
@@ -260,7 +260,7 @@ export default function ResultadoPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-1">
-                        <span className="font-heading text-xs font-bold text-white">{event.player.name}</span>
+                        <span className="font-heading text-xs font-semibold text-white">{event.player.name}</span>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                           <circle cx="6" cy="6" r="5" fill="#4CAF50" />
                           <path d="M4 6l1.5 1.5L8 5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -322,7 +322,7 @@ export default function ResultadoPage() {
       {/* Match card */}
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-bold text-text-primary">
+          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>

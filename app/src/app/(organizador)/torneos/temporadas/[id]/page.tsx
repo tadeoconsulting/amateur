@@ -78,7 +78,7 @@ export default function TemporadaPage() {
       <div className="mx-4 mt-2 flex">
         <Link
           href={`/torneos/temporadas/${season.id}/editar`}
-          className="flex min-h-11 items-center font-heading text-xs font-bold text-text-primary underline"
+          className="flex min-h-11 items-center font-heading text-xs font-semibold text-text-primary underline"
         >
           Editar temporada
         </Link>

@@ -72,7 +72,7 @@ function MatchCard({ match, now }: { match: MatchListItem; now: number }) {
       className="block overflow-hidden rounded border border-border-primary bg-surface-primary"
     >
       <div className="border-b border-border-primary bg-btn-regular px-3 py-1.5">
-        <span className="font-heading text-xs font-bold tracking-wide text-text-primary">{header}</span>
+        <span className="font-heading text-xs font-semibold tracking-wide text-text-primary">{header}</span>
       </div>
       <div className="flex items-center gap-4 px-3 py-2">
         <div className="flex min-w-0 flex-1 flex-col gap-4">

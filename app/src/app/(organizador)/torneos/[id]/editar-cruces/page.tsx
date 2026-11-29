@@ -234,7 +234,7 @@ export default function EditarCrucesPage() {
                     </Picklist>
                   </div>
                 ))}
-                <span className="order-2 font-heading text-xs font-bold text-text-secondary">vs</span>
+                <span className="order-2 font-heading text-xs font-semibold text-text-secondary">vs</span>
               </div>
 
               {!m.locked && !m.decisive && (

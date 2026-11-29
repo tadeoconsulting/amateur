@@ -49,9 +49,10 @@ test("el botón «Acciones» en el celular muestra solo el ícono", () => {
 
 // El encabezado del día («Por definir», «Dom 15 Nov») va a 14 px solo en el organizador (2026-11-16): la lista de fechas
 // la comparten el club, el jugador y el fan, que siguen igual.
+// Peso: seminegrita desde 2026-11-29 (font-heading text-xs siempre en seminegrita, especificación 026).
 test("el encabezado del día en la lista de fechas va a 14 px solo con el tema del organizador", () => {
   const fechas = readFileSync(new URL("../../src/_components/fixture-tabs.tsx", import.meta.url), "utf8");
-  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-bold/);
+  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-semibold/);
 });
 
 // Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans negrita, 14 px por
@@ -107,7 +108,7 @@ test("los botones principales van a 14 px en celular y 16 px desde md", () => {
 test("el título de la franja del partido va a 14 px en el organizador", () => {
   for (const ruta of ["manual/page.tsx", "en-vivo/[matchId]/page.tsx", "partido/[matchId]/page.tsx", "resultado/[matchId]/page.tsx"]) {
     const fuente = readFileSync(new URL(`../../src/app/(organizador)/torneos/[id]/${ruta}`, import.meta.url), "utf8");
-    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-heading text-xs cancha:text-sm font-bold/, ruta);
+    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-heading text-xs cancha:text-sm font-semibold/, ruta);
   }
 });
 
