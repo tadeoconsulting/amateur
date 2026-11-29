@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/_components/brand-logo";
 
 const LINK = "text-sm transition-colors hover:text-[var(--lc-lime)]";
 
@@ -7,9 +8,8 @@ export function Footer() {
     <footer className="px-4 pb-24 sm:px-6 md:pb-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Amateur">
-            <span className="lc-display normal-case flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--lc-lime)] text-2xl italic text-[var(--lc-ink)]">a</span>
-            <span className="text-3xl font-bold tracking-tight">amateur</span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <BrandLogo tono="blanco" />
           </Link>
           <nav aria-label="Enlaces" className="flex flex-wrap gap-x-8 gap-y-3">
             <a href="#torneos" className={LINK}>Torneos</a>

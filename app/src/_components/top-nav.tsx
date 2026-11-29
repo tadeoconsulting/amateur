@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "./brand-logo";
 
 export type TopNavItem = { href: string; label: string; active: boolean; badge?: number };
 
@@ -11,8 +12,8 @@ export function TopNav({ items, homeHref, label, account }: { items: TopNavItem[
   return (
     <header className="sticky top-0 z-40 hidden border-b border-brand-200 bg-surface-primary md:block">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-8">
-        <Link href={homeHref} className="font-heading text-lg font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
-          Amateur
+        <Link href={homeHref} className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+          <BrandLogo />
         </Link>
         <nav aria-label={label} className="flex items-center gap-1">
           {items.map((item) => (

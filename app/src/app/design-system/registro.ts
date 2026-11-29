@@ -24,6 +24,7 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/time-picker.tsx", pagina: "inputs" },
   { archivo: "_components/button-styles.ts", pagina: "buttons" },
   { archivo: "_components/tabs.tsx", pagina: "tabs" },
+  { archivo: "_components/brand-logo.tsx", pagina: "navigation" },
 ];
 
 export const pendientes: string[] = [

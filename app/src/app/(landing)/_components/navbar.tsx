@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/_components/brand-logo";
 
 const ICON = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
@@ -77,8 +78,8 @@ export function Navbar({ onOpenAuth }: { onOpenAuth: (view: "login" | "register"
     <>
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-[var(--lc-line)] bg-[var(--lc-bg)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
-          <Link href="/" className="lc-display text-2xl sm:text-3xl">
-            Amateur<span className="text-[var(--lc-lime)]">.</span>
+          <Link href="/" className="flex shrink-0 items-center">
+            <BrandLogo tono="blanco" />
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
