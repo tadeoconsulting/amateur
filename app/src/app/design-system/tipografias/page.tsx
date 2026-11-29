@@ -29,6 +29,7 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
       { nombre: "H3 · Título de bloque", clases: tipo.titulo3, medida: "18 px (1,125 rem) · 20 px (1,25 rem) · interlineado 1,375" },
       { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "16 px (1 rem) · 18 px (1,125 rem) · interlineado 1,375" },
       { nombre: "H5 · Encabezado chico", clases: tipo.titulo5, medida: "14 px (0,875 rem) · 16 px (1 rem) · interlineado 1,375" },
+      { nombre: "86%", clases: `font-heading font-bold tabular-nums ${tipo.display}`, medida: "Display · cifra grande: 48 px (3 rem) celular · 60 px (3,75 rem) escritorio · interlineado 1. Une a text-5xl y text-6xl; en la landing va con lc-display" },
     ],
   },
   {

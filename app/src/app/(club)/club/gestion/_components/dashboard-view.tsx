@@ -212,7 +212,7 @@ function Summary({ data }: { data: Dashboard }) {
     <div className="mt-3 flex flex-col gap-2 px-4">
       <section aria-label="Recaudado del mes" className="rounded-xl bg-btn-regular p-4">
         <p className="font-body text-sm text-text-secondary">Recaudado en {monthName(data.month)}</p>
-        <p className="font-heading text-5xl font-bold leading-tight text-text-primary tabular-nums">{hasFees ? `${cobro.percent}%` : "Sin cuotas"}</p>
+        <p className="font-heading text-5xl md:text-6xl leading-none font-bold text-text-primary tabular-nums">{hasFees ? `${cobro.percent}%` : "Sin cuotas"}</p>
         {hasFees ? (
           <>
             <p className="font-body text-sm text-text-secondary">

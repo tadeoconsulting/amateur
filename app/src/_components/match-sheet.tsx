@@ -98,7 +98,7 @@ export function MatchSheet({
             <p className="font-body text-xs text-white/80">{phase}</p>
             <div className="rounded-2xl bg-surface-secondary px-7 py-3 text-center font-heading font-bold tabular-nums text-text-invert">
               {played ? (
-                <span className="text-5xl">
+                <span className="text-5xl md:text-6xl leading-none">
                   {match.homeScore ?? 0} - {match.awayScore ?? 0}
                 </span>
               ) : match.time === "" ? (

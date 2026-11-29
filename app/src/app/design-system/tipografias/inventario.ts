@@ -408,8 +408,8 @@ export const inventario: EstiloEnUso[] = [
     "tamano": null,
     "peso": "bold",
     "variantes": "",
-    "usos": 13,
-    "nArchivos": 11,
+    "usos": 14,
+    "nArchivos": 12,
     "archivos": [
       "app/(club)/club/equipo/_components/jugadores-view.tsx",
       "app/(club)/club/equipo/page.tsx",
@@ -704,7 +704,7 @@ export const inventario: EstiloEnUso[] = [
     "tamano": null,
     "peso": "normal",
     "variantes": "",
-    "usos": 5,
+    "usos": 6,
     "nArchivos": 5,
     "archivos": [
       "_components/type-styles.ts",
@@ -795,6 +795,19 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "lc-display",
+    "tamano": "5xl",
+    "peso": "normal",
+    "variantes": "md:text-6xl",
+    "usos": 2,
+    "nArchivos": 2,
+    "archivos": [
+      "app/(landing)/_components/hero.tsx",
+      "app/(landing)/_components/how-it-works.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "lc-display",
     "tamano": "3xl",
     "peso": "normal",
     "variantes": "",
@@ -847,35 +860,11 @@ export const inventario: EstiloEnUso[] = [
     "familia": "font-heading",
     "tamano": "5xl",
     "peso": "bold",
-    "variantes": "",
+    "variantes": "md:text-6xl",
     "usos": 1,
     "nArchivos": 1,
     "archivos": [
       "app/(club)/club/gestion/_components/dashboard-view.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "5xl",
-    "peso": "normal",
-    "variantes": "sm:text-6xl",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/hero.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "6xl",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/how-it-works.tsx"
     ]
   },
   {

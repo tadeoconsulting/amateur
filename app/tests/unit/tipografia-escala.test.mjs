@@ -32,6 +32,30 @@ test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
   assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
 });
 
+// Display (2026-11-29): 48 y 60 px son un solo estilo, `text-5xl md:text-6xl`, también en la landing. Los titulares de la
+// landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan.
+test("las cifras grandes usan el display único (48 px celular, 60 px escritorio)", () => {
+  const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
+  const todos = (dir) =>
+    readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      if (p.includes("design-system") || p.endsWith("type-styles.ts")) return [];
+      if (statSync(p).isDirectory()) return todos(p);
+      return /\.tsx?$/.test(n) ? [p] : [];
+    });
+  const malos = [];
+  for (const p of todos(raiz)) {
+    for (const linea of readFileSync(p, "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      const sueltoSeis = clases.some((c) => /^(sm:|lg:|xl:)?text-6xl$/.test(c));
+      const cinco = clases.includes("text-5xl");
+      const conPar = clases.includes("md:text-6xl") || clases.includes("sm:text-7xl");
+      if (sueltoSeis || (cinco && !conPar)) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: text-5xl md:text-6xl leading-none");
+});
+
 // El nivel va con el elemento; el título de una tarjeta es un H4 en cualquier elemento salvo <h1>.
 for (const [etiqueta, estilo, nombre] of [
   ["h1", titulo1, "titulo1"],

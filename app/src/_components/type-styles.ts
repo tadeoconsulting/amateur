@@ -22,6 +22,13 @@ export const titulo4 = "font-heading text-base md:text-lg font-bold leading-snug
 /** H5 · encabezado chico (dentro de una tarjeta o de una lista): 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · interlineado 1,375. */
 export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug";
 
+/**
+ * Display · cifra grande (marcador, porcentaje, número de un paso): 48 px (3 rem) celular · 60 px (3,75 rem) escritorio ·
+ * interlineado 1. Une a `text-5xl` y `text-6xl` (2026-11-29). Sin familia: en la plataforma va con `font-heading font-bold`
+ * y en la landing con `lc-display`.
+ */
+export const display = "text-5xl md:text-6xl leading-none";
+
 /** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
 export const parrafo = "font-body text-base leading-normal";
 

@@ -30,6 +30,9 @@ Es una deducción para revisar; no se aplica sola.
 | Título | **H3** · título de bloque | 18 px (1,125 rem) | 20 px (1,25 rem) |
 | Título | **H4** · subtítulo y título de tarjeta | 16 px (1 rem) | 18 px (1,125 rem) |
 | Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
+| Display | **Cifra grande** (marcador, porcentaje, número de un paso) · `display` | 48 px (3 rem) | 60 px (3,75 rem) |
+
+**Display (2026-11-29):** el usuario pidió que `text-5xl` y `text-6xl` sean uno solo: `text-5xl md:text-6xl leading-none`, en la plataforma (porcentaje del Dashboard del club, marcador de la planilla) y en la landing (marcador del hero, números de «Cómo funciona»). Los titulares de la landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan. Lo cuida una prueba en `tipografia-escala.test.mjs`.
 | Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
 | Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |
 | Clickeable | Botón, font-heading negrita | 14 px | 16 px |

@@ -71,7 +71,7 @@ function ProductPreview() {
           <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
             <Team initial="B" name="Barrio FC" dark />
             <div>
-              <p className="lc-display text-5xl sm:text-6xl">
+              <p className="lc-display text-5xl md:text-6xl leading-none">
                 2<span className="text-[var(--lc-ink)]/30"> : </span>1
               </p>
               <p className="mt-1 text-[10px] font-bold uppercase tracking-widest opacity-60">68′ · Segundo tiempo</p>
