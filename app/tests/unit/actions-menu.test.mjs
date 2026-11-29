@@ -78,7 +78,8 @@ test("la campana va junto a la cuenta con 16 px y los títulos de las tarjetas a
   assert.match(leer("app/(organizador)/_components/notifications-link.tsx"), /size-11/, "área clicable de 44 px");
   assert.doesNotMatch(leer("app/(organizador)/torneos/page.tsx"), /\/notificaciones/, "ya no hay campana en «Mis torneos»");
   for (const ruta of ["app/(organizador)/torneos/page.tsx", "app/(jugador)/jugador/mis-torneos/page.tsx", "app/(jugador)/jugador/torneos/page.tsx"]) {
-    assert.match(leer(ruta), /font-heading text-base font-bold text-text-primary">\{t(ournament)?\.name\}/, `título a 16 px: ${ruta}`);
+    // Desde la escala tipográfica (especificación 026, 2026-11-29) el título de una tarjeta es un subtítulo: 16 px en celular, 18 px desde md.
+    assert.match(leer(ruta), /font-heading text-base md:text-lg font-bold leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título a 16 px: ${ruta}`);
   }
 });
 

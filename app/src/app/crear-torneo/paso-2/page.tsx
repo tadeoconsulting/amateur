@@ -74,7 +74,7 @@ export default function CrearTorneoPaso2Page() {
 
         {/* Titles */}
         {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
-        <h1 className="font-heading text-[22px] font-bold text-text-primary leading-tight mb-8">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary mb-8">
           Define la modalidad
         </h1>
 
@@ -132,9 +132,7 @@ export default function CrearTorneoPaso2Page() {
                 <button
                   key={g}
                   onClick={() => setGenero(g)}
-                  className={`flex-1 rounded py-2.5 font-heading text-sm font-semibold cursor-pointer transition-colors ${
-                    genero === g
-                      ? "bg-surface-secondary text-text-invert"
+                  className={`flex-1 rounded py-2.5 font-heading text-sm md:text-base font-bold cursor-pointer transition-colors ${ genero === g ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-primary hover:bg-btn-regular"
                   }`}
                 >
@@ -154,9 +152,7 @@ export default function CrearTorneoPaso2Page() {
                 <button
                   key={c}
                   onClick={() => setCategoria(c)}
-                  className={`flex-1 rounded py-2.5 font-heading text-sm font-semibold cursor-pointer transition-colors ${
-                    categoria === c
-                      ? "bg-surface-secondary text-text-invert"
+                  className={`flex-1 rounded py-2.5 font-heading text-sm md:text-base font-bold cursor-pointer transition-colors ${ categoria === c ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-primary hover:bg-btn-regular"
                   }`}
                 >
@@ -180,7 +176,7 @@ export default function CrearTorneoPaso2Page() {
           {editing ? (
             <>
               {message && (
-                <p role={message.ok ? "status" : "alert"} className={`font-body text-sm ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
+                <p role={message.ok ? "status" : "alert"} className={`font-body text-base leading-normal ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
                   {message.text}
                 </p>
               )}
@@ -194,7 +190,7 @@ export default function CrearTorneoPaso2Page() {
             </>
           ) : (
             <>
-              {createError && <p role="alert" className="font-body text-sm text-red-600">{createError}</p>}
+              {createError && <p role="alert" className="font-body text-base leading-normal text-red-600">{createError}</p>}
               <button
                 onClick={handleCrear}
                 disabled={!canContinue || creating}
@@ -205,7 +201,7 @@ export default function CrearTorneoPaso2Page() {
               <button
                 onClick={handleBases}
                 disabled={!canContinue || creating}
-                className="w-full rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary hover:bg-btn-regular transition-colors cursor-pointer disabled:opacity-40"
+                className="w-full rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular transition-colors cursor-pointer disabled:opacity-40"
               >
                 Establecer las bases (opcional)
               </button>
@@ -216,7 +212,7 @@ export default function CrearTorneoPaso2Page() {
           )}
           <button
             onClick={() => router.push(exitHref)}
-            className="w-full py-3 font-heading text-sm font-semibold text-text-primary cursor-pointer"
+            className="w-full py-3 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
           >
             {editing ? "Cancelar" : "Omitir este paso"}
           </button>

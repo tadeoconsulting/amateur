@@ -72,7 +72,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
         <button
           type="button"
           onClick={start}
-          className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Restablecer contraseña
         </button>
@@ -80,7 +80,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
 
       {(step === "confirm" || step === "working") && (
         <div className="rounded-lg bg-btn-regular p-3">
-          <p className="font-body text-sm text-text-primary">
+          <p className="font-body text-base leading-normal text-text-primary">
             Nueva contraseña para <strong>{userLabel}</strong>. La actual deja de funcionar.
           </p>
 
@@ -115,7 +115,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
           )}
 
           {error && (
-            <p role="alert" className="mt-2 font-body text-sm text-error">
+            <p role="alert" className="mt-2 font-body text-base leading-normal text-error">
               {error}
             </p>
           )}
@@ -132,7 +132,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
               type="button"
               onClick={() => setStep("idle")}
               disabled={step === "working"}
-              className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary disabled:opacity-50"
+              className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -164,7 +164,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
 
       {step === "done" && !generated && (
         <div className="rounded-lg border border-border-primary p-3" role="status">
-          <p className="font-body text-sm text-text-primary">
+          <p className="font-body text-base leading-normal text-text-primary">
             Listo: la contraseña de <strong>{userLabel}</strong> es la que escribiste. Entrégasela por un canal seguro; ya no se muestra aquí.
           </p>
         </div>

@@ -152,7 +152,7 @@ export default function JugadorPerfilPage() {
       <BackHeader />
 
       <div className="px-4">
-        <h2 className="font-heading text-lg font-bold text-text-primary">Editar perfil</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Editar perfil</h2>
 
         {/* Avatar */}
         <div className="mt-4 flex justify-center">
@@ -186,7 +186,7 @@ export default function JugadorPerfilPage() {
 
         {/* Form */}
         <div className="mt-6 space-y-5">
-          {error && <p className="font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
 
           <div>
             <Label>Nombre completo</Label>
@@ -264,7 +264,7 @@ export default function JugadorPerfilPage() {
           <button
             onClick={handleSave}
             disabled={saving}
-            className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+            className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar cambios"}
           </button>
@@ -282,7 +282,7 @@ export default function JugadorPerfilPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-heading text-lg font-bold text-text-primary">
+              <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
                 {sheet === "posicion" ? "Elige una posición" : "Elige un departamento"}
               </h3>
               <button onClick={() => setSheet(null)} className="cursor-pointer p-1 text-text-primary">

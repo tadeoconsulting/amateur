@@ -130,7 +130,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-lg rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Crear club</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Crear club</h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -140,7 +140,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
 
         {created !== null ? (
           <>
-            <p role="status" className="rounded-lg bg-brand-50 px-4 py-3 font-body text-sm text-text-primary">{created}</p>
+            <p role="status" className="rounded-lg bg-brand-50 px-4 py-3 font-body text-base leading-normal text-text-primary">{created}</p>
             <div className="mt-6 flex justify-end">
               <button
                 onClick={onCreated}
@@ -283,7 +283,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -443,7 +443,7 @@ function EditClubModal({
       <AvatarCropper open={showCropper} onClose={() => setShowCropper(false)} onCropped={handleCropped} />
       <div className="w-full max-w-lg rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Editar club</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Editar club</h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -465,7 +465,7 @@ function EditClubModal({
                 type="button"
                 onClick={() => setShowCropper(true)}
                 disabled={savingLogo}
-                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
               >
                 {savingLogo ? "Guardando..." : logoUrl ? "Cambiar imagen" : "Subir imagen"}
               </button>
@@ -593,7 +593,7 @@ function EditClubModal({
             {newOwner &&
               (confirmOfficial ? (
                 <div className="rounded-lg bg-btn-regular p-3">
-                  <p className="font-body text-sm text-text-primary">
+                  <p className="font-body text-base leading-normal text-text-primary">
                     ¿Pasar <strong>{club.name}</strong> a {newOwner.firstName} {newOwner.lastName}?{club.withoutDelegate ? "" : " El organizador ya no podrá gestionarlo como equipo suyo."}
                   </p>
                   <div className="mt-3 flex gap-2">
@@ -609,7 +609,7 @@ function EditClubModal({
                       type="button"
                       onClick={() => setConfirmOfficial(false)}
                       disabled={makingOfficial}
-                      className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary disabled:opacity-50"
+                      className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
                     >
                       No
                     </button>
@@ -619,7 +619,7 @@ function EditClubModal({
                 <button
                   type="button"
                   onClick={() => setConfirmOfficial(true)}
-                  className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                  className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
                 >
                   Oficializar equipo
                 </button>
@@ -629,7 +629,7 @@ function EditClubModal({
         ) : (
           <div className="mt-6">
             {club.delegateInvitation?.status === "accepted" && club.delegateInvitation.acceptedBy && (
-              <p className="mb-3 rounded-lg bg-brand-50 px-3 py-2 font-body text-sm text-text-primary">
+              <p className="mb-3 rounded-lg bg-brand-50 px-3 py-2 font-body text-base leading-normal text-text-primary">
                 Delegado por invitación: <strong>{club.delegateInvitation.acceptedBy.name}</strong> ({club.delegateInvitation.acceptedBy.email})
                 {club.delegateInvitation.acceptedAt && <> aceptó el {new Date(club.delegateInvitation.acceptedAt).toLocaleDateString("es-PE", { day: "numeric", month: "long" })}.</>}
               </p>
@@ -641,7 +641,7 @@ function EditClubModal({
                 temporal todavía no tiene delegado. */}
             {!club.isTemporary && (
               <div className="mt-6 border-t border-border-primary pt-4">
-                <h3 className="font-heading text-sm font-bold text-text-primary">Delegados del equipo</h3>
+                <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Delegados del equipo</h3>
                 <DelegatesPanel clubId={club.id} />
               </div>
             )}
@@ -651,7 +651,7 @@ function EditClubModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -733,7 +733,7 @@ function AdminClubesContent() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Clubes</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Clubes</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Gestiona los clubes de la plataforma
           </p>
@@ -816,7 +816,7 @@ function AdminClubesContent() {
                       {club.withoutDelegate && (
                         <span
                           title="Club creado por un admin, todavía sin delegado"
-                          className="inline-flex rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-700"
+                          className="inline-flex rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-700"
                         >
                           Sin delegado
                         </span>
@@ -824,7 +824,7 @@ function AdminClubesContent() {
                       {club.isTemporary && (
                         <span
                           title="Equipo cargado por un organizador para su torneo"
-                          className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700"
+                          className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700"
                         >
                           Temporal
                         </span>

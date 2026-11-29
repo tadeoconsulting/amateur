@@ -266,7 +266,7 @@ export default function ResultadoPage() {
                           <path d="M4 6l1.5 1.5L8 5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="font-body text-[10px] text-white/70">{event.player.position}</span>
+                      <span className="font-body text-xs text-white/70">{event.player.position}</span>
                     </div>
                   </div>
                 )}
@@ -287,7 +287,7 @@ export default function ResultadoPage() {
       <div className="sticky bottom-0 bg-surface-primary px-4 pb-6 pt-3">
         <button
           onClick={() => router.push(`/torneos/${params.id}/en-vivo/${params.matchId}`)}
-          className="w-full cursor-pointer rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="w-full cursor-pointer rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Editar el resultado
         </button>
@@ -310,7 +310,7 @@ export default function ResultadoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

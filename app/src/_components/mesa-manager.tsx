@@ -97,7 +97,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
 
   return (
     <div className="flex flex-col gap-6">
-    {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-2.5 font-body text-sm text-red-700">{error}</p>}
+    {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-2.5 font-body text-base leading-normal text-red-700">{error}</p>}
 
     {created && (
       <div role="status" className="flex flex-col gap-2 rounded-xl border border-border-primary bg-btn-regular p-4">
@@ -107,7 +107,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
             <p className="font-body text-sm text-text-secondary">
               Entrégale estos datos. <strong className="text-text-primary">La contraseña no se vuelve a mostrar</strong>; la cambia al entrar.
             </p>
-            <p className="font-body text-sm text-text-primary">Correo: <strong>{created.email}</strong></p>
+            <p className="font-body text-base leading-normal text-text-primary">Correo: <strong>{created.email}</strong></p>
             <div className="flex items-center gap-2">
               <code className="min-w-0 flex-1 select-all rounded-lg border border-border-primary bg-surface-primary px-3 py-2 font-mono text-sm text-text-primary">{created.temporaryPassword}</code>
               <button type="button" onClick={() => void copy(`${created.email} / ${created.temporaryPassword}`)} className={`${btnOutline} !min-h-10 shrink-0 !px-3 !text-xs`}>

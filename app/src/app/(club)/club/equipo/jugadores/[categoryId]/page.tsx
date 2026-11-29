@@ -173,7 +173,7 @@ function ClubCategoryDetailContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
             {isSinCategoria || !category ? "Sin categoria" : `${category.name} Masculino`}
           </h1>
         </div>
@@ -223,7 +223,7 @@ function ClubCategoryDetailContent({ clubId }: { clubId: string }) {
             <button
               onClick={handleRelease}
               disabled={!hasSelection || busy}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-40"
+              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -233,7 +233,7 @@ function ClubCategoryDetailContent({ clubId }: { clubId: string }) {
             <button
               onClick={handleAssign}
               disabled={!hasSelection || busy}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-900 bg-white py-3.5 font-heading text-sm font-semibold text-text-primary disabled:opacity-40"
+              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-brand-900 bg-white py-3.5 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-40"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />

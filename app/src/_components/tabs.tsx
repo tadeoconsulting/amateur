@@ -141,7 +141,7 @@ function SectionTabs<K extends string>({ tabs, label, value, onChange, className
             {/* Pendientes de la sección (por ejemplo, las solicitudes de un torneo): una bolita y el aviso para el lector de pantalla. */}
             {typeof tab.count === "number" && tab.count > 0 && (
               <>
-                <span aria-hidden="true" className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-[11px] font-bold leading-5 text-ink">
+                <span aria-hidden="true" className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-xs font-bold leading-5 text-ink">
                   {tab.count}
                 </span>
                 <span className="sr-only"> ({tab.count} pendientes)</span>

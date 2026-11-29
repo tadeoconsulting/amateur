@@ -132,7 +132,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-lg font-bold text-text-primary">Buscar torneo</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Buscar torneo</h1>
       </div>
 
       {/* Search */}
@@ -153,7 +153,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
       {!club && (
         <div role="status" className="mx-4 mt-4 rounded-xl bg-yellow/30 p-4">
           <p className="font-heading text-sm font-bold text-text-primary">Primero crea tu equipo</p>
-          <p className="mt-1 font-body text-sm text-text-primary">Para pedir unirte a un torneo necesitas un equipo.</p>
+          <p className="mt-1 font-body text-base leading-normal text-text-primary">Para pedir unirte a un torneo necesitas un equipo.</p>
           <Link href="/club?next=/club/torneos/buscar" className={`${btnSolid} mt-3 w-full`}>
             Crear mi equipo
           </Link>
@@ -164,7 +164,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
       <div className="mt-4 flex flex-col gap-3 px-4">
         {filtered.length === 0 && (
           <div className="flex flex-col items-center px-4 py-12 text-center">
-            <h2 className="font-heading text-base font-bold text-text-primary">
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
               {query.trim() ? "No encontramos torneos con esa búsqueda" : "No hay torneos abiertos por ahora"}
             </h2>
             <p className="mt-2 max-w-[280px] font-body text-sm text-text-secondary">
@@ -188,7 +188,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
               <div className="flex items-start gap-3">
                 {t.logoUrl && <TournamentLogo logoUrl={t.logoUrl} />}
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-heading text-sm font-bold text-text-primary">{t.name}</h2>
+                  <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{t.name}</h2>
                   <p className="mt-0.5 font-body text-xs text-text-secondary">
                     {t.category || "Libre"} | {new Date(t.startDate).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
                   </p>

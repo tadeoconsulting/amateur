@@ -17,7 +17,7 @@ function IndicadorCard({ value, label, sub }: { value: number; label: string; su
     <div className="flex-1 rounded-lg bg-surface-secondary px-3 py-3 cancha:rounded-2xl cancha:border cancha:border-border-primary cancha:bg-surface-alt">
       <p className="font-heading text-xl font-bold text-text-invert cancha:text-surface-secondary">{value}</p>
       <p className="font-heading text-xs font-semibold text-text-invert cancha:text-text-primary">{label}</p>
-      <p className="font-body text-[10px] text-brand-500 cancha:text-text-secondary">{sub}</p>
+      <p className="font-body text-xs text-brand-500 cancha:text-text-secondary">{sub}</p>
     </div>
   );
 }
@@ -26,7 +26,7 @@ function SectionHeader({ icon, title, count }: { icon: React.ReactNode; title: s
   return (
     <div className="mb-3 flex items-center gap-2">
       {icon}
-      <h2 className="font-heading text-lg font-bold text-text-primary">{title}</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
       {count !== undefined && <span className="font-body text-sm text-text-secondary">({count})</span>}
     </div>
   );
@@ -65,14 +65,14 @@ function DashboardContent({ organizerId }: { organizerId: string }) {
 
   return (
     <div className="flex min-h-full flex-col px-4 pt-4 pb-6">
-      <h1 className="mb-4 font-heading text-2xl font-bold text-text-primary">Dashboard</h1>
+      <h1 className="mb-4 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Dashboard</h1>
 
       {/* Indicadores */}
       <div className="mb-3 flex items-center gap-2">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-text-primary">
           <path d="M3 15l4-8 4 4 6-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <h2 className="font-heading text-lg font-bold text-text-primary">Indicadores</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Indicadores</h2>
       </div>
 
       <div className="mb-6 flex gap-2">

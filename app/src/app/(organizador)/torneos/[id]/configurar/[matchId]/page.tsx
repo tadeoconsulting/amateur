@@ -144,7 +144,7 @@ export default function ConfigurarPartidoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -155,7 +155,7 @@ export default function ConfigurarPartidoPage() {
 
       <div className="flex-1 px-4">
         {/* Title */}
-        <h1 className="font-heading text-lg font-bold text-text-primary mb-4">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary mb-4">
           Ingresa la fecha y horario del partido
         </h1>
 
@@ -213,7 +213,7 @@ export default function ConfigurarPartidoPage() {
 
         {/* Seleccionar horario */}
         <div className="mb-6">
-          <h3 className="font-heading text-sm font-bold text-text-primary mb-3">
+          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
             Seleccionar horario
           </h3>
           <div className="flex gap-3">
@@ -278,10 +278,10 @@ export default function ConfigurarPartidoPage() {
         {/* Seleccionar sede */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-heading text-sm font-bold text-text-primary">
+            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
               Seleccionar sede
             </h3>
-            <button className="cursor-pointer font-heading text-sm font-semibold text-text-primary underline underline-offset-2">
+            <button className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2">
               Agregar sede
             </button>
           </div>
@@ -316,7 +316,7 @@ export default function ConfigurarPartidoPage() {
 
       {/* Guardar cambios — sticky bottom */}
       <div className="sticky bottom-0 bg-surface-primary px-4 pb-6 pt-3">
-        {error && <p className="mb-3 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mb-3 font-body text-base leading-normal text-red-600">{error}</p>}
         <button
           onClick={save}
           disabled={!selectedDate || !hora || saving}

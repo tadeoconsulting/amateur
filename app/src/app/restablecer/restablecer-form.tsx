@@ -59,7 +59,7 @@ export function RestablecerForm({ token }: { token: string }) {
       <div className="mt-10">
         {done ? (
           <>
-            <h1 className="font-heading text-xl font-bold text-text-primary">Contraseña actualizada</h1>
+            <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Contraseña actualizada</h1>
             <p role="status" className="mt-2 font-body text-sm text-text-secondary">Ya puedes entrar con tu contraseña nueva.</p>
             <Link href="/?auth=login" className={`${btnSolid} mt-8 w-full`}>
               Iniciar sesión
@@ -67,7 +67,7 @@ export function RestablecerForm({ token }: { token: string }) {
           </>
         ) : dead ? (
           <>
-            <h1 className="font-heading text-xl font-bold text-text-primary">Este enlace ya no sirve</h1>
+            <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Este enlace ya no sirve</h1>
             <p role="alert" className="mt-2 font-body text-sm text-text-secondary">
               El enlace no es válido o ya venció (vale una hora y se usa una sola vez). Pide uno nuevo desde &quot;Olvidé mi contraseña&quot;.
             </p>
@@ -77,12 +77,12 @@ export function RestablecerForm({ token }: { token: string }) {
           </>
         ) : (
           <form onSubmit={submit}>
-            <h1 className="font-heading text-xl font-bold text-text-primary">Elige una contraseña nueva</h1>
+            <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Elige una contraseña nueva</h1>
             <p className="mt-1 font-body text-sm text-text-secondary">{PASSWORD_HINT}</p>
 
             <div className="mt-6 space-y-5">
               {error && (
-                <p role="alert" className="font-body text-sm text-red-600">
+                <p role="alert" className="font-body text-base leading-normal text-red-600">
                   {error}
                 </p>
               )}

@@ -96,7 +96,7 @@ export function InviteLinkCard() {
   const { club, loading } = useMyClub();
   return (
     <div className="rounded-xl bg-tint-sky p-4">
-      <h2 className="font-heading text-lg font-bold text-text-primary">Invitar por WhatsApp</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitar por WhatsApp</h2>
       {loading ? (
         <p className="mt-2 text-sm text-text-secondary">Cargando...</p>
       ) : club ? (

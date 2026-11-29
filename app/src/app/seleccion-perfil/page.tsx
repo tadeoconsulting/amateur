@@ -84,7 +84,7 @@ export default function SeleccionPerfilPage() {
             Elige un perfil para continuar
           </p>
 
-          {error && <p className="mb-3 font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="mb-3 font-body text-base leading-normal text-red-600">{error}</p>}
 
           {mine.length > 0 && (
             <div className="mb-6 flex flex-col gap-4">

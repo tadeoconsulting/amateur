@@ -74,7 +74,7 @@ export function FeeDetailSheet({
     <Sheet title={data?.player.name ?? "Pagos del jugador"} onClose={onClose}>
       {!data && !loadError && <PageSpinner />}
       {loadError && (
-        <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
+        <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">
           {loadError}
         </p>
       )}
@@ -183,7 +183,7 @@ function MonthBlock({ base, m, busy, run }: { base: string; m: PlayerFeeHistory[
   return (
     <section className="rounded-xl border border-brand-200 p-3" aria-label={monthLabel(m.month)}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-heading text-sm font-bold text-text-primary">{monthLabel(m.month)}</h3>
+        <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{monthLabel(m.month)}</h3>
         <FeeStatusChip status={m.status} overdue={m.overdue} />
       </div>
       <p className="mt-1 font-body text-xs text-text-secondary">

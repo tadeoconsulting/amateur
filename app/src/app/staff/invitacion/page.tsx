@@ -104,11 +104,11 @@ function InvitacionStaffContent() {
   if (!preview) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-surface-primary px-6 text-center">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Esta invitación no sirve</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Esta invitación no sirve</h1>
         <p className="max-w-[300px] text-sm text-text-secondary">
           {previewError ?? "La invitación no es válida"}. Pídele al club que te comparta un link nuevo.
         </p>
-        <Link href="/" className="mt-2 font-heading text-sm font-semibold text-text-primary underline">
+        <Link href="/" className="mt-2 font-heading text-sm md:text-base font-bold text-text-primary underline">
           Ir al inicio
         </Link>
       </div>
@@ -118,9 +118,9 @@ function InvitacionStaffContent() {
   if (step === "success") {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-surface-primary px-6 text-center">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Listo, ya eres parte de {clubName}</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Listo, ya eres parte de {clubName}</h1>
         <p className="max-w-[300px] text-sm text-text-secondary">Te sumaste como {roleLabel.toLowerCase()}.</p>
-        <Link href="/" className="mt-2 font-heading text-sm font-semibold text-text-primary underline">
+        <Link href="/" className="mt-2 font-heading text-sm md:text-base font-bold text-text-primary underline">
           Ir al inicio
         </Link>
       </div>
@@ -135,19 +135,19 @@ function InvitacionStaffContent() {
           <div className="mb-6">
             <ClubCrest club={preview.club} size="h-20 w-20" textSize="text-lg" />
           </div>
-          <h1 className="font-heading text-xl font-bold text-text-primary">
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
             Te invitaron como {roleLabel.toLowerCase()} de {clubName}
           </h1>
           <p className="mt-3 text-sm text-text-secondary">
             Entrarás como {user.firstName} {user.lastName}.
           </p>
 
-          {error && <p className="mt-4 font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="mt-4 font-body text-base leading-normal text-red-600">{error}</p>}
 
           <button
             onClick={accept}
             disabled={saving}
-            className="mt-6 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+            className="mt-6 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
           >
             {saving ? "Uniéndote..." : `Unirme como ${roleLabel.toLowerCase()}`}
           </button>
@@ -163,7 +163,7 @@ function InvitacionStaffContent() {
         <div className="mx-auto mb-6 w-fit">
           <ClubCrest club={preview.club} size="h-20 w-20" textSize="text-lg" />
         </div>
-        <h1 className="text-center font-heading text-xl font-bold text-text-primary">
+        <h1 className="text-center font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
           Te invitaron como {roleLabel.toLowerCase()} de {clubName}
         </h1>
         <p className="mt-2 text-center text-sm text-text-secondary">Crea tu cuenta para aceptar.</p>
@@ -175,12 +175,12 @@ function InvitacionStaffContent() {
           <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" autoComplete="new-password" />
           <PasswordRules value={password} className="-mt-2 text-text-secondary" />
 
-          {error && <p className="font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
 
           <button
             onClick={handleCreate}
             disabled={!isFormValid || saving}
-            className="mt-2 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+            className="mt-2 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
           >
             {saving ? "Creando cuenta..." : "Crear cuenta y unirme"}
           </button>

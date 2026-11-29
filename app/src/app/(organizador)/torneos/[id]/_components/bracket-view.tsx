@@ -146,12 +146,12 @@ export function BracketView({
           <p className="font-body text-sm text-text-secondary">Primero arma la fase de grupos, en la pestaña Partidos.</p>
         ) : canBuild ? (
           <>
-            <h2 className="font-heading text-base font-bold text-text-primary">La fase de grupos terminó</h2>
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">La fase de grupos terminó</h2>
             <p className="mt-2 max-w-[280px] font-body text-sm text-text-secondary">
               Arma el cuadro de eliminación con los mejores {tournament.groupsAdvancePerGroup ?? 2} de cada grupo.
             </p>
             {error && (
-              <p role="alert" className="mt-3 font-body text-sm text-text-primary">
+              <p role="alert" className="mt-3 font-body text-base leading-normal text-text-primary">
                 {error}
               </p>
             )}
@@ -176,7 +176,7 @@ export function BracketView({
     <div className="flex flex-col gap-6 px-4">
       {rounds.map((round) => (
         <div key={round}>
-          <h2 className="mb-3 font-heading text-sm font-bold text-text-primary">{roundLabel(round, totalRounds)}</h2>
+          <h2 className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{roundLabel(round, totalRounds)}</h2>
           <div className="flex flex-col gap-3">
             {bracketMatches
               .filter((m) => m.matchday === round)

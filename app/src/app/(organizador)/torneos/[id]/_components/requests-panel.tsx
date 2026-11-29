@@ -29,7 +29,7 @@ function EmptyState({ title, children, action }: { title: string; children: Reac
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="mb-4 text-brand-500" aria-hidden="true">
         <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <h2 className="font-heading text-base font-bold text-text-primary">{title}</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
       <p className="mt-2 max-w-[280px] font-body text-sm text-text-secondary">{children}</p>
       <div className="mt-5 w-full max-w-[280px]">{action}</div>
     </div>
@@ -90,7 +90,7 @@ export function RequestsPanel({ tournamentId, kind, requests, teamsCount, maxTea
   return (
     <div className="mt-4 px-4">
       {kind === "request" && isFull && (
-        <p role="status" className="mb-3 rounded-lg bg-yellow/30 px-3 py-2.5 font-body text-sm text-text-primary">
+        <p role="status" className="mb-3 rounded-lg bg-yellow/30 px-3 py-2.5 font-body text-base leading-normal text-text-primary">
           El torneo ya tiene todos sus equipos. Amplía el cupo o rechaza las solicitudes.
         </p>
       )}

@@ -147,7 +147,7 @@ export default function MatchDetailPage() {
             {match.status === "programado" && (
               <span className="text-xs text-text-secondary">{match.time === "" ? UNSCHEDULED_LABEL : match.time}</span>
             )}
-            <span className="mt-0.5 text-[10px] text-text-secondary">Fecha {match.matchday}</span>
+            <span className="mt-0.5 text-xs text-text-secondary">Fecha {match.matchday}</span>
           </div>
         </div>
       </div>

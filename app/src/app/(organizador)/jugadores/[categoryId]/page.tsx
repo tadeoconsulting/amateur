@@ -105,7 +105,7 @@ export default function CategoryDetailPage() {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
             {isSinCategoria ? "Sin categoria" : (categoryName ?? "Categoria")}
           </h1>
         </div>
@@ -150,7 +150,7 @@ export default function CategoryDetailPage() {
             <button
               onClick={handleRelease}
               disabled={!hasSelection}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-surface-secondary py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -160,7 +160,7 @@ export default function CategoryDetailPage() {
             <button
               onClick={handleAssign}
               disabled={!hasSelection}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-primary bg-surface-alt py-3.5 font-heading text-sm font-semibold text-text-primary disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-primary bg-surface-alt py-3.5 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-40"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />

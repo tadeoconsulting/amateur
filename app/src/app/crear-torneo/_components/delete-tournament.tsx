@@ -58,7 +58,7 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
     <>
       <button
         onClick={openDialog}
-        className="w-full cursor-pointer py-3 font-heading text-sm font-semibold text-error"
+        className="w-full cursor-pointer py-3 font-heading text-sm md:text-base font-bold text-error"
       >
         Eliminar torneo
       </button>
@@ -72,7 +72,7 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
             aria-labelledby="delete-tournament-title"
             className="fixed inset-x-0 bottom-0 z-[120] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6"
           >
-            <h3 id="delete-tournament-title" className="mb-3 text-center font-heading text-lg font-bold text-text-primary">
+            <h3 id="delete-tournament-title" className="mb-3 text-center font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
               ¿Eliminar el torneo?
             </h3>
             <p className="mb-4 text-center font-body text-sm text-text-secondary">
@@ -88,20 +88,20 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
               </div>
             )}
 
-            {error && <p className="mb-3 text-center font-body text-sm text-error">{error}</p>}
+            {error && <p className="mb-3 text-center font-body text-base leading-normal text-error">{error}</p>}
 
             <div className="flex gap-3">
               <button
                 onClick={() => setOpen(false)}
                 disabled={deleting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={confirmDelete}
                 disabled={!canConfirm}
-                className="flex-1 cursor-pointer rounded-lg bg-error py-3 font-heading text-sm font-bold text-white transition-opacity disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg bg-error py-3 font-heading text-sm md:text-base font-bold text-white transition-opacity disabled:opacity-40"
               >
                 {deleting ? "Eliminando..." : "Sí, eliminar"}
               </button>

@@ -399,7 +399,7 @@ export default function EnVivoPage() {
             atrás dejaba a la persona haciendo varios clics para llegar a Partidos. */}
         <button
           onClick={() => router.push(inMesa ? "/mesa" : `/torneos/${params.id}`)}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -535,7 +535,7 @@ export default function EnVivoPage() {
             <button
               onClick={() => { setError(""); setUpdateOpen(true); }}
               disabled={saving}
-              className="mt-3 w-full cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
+              className="mt-3 w-full cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
             >
               Actualizar partido finalizado
             </button>
@@ -559,7 +559,7 @@ export default function EnVivoPage() {
             <button
               onClick={() => (match.walkover ? undoWalkover() : setStatus("en_curso"))}
               disabled={saving}
-              className="cursor-pointer font-heading text-sm font-semibold text-text-primary underline disabled:opacity-40"
+              className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline disabled:opacity-40"
             >
               {match.walkover ? "Deshacer W.O." : "Reabrir para corregir"}
             </button>
@@ -589,9 +589,7 @@ export default function EnVivoPage() {
             onClick={() => { setActiveTeam(side); resetPick(); }}
             aria-pressed={activeTeam === side}
             title={`${club.name} (${role})`}
-            className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 font-heading text-sm font-bold leading-tight transition-colors ${
-              activeTeam === side
-                ? "bg-surface-secondary text-text-invert"
+            className={`flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 py-2 font-heading text-sm md:text-base font-bold transition-colors ${ activeTeam === side ? "bg-surface-secondary text-text-invert"
                 : "border border-border-primary text-text-primary"
             }`}
           >
@@ -732,7 +730,7 @@ export default function EnVivoPage() {
         </div>
       ) : events.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-          <h2 className="font-heading text-lg font-bold text-text-primary mb-2">
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-2">
             Registra la primera jugada
           </h2>
           <p className="font-body text-sm text-text-secondary leading-relaxed max-w-[300px]">
@@ -872,7 +870,7 @@ export default function EnVivoPage() {
         </div>
       )}
 
-      {error && !sheetData && !updateOpen && <p className="mx-4 mb-2 font-body text-sm text-red-600">{error}</p>}
+      {error && !sheetData && !updateOpen && <p className="mx-4 mb-2 font-body text-base leading-normal text-red-600">{error}</p>}
 
       {updateOpen && match.homeTeam && match.awayTeam && (
         <UpdateFinishedMatchSheet
@@ -911,9 +909,7 @@ export default function EnVivoPage() {
           {!onBreak && match.phase !== "penales" && !confirmEnd && (
             <button
               onClick={handleSave}
-              className={`min-h-12 w-full cursor-pointer rounded-lg py-3.5 font-heading text-sm font-bold transition-colors ${
-                selectedAction && !waitingIn
-                  ? "bg-surface-secondary text-text-invert hover:bg-brand-700"
+              className={`min-h-12 w-full cursor-pointer rounded-lg py-3.5 font-heading text-sm md:text-base font-bold transition-colors ${ selectedAction && !waitingIn ? "bg-surface-secondary text-text-invert hover:bg-brand-700"
                   : "bg-surface-secondary/50 text-text-invert/50 cursor-not-allowed"
               }`}
             >
@@ -940,7 +936,7 @@ export default function EnVivoPage() {
                 <button
                   onClick={() => setConfirmEnd(false)}
                   disabled={saving}
-                  className="min-h-12 flex-1 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
+                  className="min-h-12 flex-1 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
                 >
                   No, seguir
                 </button>

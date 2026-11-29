@@ -24,7 +24,7 @@ export default function AdminContenidoPage() {
   return (
     <div className="px-8 py-6">
       <div className="mb-6">
-        <h1 className="font-heading text-2xl font-bold text-text-primary">Contenido</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Contenido</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Textos comunes a toda la plataforma. Cada tipo se edita y se publica por separado.
         </p>

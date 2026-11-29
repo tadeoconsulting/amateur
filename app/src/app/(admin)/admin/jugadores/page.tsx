@@ -216,7 +216,7 @@ function EditPlayerModal({
       />
       <div className="w-full max-w-md rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Editar jugador — {player.user.firstName} {player.user.lastName}
           </h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
@@ -240,7 +240,7 @@ function EditPlayerModal({
                 type="button"
                 onClick={() => setShowCropper(true)}
                 disabled={savingPhoto}
-                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
               >
                 {savingPhoto ? "Guardando..." : avatarUrl ? "Cambiar foto" : "Subir foto"}
               </button>
@@ -338,7 +338,7 @@ function EditPlayerModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -431,7 +431,7 @@ function EditProvisionalModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div role="dialog" aria-modal="true" aria-label="Editar jugador provisional" className="w-full max-w-md rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Editar jugador provisional</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Editar jugador provisional</h2>
           <button onClick={onClose} aria-label="Cerrar" className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -502,7 +502,7 @@ function EditProvisionalModal({
         </div>
 
         <div className="mt-6 flex justify-end gap-3">
-          <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
+          <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
           <button onClick={handleSave} disabled={saving} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">
             {saving ? "Guardando..." : "Guardar"}
           </button>
@@ -526,7 +526,7 @@ function InvitationChip({ invitation }: { invitation: InvitationSummary | null }
     : invitation.status === "expired" ? `Invitación vencida el ${chipDate(invitation.expiresAt)}`
     : invitation.status === "review" ? `Aceptó ${invitation.acceptedBy?.name ?? "una cuenta"}: falta unir`
     : "Invitación bloqueada";
-  return <span className={`mt-1 block w-fit max-w-[220px] truncate rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone}`} title={text}>{text}</span>;
+  return <span className={`mt-1 block w-fit max-w-[220px] truncate rounded-full px-2 py-0.5 text-xs font-semibold ${tone}`} title={text}>{text}</span>;
 }
 
 const NO_CLUB = "__sin_club__";
@@ -592,7 +592,7 @@ export default function AdminJugadoresPage() {
     <div className="px-8 py-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Jugadores</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Jugadores</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Todos los jugadores registrados en la plataforma
             {provisionalCount > 0 && ` · ${provisionalCount} ${provisionalCount === 1 ? "provisional (sin cuenta)" : "provisionales (sin cuenta)"}`}
@@ -680,7 +680,7 @@ export default function AdminJugadoresPage() {
                           <p className="font-heading text-sm font-semibold text-text-primary">
                             {player.user.firstName} {player.user.lastName}
                             {player.provisional && (
-                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-heading text-[10px] font-bold text-text-secondary">Provisional</span>
+                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-heading text-xs font-bold text-text-secondary">Provisional</span>
                             )}
                           </p>
                           {player.provisional ? (
@@ -704,7 +704,7 @@ export default function AdminJugadoresPage() {
                     <td className="px-4 py-3">
                       {player.club ? (
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-heading text-[10px] font-bold text-text-primary">
+                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-heading text-xs font-bold text-text-primary">
                             {displayShortName(player.club.shortName)}
                           </span>
                           <span className="font-body text-sm text-text-secondary">{player.club.name}</span>
@@ -736,7 +736,7 @@ export default function AdminJugadoresPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${st.color}`}>
+                      <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${st.color}`}>
                         {st.label}
                       </span>
                     </td>

@@ -62,12 +62,12 @@ export function TournamentMatchCard({
             <span className={`text-xs font-medium ${match.status === "en_vivo" ? "text-verification" : "text-text-primary"}`}>
               {statusLabels[match.status]}
             </span>
-            <span className="mt-0.5 text-[10px] text-text-secondary">{dateStr}</span>
+            <span className="mt-0.5 text-xs text-text-secondary">{dateStr}</span>
           </div>
         </div>
       </Link>
       {showDefineLineup && (
-        <button className="mt-3 w-full rounded-lg bg-btn-primary py-3 font-heading text-sm font-semibold text-text-invert transition-colors hover:bg-btn-secondary">
+        <button className="mt-3 w-full rounded-lg bg-btn-primary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-btn-secondary">
           Definir titulares
         </button>
       )}

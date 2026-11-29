@@ -146,7 +146,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
                           return (
                             <li key={x.id} className="flex items-center gap-2 font-body text-sm text-text-primary">
                               <span className="truncate">{x.name}</span>
-                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${st.color}`}>{st.label}</span>
+                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${st.color}`}>{st.label}</span>
                             </li>
                           );
                         })}

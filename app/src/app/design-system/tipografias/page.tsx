@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Tabs } from "@/_components/tabs";
+import * as tipo from "@/_components/type-styles";
 import { fecha, inventario, type EstiloEnUso, type Papel } from "./inventario";
 import { Barlow_Condensed } from "next/font/google";
 import "../../(landing)/_components/landing.css";
@@ -11,10 +12,11 @@ const landingDisplay = Barlow_Condensed({ variable: "--font-lc-display", subsets
 
 // Especificación 026. Cada fila es la combinación real de clases que usa la plataforma (sacada del código por
 // `scripts/inventario-tipografias.mjs`), agrupada por su papel (título, subtítulo, párrafo, clickeable, etiqueta) y dibujada
-// con esas mismas clases para compararlas. Arriba de cada papel va la PROPUESTA de escala (por confirmar con el usuario).
+// con esas mismas clases para compararlas. Arriba de cada papel va la ESCALA (confirmada el 2026-11-29), con los estilos reales
+// de `@/_components/type-styles`.
 // Con el botón de tema del design system se ve en «Cancha» (Barlow Condensed + DM Sans) y en claro (Lexend + DM Sans).
 
-type Propuesta = { nombre: string; clases: string; medida: string };
+type Propuesta = { nombre: string; clases: string; medida: string; constante?: string };
 
 const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] }[] = [
   {
@@ -22,8 +24,8 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Títulos",
     que: "Nombran la página o una sección: <h1>, <h2>, o 20 px o más.",
     propuesta: [
-      { nombre: "Título de página (h1)", clases: "font-heading text-2xl md:text-[32px] font-bold leading-tight", medida: "24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,2" },
-      { nombre: "Título de sección (h2)", clases: "font-heading text-xl md:text-2xl font-bold leading-tight", medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,2" },
+      { nombre: "Título de página (h1)", clases: tipo.tituloPagina, medida: "24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,2" },
+      { nombre: "Título de sección (h2)", clases: tipo.tituloSeccion, medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,2" },
     ],
   },
   {
@@ -31,7 +33,7 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Subtítulos",
     que: "Encabezan un bloque dentro de una sección (tarjeta, grupo): <h3>…<h6>, o font-heading de 16 a 18 px.",
     propuesta: [
-      { nombre: "Subtítulo (h3)", clases: "font-heading text-base md:text-lg font-bold leading-snug", medida: "16 px (1 rem) · 18 px (1,125 rem) · interlineado 1,3" },
+      { nombre: "Subtítulo (h3)", clases: tipo.subtitulo, medida: "16 px (1 rem) · 18 px (1,125 rem) · interlineado 1,3" },
     ],
   },
   {
@@ -39,8 +41,8 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Párrafos",
     que: "Texto corrido: font-body de 14 px o más.",
     propuesta: [
-      { nombre: "Párrafo", clases: "font-body text-base leading-normal", medida: "16 px (1 rem) en ambos · interlineado 1,5 (la base recomendada para leer)" },
-      { nombre: "Párrafo secundario", clases: "font-body text-sm leading-normal", medida: "14 px (0,875 rem) en ambos · descripciones y ayudas largas" },
+      { nombre: "Párrafo", clases: tipo.parrafo, medida: "16 px (1 rem) en ambos · interlineado 1,5 (la base recomendada para leer)" },
+      { nombre: "Párrafo secundario", clases: tipo.parrafoSecundario, medida: "14 px (0,875 rem) en ambos · descripciones y ayudas largas" },
     ],
   },
   {
@@ -48,8 +50,8 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Clickeables",
     que: "Todo lo que se toca: <button>, <a>, <Link>, <summary>, o con cursor-pointer / hover:.",
     propuesta: [
-      { nombre: "Botón", clases: "font-heading text-sm md:text-base font-bold", medida: "14 px (0,875 rem) · 16 px (1 rem), como btnSolid hoy · alto mínimo 44 px" },
-      { nombre: "Enlace", clases: "font-body text-sm font-semibold underline underline-offset-2", medida: "Hereda el tamaño del texto donde está · seminegrita y subrayado" },
+      { nombre: "Botón", clases: tipo.textoBoton, medida: "14 px (0,875 rem) · 16 px (1 rem), como btnSolid hoy · alto mínimo 44 px" },
+      { nombre: "Enlace", clases: `font-body text-base ${tipo.enlace}`, medida: "Hereda el tamaño del texto donde está · seminegrita y subrayado" },
       { nombre: "Tab", clases: "font-body text-sm font-bold", medida: "14 px (0,875 rem), el componente Tabs (especificación 024)" },
     ],
   },
@@ -58,8 +60,8 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Etiquetas",
     que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, metadatos, chips, cifras. 12 px o menos, o font-heading chico.",
     propuesta: [
-      { nombre: "Etiqueta de campo", clases: "font-body text-sm font-semibold", medida: "14 px (0,875 rem), el componente Label hoy" },
-      { nombre: "Metadato", clases: "font-body text-xs", medida: "12 px (0,75 rem) en ambos · el mínimo: nada por debajo de 12 px" },
+      { nombre: "Etiqueta de campo", clases: tipo.etiquetaCampo, medida: "14 px (0,875 rem) en ambos, el componente Label" },
+      { nombre: "Metadato", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · el mínimo: nada por debajo de 12 px" },
     ],
   },
 ];
@@ -114,7 +116,7 @@ export default function TipografiasPage() {
         <h1 className="mt-2 font-heading text-3xl font-bold text-text-primary">Tipografías en uso</h1>
         <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-text-secondary">
           Todas las combinaciones de familia, tamaño y peso que usa hoy la plataforma ({inventario.length} estilos, {total} usos), agrupadas
-          por su papel. Arriba de cada papel, la escala propuesta. El papel se deduce del elemento y las clases: revisarlo. Foto del código
+          por su papel. Arriba de cada papel, la escala confirmada. El papel se deduce del elemento y las clases: revisarlo. Foto del código
           al {fecha}; se actualiza con{" "}
           <code className="rounded bg-brand-300 px-1 text-xs">node scripts/inventario-tipografias.mjs</code>.
         </p>
@@ -130,7 +132,7 @@ export default function TipografiasPage() {
       <p className="mt-4 max-w-2xl font-body text-sm text-text-secondary">{actual.que}</p>
 
       <section className="mt-6 rounded-xl border border-verification/60 p-4">
-        <p className="font-body text-xs font-semibold uppercase tracking-wider text-verification">Propuesta · por confirmar</p>
+        <p className="font-body text-xs font-semibold uppercase tracking-wider text-verification">Escala · confirmada el 2026-11-29</p>
         <div className="mt-3 space-y-4">
           {actual.propuesta.map((p) => (
             <div key={p.nombre} className="grid gap-2 md:grid-cols-[1fr_260px] md:items-center">

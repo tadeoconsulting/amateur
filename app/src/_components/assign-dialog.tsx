@@ -29,7 +29,7 @@ export function AssignDialog({
           </svg>
         </button>
 
-        <h2 className="pr-8 font-heading text-lg font-bold text-text-primary">
+        <h2 className="pr-8 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Elige la nueva categoria del jugador
         </h2>
 
@@ -87,7 +87,7 @@ export function AssignDialog({
         <button
           onClick={() => selected && onConfirm(selected)}
           disabled={!selected}
-          className="mt-4 w-full rounded-xl bg-surface-secondary py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-40"
+          className="mt-4 w-full rounded-xl bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
         >
           Guardar cambios
         </button>

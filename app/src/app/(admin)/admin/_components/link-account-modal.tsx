@@ -118,7 +118,7 @@ export function LinkAccountModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div role="dialog" aria-modal="true" aria-label="Asignar cuenta" className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface-primary p-6 shadow-xl">
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Asignar cuenta</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Asignar cuenta</h2>
           <button onClick={onClose} aria-label="Cerrar" className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -151,7 +151,7 @@ export function LinkAccountModal({
               onReview={(email) => { setQuery(email); setChosen(null); setSummary(null); setError(null); setTab("account"); }}
             />
             <div className="mt-6 flex justify-end">
-              <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular">Cerrar</button>
+              <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cerrar</button>
             </div>
           </>
         ) : (
@@ -242,11 +242,11 @@ export function LinkAccountModal({
 
         <div className="mt-6 flex justify-end gap-3">
           {chosen ? (
-            <button onClick={() => { setChosen(null); setSummary(null); setError(null); }} disabled={working} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50">
+            <button onClick={() => { setChosen(null); setSummary(null); setError(null); }} disabled={working} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50">
               Elegir otra cuenta
             </button>
           ) : (
-            <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
+            <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
           )}
           {chosen && (
             <button onClick={() => void confirm()} disabled={!summary || working} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">

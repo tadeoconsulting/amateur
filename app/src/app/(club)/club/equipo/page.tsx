@@ -82,7 +82,7 @@ function StaffInvitations({ onJoined }: { onJoined: () => void }) {
 
   return (
     <div className="mt-4 px-4">
-      <h2 className="font-heading text-sm font-bold text-text-primary">Invitaciones</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitaciones</h2>
       <div className="mt-2 space-y-2">
         {invitations.map((inv) => (
           <div key={inv.token} className="rounded-lg border border-brand-200 bg-btn-regular px-4 py-3">
@@ -161,7 +161,7 @@ function JoinRequests({ clubId, onJoined }: { clubId: string; onJoined: () => vo
 
   return (
     <div className="mt-4 px-4">
-      <h2 className="font-heading text-sm font-bold text-text-primary">Solicitudes para unirse</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Solicitudes para unirse</h2>
       <div className="mt-2 space-y-2">
         {requests.map((req) => (
           <div key={req.id} className="rounded-lg border border-brand-200 bg-btn-regular px-4 py-3">
@@ -269,7 +269,7 @@ function ClubEquipoContent({
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 2C12 2 8 6 8 12s4 10 4 10M12 2c0 0 4 4 4 10s-4 10-4 10M2 12h20" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Equipo</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Equipo</h1>
         </div>
         <div className="flex items-center gap-3">
           {activeTab === "jugadores" && (
@@ -323,7 +323,7 @@ function ClubEquipoContent({
             <div className="px-4">
               {Object.entries(grouped).map(([gender, cats]) => (
                 <div key={gender} className="mt-6">
-                  <h2 className="font-heading text-lg font-bold text-text-primary">{gender}</h2>
+                  <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{gender}</h2>
                   <div className="mt-2">
                     {cats.map((cat) => (
                       <Link
@@ -352,7 +352,7 @@ function ClubEquipoContent({
                   <path d="M12 2C12 2 8 6 8 12s4 10 4 10M12 2c0 0 4 4 4 10s-4 10-4 10M2 12h20" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </div>
-              <h2 className="mt-6 text-center font-heading text-xl font-bold text-text-primary">
+              <h2 className="mt-6 text-center font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                 ¡Agrega tu primer categoría!
               </h2>
               <p className="mt-2 text-center text-sm text-text-secondary">
@@ -364,7 +364,7 @@ function ClubEquipoContent({
           <div className="mt-6 px-4">
             <Link
               href="/club/equipo/crear-categoria"
-              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm font-semibold text-text-invert"
+              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-invert"
             >
               Agregar categoría
             </Link>
@@ -410,7 +410,7 @@ function ClubEquipoContent({
           <div className="mt-6 px-4">
             <Link
               href="/club/equipo/buscar-delegado"
-              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm font-semibold text-text-invert"
+              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-invert"
             >
               Agregar planilla
             </Link>

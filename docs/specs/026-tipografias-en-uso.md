@@ -1,8 +1,8 @@
-# 026 · Tipografías en uso (inventario para comparar)
+# 026 · Escala tipográfica y tipografías en uso
 
 **Estado:** 🟡 **en construcción, solo en local (2026-11-28).** Sin PR hasta que el usuario lo pida.
 **Origen:** el usuario pidió ver **todos los tipos de letra que existen hoy**, en un apartado con pestañas como el de Tabs, para compararlos y unificarlos.
-**Toca:** solo el design system (página nueva) y un script. No cambia pantallas, la API ni la base de datos.
+**Toca:** el design system (página nueva), los estilos únicos `src/_components/type-styles.ts`, las pantallas (migración de la escala) y un script. No cambia la API ni la base de datos.
 
 ## Qué hay
 - **Página** `/design-system/tipografias` («Tipografías en uso», en Foundations).
@@ -22,7 +22,7 @@ Es una deducción para revisar; no se aplica sola.
 ## Foto al 2026-11-28
 77 combinaciones de papel y estilo, 1633 usos: títulos 19 estilos (226 usos), subtítulos 7 (73), párrafos 8 (429), clickeables 25 (353), etiquetas 18 (552). Hay tamaños fuera de la escala (`[10px]`, `[11px]`, `[13px]`, `[22px]`, `[32px]`) y un mismo estilo con papeles distintos (`font-heading text-sm font-bold` es título, subtítulo, botón y etiqueta).
 
-## Escala propuesta (por confirmar con el usuario)
+## Escala (confirmada por el usuario el 2026-11-29)
 | Papel | Estilo | Celular | Escritorio |
 |---|---|---|---|
 | Título | Título de página (h1), font-heading negrita | 24 px (1,5 rem) | 32 px (2 rem) |
@@ -36,5 +36,20 @@ Es una deducción para revisar; no se aplica sola.
 | Etiqueta | Etiqueta de campo, font-body seminegrita | 14 px | 14 px |
 | Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
 
-## Siguiente paso (con el usuario)
-Confirmar la escala (cada medida con su ámbito: celular, escritorio o ambos), crear los estilos únicos y migrar las pantallas.
+Los estilos viven en **`src/_components/type-styles.ts`** (`tituloPagina`, `tituloSeccion`, `subtitulo`, `parrafo`, `parrafoSecundario`, `textoBoton`, `enlace`, `etiquetaCampo`, `metadato`) y el design system los muestra desde ahí (página «Tipografías en uso»). El **título de una tarjeta** (el nombre de un torneo en una lista) es un subtítulo.
+
+## Cómo se aplicó (2026-11-29)
+Migración automática sobre `src/` (sin la landing, el design system ni los correos), 500 cadenas en 137 archivos:
+- **R1** `<h1>` con letra de títulos → título de página (83).
+- **R2** `<h2>` → título de sección (97), salvo las sobrelíneas en mayúsculas.
+- **R3** `<h3>`…`<h6>` → subtítulo (39), ídem.
+- **R4** `<p>` en DM Sans de 14 px sin peso ni color secundario → párrafo de 16 px (101). Los de `text-text-secondary` quedan en 14 px (párrafo secundario).
+- **R5** botón o enlace (`<button>`, `<a>`, `<Link>`) con letra de títulos de 14 px → texto de botón, 14 px celular y 16 px escritorio (138). No se tocaron la navegación, los tabs ni los selectores (tienen su medida: especificación 024).
+- **R6** 10 y 11 px → 12 px; 13 px → 14 px (73, también contadores e insignias). Las iniciales dentro de un escudo (`textSize` de `ClubCrest`) quedan: son parte del dibujo.
+- **No se pisaron** las cadenas con variantes `cancha:`: son ajustes ya decididos para el organizador (por ejemplo «Volver» en DM Sans y el encabezado del día a 14 px, 2026-11-16).
+- La landing conserva su estilo (`lc-display`).
+
+La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por debajo de 12 px y cada `<h1>`, `<h2>` y `<h3>` con letra de títulos con las medidas de su nivel.
+
+## Pendiente
+- Los estilos que quedan fuera de la escala en el inventario (sobre todo etiquetas y clickeables de letra de títulos chicos, y los de `cancha:`) se revisan con el usuario pantalla por pantalla.

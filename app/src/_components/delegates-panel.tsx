@@ -138,7 +138,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
               </div>
               {asking && (
                 <div className="mt-3 rounded-lg bg-btn-regular p-3">
-                  <p className="font-body text-sm text-text-primary">
+                  <p className="font-body text-base leading-normal text-text-primary">
                     {isMe ? "¿Salir del equipo? Dejarás de manejarlo." : `¿Quitar a ${d.name}? Dejará de manejar el equipo.`}
                   </p>
                   <div className="mt-3 flex gap-2">
@@ -164,11 +164,11 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
         <>
           {data.invitations.length > 0 && (
             <div className="mt-6">
-              <h2 className="font-heading text-sm font-bold text-text-primary">Invitaciones pendientes</h2>
+              <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitaciones pendientes</h2>
               <ul className="mt-2 space-y-2">
                 {data.invitations.map((i) => (
                   <li key={i.id} className="rounded-lg border border-brand-200 bg-btn-regular px-4 py-3">
-                    <p className="font-body text-sm text-text-primary">{i.email ?? "Enlace para compartir"}</p>
+                    <p className="font-body text-base leading-normal text-text-primary">{i.email ?? "Enlace para compartir"}</p>
                     <p className="font-body text-xs text-text-secondary">Vence el {day(i.expiresAt)}</p>
                     <div className="mt-2 flex gap-2">
                       <button type="button" onClick={() => copy(i.url)} className={btnOutline}>
@@ -190,7 +190,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
           )}
 
           <div className="mt-6">
-            <h2 className="font-heading text-sm font-bold text-text-primary">Invitar a un co-delegado</h2>
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitar a un co-delegado</h2>
             {data.isTemporary ? (
               <p className="mt-2 font-body text-sm text-text-secondary">
                 Este equipo todavía no tiene delegado. Cuando se oficialice podrás sumar co-delegados.
@@ -219,7 +219,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
 
             {created && (
               <div role="status" className="mt-3 rounded-lg bg-btn-regular p-3">
-                <p className="font-body text-sm text-text-primary">
+                <p className="font-body text-base leading-normal text-text-primary">
                   {created.emailed ? "Invitación enviada por correo. También puedes compartir este enlace:" : "Comparte este enlace (vale 7 días y se usa una sola vez):"}
                 </p>
                 <TextField readOnly value={created.url} onFocus={(e) => e.currentTarget.select()} aria-label="Enlace de la invitación" className="mt-2" />
@@ -234,7 +234,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
         <p className="mt-6 font-body text-sm text-text-secondary">El delegado principal es quien suma o quita a los delegados.</p>
       )}
 
-      <p role="alert" className="mt-3 min-h-5 font-body text-sm text-red-700">
+      <p role="alert" className="mt-3 min-h-5 font-body text-base leading-normal text-red-700">
         {error}
       </p>
     </section>

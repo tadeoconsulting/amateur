@@ -143,7 +143,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
 
           {mode === "cancel" && (
             <div className="flex flex-col gap-2 rounded-lg bg-red-50 p-3">
-              <p className="font-body text-sm text-red-800">¿Cancelar la invitación? El enlace deja de funcionar y el equipo sigue temporal.</p>
+              <p className="font-body text-base leading-normal text-red-800">¿Cancelar la invitación? El enlace deja de funcionar y el equipo sigue temporal.</p>
               <div className="flex gap-2">
                 <button type="button" onClick={() => void cancel()} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-4 py-2 font-heading text-xs font-bold text-white disabled:opacity-50">{busy ? "Cancelando..." : "Sí, cancelar"}</button>
                 <button type="button" onClick={() => setMode("view")} disabled={busy} className={ghost}>No</button>

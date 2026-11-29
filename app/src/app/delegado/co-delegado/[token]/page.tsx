@@ -78,7 +78,7 @@ export default function InvitacionCoDelegadoPage() {
         <PageSpinner />
       ) : !loaded.ok ? (
         <section className="mt-10 text-center" aria-live="polite">
-          <h1 className="font-heading text-xl font-bold text-text-primary">
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
             {loaded.code === "expired" ? "La invitación venció" : loaded.code === "temporary" ? "Este equipo no admite co-delegados" : loaded.code === "used" ? "La invitación ya no está disponible" : "Esta invitación no existe"}
           </h1>
           <p className="mt-2 font-body text-sm text-text-secondary">{loaded.error}</p>
@@ -88,7 +88,7 @@ export default function InvitacionCoDelegadoPage() {
         </section>
       ) : done ? (
         <section className="mt-10 text-center" aria-live="polite">
-          <h1 className="font-heading text-xl font-bold text-text-primary">¡Listo! Ya eres co-delegado</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">¡Listo! Ya eres co-delegado</h1>
           <p className="mt-2 font-body text-sm text-text-secondary">
             Desde ahora manejas {loaded.data.clubName} junto con su delegado: la plantilla, los jugadores y los torneos, con tu cuenta.
           </p>
@@ -103,8 +103,8 @@ export default function InvitacionCoDelegadoPage() {
             <div className="h-2" style={{ backgroundColor: loaded.data.clubColor ?? "#1B1B1B" }} aria-hidden="true" />
             <div className="p-5">
               <p className="font-body text-xs text-text-secondary">{loaded.data.inviterName ? `${loaded.data.inviterName} te invitó a ser co-delegado de` : "Te invitaron a ser co-delegado de"}</p>
-              <h1 className="mt-1 font-heading text-2xl font-bold leading-tight text-text-primary">{loaded.data.clubName}</h1>
-              <p className="mt-4 font-body text-sm text-text-primary">
+              <h1 className="mt-1 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">{loaded.data.clubName}</h1>
+              <p className="mt-4 font-body text-base leading-normal text-text-primary">
                 Al aceptar, manejas el equipo junto con su delegado: la plantilla, los jugadores y los torneos. El contacto público del equipo lo sigue cambiando el delegado principal.
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function InvitacionCoDelegadoPage() {
                 if (canCreate && !busy) void send({ firstName: firstName.trim(), lastName: lastName.trim(), password, ...(hasFixedEmail ? {} : { email: email.trim() }) });
               }}
             >
-              <h2 className="font-heading text-base font-bold text-text-primary">Crea tu cuenta para aceptar</h2>
+              <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Crea tu cuenta para aceptar</h2>
               <label className="sr-only" htmlFor="del-first">
                 Nombre
               </label>
@@ -146,7 +146,7 @@ export default function InvitacionCoDelegadoPage() {
               <PasswordInput id="del-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" autoComplete="new-password" maxLength={72} />
               <PasswordRules value={password} className="text-text-secondary" />
 
-              <p role="alert" className="min-h-5 font-body text-sm text-red-700">
+              <p role="alert" className="min-h-5 font-body text-base leading-normal text-red-700">
                 {error}
               </p>
               <button type="submit" disabled={!canCreate || busy} className={`${btnSolid} disabled:cursor-not-allowed disabled:opacity-50`}>
@@ -156,7 +156,7 @@ export default function InvitacionCoDelegadoPage() {
                 La invitación vence el {new Date(loaded.data.expiresAt).toLocaleDateString("es-PE", { day: "numeric", month: "long" })}.
               </p>
 
-              <p className={`border-t border-border-primary pt-4 text-center font-body text-sm ${accountExists ? "text-text-primary" : "text-text-secondary"}`}>
+              <p className={`border-t border-border-primary pt-4 text-center font-body text-base leading-normal ${accountExists ? "text-text-primary" : "text-text-secondary"}`}>
                 ¿Ya tienes cuenta?{" "}
                 <Link href={`/?auth=login&next=${encodeURIComponent(here)}`} className="font-semibold text-text-primary underline">
                   Inicia sesión
@@ -168,7 +168,7 @@ export default function InvitacionCoDelegadoPage() {
               <p className="font-body text-xs text-text-secondary">
                 Entraste como <strong className="text-text-primary">{user.email}</strong>
               </p>
-              <p role="alert" className="min-h-5 font-body text-sm text-red-700">
+              <p role="alert" className="min-h-5 font-body text-base leading-normal text-red-700">
                 {error}
               </p>
               <button type="button" onClick={() => void send()} disabled={busy} className={`${btnSolid} disabled:cursor-not-allowed disabled:opacity-50`}>

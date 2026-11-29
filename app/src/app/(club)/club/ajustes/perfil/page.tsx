@@ -171,7 +171,7 @@ export default function ClubPerfilPage() {
 
       {/* Form */}
       <div className="mt-6 space-y-5 px-4">
-        {error && <p className="font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
 
         <div>
           <Label>Equipo</Label>
@@ -225,7 +225,7 @@ export default function ClubPerfilPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
         >
           {saving ? "Guardando..." : "Completar ajustes del club"}
         </button>

@@ -36,7 +36,7 @@ export function CompetenciaModal({
         </div>
 
         <div className="px-5 pb-6">
-          <h3 className="font-heading text-xl font-bold text-text-primary mb-2">
+          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-2">
             Tipo de competencia
           </h3>
           <p className="font-body text-sm text-text-secondary mb-6">
@@ -51,9 +51,7 @@ export function CompetenciaModal({
               <button
                 key={t}
                 onClick={() => setSelected(t)}
-                className={`rounded py-2.5 px-3 font-heading text-sm font-semibold cursor-pointer transition-colors ${
-                  selected === t
-                    ? "bg-surface-secondary text-text-invert"
+                className={`rounded py-2.5 px-3 font-heading text-sm md:text-base font-bold cursor-pointer transition-colors ${ selected === t ? "bg-surface-secondary text-text-invert"
                     : "border border-border-primary text-text-primary hover:bg-btn-regular"
                 }`}
               >

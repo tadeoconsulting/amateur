@@ -24,8 +24,8 @@ export function ConvocatoriaLinkCard({ path }: { path: string }) {
   return (
     <div className="rounded-2xl bg-tint-blue p-5">
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={() => setToast(null)} />}
-      <h2 className="mb-2 font-heading text-lg font-bold text-text-primary">Invitar por WhatsApp</h2>
-      <p className="mb-5 font-body text-sm leading-snug text-text-primary">
+      <h2 className="mb-2 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitar por WhatsApp</h2>
+      <p className="mb-5 font-body text-base leading-normal text-text-primary">
         Comparte este link para que un equipo pida unirse al torneo. Tú decides quién entra desde la pestaña Solicitudes.
       </p>
       <div className="flex items-center gap-2">

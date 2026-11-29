@@ -250,7 +250,7 @@ function Summary({ data }: { data: Dashboard }) {
 function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <section className="mt-8 px-4" aria-label={title}>
-      <h2 className="font-heading text-lg font-bold text-text-primary">{title}</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
       {subtitle && <p className="mb-2 font-body text-xs text-text-secondary">{subtitle}</p>}
       {children}
     </section>

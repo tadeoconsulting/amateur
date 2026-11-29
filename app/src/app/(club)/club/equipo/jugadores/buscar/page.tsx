@@ -49,11 +49,11 @@ function PendingInvitations({ clubId }: { clubId: string }) {
       <p className="px-4 font-heading text-base font-bold text-text-primary">
         Invitaciones pendientes
       </p>
-      {error && <p className="px-4 pt-2 font-body text-sm text-red-600">{error}</p>}
+      {error && <p className="px-4 pt-2 font-body text-base leading-normal text-red-600">{error}</p>}
       <div className="mt-2">
         {pending.map((inv) => (
           <div key={inv.id} className="flex items-center justify-between gap-3 border-b border-brand-200 px-4 py-3 last:border-0">
-            <p className="min-w-0 truncate font-body text-sm text-text-primary">{inv.email}</p>
+            <p className="min-w-0 truncate font-body text-base leading-normal text-text-primary">{inv.email}</p>
             <button
               onClick={() => cancel(inv.id)}
               disabled={cancelling === inv.id}
@@ -139,7 +139,7 @@ export default function ClubBuscarJugadorPage() {
       <BackHeader />
 
       <div className="px-4">
-        <h2 className="font-heading text-base font-bold text-text-primary">Buscar Jugador</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Buscar Jugador</h2>
 
         {/* Search input */}
         <div className="relative mt-3">

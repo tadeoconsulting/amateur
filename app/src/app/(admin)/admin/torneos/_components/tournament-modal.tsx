@@ -268,7 +268,7 @@ export function TournamentModal({
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface-primary p-6 shadow-xl">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             {editing ? "Editar torneo" : "Crear torneo"}
           </h2>
           <button onClick={onClose} aria-label="Cerrar" className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
@@ -410,7 +410,7 @@ export function TournamentModal({
             <div>
               <span className="mb-1 block font-body text-xs font-medium text-text-secondary">Organizador{editing ? "" : " *"}</span>
               {editing && original ? (
-                <p className="rounded-lg border border-border-primary bg-brand-50 px-3 py-2.5 font-body text-sm text-text-primary">
+                <p className="rounded-lg border border-border-primary bg-brand-50 px-3 py-2.5 font-body text-base leading-normal text-text-primary">
                   {original.organizer.firstName} {original.organizer.lastName}
                 </p>
               ) : selectedOrganizer ? (
@@ -463,7 +463,7 @@ export function TournamentModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>

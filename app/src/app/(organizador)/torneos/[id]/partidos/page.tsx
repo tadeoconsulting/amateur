@@ -56,7 +56,7 @@ function PartidosFixtureContent() {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Fixture</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Fixture</h1>
         </div>
         {/* El enlace público abre en la fecha del fixture que se está viendo. */}
         <ShareViewButton
@@ -88,7 +88,7 @@ function PartidosFixtureContent() {
             <p className="font-body text-xs text-text-secondary">
               {tournament._count.teams} equipos | {formatLabel(tournament.format)} | {tournament.category || "Libre"}
               {" "}
-              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-xs font-bold text-ink">
                 Activo
               </span>
             </p>

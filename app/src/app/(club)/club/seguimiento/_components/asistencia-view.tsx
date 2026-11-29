@@ -43,7 +43,7 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
     };
   }, [clubId, today]);
 
-  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">{error}</p>;
+  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">{error}</p>;
   if (!sessions) return <PageSpinner />;
   if (sessions.length === 0) {
     return (
@@ -99,7 +99,7 @@ function Averages({ clubId }: { clubId: string }) {
     };
   }, [clubId, categoryId]);
 
-  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">{error}</p>;
+  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">{error}</p>;
   if (!data) return <PageSpinner />;
 
   return (

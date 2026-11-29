@@ -54,7 +54,7 @@ export default function ManualFixturePage() {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Fixture</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Fixture</h1>
         </div>
         <button className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -86,7 +86,7 @@ export default function ManualFixturePage() {
             <p className="font-body text-xs text-text-secondary">
               {tournament._count.teams} equipos | {formatLabel(tournament.format)} | {tournament.category || "Libre"}
               {" "}
-              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-xs font-bold text-ink">
                 Activo
               </span>
             </p>
@@ -152,7 +152,7 @@ export default function ManualFixturePage() {
                           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                             <path d="M6 1C3.79 1 2 2.79 2 5c0 2.5 4 6 4 6s4-3.5 4-6c0-2.21-1.79-4-4-4zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" fill="currentColor" />
                           </svg>
-                          <span className="font-body text-[11px]">{match.location}</span>
+                          <span className="font-body text-xs">{match.location}</span>
                         </div>
                       )}
                     </div>
@@ -187,7 +187,7 @@ export default function ManualFixturePage() {
                       ) : (
                         <button
                           onClick={() => router.push(`/torneos/${params.id}/configurar/${match.id}`)}
-                          className="cursor-pointer font-heading text-sm font-bold text-text-primary"
+                          className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary"
                         >
                           Configurar
                         </button>

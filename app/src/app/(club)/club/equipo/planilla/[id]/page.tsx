@@ -169,7 +169,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
         >
           Guardar rol
         </button>
@@ -193,7 +193,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             className="w-full max-w-[430px] rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-lg font-bold text-text-primary">
+            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
               Elige el ajustes del usuario
             </h3>
             <div className="mt-4 space-y-1">
@@ -224,7 +224,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             className="w-full max-w-[430px] rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-lg font-bold text-text-primary">
+            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
               ¿Quitar a {member.firstName} {member.lastName} del equipo?
             </h3>
             <p className="mt-2 text-sm text-text-secondary">
@@ -233,14 +233,14 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowDeleteDialog(false)}
-                className="flex-1 cursor-pointer rounded-xl border border-brand-900 py-3 text-center font-heading text-sm font-semibold text-text-primary"
+                className="flex-1 cursor-pointer rounded-xl border border-brand-900 py-3 text-center font-heading text-sm md:text-base font-bold text-text-primary"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleDelete}
                 disabled={saving}
-                className="flex-1 cursor-pointer rounded-xl bg-brand-900 py-3 text-center font-heading text-sm font-semibold text-text-invert disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded-xl bg-brand-900 py-3 text-center font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
               >
                 Sí, quitar
               </button>

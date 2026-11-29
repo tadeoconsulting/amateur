@@ -67,7 +67,7 @@ export default function TemporadaPage() {
 
       <div className="mx-4 mt-2 rounded-xl bg-surface-secondary px-4 py-3">
         <div className="flex items-start justify-between gap-2">
-          <h1 className="min-w-0 font-heading text-base font-bold text-text-invert">{season.name}</h1>
+          <h1 className="min-w-0 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-invert">{season.name}</h1>
           <SeasonStatusChip status={season.status} />
         </div>
         <p className="mt-0.5 font-body text-xs text-brand-500">
@@ -96,7 +96,7 @@ export default function TemporadaPage() {
 
       {season.finalOutdated && (
         <div role="status" className="mx-4 mt-3 rounded-xl border border-border-primary bg-yellow/20 px-4 py-3">
-          <p className="font-body text-sm text-text-primary">
+          <p className="font-body text-base leading-normal text-text-primary">
             Se corrigió un resultado después de generar la fase final: la tabla General de hoy ya no da los mismos clasificados. La fase
             final queda como se generó.
           </p>
@@ -104,7 +104,7 @@ export default function TemporadaPage() {
       )}
 
       <section className="mt-6 px-4" aria-labelledby="etapas">
-        <h2 id="etapas" className="mb-1 font-heading text-base font-bold text-text-primary">
+        <h2 id="etapas" className="mb-1 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Etapas
         </h2>
         <SeasonStages season={season} hrefFor={(t) => `/torneos/${t.id}`} />
@@ -122,7 +122,7 @@ export default function TemporadaPage() {
       </section>
 
       <section className="mt-8 px-4" aria-labelledby="general">
-        <h2 id="general" className="mb-1 font-heading text-base font-bold text-text-primary">
+        <h2 id="general" className="mb-1 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Tabla General
         </h2>
         <p className="mb-3 font-body text-xs text-text-secondary">
@@ -137,7 +137,7 @@ export default function TemporadaPage() {
       </section>
 
       <section className="mt-8 px-4" aria-labelledby="goleadores">
-        <h2 id="goleadores" className="mb-3 font-heading text-base font-bold text-text-primary">
+        <h2 id="goleadores" className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Goleador general
         </h2>
         {scorers && scorers.length > 0 ? (
@@ -150,7 +150,7 @@ export default function TemporadaPage() {
       <section className="mt-10 px-4">
         {confirmDelete ? (
           <div className="rounded-xl border border-border-primary p-4">
-            <p className="font-body text-sm text-text-primary">
+            <p className="font-body text-base leading-normal text-text-primary">
               ¿Eliminar la temporada? Sus torneos no se borran: quedan como torneos sueltos, con sus partidos y resultados.
             </p>
             <div className="mt-3 flex gap-2">
@@ -230,7 +230,7 @@ function NextStep({
         create();
       }}
     >
-      <h3 className="font-heading text-sm font-bold text-text-primary">{title}</h3>
+      <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{title}</h3>
       <p className="mt-1 mb-4 font-body text-xs text-text-secondary">{help}</p>
       <div className="flex flex-col gap-4">
         <div>

@@ -82,7 +82,7 @@ export default function PerfilPage() {
       <header className="px-4 py-3">
         <Link
           href="/ajustes"
-          className="flex items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -92,9 +92,9 @@ export default function PerfilPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-xl font-bold text-text-primary">Perfil</h1>
+        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Perfil</h1>
 
-        {error && <p className="mb-4 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mb-4 font-body text-base leading-normal text-red-600">{error}</p>}
 
         <div className="flex flex-col gap-5">
           <div>
@@ -129,7 +129,7 @@ export default function PerfilPage() {
         <div className="mt-8 flex gap-3">
           <Link
             href="/ajustes"
-            className="flex-1 rounded-lg border border-border-primary py-3 text-center font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="flex-1 rounded-lg border border-border-primary py-3 text-center font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </Link>

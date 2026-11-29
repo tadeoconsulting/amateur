@@ -49,7 +49,7 @@ export default function MesaHomePage() {
   return (
     <div className="flex flex-col gap-6 px-4 pb-10 pt-2">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-text-primary">Tus partidos</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Tus partidos</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">Solo puedes gestionar los partidos el día de juego: desde 1 hora antes del primero hasta 1 hora después del último.</p>
       </div>
 
@@ -60,9 +60,9 @@ export default function MesaHomePage() {
       {data.tournaments.map((t) => (
         <section key={t.id} aria-labelledby={`t-${t.id}`} className="overflow-hidden rounded-2xl border border-border-primary">
           <div className="border-b border-border-primary px-4 py-3">
-            <h2 id={`t-${t.id}`} className="font-heading text-base font-bold text-text-primary">{t.name}</h2>
+            <h2 id={`t-${t.id}`} className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{t.name}</h2>
             {t.open && t.window ? (
-              <p className="mt-0.5 inline-flex items-center gap-1.5 font-body text-sm text-text-primary">
+              <p className="mt-0.5 inline-flex items-center gap-1.5 font-body text-base leading-normal text-text-primary">
                 <span className="h-2 w-2 rounded-full bg-verification" aria-hidden="true" />
                 Abierto hasta las {clock(t.window.closesAt)}
               </p>
@@ -106,7 +106,7 @@ export default function MesaHomePage() {
         </section>
       ))}
 
-      <Link href="/mesa/contrasena" className="self-center font-heading text-sm font-semibold text-text-secondary underline underline-offset-2">
+      <Link href="/mesa/contrasena" className="self-center font-heading text-sm md:text-base font-bold text-text-secondary underline underline-offset-2">
         Cambiar mi contraseña
       </Link>
     </div>

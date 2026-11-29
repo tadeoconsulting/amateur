@@ -35,7 +35,7 @@ export function ClubSection<K extends string>({
           <span className="text-text-primary" aria-hidden="true">
             {icon}
           </span>
-          <h1 className="font-heading text-xl font-bold text-text-primary">{title}</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">{title}</h1>
         </div>
         <ClubSettingsLink />
       </div>

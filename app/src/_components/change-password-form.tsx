@@ -58,14 +58,14 @@ export function ChangePasswordForm() {
       <BackHeader />
 
       <form onSubmit={submit} className="px-4">
-        <h2 className="font-heading text-lg font-bold text-text-primary">Cambiar contraseña</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Cambiar contraseña</h2>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Si te dieron una contraseña temporal, cámbiala acá por una que solo tú conozcas.
         </p>
 
         <div className="mt-6 space-y-5">
           {error && (
-            <p role="alert" className="font-body text-sm text-red-600">
+            <p role="alert" className="font-body text-base leading-normal text-red-600">
               {error}
             </p>
           )}

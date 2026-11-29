@@ -1,0 +1,55 @@
+// La escala tipográfica (especificación 026): los títulos usan el estilo de su nivel y nada baja del mínimo de 12 px.
+// Recorre `src/` sin la landing (tiene su propio estilo), el design system (muestra estilos) ni los correos.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { tituloPagina, tituloSeccion, subtitulo } from "../../src/_components/type-styles.ts";
+
+const src = fileURLToPath(new URL("../../src/", import.meta.url));
+const FUERA = ["design-system", "(landing)", "email-templates.ts", "type-styles.ts"];
+
+function archivos(dir) {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    if (FUERA.some((f) => p.includes(f))) return [];
+    if (statSync(p).isDirectory()) return archivos(p);
+    return /\.tsx?$/.test(n) ? [p] : [];
+  });
+}
+
+const fuentes = archivos(src).map((p) => ({ archivo: relative(src, p), texto: readFileSync(p, "utf8") }));
+/** Los tokens de tamaño, peso e interlineado de un estilo (sin la familia). */
+const medidas = (estilo) => estilo.split(" ").filter((t) => /(^|:)text-|font-(bold|semibold|medium|normal)|leading-/.test(t));
+
+test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    // Las iniciales dentro de un escudo (`textSize` de ClubCrest) son parte del dibujo, no texto para leer.
+    for (const m of texto.matchAll(/(textSize="\s*)?text-\[(10|11|13)px\]/g)) if (!m[1]) malos.push(`${archivo}: ${m[0]}`);
+  }
+  assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
+});
+
+for (const [etiqueta, estilo, nombre] of [
+  ["h1", tituloPagina, "tituloPagina"],
+  ["h2", tituloSeccion, "tituloSeccion"],
+  ["h3", subtitulo, "subtitulo"],
+]) {
+  test(`los <${etiqueta}> con letra de títulos usan ${nombre}`, () => {
+    const malos = [];
+    const re = new RegExp(`<${etiqueta}\\b[^>]*?className=\\{?["\`]([^"\`]*font-heading[^"\`]*)["\`]`, "g");
+    for (const { archivo, texto } of fuentes) {
+      for (const m of texto.matchAll(re)) {
+        const clases = m[1].split(/\s+/);
+        if (clases.includes("uppercase")) continue; // sobrelínea: es una etiqueta, no un título
+        // Un ajuste con `cancha:` es una decisión ya tomada para el organizador (p. ej. el encabezado del día, 2026-11-16).
+        if (clases.some((c) => c.startsWith("cancha:"))) continue;
+        const faltan = medidas(estilo).filter((t) => !clases.includes(t));
+        if (faltan.length) malos.push(`${archivo}: <${etiqueta}> sin ${faltan.join(" ")}`);
+      }
+    }
+    assert.deepEqual(malos, [], `usa las medidas de ${nombre} (@/_components/type-styles)`);
+  });
+}

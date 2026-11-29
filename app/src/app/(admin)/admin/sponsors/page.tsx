@@ -68,7 +68,7 @@ function CreateSponsorModal({ onClose, onCreated }: { onClose: () => void; onCre
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-md rounded-2xl bg-surface-primary p-6 shadow-xl">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Crear sponsor</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Crear sponsor</h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -98,7 +98,7 @@ function CreateSponsorModal({ onClose, onCreated }: { onClose: () => void; onCre
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -184,7 +184,7 @@ function EditSponsorModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-lg rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Editar sponsor</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Editar sponsor</h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -236,7 +236,7 @@ function EditSponsorModal({
                   className="flex cursor-pointer items-center justify-between gap-3 border-b border-border-primary px-3 py-2.5 last:border-0 hover:bg-brand-50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-body text-sm text-text-primary">{t.name}</p>
+                    <p className="truncate font-body text-base leading-normal text-text-primary">{t.name}</p>
                     <p className="font-body text-xs text-text-secondary">{t.organizer.firstName} {t.organizer.lastName}</p>
                   </div>
                   <input
@@ -254,7 +254,7 @@ function EditSponsorModal({
         <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cerrar
           </button>
@@ -297,7 +297,7 @@ export default function AdminSponsorsPage() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Sponsors</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Sponsors</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Auspiciadores de torneos — alta y vinculación gestionadas por el equipo comercial
           </p>

@@ -68,7 +68,7 @@ export default function CrearTorneoPage() {
 
         {/* Titles */}
         {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
-        <h1 className="font-heading text-[22px] font-bold text-text-primary leading-tight mb-8">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary mb-8">
           Información del torneo
         </h1>
 
@@ -149,7 +149,7 @@ export default function CrearTorneoPage() {
           {editing ? (
             <>
               {message && (
-                <p role={message.ok ? "status" : "alert"} className={`font-body text-sm ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
+                <p role={message.ok ? "status" : "alert"} className={`font-body text-base leading-normal ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
                   {message.text}
                 </p>
               )}
@@ -172,7 +172,7 @@ export default function CrearTorneoPage() {
           )}
           <button
             onClick={() => router.push(exitHref)}
-            className="w-full py-3 font-heading text-sm font-semibold text-text-primary cursor-pointer"
+            className="w-full py-3 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
           >
             {editing ? "Cancelar" : "Omitir este paso"}
           </button>

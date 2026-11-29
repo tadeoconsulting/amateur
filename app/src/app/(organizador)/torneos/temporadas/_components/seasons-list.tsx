@@ -25,7 +25,7 @@ export function SeasonsList({ organizerId }: { organizerId: string }) {
   if (seasons.length === 0) {
     return (
       <div className="flex flex-col items-center px-4 py-12 text-center">
-        <h2 className="mb-2 font-heading text-lg font-bold text-text-primary">Todavía no tienes temporadas</h2>
+        <h2 className="mb-2 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Todavía no tienes temporadas</h2>
         <p className="mb-6 max-w-[300px] font-body text-sm text-text-secondary">
           Una temporada junta una Apertura y un Clausura con los mismos equipos, suma una tabla General y define al campeón con una
           fase final.

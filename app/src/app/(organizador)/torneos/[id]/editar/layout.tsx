@@ -24,7 +24,7 @@ export default function EditarTorneoLayout({ children }: { children: React.React
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
         <p className="font-body text-sm text-text-secondary">No se pudo cargar el torneo.</p>
-        <Link href="/torneos" className="font-heading text-sm font-bold text-text-primary underline">
+        <Link href="/torneos" className="font-heading text-sm md:text-base font-bold text-text-primary underline">
           Volver a Mis Torneos
         </Link>
       </div>

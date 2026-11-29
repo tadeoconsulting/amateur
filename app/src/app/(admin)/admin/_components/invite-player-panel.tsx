@@ -151,7 +151,7 @@ export function InvitePlayerPanel({
 
           {mode === "cancel" && (
             <div className="flex flex-col gap-2 rounded-lg bg-red-50 p-3">
-              <p className="font-body text-sm text-red-800">¿Cancelar la invitación? El enlace deja de funcionar. {name} seguirá como provisional.</p>
+              <p className="font-body text-base leading-normal text-red-800">¿Cancelar la invitación? El enlace deja de funcionar. {name} seguirá como provisional.</p>
               <div className="flex gap-2">
                 <button onClick={() => void cancel()} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-4 py-2 font-heading text-xs font-bold text-white disabled:opacity-50">{busy ? "Cancelando..." : "Sí, cancelar"}</button>
                 <button onClick={() => setMode("view")} disabled={busy} className={ghost}>No</button>
@@ -164,7 +164,7 @@ export function InvitePlayerPanel({
       {invitation && status === "review" && invitation.acceptedBy && (
         <div className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
           <p className="font-heading text-sm font-bold text-amber-900">Falta unir los perfiles</p>
-          <p className="font-body text-sm text-amber-900">
+          <p className="font-body text-base leading-normal text-amber-900">
             <strong>{invitation.acceptedBy.name}</strong> ({invitation.acceptedBy.email}) aceptó la invitación y confirmó el DNI, pero su cuenta ya tiene una ficha en este equipo. Unir los perfiles lo decide un admin.
           </p>
           <div className="flex gap-2">
@@ -176,7 +176,7 @@ export function InvitePlayerPanel({
       {invitation && status === "locked" && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4">
           <p className="font-heading text-sm font-bold text-red-800">Invitación bloqueada</p>
-          <p className="font-body text-sm text-red-800">Se escribió un DNI equivocado demasiadas veces. Crea una nueva para volver a intentar.</p>
+          <p className="font-body text-base leading-normal text-red-800">Se escribió un DNI equivocado demasiadas veces. Crea una nueva para volver a intentar.</p>
         </div>
       )}
 

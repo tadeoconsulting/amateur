@@ -23,7 +23,7 @@ export default function MesaLayout({ children }: { children: React.ReactNode }) 
             <button
               type="button"
               onClick={() => void logout("/")}
-              className="min-h-11 cursor-pointer px-1 font-heading text-sm font-semibold text-text-primary underline underline-offset-2"
+              className="min-h-11 cursor-pointer px-1 font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
             >
               Salir
             </button>

@@ -22,7 +22,7 @@ function MenuRow({ label, href, badge = 0 }: { label: string; href: string; badg
       <span className="flex items-center gap-2 text-sm text-text-primary">
         {label}
         {badge > 0 && (
-          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-[11px] font-bold leading-5 text-surface-secondary">
+          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-xs font-bold leading-5 text-surface-secondary">
             {badge}
           </span>
         )}
@@ -51,7 +51,7 @@ export default function JugadorAjustesPage() {
           />
           <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-        <h1 className="font-heading text-xl font-bold text-text-primary">Ajustes</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Ajustes</h1>
       </div>
 
       {/* Menu */}

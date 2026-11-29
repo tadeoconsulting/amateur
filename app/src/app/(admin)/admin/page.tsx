@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="px-8 py-6">
       <div className="mb-8">
-        <h1 className="font-heading text-2xl font-bold text-text-primary">Dashboard</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Dashboard</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Vista general de la plataforma
         </p>
@@ -87,7 +87,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-3 gap-6">
         {/* Roles breakdown */}
         <div className="rounded-xl border border-border-primary bg-surface-primary p-5">
-          <h2 className="mb-4 font-heading text-base font-bold text-text-primary">
+          <h2 className="mb-4 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Usuarios por rol
           </h2>
           <div className="flex flex-col gap-3">
@@ -104,7 +104,7 @@ export default function AdminDashboardPage() {
 
         {/* Tournaments by status */}
         <div className="rounded-xl border border-border-primary bg-surface-primary p-5">
-          <h2 className="mb-4 font-heading text-base font-bold text-text-primary">
+          <h2 className="mb-4 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Torneos por estado
           </h2>
           <div className="flex flex-col gap-3">
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
 
         {/* Matches by status */}
         <div className="rounded-xl border border-border-primary bg-surface-primary p-5">
-          <h2 className="mb-4 font-heading text-base font-bold text-text-primary">
+          <h2 className="mb-4 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Partidos por estado
           </h2>
           <div className="flex flex-col gap-3">
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
 
       {/* Quick actions */}
       <div className="mt-8 rounded-xl border border-border-primary bg-surface-primary p-5">
-        <h2 className="mb-4 font-heading text-base font-bold text-text-primary">
+        <h2 className="mb-4 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Acciones rápidas
         </h2>
         <div className="flex gap-3">
@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
           </Link>
           <Link
             href="/admin/clubes?crear=true"
-            className="flex items-center gap-2 rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="flex items-center gap-2 rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

@@ -55,16 +55,16 @@ export function StandingsTable({
         <table className="w-full text-left font-body text-xs">
           <thead>
             <tr className="border-b border-border-primary bg-surface-alt">
-              <th className="px-2 py-2 font-heading text-[10px] font-semibold text-text-secondary">#</th>
-              <th className="px-2 py-2 font-heading text-[10px] font-semibold text-text-secondary">Equipo</th>
-              <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">PJ</th>
-              {!compact && <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">G</th>}
-              {!compact && <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">E</th>}
-              {!compact && <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">P</th>}
-              {!compact && <th scope="col" title="Goles a favor" className="hidden px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary md:table-cell"><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
-              {!compact && <th scope="col" title="Goles en contra" className="hidden px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary md:table-cell"><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
-              <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">DG</th>
-              <th className="px-2 py-2 text-center font-heading text-[10px] font-semibold text-text-secondary">Pts</th>
+              <th className="px-2 py-2 font-heading text-xs font-semibold text-text-secondary">#</th>
+              <th className="px-2 py-2 font-heading text-xs font-semibold text-text-secondary">Equipo</th>
+              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">PJ</th>
+              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">G</th>}
+              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">E</th>}
+              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">P</th>}
+              {!compact && <th scope="col" title="Goles a favor" className="hidden px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
+              {!compact && <th scope="col" title="Goles en contra" className="hidden px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
+              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">DG</th>
+              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">Pts</th>
             </tr>
           </thead>
           <tbody>
@@ -72,7 +72,7 @@ export function StandingsTable({
               <tr key={row.clubId} className={`border-b border-border-primary last:border-0 ${highlightClubIds.includes(row.clubId) ? "bg-field-light" : ""}`}>
                 <td className="px-2 py-2.5">
                   <div className="flex items-center gap-1">
-                    <div className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${dot(row.position)}`}>{row.position}</div>
+                    <div className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${dot(row.position)}`}>{row.position}</div>
                     <PlaceMove change={moves.get(row.clubId)} />
                   </div>
                 </td>

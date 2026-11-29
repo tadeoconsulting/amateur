@@ -117,7 +117,7 @@ function AdminTorneosContent() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Torneos</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Torneos</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Gestiona los torneos de la plataforma
           </p>
@@ -250,7 +250,7 @@ function AdminTorneosContent() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${st.color}`}>
+                      <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${st.color}`}>
                         {st.label}
                       </span>
                     </td>

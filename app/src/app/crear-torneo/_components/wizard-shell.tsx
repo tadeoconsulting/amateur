@@ -29,7 +29,7 @@ export function WizardShell({ current, children }: { current: WizardStep; childr
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-surface-primary md:min-h-0 md:max-w-5xl md:flex-row md:items-start md:justify-center md:gap-12 md:px-8 md:py-10">
       <aside className="hidden md:sticky md:top-24 md:block md:w-64 md:shrink-0">
-        <h2 className="font-heading text-lg font-bold text-text-primary">{editing ? "Editar torneo" : "Crear torneo"}</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{editing ? "Editar torneo" : "Crear torneo"}</h2>
         <nav aria-label={editing ? "Secciones del torneo" : "Pasos para crear el torneo"} className="mt-6">
           <ol className="flex flex-col gap-1">
             {STEPS.map((step, i) => {

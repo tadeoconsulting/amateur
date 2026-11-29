@@ -156,7 +156,7 @@ export function MatchEditor({
           <div className="mb-4 flex justify-center">
             <div className="h-1 w-10 rounded-full bg-brand-300" />
           </div>
-          <h3 className="mb-4 text-center font-heading text-lg font-bold text-text-primary">
+          <h3 className="mb-4 text-center font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
             {editing ? "Editar partido" : "Agregar partido"}
           </h3>
 
@@ -180,7 +180,7 @@ export function MatchEditor({
               // y eso lo resuelve «Editar cruces» (especificación 017), no esta hoja.
               <div>
                 <Label as="span" className={label}>Equipos</Label>
-                <p className="font-body text-sm text-text-primary">
+                <p className="font-body text-base leading-normal text-text-primary">
                   {teams.find((t) => t.id === homeId)?.name ?? "Por definir"} vs {teams.find((t) => t.id === awayId)?.name ?? "Por definir"}
                 </p>
                 {!match?.decisive && (
@@ -231,7 +231,7 @@ export function MatchEditor({
           </div>
 
           {error && (
-            <p role="alert" className="mt-3 font-body text-sm text-red-600">
+            <p role="alert" className="mt-3 font-body text-base leading-normal text-red-600">
               {error}
             </p>
           )}
@@ -263,7 +263,7 @@ export function MatchEditor({
             {editing &&
               (confirmRemove ? (
                 <div className="rounded-lg bg-btn-regular p-3">
-                  <p className="font-body text-sm text-text-primary">¿Quitar este partido del fixture? No se puede deshacer.</p>
+                  <p className="font-body text-base leading-normal text-text-primary">¿Quitar este partido del fixture? No se puede deshacer.</p>
                   <div className="mt-3 flex gap-2">
                     <button
                       onClick={remove}

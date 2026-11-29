@@ -128,14 +128,14 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
       </div>
     );
   }
-  if (loadError) return <p role="alert" className="font-body text-sm text-red-600">{loadError}</p>;
+  if (loadError) return <p role="alert" className="font-body text-base leading-normal text-red-600">{loadError}</p>;
 
   const categories = categoriesOf(plain(sections));
 
   return (
     <div className="max-w-3xl">
       {usingDefaults && (
-        <p role="status" className="mb-4 rounded-lg bg-amber-50 px-4 py-3 font-body text-sm text-amber-800">
+        <p role="status" className="mb-4 rounded-lg bg-amber-50 px-4 py-3 font-body text-base leading-normal text-amber-800">
           Todavía no guardaste una versión propia: abajo está el texto de partida, que es lo que ven hoy las personas. Edítalo y publícalo para que sea tuyo.
           {!isHelp && " Es un texto genérico: conviene que lo revise alguien legal antes de darlo por definitivo."}
         </p>
@@ -201,7 +201,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
         type="button"
         onClick={add}
         disabled={sections.length >= limits.sections}
-        className="mt-4 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-4 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
       >
         + Agregar sección
       </button>
@@ -222,7 +222,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
             setSections(withUids(JSON.parse(saved)));
           }}
           disabled={saving || !dirty}
-          className="cursor-pointer font-heading text-sm font-semibold text-text-primary underline disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline disabled:cursor-not-allowed disabled:opacity-40"
         >
           Descartar cambios
         </button>
@@ -237,7 +237,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
           </button>
         )}
         {message && (
-          <p role={message.ok ? "status" : "alert"} className={`basis-full font-body text-sm ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
+          <p role={message.ok ? "status" : "alert"} className={`basis-full font-body text-base leading-normal ${message.ok ? "font-semibold text-text-primary" : "text-red-600"}`}>
             {message.text}
           </p>
         )}

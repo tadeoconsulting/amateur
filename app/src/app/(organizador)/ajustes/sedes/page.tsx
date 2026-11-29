@@ -20,7 +20,7 @@ export default function SedesPage() {
       <header className="px-4 py-3">
         <Link
           href="/ajustes"
-          className="flex items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -30,7 +30,7 @@ export default function SedesPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-4 font-heading text-xl font-bold text-text-primary">Mis sedes</h1>
+        <h1 className="mb-4 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mis sedes</h1>
 
         <div className="flex flex-col">
           {loading ? (
@@ -49,7 +49,7 @@ export default function SedesPage() {
                 className="flex items-center justify-between border-b border-border-primary py-4 text-left transition-colors hover:bg-btn-regular"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="font-body text-sm text-text-primary">{sede.name}</p>
+                  <p className="font-body text-base leading-normal text-text-primary">{sede.name}</p>
                   <p className="truncate font-body text-sm text-text-secondary">
                     {[sede.address, sede.city].filter(Boolean).join(", ") || "Sin dirección"}
                   </p>

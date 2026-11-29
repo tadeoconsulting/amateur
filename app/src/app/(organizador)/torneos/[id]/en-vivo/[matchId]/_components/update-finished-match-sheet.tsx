@@ -150,7 +150,7 @@ export function UpdateFinishedMatchSheet({
         {step === "manual" && (
           <>
             {back}
-            <p className="font-body text-sm text-text-primary">
+            <p className="font-body text-base leading-normal text-text-primary">
               Se abre la pantalla de jugadas de siempre, pero <strong>sin cronómetro</strong>: al registrar un gol o una tarjeta escribes el minuto en que ocurrió. El marcador sale de los goles y al terminar pulsas «Finalizar partido».
             </p>
             <button type="button" onClick={startManual} disabled={saving} className={`${btnSolid} w-full`}>
@@ -223,7 +223,7 @@ export function UpdateFinishedMatchSheet({
                   role="radio"
                   aria-checked={woPick === c.value}
                   onClick={() => setWoPick(c.value)}
-                  className={`min-h-12 w-full cursor-pointer rounded-xl border px-4 py-3 text-left font-heading text-sm font-bold transition-colors ${woPick === c.value ? "border-text-primary bg-btn-regular text-text-primary ring-2 ring-text-primary" : "border-border-primary text-text-primary hover:bg-btn-regular"}`}
+                  className={`min-h-12 w-full cursor-pointer rounded-xl border px-4 py-3 text-left font-heading text-sm md:text-base font-bold transition-colors ${woPick === c.value ? "border-text-primary bg-btn-regular text-text-primary ring-2 ring-text-primary" : "border-border-primary text-text-primary hover:bg-btn-regular"}`}
                 >
                   {c.label}
                 </button>
@@ -244,7 +244,7 @@ export function UpdateFinishedMatchSheet({
           </>
         )}
 
-        {error && <p role="alert" className="font-body text-sm text-red-600">{error}</p>}
+        {error && <p role="alert" className="font-body text-base leading-normal text-red-600">{error}</p>}
         {step === "menu" && (
           <button type="button" onClick={onClose} className={`${btnOutline} w-full`}>
             Cancelar
