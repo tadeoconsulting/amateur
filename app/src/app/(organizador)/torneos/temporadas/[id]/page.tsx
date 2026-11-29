@@ -230,7 +230,7 @@ function NextStep({
         create();
       }}
     >
-      <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{title}</h3>
+      <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{title}</h3>
       <p className="mt-1 mb-4 font-body text-xs text-text-secondary">{help}</p>
       <div className="flex flex-col gap-4">
         <div>

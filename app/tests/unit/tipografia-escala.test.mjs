@@ -1,11 +1,11 @@
-// La escala tipográfica (especificación 026): los títulos usan el estilo de su nivel y nada baja del mínimo de 12 px.
+// La escala tipográfica (especificación 026): los títulos usan uno de los cinco niveles y nada baja del mínimo de 12 px.
 // Recorre `src/` sin la landing (tiene su propio estilo), el design system (muestra estilos) ni los correos.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tituloPagina, tituloSeccion, subtitulo } from "../../src/_components/type-styles.ts";
+import { titulo1, titulo2, titulo3, titulo4, titulo5 } from "../../src/_components/type-styles.ts";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const FUERA = ["design-system", "(landing)", "email-templates.ts", "type-styles.ts"];
@@ -32,12 +32,17 @@ test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
   assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
 });
 
+// El nivel va con el elemento; el título de una tarjeta es un H4 en cualquier elemento salvo <h1>.
 for (const [etiqueta, estilo, nombre] of [
-  ["h1", tituloPagina, "tituloPagina"],
-  ["h2", tituloSeccion, "tituloSeccion"],
-  ["h3", subtitulo, "subtitulo"],
+  ["h1", titulo1, "titulo1"],
+  ["h2", titulo2, "titulo2"],
+  ["h3", titulo3, "titulo3"],
+  ["h4", titulo4, "titulo4"],
+  ["h5", titulo5, "titulo5"],
+  ["h6", titulo5, "titulo5"],
 ]) {
   test(`los <${etiqueta}> con letra de títulos usan ${nombre}`, () => {
+    const esTarjeta = (clases) => etiqueta !== "h1" && medidas(titulo4).every((t) => clases.includes(t));
     const malos = [];
     const re = new RegExp(`<${etiqueta}\\b[^>]*?className=\\{?["\`]([^"\`]*font-heading[^"\`]*)["\`]`, "g");
     for (const { archivo, texto } of fuentes) {
@@ -46,6 +51,7 @@ for (const [etiqueta, estilo, nombre] of [
         if (clases.includes("uppercase")) continue; // sobrelínea: es una etiqueta, no un título
         // Un ajuste con `cancha:` es una decisión ya tomada para el organizador (p. ej. el encabezado del día, 2026-11-16).
         if (clases.some((c) => c.startsWith("cancha:"))) continue;
+        if (esTarjeta(clases)) continue;
         const faltan = medidas(estilo).filter((t) => !clases.includes(t));
         if (faltan.length) malos.push(`${archivo}: <${etiqueta}> sin ${faltan.join(" ")}`);
       }

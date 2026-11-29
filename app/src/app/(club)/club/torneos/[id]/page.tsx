@@ -108,7 +108,7 @@ export default function ClubTorneoDetallePage() {
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{tournament.name}</h3>
+            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{tournament.name}</h3>
             <p className="mt-0.5 font-body text-xs text-text-secondary">
               {tournament.category || "Libre"} | {new Date(tournament.startDate).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
             </p>
@@ -216,7 +216,7 @@ export default function ClubTorneoDetallePage() {
           {/* Próximos partidos: del club logueado, no de todo el torneo (ver myUpcomingMatches) */}
           {myUpcomingMatches.length > 0 && (
             <div className="mt-4">
-              <h3 className="px-4 font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Próximos partidos</h3>
+              <h3 className="px-4 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Próximos partidos</h3>
               <div className="mt-2 flex gap-3 overflow-x-auto px-4 pb-2">
                 {myUpcomingMatches.slice(0, 3).map((m) => (
                   <Link
@@ -246,7 +246,7 @@ export default function ClubTorneoDetallePage() {
 
           {/* Todos los partidos del torneo, con los del club destacados */}
           <div className="mt-4">
-            <h3 className="px-4 font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Todos los partidos</h3>
+            <h3 className="px-4 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Todos los partidos</h3>
             <div className="mt-2">
               <FixtureWithStandings
                 syncUrl

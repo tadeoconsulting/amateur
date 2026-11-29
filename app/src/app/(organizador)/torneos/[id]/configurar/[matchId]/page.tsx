@@ -213,7 +213,7 @@ export default function ConfigurarPartidoPage() {
 
         {/* Seleccionar horario */}
         <div className="mb-6">
-          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Seleccionar horario
           </h3>
           <div className="flex gap-3">
@@ -278,7 +278,7 @@ export default function ConfigurarPartidoPage() {
         {/* Seleccionar sede */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
+            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
               Seleccionar sede
             </h3>
             <button className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2">

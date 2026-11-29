@@ -4,14 +4,23 @@
 //
 // La landing conserva su propio estilo (`lc-display`) y no usa esta escala.
 
-/** Título de página (`<h1>`): 24 px (1,5 rem) celular · 32 px (2 rem) escritorio · negrita · interlineado 1,25. */
-export const tituloPagina = "font-heading text-2xl md:text-[32px] font-bold leading-tight";
+// Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita. El nivel va con el elemento
+// (`<h1>`…`<h5>`; `<h6>` usa el H5), salvo el título de una tarjeta, que es un H4 aunque vaya en otro elemento.
 
-/** Título de sección (`<h2>`): 20 px (1,25 rem) celular · 24 px (1,5 rem) escritorio · negrita · interlineado 1,25. */
-export const tituloSeccion = "font-heading text-xl md:text-2xl font-bold leading-tight";
+/** H1 · título de página: 24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,25. */
+export const titulo1 = "font-heading text-2xl md:text-[32px] font-bold leading-tight";
 
-/** Subtítulo (`<h3>`…`<h6>`): 16 px (1 rem) celular · 18 px (1,125 rem) escritorio · negrita · interlineado 1,375. */
-export const subtitulo = "font-heading text-base md:text-lg font-bold leading-snug";
+/** H2 · título de sección: 20 px (1,25 rem) celular · 24 px (1,5 rem) escritorio · interlineado 1,25. */
+export const titulo2 = "font-heading text-xl md:text-2xl font-bold leading-tight";
+
+/** H3 · título de bloque: 18 px (1,125 rem) celular · 20 px (1,25 rem) escritorio · interlineado 1,375. */
+export const titulo3 = "font-heading text-lg md:text-xl font-bold leading-snug";
+
+/** H4 · subtítulo y título de tarjeta: 16 px (1 rem) celular · 18 px (1,125 rem) escritorio · interlineado 1,375. */
+export const titulo4 = "font-heading text-base md:text-lg font-bold leading-snug";
+
+/** H5 · encabezado chico (dentro de una tarjeta o de una lista): 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · interlineado 1,375. */
+export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug";
 
 /** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
 export const parrafo = "font-body text-base leading-normal";

@@ -571,7 +571,7 @@ export default function TournamentDetailPage() {
             {hasGroups
               ? [...byGroup.entries()].map(([groupName, rows]) => (
                   <div key={groupName}>
-                    <h3 className="mb-2 font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{groupName || "Sin grupo"}</h3>
+                    <h3 className="mb-2 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{groupName || "Sin grupo"}</h3>
                     <StandingsTable rows={rows} advanceCount={advanceCount} showDescends={!noDescent} restOut={ligaLlaves !== null} clubHref={clubHref} />
                   </div>
                 ))
@@ -645,7 +645,7 @@ export default function TournamentDetailPage() {
                 <div className="h-1 w-10 rounded-full bg-brand-300" />
               </div>
 
-              <h3 className="mb-4 text-center font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
+              <h3 className="mb-4 text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
                 Elige un torneo
               </h3>
 
@@ -733,7 +733,7 @@ export default function TournamentDetailPage() {
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => !undoingFixture && setConfirmUndoFixture(false)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">¿Deshacer el fixture?</h3>
+            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">¿Deshacer el fixture?</h3>
             <p className="mb-6 text-center font-body text-sm text-text-secondary">
               Se borran los {matches.length} partidos programados y el torneo vuelve a inscripción — desde ahí podés armar uno nuevo. Solo se puede mientras nadie jugó.
             </p>

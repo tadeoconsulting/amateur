@@ -226,7 +226,7 @@ export default function FixturePage() {
       <div className="flex-1 px-4">
         {/* Días que se jugarán */}
         <div className="mb-6">
-          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Días que se jugarán
           </h3>
           <div className="flex gap-2">
@@ -246,7 +246,7 @@ export default function FixturePage() {
 
         {/* Rango de fechas */}
         <div className="mb-6">
-          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Rango de fechas
           </h3>
           <div className="flex gap-3">
@@ -265,7 +265,7 @@ export default function FixturePage() {
 
         {/* Rango de horario */}
         <div className="mb-6">
-          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Rango de horario
           </h3>
           <div className="flex gap-3">
@@ -284,7 +284,7 @@ export default function FixturePage() {
 
         {/* Sede */}
         <div className="mb-6">
-          <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Sede
           </h3>
           <div className="flex gap-3">

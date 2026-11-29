@@ -93,7 +93,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
             className="max-h-[80dvh] w-full max-w-[430px] overflow-y-auto rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Elige un torneo</h3>
+            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Elige un torneo</h3>
             <div className="mt-4 space-y-3">
               {options.map((t) => (
                 <button

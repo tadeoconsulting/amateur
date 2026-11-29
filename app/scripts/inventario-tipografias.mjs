@@ -6,10 +6,9 @@
 // El papel se deduce de cada uso, en este orden:
 //   1. clickeable: el elemento es <button>, <a>, <Link> o <summary>, o las clases tienen `cursor-pointer` / `hover:`, o es un
 //      estilo de botón (`button-styles.ts`).
-//   2. título: <h1>/<h2>, o un tamaño de 20 px o más (`text-xl` en adelante) o la letra de titulares de la landing.
-//   3. subtítulo: <h3>…<h6>, o `font-heading` de 16 a 18 px.
-//   4. párrafo: `font-body` de 14 px o más (o sin tamaño, que hereda el del texto).
-//   5. etiqueta: lo demás (12 px o menos, `font-heading` chico en un <p>/<span>, <label>, campos, cifras y metadatos).
+//   2. título (cinco niveles, H1…H5): <h1>…<h6>, la letra de titulares de la landing, 20 px o más, o `font-heading` de 16 px o más.
+//   3. párrafo: `font-body` de 14 px o más (o sin tamaño, que hereda el del texto).
+//   4. etiqueta: lo demás (12 px o menos, `font-heading` chico en un <p>/<span>, <label>, campos, cifras y metadatos).
 // Es una deducción: el design system la muestra para revisarla, no la aplica.
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -44,8 +43,7 @@ function etiqueta(texto, i) {
 function papel({ familia, tamano, clasesTexto, tag, archivo }) {
   const n = px(tamano);
   if ((tag && CLICK.has(tag)) || /\b(cursor-pointer|hover:)/.test(clasesTexto) || archivo.endsWith("button-styles.ts")) return "clickeable";
-  if (/^h[12]$/.test(tag ?? "") || familia === "lc-display" || (n !== null && n >= 20)) return "titulo";
-  if (/^h[3-6]$/.test(tag ?? "") || (familia === "font-heading" && n !== null && n >= 16)) return "subtitulo";
+  if (/^h[1-6]$/.test(tag ?? "") || familia === "lc-display" || (n !== null && n >= 20) || (familia === "font-heading" && n !== null && n >= 16)) return "titulo";
   if ((familia === "font-body" || familia === "font-mono") && (n === null || n >= 14) && !["label", "input", "textarea", "select"].includes(tag ?? "")) return "parrafo";
   return "etiqueta";
 }
@@ -101,7 +99,7 @@ writeFileSync(
   `// Generado por \`node scripts/inventario-tipografias.mjs\` el ${hoy}. No editar a mano: volver a correr el script.
 // Cada combinación de papel + familia + tamaño + peso que usa la plataforma (sin contar el design system).
 
-export type Papel = "titulo" | "subtitulo" | "parrafo" | "clickeable" | "etiqueta";
+export type Papel = "titulo" | "parrafo" | "clickeable" | "etiqueta";
 
 export type EstiloEnUso = {
   /** Papel deducido de cada uso (ver el script). */

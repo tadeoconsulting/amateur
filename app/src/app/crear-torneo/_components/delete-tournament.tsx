@@ -72,7 +72,7 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
             aria-labelledby="delete-tournament-title"
             className="fixed inset-x-0 bottom-0 z-[120] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6"
           >
-            <h3 id="delete-tournament-title" className="mb-3 text-center font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
+            <h3 id="delete-tournament-title" className="mb-3 text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
               ¿Eliminar el torneo?
             </h3>
             <p className="mb-4 text-center font-body text-sm text-text-secondary">

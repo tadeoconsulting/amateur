@@ -181,7 +181,7 @@ function MatchesTab({ matches, tournamentPath }: { matches: MatchListItem[]; tou
         <div className="flex flex-col gap-3">
           {sections.map((section) => (
             <section key={section.key} aria-label={section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL} className="@container overflow-hidden rounded-xl border border-border-primary">
-              <h3 className="bg-btn-regular px-4 py-2 font-heading text-base md:text-lg font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
+              <h3 className="bg-btn-regular px-4 py-2 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
               {section.matches.map((match, i) => (
                 <MatchRow key={match.id} match={match} first={i === 0} href={`${tournamentPath}/partido/${match.id}`} />
               ))}

@@ -25,9 +25,11 @@ Es una deducción para revisar; no se aplica sola.
 ## Escala (confirmada por el usuario el 2026-11-29)
 | Papel | Estilo | Celular | Escritorio |
 |---|---|---|---|
-| Título | Título de página (h1), font-heading negrita | 24 px (1,5 rem) | 32 px (2 rem) |
-| Título | Título de sección (h2), font-heading negrita | 20 px (1,25 rem) | 24 px (1,5 rem) |
-| Subtítulo | Subtítulo (h3), font-heading negrita | 16 px (1 rem) | 18 px (1,125 rem) |
+| Título | **H1** · título de página | 24 px (1,5 rem) | 32 px (2 rem) |
+| Título | **H2** · título de sección | 20 px (1,25 rem) | 24 px (1,5 rem) |
+| Título | **H3** · título de bloque | 18 px (1,125 rem) | 20 px (1,25 rem) |
+| Título | **H4** · subtítulo y título de tarjeta | 16 px (1 rem) | 18 px (1,125 rem) |
+| Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
 | Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
 | Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |
 | Clickeable | Botón, font-heading negrita | 14 px | 16 px |
@@ -36,20 +38,22 @@ Es una deducción para revisar; no se aplica sola.
 | Etiqueta | Etiqueta de campo, font-body seminegrita | 14 px | 14 px |
 | Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
 
-Los estilos viven en **`src/_components/type-styles.ts`** (`tituloPagina`, `tituloSeccion`, `subtitulo`, `parrafo`, `parrafoSecundario`, `textoBoton`, `enlace`, `etiquetaCampo`, `metadato`) y el design system los muestra desde ahí (página «Tipografías en uso»). El **título de una tarjeta** (el nombre de un torneo en una lista) es un subtítulo.
+**Títulos en cinco niveles (2026-11-29):** el usuario pidió manejar los títulos por niveles, iguales en celular y escritorio en cantidad. Todos en letra de títulos y negrita. El nivel va con el elemento (`<h1>`…`<h5>`; `<h6>` usa el H5); el título de una tarjeta es un H4 en cualquier elemento. El antiguo «subtítulo» es el H4 y la pestaña «Subtítulos» se unió a «Títulos».
+
+Los estilos viven en **`src/_components/type-styles.ts`** (`titulo1` … `titulo5`, `parrafo`, `parrafoSecundario`, `textoBoton`, `enlace`, `etiquetaCampo`, `metadato`) y el design system los muestra desde ahí (página «Tipografías en uso»). El **título de una tarjeta** (el nombre de un torneo en una lista) es un subtítulo.
 
 ## Cómo se aplicó (2026-11-29)
 Migración automática sobre `src/` (sin la landing, el design system ni los correos), 500 cadenas en 137 archivos:
 - **R1** `<h1>` con letra de títulos → título de página (83).
 - **R2** `<h2>` → título de sección (97), salvo las sobrelíneas en mayúsculas.
-- **R3** `<h3>`…`<h6>` → subtítulo (39), ídem.
+- **R3** `<h3>`…`<h6>` → subtítulo (39), ídem. Con los cinco niveles, los `<h3>` pasaron al H3 (37) y el `<h4>` quedó en el H4.
 - **R4** `<p>` en DM Sans de 14 px sin peso ni color secundario → párrafo de 16 px (101). Los de `text-text-secondary` quedan en 14 px (párrafo secundario).
 - **R5** botón o enlace (`<button>`, `<a>`, `<Link>`) con letra de títulos de 14 px → texto de botón, 14 px celular y 16 px escritorio (138). No se tocaron la navegación, los tabs ni los selectores (tienen su medida: especificación 024).
 - **R6** 10 y 11 px → 12 px; 13 px → 14 px (73, también contadores e insignias). Las iniciales dentro de un escudo (`textSize` de `ClubCrest`) quedan: son parte del dibujo.
 - **No se pisaron** las cadenas con variantes `cancha:`: son ajustes ya decididos para el organizador (por ejemplo «Volver» en DM Sans y el encabezado del día a 14 px, 2026-11-16).
 - La landing conserva su estilo (`lc-display`).
 
-La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por debajo de 12 px y cada `<h1>`, `<h2>` y `<h3>` con letra de títulos con las medidas de su nivel.
+La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por debajo de 12 px y cada `<h1>`…`<h6>` con letra de títulos con las medidas de su nivel (o del H4, si es el título de una tarjeta).
 
 ## Pendiente
 - Los estilos que quedan fuera de la escala en el inventario (sobre todo etiquetas y clickeables de letra de títulos chicos, y los de `cancha:`) se revisan con el usuario pantalla por pantalla.

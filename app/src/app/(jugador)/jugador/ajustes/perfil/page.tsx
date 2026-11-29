@@ -147,7 +147,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
 
       {/* Estadísticas: totales de carrera, sumando todos los torneos jugados */}
       <div className="mt-8 px-4">
-        <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Estadísticas</h3>
+        <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Estadísticas</h3>
 
         {hasStats ? (
           <>

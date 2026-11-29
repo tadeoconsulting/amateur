@@ -641,7 +641,7 @@ function EditClubModal({
                 temporal todavía no tiene delegado. */}
             {!club.isTemporary && (
               <div className="mt-6 border-t border-border-primary pt-4">
-                <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">Delegados del equipo</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Delegados del equipo</h3>
                 <DelegatesPanel clubId={club.id} />
               </div>
             )}

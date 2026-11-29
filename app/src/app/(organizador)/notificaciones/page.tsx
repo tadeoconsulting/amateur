@@ -123,7 +123,7 @@ function SolicitudesContent({ tournaments }: { tournaments: TournamentListItem[]
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
+                    <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
                       {s.club.name} quiere unirse a {s.tournamentName}
                     </h3>
                   </div>

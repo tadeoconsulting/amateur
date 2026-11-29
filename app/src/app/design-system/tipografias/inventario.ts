@@ -1,7 +1,7 @@
 // Generado por `node scripts/inventario-tipografias.mjs` el 2026-11-29. No editar a mano: volver a correr el script.
 // Cada combinación de papel + familia + tamaño + peso que usa la plataforma (sin contar el design system).
 
-export type Papel = "titulo" | "subtitulo" | "parrafo" | "clickeable" | "etiqueta";
+export type Papel = "titulo" | "parrafo" | "clickeable" | "etiqueta";
 
 export type EstiloEnUso = {
   /** Papel deducido de cada uso (ver el script). */
@@ -504,7 +504,7 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "sm",
     "peso": "bold",
     "variantes": "md:text-base",
-    "usos": 1,
+    "usos": 2,
     "nArchivos": 1,
     "archivos": [
       "_components/type-styles.ts"
@@ -615,84 +615,6 @@ export const inventario: EstiloEnUso[] = [
     ]
   },
   {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "base",
-    "peso": "bold",
-    "variantes": "md:text-lg",
-    "usos": 45,
-    "nArchivos": 32,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/fixture/page.tsx",
-      "app/(club)/club/torneos/[id]/page.tsx",
-      "app/(organizador)/torneos/[id]/page.tsx"
-    ]
-  },
-  {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "base",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 28,
-    "nArchivos": 20,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "app/(club)/club/equipo/jugadores/buscar/page.tsx",
-      "app/(club)/club/gestion/_components/dashboard-view.tsx"
-    ]
-  },
-  {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "lg",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 4,
-    "nArchivos": 4,
-    "archivos": [
-      "_components/match-timeline.tsx",
-      "app/(admin)/admin/layout.tsx",
-      "app/(admin)/admin/page.tsx"
-    ]
-  },
-  {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "lg",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/convocatoria-view.tsx"
-    ]
-  },
-  {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "cancha:text-sm",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/fixture-tabs.tsx"
-    ]
-  },
-  {
-    "rol": "subtitulo",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(jugador)/jugador/ajustes/perfil/page.tsx"
-    ]
-  },
-  {
     "rol": "titulo",
     "familia": "font-heading",
     "tamano": "xl",
@@ -723,6 +645,34 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
+    "tamano": "lg",
+    "peso": "bold",
+    "variantes": "md:text-xl",
+    "usos": 38,
+    "nArchivos": 27,
+    "archivos": [
+      "app/(organizador)/torneos/[id]/fixture/page.tsx",
+      "app/(club)/club/torneos/[id]/page.tsx",
+      "app/(organizador)/torneos/[id]/page.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
+    "tamano": "base",
+    "peso": "bold",
+    "variantes": "",
+    "usos": 28,
+    "nArchivos": 20,
+    "archivos": [
+      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
+      "app/(club)/club/equipo/jugadores/buscar/page.tsx",
+      "app/(club)/club/gestion/_components/dashboard-view.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
     "tamano": "2xl",
     "peso": "bold",
     "variantes": "",
@@ -732,6 +682,20 @@ export const inventario: EstiloEnUso[] = [
       "app/(admin)/admin/_components/import-players-modal.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
       "_components/club-page.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
+    "tamano": "base",
+    "peso": "bold",
+    "variantes": "md:text-lg",
+    "usos": 8,
+    "nArchivos": 6,
+    "archivos": [
+      "app/(club)/club/torneos/page.tsx",
+      "app/(organizador)/torneos/page.tsx",
+      "_components/brand-logo.tsx"
     ]
   },
   {
@@ -751,6 +715,20 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
+    "tamano": "xs",
+    "peso": "bold",
+    "variantes": "",
+    "usos": 4,
+    "nArchivos": 4,
+    "archivos": [
+      "_components/club-page.tsx",
+      "app/(club)/club/seguimiento/_components/asistencia-view.tsx",
+      "app/(club)/club/seguimiento/_components/sesiones-view.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
     "tamano": "xl",
     "peso": "bold",
     "variantes": "",
@@ -765,15 +743,15 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "xs",
+    "tamano": "lg",
     "peso": "bold",
     "variantes": "",
-    "usos": 3,
-    "nArchivos": 3,
+    "usos": 4,
+    "nArchivos": 4,
     "archivos": [
-      "_components/club-page.tsx",
-      "app/(club)/club/seguimiento/_components/asistencia-view.tsx",
-      "app/(club)/club/seguimiento/_components/sesiones-view.tsx"
+      "_components/match-timeline.tsx",
+      "app/(admin)/admin/layout.tsx",
+      "app/(admin)/admin/page.tsx"
     ]
   },
   {
@@ -838,6 +816,30 @@ export const inventario: EstiloEnUso[] = [
     "archivos": [
       "app/(landing)/_components/how-it-works.tsx",
       "app/(landing)/_components/public-tournaments.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
+    "tamano": "lg",
+    "peso": "normal",
+    "variantes": "",
+    "usos": 1,
+    "nArchivos": 1,
+    "archivos": [
+      "_components/convocatoria-view.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
+    "familia": "font-heading",
+    "tamano": "xs",
+    "peso": "bold",
+    "variantes": "cancha:text-sm",
+    "usos": 1,
+    "nArchivos": 1,
+    "archivos": [
+      "_components/fixture-tabs.tsx"
     ]
   },
   {

@@ -282,7 +282,7 @@ export default function JugadorPerfilPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-heading text-base md:text-lg font-bold leading-snug text-text-primary">
+              <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
                 {sheet === "posicion" ? "Elige una posición" : "Elige un departamento"}
               </h3>
               <button onClick={() => setSheet(null)} className="cursor-pointer p-1 text-text-primary">

@@ -22,18 +22,13 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
   {
     key: "titulo",
     label: "Títulos",
-    que: "Nombran la página o una sección: <h1>, <h2>, o 20 px o más.",
+    que: "Cinco niveles, del título de la página al encabezado chico: <h1>…<h6>, o letra de títulos de 16 px o más. El título de una tarjeta es un H4.",
     propuesta: [
-      { nombre: "Título de página (h1)", clases: tipo.tituloPagina, medida: "24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,2" },
-      { nombre: "Título de sección (h2)", clases: tipo.tituloSeccion, medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,2" },
-    ],
-  },
-  {
-    key: "subtitulo",
-    label: "Subtítulos",
-    que: "Encabezan un bloque dentro de una sección (tarjeta, grupo): <h3>…<h6>, o font-heading de 16 a 18 px.",
-    propuesta: [
-      { nombre: "Subtítulo (h3)", clases: tipo.subtitulo, medida: "16 px (1 rem) · 18 px (1,125 rem) · interlineado 1,3" },
+      { nombre: "H1 · Título de página", clases: tipo.titulo1, medida: "24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,25" },
+      { nombre: "H2 · Título de sección", clases: tipo.titulo2, medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,25" },
+      { nombre: "H3 · Título de bloque", clases: tipo.titulo3, medida: "18 px (1,125 rem) · 20 px (1,25 rem) · interlineado 1,375" },
+      { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "16 px (1 rem) · 18 px (1,125 rem) · interlineado 1,375" },
+      { nombre: "H5 · Encabezado chico", clases: tipo.titulo5, medida: "14 px (0,875 rem) · 16 px (1 rem) · interlineado 1,375" },
     ],
   },
   {
