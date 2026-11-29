@@ -133,7 +133,7 @@ export function PagosView({ clubId }: { clubId: string }) {
             <>
               <section aria-label="Resumen del mes" className="mx-4 mt-2 rounded-xl bg-btn-regular p-4">
                 <p className="font-body text-sm text-text-secondary">Recaudado</p>
-                <p className="font-heading text-2xl font-bold text-text-primary">
+                <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                   {formatSolesAmount(data.summary.collected)} <span className="text-base font-medium text-text-secondary">de {formatSolesAmount(data.summary.expected)}</span>
                 </p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={data.summary.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Porcentaje recaudado">

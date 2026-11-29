@@ -158,7 +158,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               ) : (
                 <>
                   <p className="font-body text-sm text-text-secondary">Estado</p>
-                  <p className="font-heading text-2xl font-bold text-text-primary">Estás al día</p>
+                  <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Estás al día</p>
                 </>
               )}
               {pay.dueMonths > 0 && (

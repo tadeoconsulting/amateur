@@ -44,7 +44,7 @@ function StatTile({ label, value, accent, card }: { label: string; value: number
         {card && (
           <span className={`h-3.5 w-2.5 rounded-[2px] ${card === "amarilla" ? "bg-yellow" : "bg-red"}`} aria-hidden />
         )}
-        <span className="font-heading text-2xl font-bold" style={accent ? { color: accent } : undefined}>
+        <span className="font-heading text-xl md:text-2xl font-bold leading-tight" style={accent ? { color: accent } : undefined}>
           {value}
         </span>
       </div>

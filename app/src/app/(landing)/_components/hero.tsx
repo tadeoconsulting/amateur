@@ -62,7 +62,7 @@ function ProductPreview() {
             </span>
           </div>
 
-          <p className="text-xl font-bold leading-tight sm:text-2xl">
+          <p className="text-xl md:text-2xl font-bold leading-tight">
             El partido se juega.
             <br />
             La historia se queda.

@@ -254,7 +254,7 @@ function ResultsTab({ matches, clubId, club, players }: { matches: MatchListItem
       <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-4" aria-label="Resumen del torneo">
         {tiles.map(([label, value]) => (
           <li key={label} className="rounded-xl border border-border-primary p-3">
-            <p className="font-heading text-2xl font-bold tabular-nums text-text-primary">{value}</p>
+            <p className="font-heading text-xl md:text-2xl font-bold leading-tight tabular-nums text-text-primary">{value}</p>
             <p className="font-body text-xs text-text-secondary">{label}</p>
           </li>
         ))}

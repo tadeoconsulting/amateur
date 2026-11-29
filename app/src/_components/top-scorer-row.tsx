@@ -34,7 +34,7 @@ export function TopScorerRow({
         <p className="text-xs text-text-secondary">{club}</p>
       </div>
       <div className="text-right">
-        <p className={`font-heading font-bold tabular-nums text-text-primary ${featured ? "text-2xl" : "text-lg"}`}>
+        <p className={`font-heading font-bold tabular-nums text-text-primary ${featured ? "text-xl md:text-2xl leading-tight" : "text-lg"}`}>
           {goals.toString().padStart(2, "0")}
         </p>
         <p className="text-xs text-text-secondary">Goles</p>

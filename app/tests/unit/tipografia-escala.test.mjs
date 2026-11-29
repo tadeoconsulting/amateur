@@ -56,6 +56,28 @@ test("las cifras grandes usan el display único (48 px celular, 60 px escritorio
   assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: text-5xl md:text-6xl leading-none");
 });
 
+// H2 (2026-11-29): «text-xl md:text-2xl», «text-2xl» y el «text-xl sm:text-2xl» de la landing eran tres estilos para lo mismo;
+// ahora 24 px solo existe como escritorio del H2 (`md:text-2xl`) o celular del H1 (`text-2xl md:text-[32px]`).
+test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto", () => {
+  const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
+  const todos = (dir) =>
+    readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      if (p.includes("design-system") || p.includes("/dev/") || p.endsWith("type-styles.ts")) return [];
+      if (statSync(p).isDirectory()) return todos(p);
+      return /\.tsx?$/.test(n) ? [p] : [];
+    });
+  const malos = [];
+  for (const p of todos(raiz)) {
+    for (const linea of readFileSync(p, "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      const suelto = clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-[32px]"));
+      if (suelto) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa titulo2 (text-xl md:text-2xl) o titulo1 (text-2xl md:text-[32px]) de @/_components/type-styles");
+});
+
 // El nivel va con el elemento; el título de una tarjeta es un H4 en cualquier elemento salvo <h1>.
 for (const [etiqueta, estilo, nombre] of [
   ["h1", titulo1, "titulo1"],

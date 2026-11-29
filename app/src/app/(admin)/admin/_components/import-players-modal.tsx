@@ -267,10 +267,10 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
               </p>
 
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Resumen">
-                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-2xl font-bold text-text-primary">{review.totals.create}</p><p className="font-body text-xs text-text-secondary">para crear</p></li>
-                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-2xl font-bold text-text-primary">{review.totals.loaded}</p><p className="font-body text-xs text-text-secondary">ya cargados (se omiten)</p></li>
-                <li className={`rounded-lg border p-3 ${review.totals.problems > 0 ? "border-red-300 bg-red-50" : "border-border-primary"}`}><p className={`font-heading text-2xl font-bold ${review.totals.problems > 0 ? "text-red-800" : "text-text-primary"}`}>{review.totals.problems}</p><p className="font-body text-xs text-text-secondary">con problemas</p></li>
-                <li className={`rounded-lg border p-3 ${review.totals.minors > 0 ? "border-amber-300 bg-amber-50" : "border-border-primary"}`}><p className={`font-heading text-2xl font-bold ${review.totals.minors > 0 ? "text-amber-900" : "text-text-primary"}`}>{review.totals.minors}</p><p className="font-body text-xs text-text-secondary">menores de 18</p></li>
+                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{review.totals.create}</p><p className="font-body text-xs text-text-secondary">para crear</p></li>
+                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{review.totals.loaded}</p><p className="font-body text-xs text-text-secondary">ya cargados (se omiten)</p></li>
+                <li className={`rounded-lg border p-3 ${review.totals.problems > 0 ? "border-red-300 bg-red-50" : "border-border-primary"}`}><p className={`font-heading text-xl md:text-2xl font-bold leading-tight ${review.totals.problems > 0 ? "text-red-800" : "text-text-primary"}`}>{review.totals.problems}</p><p className="font-body text-xs text-text-secondary">con problemas</p></li>
+                <li className={`rounded-lg border p-3 ${review.totals.minors > 0 ? "border-amber-300 bg-amber-50" : "border-border-primary"}`}><p className={`font-heading text-xl md:text-2xl font-bold leading-tight ${review.totals.minors > 0 ? "text-amber-900" : "text-text-primary"}`}>{review.totals.minors}</p><p className="font-body text-xs text-text-secondary">menores de 18</p></li>
               </ul>
 
               {Object.keys(review.totals.byClub).length > 0 && (

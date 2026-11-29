@@ -620,12 +620,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xl",
     "peso": "bold",
     "variantes": "md:text-2xl",
-    "usos": 97,
-    "nArchivos": 61,
+    "usos": 109,
+    "nArchivos": 62,
     "archivos": [
-      "app/crear-torneo/paso-3/page.tsx",
-      "_components/convocatoria-view.tsx",
-      "app/(admin)/admin/page.tsx"
+      "app/(admin)/admin/_components/import-players-modal.tsx",
+      "app/(admin)/admin/page.tsx",
+      "app/(jugador)/jugador/mi-club/page.tsx"
     ]
   },
   {
@@ -668,20 +668,6 @@ export const inventario: EstiloEnUso[] = [
       "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
       "app/(club)/club/equipo/jugadores/buscar/page.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "2xl",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 12,
-    "nArchivos": 7,
-    "archivos": [
-      "app/(admin)/admin/_components/import-players-modal.tsx",
-      "app/(club)/club/gestion/_components/dashboard-view.tsx",
-      "_components/club-page.tsx"
     ]
   },
   {
@@ -884,7 +870,7 @@ export const inventario: EstiloEnUso[] = [
     "familia": "lc-display",
     "tamano": "xl",
     "peso": "normal",
-    "variantes": "sm:text-2xl",
+    "variantes": "md:text-2xl",
     "usos": 1,
     "nArchivos": 1,
     "archivos": [

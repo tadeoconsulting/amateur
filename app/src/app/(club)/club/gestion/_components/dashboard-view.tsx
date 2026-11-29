@@ -188,7 +188,7 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
               ].map(([label, value]) => (
                 <div key={label as string} className="rounded-xl bg-btn-regular px-4 py-3">
                   <dt className="font-body text-xs text-text-secondary">{label}</dt>
-                  <dd className="font-heading text-2xl font-bold text-text-primary tabular-nums">{value}</dd>
+                  <dd className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -234,12 +234,12 @@ function Summary({ data }: { data: Dashboard }) {
       <div className="grid grid-cols-2 gap-2">
         <section aria-label="Asistencia promedio" className="rounded-xl bg-btn-regular p-4">
           <p className="font-body text-xs text-text-secondary">Asistencia promedio</p>
-          <p className="font-heading text-2xl font-bold text-text-primary tabular-nums">{asistencia.percent === null ? "Sin datos" : `${asistencia.percent}%`}</p>
+          <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{asistencia.percent === null ? "Sin datos" : `${asistencia.percent}%`}</p>
           <p className="font-body text-xs text-text-secondary">{asistencia.sessions === 0 ? "nada marcado este mes" : countLabel(asistencia.sessions, "entrenamiento", "entrenamientos")}</p>
         </section>
         <section aria-label="Morosos" className="rounded-xl bg-btn-regular p-4">
           <p className="font-body text-xs text-text-secondary">Con deuda vencida</p>
-          <p className="font-heading text-2xl font-bold text-text-primary tabular-nums">{morosos.count}</p>
+          <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{morosos.count}</p>
           <p className="font-body text-xs text-text-secondary">{morosos.count === 0 ? "nadie por ahora" : `${formatSolesAmount(morosos.overdue)} vencido`}</p>
         </section>
       </div>

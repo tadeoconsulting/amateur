@@ -102,7 +102,7 @@ export function MatchSheet({
                   {match.homeScore ?? 0} - {match.awayScore ?? 0}
                 </span>
               ) : match.time === "" ? (
-                <span className="text-2xl">vs</span>
+                <span className="text-xl md:text-2xl leading-tight">vs</span>
               ) : (
                 <span className="text-3xl">{formatTime12(match.time)}</span>
               )}

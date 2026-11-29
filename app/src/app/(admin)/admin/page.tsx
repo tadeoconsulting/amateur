@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
                   </span>
                 </div>
                 <div>
-                  <p className="font-heading text-2xl font-bold text-text-primary">{value}</p>
+                  <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{value}</p>
                   <p className="font-body text-xs text-text-secondary">{card.label}</p>
                 </div>
               </div>
