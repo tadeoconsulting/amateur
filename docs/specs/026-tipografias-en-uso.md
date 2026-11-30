@@ -1,6 +1,6 @@
 # 026 · Escala tipográfica y tipografías en uso
 
-**Estado:** 🟡 **en construcción, solo en local (2026-11-28).** Sin PR hasta que el usuario lo pida.
+**Estado:** 🟢 **en PR (2026-11-29).**
 **Origen:** el usuario pidió ver **todos los tipos de letra que existen hoy**, en un apartado con pestañas como el de Tabs, para compararlos y unificarlos.
 **Toca:** el design system (página nueva), los estilos únicos `src/_components/type-styles.ts`, las pantallas (migración de la escala) y un script. No cambia la API ni la base de datos.
 
@@ -31,6 +31,13 @@ Es una deducción para revisar; no se aplica sola.
 | Título | **H4** · subtítulo y título de tarjeta · peso normal | 18 px (1,125 rem) | 18 px (1,125 rem) |
 | Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
 | Display | **Cifra grande** (marcador, porcentaje, número de un paso) · `display` | 48 px (3 rem) | 60 px (3,75 rem) |
+| Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
+| Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |
+| Clickeable | Botón, font-heading negrita | 14 px | 16 px |
+| Clickeable | Enlace, seminegrita y subrayado | hereda | hereda |
+| Clickeable | Tab, font-body negrita | 14 px | 14 px |
+| Etiqueta | Etiqueta de campo, font-body seminegrita | 14 px | 14 px |
+| Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
 
 **H2 alineado (2026-11-29):** `font-heading text-xl md:text-2xl font-bold`, `font-heading text-2xl font-bold` (cifras y textos destacados de los dashboards de club y admin, «Estás al día», goleador destacado, el «vs» de la planilla) y `lc-display text-xl sm:text-2xl` (la franja de la landing, y el texto del hero) eran tres estilos para lo mismo. Ahora todos son el H2: 20 px celular, 24 px escritorio (`text-xl md:text-2xl`, con `leading-tight` en la plataforma). 24 px solo existe como escritorio del H2 o celular del H1; lo cuida una prueba.
 
@@ -43,15 +50,8 @@ Es una deducción para revisar; no se aplica sola.
 **Etiqueta en letra de títulos (2026-11-29):** `font-heading text-xs font-bold` y `font-heading text-xs font-semibold` eran dos pesos para lo mismo; ahora todo es **seminegrita** (67 cadenas en 40 archivos). Los ajustes `cancha:font-bold` del organizador quedan. Las pruebas del encabezado del día y de la franja del partido conservan los 14 px del organizador y pasan a seminegrita. Lo cuida una prueba.
 
 **Display (2026-11-29):** el usuario pidió que `text-5xl` y `text-6xl` sean uno solo: `text-5xl md:text-6xl leading-none`, en la plataforma (porcentaje del Dashboard del club, marcador de la planilla) y en la landing (marcador del hero, números de «Cómo funciona»). Los titulares de la landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan. Lo cuida una prueba en `tipografia-escala.test.mjs`.
-| Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
-| Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |
-| Clickeable | Botón, font-heading negrita | 14 px | 16 px |
-| Clickeable | Enlace, seminegrita y subrayado | hereda | hereda |
-| Clickeable | Tab, font-body negrita | 14 px | 14 px |
-| Etiqueta | Etiqueta de campo, font-body seminegrita | 14 px | 14 px |
-| Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
 
-**Títulos en cinco niveles (2026-11-29):** el usuario pidió manejar los títulos por niveles, iguales en celular y escritorio en cantidad. Todos en letra de títulos y negrita. El nivel va con el elemento (`<h1>`…`<h5>`; `<h6>` usa el H5); el título de una tarjeta es un H4 en cualquier elemento. El antiguo «subtítulo» es el H4 y la pestaña «Subtítulos» se unió a «Títulos».
+**Títulos en cinco niveles (2026-11-29):** el usuario pidió manejar los títulos por niveles, iguales en celular y escritorio en cantidad. Todos en letra de títulos; en negrita salvo el H4. El nivel va con el elemento (`<h1>`…`<h5>`; `<h6>` usa el H5); el título de una tarjeta es un H4 en cualquier elemento. El antiguo «subtítulo» es el H4 y la pestaña «Subtítulos» se unió a «Títulos».
 
 Los estilos viven en **`src/_components/type-styles.ts`** (`titulo1` … `titulo5`, `parrafo`, `parrafoSecundario`, `textoBoton`, `enlace`, `etiquetaCampo`, `metadato`) y el design system los muestra desde ahí (página «Tipografías en uso»). El **título de una tarjeta** (el nombre de un torneo en una lista) es un subtítulo.
 
