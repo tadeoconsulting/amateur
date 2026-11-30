@@ -7,7 +7,11 @@ import { PlayerSanctionRow } from "@/_components/player-sanction-row";
 import { PlayerListRow } from "@/_components/player-list-row";
 import { MatchTimeline } from "@/_components/match-timeline";
 import { TopScorerRow } from "@/_components/top-scorer-row";
+import { ChampionBanner, ChampionSeal } from "@/_components/champion-banner";
 import { tournaments, standings, matches, playerSanctions, matchEvents, players, clubs } from "@/_lib/mock-data";
+
+/** Club inventado para los ejemplos del campeón (el repo es público: nada de datos reales). */
+const campeonEjemplo = { id: "ejemplo", name: "Deportivo Los Halcones", shortName: "HAL", logoUrl: null, color: "#1E88E5" };
 
 export default function TournamentComponentsPage() {
   const tournament = tournaments[0];
@@ -30,6 +34,40 @@ export default function TournamentComponentsPage() {
           Usados en las pantallas de detalle de torneo y partido.
         </p>
       </header>
+
+      {/* Campeón (especificación 027) */}
+      <Section title="ChampionBanner y ChampionSeal (campeón)">
+        <div className="rounded-xl border border-brand-200 bg-white p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Bloque de torneo · escudo 64/80 px · nombre en H1 (24/32 px) · siempre oscuro, con el color del club y el oro
+          </p>
+          <div className="mx-auto max-w-[430px] md:max-w-2xl">
+            <ChampionBanner club={campeonEjemplo} contexto="Copa de Verano 2026" />
+          </div>
+          <p className="mt-6 mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Bloque de temporada (campeón global) · escudo 80/96 px · nombre en Display (48/60 px) · borde dorado
+          </p>
+          <div className="mx-auto max-w-[430px] md:max-w-2xl">
+            <ChampionBanner club={campeonEjemplo} nivel="temporada" contexto="Temporada 2026" />
+          </div>
+          <p className="mt-6 mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Sello para listas y cabeceras · texto 12 px · escudo 20 px
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <ChampionSeal club={campeonEjemplo} />
+            <ChampionSeal club={campeonEjemplo} label="Campeón de la temporada" />
+            <ChampionSeal />
+          </div>
+        </div>
+        <CodeRef
+          component="ChampionBanner, ChampionSeal"
+          path="@/_components/champion-banner.tsx"
+          props={[
+            "ChampionBanner: club: ChampionClub, nivel?: \"torneo\" | \"temporada\", contexto?: string, href?: string",
+            "ChampionSeal: club?: ChampionClub | null, label?: string",
+          ]}
+        />
+      </Section>
 
       {/* TournamentHeader */}
       <Section title="TournamentHeader">

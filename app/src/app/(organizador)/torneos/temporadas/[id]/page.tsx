@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionBanner } from "@/_components/champion-banner";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createSeasonStage, deleteSeason, getSeason, getSeasonScorers, getSeasonStandings, type SeasonSummary } from "@/_lib/api";
@@ -8,7 +9,6 @@ import { FINAL_FORMAT_LABEL, STAGE_LABEL } from "@/_lib/season";
 import { BackHeader } from "@/_components/back-header";
 import Link from "next/link";
 import { btnOutline, btnSolid, btnText } from "@/_components/button-styles";
-import { ClubCrest } from "@/_components/club-crest";
 import { ScorersList, StandingsTable } from "@/_components/tournament-results";
 import { Toast } from "@/_components/toast";
 import { SeasonStages, SeasonStatusChip } from "@/_components/season-stages";
@@ -84,15 +84,8 @@ export default function TemporadaPage() {
         </Link>
       </div>
 
-      {season.champion && (
-        <div className="mx-4 mt-3 flex items-center gap-3 rounded-xl border-2 border-yellow bg-yellow/5 px-4 py-3">
-          <ClubCrest club={season.champion} size="h-10 w-10" textSize="text-xs" />
-          <div className="min-w-0">
-            <p className="font-body text-xs text-text-secondary">Campeón de la temporada</p>
-            <p className="truncate font-heading text-sm font-bold text-text-primary">{season.champion.name}</p>
-          </div>
-        </div>
-      )}
+      {/* El campeón global de la temporada, un nivel arriba del de cada etapa (especificación 027). */}
+      {season.champion && <ChampionBanner club={season.champion} nivel="temporada" contexto={season.name} className="mx-4 mt-3" />}
 
       {season.finalOutdated && (
         <div role="status" className="mx-4 mt-3 rounded-xl border border-border-primary bg-yellow/20 px-4 py-3">

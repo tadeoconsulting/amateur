@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionSeal } from "@/_components/champion-banner";
 import Link from "next/link";
 import { getSeasons } from "@/_lib/api";
 import { useApi } from "@/_lib/use-api";
@@ -49,8 +50,9 @@ export function SeasonsList({ organizerId }: { organizerId: string }) {
             <p className="mt-0.5 font-body text-xs text-text-secondary">
               {s.teamsCount} equipos · {FINAL_FORMAT_LABEL[s.finalFormat]}
               {s.finalTeams !== null && ` (clasifican ${s.finalTeams})`}
-              {s.champion && ` · Campeón: ${s.champion.name}`}
             </p>
+            {/* El campeón global de la temporada (especificación 027). */}
+            {s.champion && <ChampionSeal club={s.champion} label="Campeón de la temporada" className="mt-1.5" />}
           </Link>
           <div className="px-4 pb-2">
             <SeasonStages season={s} />

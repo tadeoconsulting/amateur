@@ -5,6 +5,7 @@ import { badRequest, getCurrentUser, isAdmin, readJson, requireRole } from "@/_l
 import { parseTournamentFields } from "@/_lib/tournament-input";
 import { ensureOrganizerSlug, newTournamentSlug } from "@/_lib/tournament-slug";
 import { isPublicRead, publicCacheHeaders } from "@/_lib/public-cache";
+import { championsOf } from "@/_lib/champion-server";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -38,6 +39,8 @@ export async function GET(request: NextRequest) {
     },
     orderBy: { startDate: "desc" },
   });
+  // El campeón de cada torneo terminado, para el sello de las tarjetas (especificación 027).
+  const champions = await championsOf(tournaments);
 
   return Response.json(
     tournaments.map((t) => ({
@@ -62,6 +65,7 @@ export async function GET(request: NextRequest) {
       seasonId: t.seasonId,
       seasonStage: t.seasonStage,
       organizer: t.organizer,
+      champion: champions.get(t.id) ?? null,
     })),
     { headers: publicCacheHeaders(request.url) }
   );

@@ -1,6 +1,6 @@
 # 025 · Logo de Amateur (versión blanca, para el tema oscuro)
 
-**Estado:** 🟢 **en PR (2026-11-29).**
+**Estado:** ✅ **mergeada (PR #200, 2026-11-29).**
 **Origen:** el usuario entregó el logo blanco (`AmateurWhite.svg`) para la versión oscura.
 **Toca:** `src/_components/` (componente nuevo `BrandLogo`), las barras de la plataforma y la landing; el design system. No cambia la API ni la base de datos.
 

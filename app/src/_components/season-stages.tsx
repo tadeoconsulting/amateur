@@ -1,7 +1,7 @@
+import { ChampionSeal } from "./champion-banner";
 import Link from "next/link";
 import type { SeasonSummary } from "@/_lib/api";
 import { SEASON_STAGES, SEASON_STATUS_LABEL, STAGE_LABEL, type SeasonStatus } from "@/_lib/season";
-import { ClubCrest } from "@/_components/club-crest";
 
 // Piezas de una temporada (especificación 012) que comparten la pantalla del organizador y la pública.
 
@@ -48,14 +48,7 @@ export function SeasonStages({ season, hrefFor }: { season: SeasonSummary; hrefF
               <span className="block font-heading text-sm font-bold text-text-primary">{STAGE_LABEL[stage]}</span>
               <span className="block truncate font-body text-xs text-text-secondary">{t ? `${t.name} · ${detail}` : detail}</span>
             </span>
-            {t?.champion && (
-              <span className="flex min-w-0 shrink items-center gap-1.5 rounded-full border border-yellow bg-yellow/20 py-0.5 pr-2.5 pl-0.5">
-                <ClubCrest club={t.champion} size="h-5 w-5" textSize="text-[7px]" />
-                <span className="truncate font-heading text-xs font-semibold text-text-primary">
-                  Campeón <span className="font-bold">{t.champion.shortName || t.champion.name}</span>
-                </span>
-              </span>
-            )}
+            {t?.champion && <ChampionSeal club={t.champion} className="min-w-0 shrink" />}
           </>
         );
         return (

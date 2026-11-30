@@ -5,6 +5,7 @@ import { compareByLastName, isMinorOn, playerIdentity, publicName } from "@/_lib
 import { OPEN_STATUSES } from "@/_lib/tournament-labels";
 import { seasonTeamsLock } from "@/_lib/season-server";
 import { isClubDelegate } from "@/_lib/club-delegate-server";
+import { championIdOf } from "@/_lib/champion-server";
 
 /**
  * La página pública de un club dentro de un torneo (`/{organizador}/{torneo}/equipo/{club}`): el club, su grupo y su
@@ -21,7 +22,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     select: {
       groupName: true,
       club: { select: { id: true, name: true, shortName: true, logoUrl: true, color: true } },
-      tournament: { select: { id: true, name: true, format: true, playoffTeams: true, slug: true, organizerId: true, organizer: { select: { organizerSlug: true } } } },
+      tournament: { select: { id: true, name: true, format: true, status: true, playoffTeams: true, slug: true, organizerId: true, organizer: { select: { organizerSlug: true } } } },
     },
   });
   if (!enrollment) return Response.json({ error: "Este equipo no juega en este torneo" }, { status: 404 });
@@ -50,9 +51,13 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       goals: p.stats.reduce((sum, s) => sum + s.goals, 0),
     }));
 
+  // ¿Este club ganó el torneo? Para el sello «Campeón» de su cabecera (especificación 027).
+  const isChampion = (await championIdOf(tournament)) === clubId;
+
   return Response.json({
     club: { id: club.id, name: club.name, shortName: club.shortName, logoUrl: club.logoUrl, color: club.color },
     groupName: enrollment.groupName,
+    isChampion,
     tournament: { id: tournament.id, name: tournament.name, format: tournament.format, playoffTeams: tournament.playoffTeams, slug: tournament.slug, organizerSlug: tournament.organizer.organizerSlug },
     players,
   });

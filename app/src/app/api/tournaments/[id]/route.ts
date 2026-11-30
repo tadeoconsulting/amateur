@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { badRequest, canManageTournament, forbidden, getCurrentUser, isAdmin, readJson, requireUser } from "@/_lib/auth";
 import { parseTournamentFields } from "@/_lib/tournament-input";
 import { isPublicRead, publicCacheHeaders } from "@/_lib/public-cache";
+import { championsOf } from "@/_lib/champion-server";
 
 export async function GET(
   request: NextRequest,
@@ -38,9 +39,11 @@ export async function GET(
     return Response.json({ error: "Torneo no encontrado" }, { status: 404 });
   }
 
-  const matchesPlayed = await prisma.match.count({
-    where: { tournamentId: id, status: "finalizado" },
-  });
+  const [matchesPlayed, champions] = await Promise.all([
+    prisma.match.count({ where: { tournamentId: id, status: "finalizado" } }),
+    // El campeón, si el torneo ya terminó (especificación 027).
+    championsOf([tournament]),
+  ]);
 
   const { sponsors, ...rest } = tournament;
 
@@ -50,6 +53,7 @@ export async function GET(
       sponsors: sponsors.map((s) => ({ id: s.sponsor.id, name: s.sponsor.name, logoUrl: s.sponsor.logoUrl, website: s.sponsor.website })),
       matchesPlayed,
       totalMatches: tournament._count.matches,
+      champion: champions.get(tournament.id) ?? null,
     },
     { headers: publicCacheHeaders(request.url) }
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { ChampionSeal } from "@/_components/champion-banner";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -89,6 +90,8 @@ function TournamentCard({ tournament, colorIndex }: { tournament: TournamentList
               <span className="font-body text-xs text-text-secondary">{tournament.teamsCount} equipos</span>
             </div>
           </div>
+          {/* Campeón (especificación 027). */}
+          {tournament.champion && <ChampionSeal club={tournament.champion} className="mt-2" />}
         </div>
       </div>
     </Link>

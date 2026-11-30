@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionBanner } from "@/_components/champion-banner";
 import { MATCH_TONE, matchTone } from "@/_lib/match-tone";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import Link from "next/link";
@@ -131,6 +132,11 @@ export default function ClubTorneoDetallePage() {
           </div>
         </div>
       </div>
+
+      {/* Campeón (especificación 027). */}
+      {tournament.champion && (
+        <ChampionBanner club={tournament.champion} contexto={tournament.name} href={clubHref(tournament.champion.id)} className="mx-4 mt-3" />
+      )}
 
       {/* Detail tabs. "Compartir" lleva el enlace público a la vista que se está mirando. */}
       <div className="mt-4 flex items-center gap-1.5 px-4">

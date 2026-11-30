@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionSeal } from "@/_components/champion-banner";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import Link from "next/link";
 import { Suspense, useState } from "react";
@@ -182,6 +183,8 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                       </span>
                     </div>
                   </div>
+                  {/* Campeón (especificación 027). */}
+                  {t.champion && <ChampionSeal club={t.champion} className="mt-2" />}
                 </div>
               </div>
             </Link>

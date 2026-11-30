@@ -1,12 +1,12 @@
 "use client";
 
+import { ChampionBanner } from "./champion-banner";
 import Link from "next/link";
 import { getSeason, getSeasonScorers, getSeasonStandings } from "@/_lib/api";
 import { useApi } from "@/_lib/use-api";
 import { FINAL_FORMAT_LABEL } from "@/_lib/season";
 import { tournamentPublicPath } from "@/_lib/slug";
 import { btnOutline } from "@/_components/button-styles";
-import { ClubCrest } from "@/_components/club-crest";
 import { PageSpinner } from "@/_components/spinner";
 import { SeasonStages, SeasonStatusChip } from "@/_components/season-stages";
 import { ScorersList, StandingsTable } from "@/_components/tournament-results";
@@ -60,15 +60,8 @@ export function SeasonPublicView({ seasonId, organizerSlug }: { seasonId: string
             </p>
           </section>
 
-          {season.champion && (
-            <div className="mt-4 flex items-center gap-3 rounded-xl border-2 border-yellow bg-yellow/5 px-4 py-3">
-              <ClubCrest club={season.champion} size="h-12 w-12" textSize="text-sm" />
-              <div className="min-w-0">
-                <p className="font-body text-xs text-text-secondary">Campeón de la temporada</p>
-                <p className="truncate font-heading text-lg text-text-primary">{season.champion.name}</p>
-              </div>
-            </div>
-          )}
+          {/* El campeón global de la temporada, un nivel arriba del de cada etapa (especificación 027). */}
+          {season.champion && <ChampionBanner club={season.champion} nivel="temporada" contexto={season.name} className="mt-4" />}
 
           <div className="@2xl:grid @2xl:grid-cols-5 @2xl:items-start @2xl:gap-8">
             <section className="mt-6 @2xl:col-span-3" aria-labelledby="general">
