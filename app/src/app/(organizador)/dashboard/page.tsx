@@ -215,7 +215,7 @@ function Goleadores({ tournaments }: { tournaments: TournamentListItem[] }) {
                   {s.clubName} · {s.tournamentName}
                 </p>
               </div>
-              <p className="shrink-0 font-heading text-base font-bold text-text-primary">{s.goals}</p>
+              <p className="shrink-0 font-heading text-base font-bold tabular-nums text-text-primary">{s.goals}</p>
             </div>
           ))}
         </div>

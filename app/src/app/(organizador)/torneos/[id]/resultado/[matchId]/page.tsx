@@ -331,12 +331,12 @@ export default function ResultadoPage() {
             <div className="flex items-center gap-2.5 mb-2">
               <ClubCrest club={match.homeTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.homeTeam?.name ?? "Por definir"}</span>
-              {showScore && <span className="ml-auto font-heading text-base font-bold text-text-primary">{match.homeScore ?? 0}</span>}
+              {showScore && <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{match.homeScore ?? 0}</span>}
             </div>
             <div className="flex items-center gap-2.5">
               <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.awayTeam?.name ?? "Por definir"}</span>
-              {showScore && <span className="ml-auto font-heading text-base font-bold text-text-primary">{match.awayScore ?? 0}</span>}
+              {showScore && <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{match.awayScore ?? 0}</span>}
             </div>
           </div>
           <div className="mx-3 h-12 w-px bg-border-primary" />

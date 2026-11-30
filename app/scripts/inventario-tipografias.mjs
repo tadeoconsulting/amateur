@@ -16,7 +16,8 @@ import { join, relative } from "node:path";
 const SRC = "src";
 const SALIDA = "src/app/design-system/tipografias/inventario.ts";
 const PREFIJO = "(?:(sm|md|lg|xl|cancha):)?";
-const TAMANO = new RegExp(`^${PREFIJO}text-(xs|sm|base|lg|xl|[2-9]xl|\\[\\d+(?:\\.\\d+)?(?:px|rem)\\])$`);
+// También los tamaños fluidos de la landing (`text-[clamp(3rem,8vw,6rem)]`): sin leerlos, el titular parecía de 16 px.
+const TAMANO = new RegExp(`^${PREFIJO}text-(xs|sm|base|lg|xl|[2-9]xl|\\[\\d+(?:\\.\\d+)?(?:px|rem)\\]|\\[clamp\\([^\\]]+\\)\\])$`);
 const PESO = new RegExp(`^${PREFIJO}font-(thin|light|normal|medium|semibold|bold|extrabold|black)$`);
 const FAMILIA = new RegExp(`^${PREFIJO}(font-heading|font-body|font-mono|lc-display)$`);
 const CADENA = /(?:`|")([^"`]*\b(?:font-heading|font-body|lc-display|font-mono)\b[^"`]*)/g;
@@ -43,6 +44,8 @@ function etiqueta(texto, i) {
 function papel({ familia, tamano, clasesTexto, tag, archivo }) {
   const n = px(tamano);
   if ((tag && CLICK.has(tag)) || /\b(cursor-pointer|hover:)/.test(clasesTexto) || archivo.endsWith("button-styles.ts")) return "clickeable";
+  // Una cifra (marcador, dorsal, goles: `tabular-nums`) no es un título aunque sea grande: es un dato (salvo el display).
+  if (/\btabular-nums\b/.test(clasesTexto) && !(n !== null && n >= 48)) return "etiqueta";
   if (/^h[1-6]$/.test(tag ?? "") || familia === "lc-display" || (n !== null && n >= 20) || (familia === "font-heading" && n !== null && n >= 16)) return "titulo";
   if ((familia === "font-body" || familia === "font-mono") && (n === null || n >= 14) && !["label", "input", "textarea", "select"].includes(tag ?? "")) return "parrafo";
   return "etiqueta";
@@ -52,7 +55,8 @@ function archivos(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);
     if (statSync(p).isDirectory()) return p.includes("design-system") ? [] : archivos(p);
-    return /\.tsx?$/.test(n) ? [p] : [];
+    // `type-styles.ts` define la escala (sus comentarios no son usos).
+    return /\.tsx?$/.test(n) && n !== "type-styles.ts" ? [p] : [];
   });
 }
 

@@ -101,7 +101,7 @@ export default function BuscarJugadorPage() {
       {/* Results */}
       {showResults && (
         <div className="mt-6">
-          <p className="px-4 font-heading text-base font-bold text-text-primary">
+          <p className="px-4 font-heading text-lg text-text-primary">
             Resultados de busqueda
           </p>
           {loading ? (

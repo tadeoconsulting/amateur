@@ -85,7 +85,7 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <p className="font-heading text-base font-bold text-text-primary" aria-live="polite">
+            <p className="font-heading text-lg text-text-primary" aria-live="polite">
               {monthLabel(data.month)}
               {data.month === data.currentMonth && <span className="ml-2 text-xs font-medium text-text-secondary">mes en curso</span>}
             </p>
@@ -260,7 +260,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-brand-200 p-5 text-center">
-      <p className="font-heading text-base font-bold text-text-primary">{title}</p>
+      <p className="font-heading text-lg text-text-primary">{title}</p>
       <p className="mt-1.5 font-body text-sm text-text-secondary">{text}</p>
       {children && <div className="mt-4 flex justify-center">{children}</div>}
     </div>

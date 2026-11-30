@@ -192,7 +192,7 @@ export default function PartidoDetailPage() {
                 <rect x="186" y="65" width="10" height="45" rx="2" fill="#EEEEEE" />
               </svg>
             </div>
-            <p className="font-heading text-base font-bold text-text-primary">
+            <p className="font-heading text-lg text-text-primary">
               Aún no inicia el partido
             </p>
           </div>

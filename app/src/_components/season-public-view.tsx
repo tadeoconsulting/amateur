@@ -65,7 +65,7 @@ export function SeasonPublicView({ seasonId, organizerSlug }: { seasonId: string
               <ClubCrest club={season.champion} size="h-12 w-12" textSize="text-sm" />
               <div className="min-w-0">
                 <p className="font-body text-xs text-text-secondary">Campeón de la temporada</p>
-                <p className="truncate font-heading text-base font-bold text-text-primary">{season.champion.name}</p>
+                <p className="truncate font-heading text-lg text-text-primary">{season.champion.name}</p>
               </div>
             </div>
           )}

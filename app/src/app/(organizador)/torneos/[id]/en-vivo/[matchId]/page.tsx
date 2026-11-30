@@ -422,12 +422,12 @@ export default function EnVivoPage() {
             <div className="flex items-center gap-2.5 mb-2">
               <ClubCrest club={match.homeTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.homeTeam?.name ?? "Por definir"}</span>
-              <span className="ml-auto font-heading text-base font-bold text-text-primary">{homeScore}</span>
+              <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{homeScore}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.awayTeam?.name ?? "Por definir"}</span>
-              <span className="ml-auto font-heading text-base font-bold text-text-primary">{awayScore}</span>
+              <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{awayScore}</span>
             </div>
           </div>
 
@@ -722,7 +722,7 @@ export default function EnVivoPage() {
                   </div>
 
                   {/* Jersey number */}
-                  <span className="font-heading text-base font-bold text-text-primary">{player.number}</span>
+                  <span className="font-heading text-base font-bold tabular-nums text-text-primary">{player.number}</span>
                 </button>
               );
             })}

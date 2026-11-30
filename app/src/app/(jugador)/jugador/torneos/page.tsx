@@ -57,7 +57,7 @@ function TeamRow({ team, score }: { team: MatchListItem["homeTeam"]; score: numb
         <ClubCrest club={team} size="h-6 w-6" textSize="text-[8px]" />
         <span className="truncate font-body text-sm text-text-primary">{team?.name ?? "Por definir"}</span>
       </div>
-      <span className="ml-2 shrink-0 font-heading text-base font-bold text-text-primary">{score ?? "-"}</span>
+      <span className="ml-2 shrink-0 font-heading text-base font-bold tabular-nums text-text-primary">{score ?? "-"}</span>
     </div>
   );
 }

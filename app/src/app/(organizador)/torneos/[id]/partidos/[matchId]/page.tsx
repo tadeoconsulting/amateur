@@ -158,7 +158,7 @@ export default function MatchDetailPage() {
           className="animate-goal-celebration mx-4 mt-3 rounded-xl px-4 py-3 text-center"
           style={{ backgroundColor: (celebrating.teamId === match.homeTeam?.id ? match.homeTeam?.color : match.awayTeam?.color) ?? "#1B1B1B" }}
         >
-          <p className="font-heading text-base font-bold text-white">
+          <p className="font-heading text-lg text-white">
             ¡Gooooolll! {celebrating.teamId === match.homeTeam?.id ? match.homeTeam?.name : match.awayTeam?.name}
           </p>
         </div>
