@@ -15,7 +15,7 @@ export default function MesaLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-dvh flex-col bg-surface-primary">
       {!bare && (
         <header className="mx-auto flex w-full max-w-[430px] items-center justify-between gap-3 px-4 py-3 md:max-w-2xl">
-          <Link href="/mesa" className="font-heading text-lg font-bold text-text-primary">
+          <Link href="/mesa" className="font-heading text-lg text-text-primary">
             Amateur <span className="font-body text-sm font-normal text-text-secondary">· Mesa</span>
           </Link>
           <div className="flex items-center gap-3">

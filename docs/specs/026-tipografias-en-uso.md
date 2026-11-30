@@ -28,11 +28,13 @@ Es una deducción para revisar; no se aplica sola.
 | Título | **H1** · título de página | 24 px (1,5 rem) | 32 px (2 rem) |
 | Título | **H2** · título de sección | 20 px (1,25 rem) | 24 px (1,5 rem) |
 | Título | **H3** · título de bloque | 18 px (1,125 rem) | 20 px (1,25 rem) |
-| Título | **H4** · subtítulo y título de tarjeta | 16 px (1 rem) | 18 px (1,125 rem) |
+| Título | **H4** · subtítulo y título de tarjeta · peso normal | 18 px (1,125 rem) | 18 px (1,125 rem) |
 | Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
 | Display | **Cifra grande** (marcador, porcentaje, número de un paso) · `display` | 48 px (3 rem) | 60 px (3,75 rem) |
 
 **H2 alineado (2026-11-29):** `font-heading text-xl md:text-2xl font-bold`, `font-heading text-2xl font-bold` (cifras y textos destacados de los dashboards de club y admin, «Estás al día», goleador destacado, el «vs» de la planilla) y `lc-display text-xl sm:text-2xl` (la franja de la landing, y el texto del hero) eran tres estilos para lo mismo. Ahora todos son el H2: 20 px celular, 24 px escritorio (`text-xl md:text-2xl`, con `leading-tight` en la plataforma). 24 px solo existe como escritorio del H2 o celular del H1; lo cuida una prueba.
+
+**18 px único (2026-11-29):** `font-heading text-lg font-bold`, `font-heading text-base md:text-lg font-bold` y `font-heading text-lg` eran tres estilos; el usuario eligió **`font-heading text-lg`** (18 px en celular y escritorio, peso normal) como el único. Es el nuevo **H4** (antes 16/18 px en negrita): títulos de tarjeta, `<h4>` y los 19 usos que quedaban (13 en negrita de 18 px, 6 de 16/18 px). No se pisó el texto «Amateur» de respaldo del logo (lleva `cancha:hidden`). `text-lg font-bold` solo queda como celular del H3. Lo cuida una prueba.
 
 **Letra de títulos oficial (2026-11-29):** **Barlow Condensed** (la de `lc-display` y del tema «Cancha») es la letra de títulos (`font-heading`) en **todos los ámbitos**, también los de tema claro (club, jugador, admin, invitaciones, ayuda). Reemplaza a Lexend, que deja de cargarse: `app/layout.tsx` carga Barlow Condensed (400–800) como `--font-barlow-condensed` y `globals.css` la usa en `--f-heading`. También los correos (`email-templates.ts`) y los textos del design system (Buttons, Tokens, Typography). Los tamaños no cambian; como es condensada, ocupa menos ancho que Lexend.
 

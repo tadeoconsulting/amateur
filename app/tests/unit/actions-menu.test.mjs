@@ -80,7 +80,8 @@ test("la campana va junto a la cuenta con 16 px y los títulos de las tarjetas a
   assert.doesNotMatch(leer("app/(organizador)/torneos/page.tsx"), /\/notificaciones/, "ya no hay campana en «Mis torneos»");
   for (const ruta of ["app/(organizador)/torneos/page.tsx", "app/(jugador)/jugador/mis-torneos/page.tsx", "app/(jugador)/jugador/torneos/page.tsx"]) {
     // Desde la escala tipográfica (especificación 026, 2026-11-29) el título de una tarjeta es un subtítulo: 16 px en celular, 18 px desde md.
-    assert.match(leer(ruta), /font-heading text-base md:text-lg font-bold leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título a 16 px: ${ruta}`);
+    // Y desde el mismo día el H4 es el único estilo de 18 px: `font-heading text-lg`, en celular y escritorio.
+    assert.match(leer(ruta), /font-heading text-lg leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título de tarjeta (H4): ${ruta}`);
   }
 });
 

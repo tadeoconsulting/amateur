@@ -142,7 +142,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
       {/* La columna (430 px en el celular, más ancha en escritorio) es solo del contenido: la barra de acción de abajo ocupa todo el ancho. */}
       <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col md:max-w-4xl lg:max-w-6xl">
       <header className="flex items-center justify-between px-4 py-3">
-        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+        <Link href="/" className="font-heading text-lg text-text-primary">
           Amateur
         </Link>
         <span

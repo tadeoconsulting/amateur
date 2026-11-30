@@ -83,7 +83,7 @@ export default function FixturePage() {
   if (started || !plan.ok) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="font-heading text-lg font-bold text-text-primary">
+        <p className="font-heading text-lg text-text-primary">
           {started ? "Este torneo ya empezó" : "No se puede armar el fixture"}
         </p>
         <p className="font-body text-sm text-text-secondary">

@@ -80,7 +80,7 @@ export const inventario: EstiloEnUso[] = [
     "rol": "clickeable",
     "familia": "font-heading",
     "tamano": "lg",
-    "peso": "bold",
+    "peso": "normal",
     "variantes": "",
     "usos": 9,
     "nArchivos": 9,
@@ -645,15 +645,15 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "base",
-    "peso": "bold",
-    "variantes": "md:text-lg",
-    "usos": 8,
-    "nArchivos": 6,
+    "tamano": "lg",
+    "peso": "normal",
+    "variantes": "",
+    "usos": 12,
+    "nArchivos": 10,
     "archivos": [
       "app/(club)/club/torneos/page.tsx",
       "app/(organizador)/torneos/page.tsx",
-      "_components/brand-logo.tsx"
+      "_components/convocatoria-view.tsx"
     ]
   },
   {
@@ -696,20 +696,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/match-sheet.tsx",
       "app/(landing)/_components/auth-modal.tsx",
       "app/(landing)/_components/forgot-password-panel.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "lg",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 4,
-    "nArchivos": 4,
-    "archivos": [
-      "_components/match-timeline.tsx",
-      "app/(admin)/admin/layout.tsx",
-      "app/(admin)/admin/page.tsx"
     ]
   },
   {
@@ -780,13 +766,13 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "lg",
-    "peso": "normal",
-    "variantes": "",
+    "tamano": "base",
+    "peso": "bold",
+    "variantes": "md:text-lg",
     "usos": 1,
     "nArchivos": 1,
     "archivos": [
-      "_components/convocatoria-view.tsx"
+      "_components/brand-logo.tsx"
     ]
   },
   {
