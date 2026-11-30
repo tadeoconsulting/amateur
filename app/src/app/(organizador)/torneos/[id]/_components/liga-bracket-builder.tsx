@@ -78,7 +78,7 @@ export function LigaBracketBuilder({
   return (
     <div className="flex flex-col gap-4 px-4 py-6">
       <div>
-        <h2 className="font-heading text-base font-bold text-text-primary">La liga terminó</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">La liga terminó</h2>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Los {size} primeros de la tabla clasifican: {playoffLabel(size).toLowerCase()}. Elige cómo se cruzan.
         </p>
@@ -127,7 +127,7 @@ export function LigaBracketBuilder({
       )}
 
       {error && (
-        <p role="alert" className="font-body text-sm text-text-primary">
+        <p role="alert" className="font-body text-base leading-normal text-text-primary">
           {error}
         </p>
       )}
@@ -142,7 +142,7 @@ export function LigaBracketBuilder({
 function PairLine({ row, seed }: { row: StandingsRow; seed: number }) {
   return (
     <div className="flex items-center gap-2.5 py-1">
-      <span className="w-6 shrink-0 text-center font-heading text-xs font-bold text-text-secondary">{seed}.º</span>
+      <span className="w-6 shrink-0 text-center font-heading text-xs font-semibold text-text-secondary">{seed}.º</span>
       <ClubCrest club={{ shortName: row.shortName, logoUrl: row.logoUrl, color: row.color }} size="h-6 w-6" textSize="text-[10px]" />
       <span className="flex-1 truncate font-body text-sm text-text-primary">{row.clubName}</span>
     </div>

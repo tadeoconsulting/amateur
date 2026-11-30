@@ -80,7 +80,7 @@ export default function BuscarJugadorPage() {
       <BackHeader />
 
       <div className="px-4">
-        <h2 className="font-heading text-base font-bold text-text-primary">Buscar Jugador</h2>
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Buscar Jugador</h2>
 
         {/* Search input */}
         <div className="relative mt-3">
@@ -101,7 +101,7 @@ export default function BuscarJugadorPage() {
       {/* Results */}
       {showResults && (
         <div className="mt-6">
-          <p className="px-4 font-heading text-base font-bold text-text-primary">
+          <p className="px-4 font-heading text-lg text-text-primary">
             Resultados de busqueda
           </p>
           {loading ? (

@@ -44,7 +44,7 @@ export function CondicionModal({
         </div>
 
         <div className="px-5 pb-6">
-          <h3 className="font-heading text-xl font-bold text-text-primary mb-4">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-4">
             Agregar una condición
           </h3>
 

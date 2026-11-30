@@ -30,7 +30,7 @@
   --c-tint-yellow: #FEFCBF;
   --c-tint-blue: #BEE3F8;
   --c-tint-sky: #d4e5ff;
-  --f-heading: var(--font-lexend);
+  --f-heading: var(--font-barlow-condensed); /* Barlow Condensed en todos los ámbitos (especificación 026) */
   --f-body: var(--font-dm-sans);
 }
 

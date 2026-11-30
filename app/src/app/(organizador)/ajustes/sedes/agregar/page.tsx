@@ -45,7 +45,7 @@ export default function AgregarSedePage() {
       <header className="px-4 py-3">
         <Link
           href="/ajustes/sedes"
-          className="flex items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -55,7 +55,7 @@ export default function AgregarSedePage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-xl font-bold text-text-primary">Agregar sede</h1>
+        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Agregar sede</h1>
 
         <div className="flex flex-col gap-5">
           <div>
@@ -93,7 +93,7 @@ export default function AgregarSedePage() {
           </div>
         </div>
 
-        {error && <p className="mt-4 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-4 font-body text-base leading-normal text-red-600">{error}</p>}
 
         <button
           onClick={handleSubmit}

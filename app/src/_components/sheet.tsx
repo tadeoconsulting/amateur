@@ -35,7 +35,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         className="relative flex max-h-[90dvh] w-full max-w-[430px] flex-col rounded-t-2xl bg-surface-primary md:max-w-lg md:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-5">
-          <h2 className="font-heading text-lg font-bold text-text-primary">{title}</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
           <button ref={closeRef} onClick={onClose} aria-label="Cerrar" className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

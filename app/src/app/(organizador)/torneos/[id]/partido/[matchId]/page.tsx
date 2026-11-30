@@ -80,7 +80,7 @@ export default function PartidoDetailPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -93,7 +93,7 @@ export default function PartidoDetailPage() {
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         {/* Group header */}
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-bold text-text-primary">
+          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>
@@ -192,7 +192,7 @@ export default function PartidoDetailPage() {
                 <rect x="186" y="65" width="10" height="45" rx="2" fill="#EEEEEE" />
               </svg>
             </div>
-            <p className="font-heading text-base font-bold text-text-primary">
+            <p className="font-heading text-lg text-text-primary">
               Aún no inicia el partido
             </p>
           </div>
@@ -203,7 +203,7 @@ export default function PartidoDetailPage() {
       <div className="flex gap-3 px-4 pb-6 pt-3">
         <button
           onClick={() => router.push(`/torneos/${params.id}/configurar/${params.matchId}`)}
-          className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Re programar
         </button>

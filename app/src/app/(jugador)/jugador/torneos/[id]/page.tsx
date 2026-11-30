@@ -71,7 +71,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
               {tournament && (
                 <p className="text-xs text-text-secondary">
                   {detail({ teamsCount: tournament._count.teams, format: tournament.format, category: tournament.category })} |{" "}
-                  <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${badge.color}`}>{badge.text}</span>
+                  <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${badge.color}`}>{badge.text}</span>
                 </p>
               )}
             </div>
@@ -93,7 +93,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
             className="max-h-[80dvh] w-full max-w-[430px] overflow-y-auto rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-lg font-bold text-text-primary">Elige un torneo</h3>
+            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Elige un torneo</h3>
             <div className="mt-4 space-y-3">
               {options.map((t) => (
                 <button
@@ -116,7 +116,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="mt-4 w-full cursor-pointer rounded-xl bg-brand-900 py-3 font-heading text-sm font-semibold text-text-invert"
+              className="mt-4 w-full cursor-pointer rounded-xl bg-brand-900 py-3 font-heading text-sm md:text-base font-bold text-text-invert"
             >
               Cerrar
             </button>

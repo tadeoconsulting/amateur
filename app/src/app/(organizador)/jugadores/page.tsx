@@ -17,7 +17,7 @@ export default function JugadoresPage() {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Jugadores</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Jugadores</h1>
         </div>
         <div className="flex items-center gap-3">
           <Link href="/jugadores/buscar" className="text-text-primary">

@@ -167,7 +167,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
       <div role="dialog" aria-modal="true" aria-label="Importar jugadores" className="flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-surface-primary shadow-xl">
         <div className="flex items-center justify-between border-b border-border-primary px-6 py-4">
           <div>
-            <h2 className="font-heading text-lg font-bold text-text-primary">Importar jugadores</h2>
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Importar jugadores</h2>
             <p className="font-body text-xs text-text-secondary">
               {step === "input" ? "Paso 1 de 2 · Elige a dónde cargar y pega o sube las filas" : step === "review" ? "Paso 2 de 2 · Revisa antes de cargar" : "Listo"}
             </p>
@@ -267,10 +267,10 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
               </p>
 
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Resumen">
-                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-2xl font-bold text-text-primary">{review.totals.create}</p><p className="font-body text-xs text-text-secondary">para crear</p></li>
-                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-2xl font-bold text-text-primary">{review.totals.loaded}</p><p className="font-body text-xs text-text-secondary">ya cargados (se omiten)</p></li>
-                <li className={`rounded-lg border p-3 ${review.totals.problems > 0 ? "border-red-300 bg-red-50" : "border-border-primary"}`}><p className={`font-heading text-2xl font-bold ${review.totals.problems > 0 ? "text-red-800" : "text-text-primary"}`}>{review.totals.problems}</p><p className="font-body text-xs text-text-secondary">con problemas</p></li>
-                <li className={`rounded-lg border p-3 ${review.totals.minors > 0 ? "border-amber-300 bg-amber-50" : "border-border-primary"}`}><p className={`font-heading text-2xl font-bold ${review.totals.minors > 0 ? "text-amber-900" : "text-text-primary"}`}>{review.totals.minors}</p><p className="font-body text-xs text-text-secondary">menores de 18</p></li>
+                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{review.totals.create}</p><p className="font-body text-xs text-text-secondary">para crear</p></li>
+                <li className="rounded-lg border border-border-primary p-3"><p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{review.totals.loaded}</p><p className="font-body text-xs text-text-secondary">ya cargados (se omiten)</p></li>
+                <li className={`rounded-lg border p-3 ${review.totals.problems > 0 ? "border-red-300 bg-red-50" : "border-border-primary"}`}><p className={`font-heading text-xl md:text-2xl font-bold leading-tight ${review.totals.problems > 0 ? "text-red-800" : "text-text-primary"}`}>{review.totals.problems}</p><p className="font-body text-xs text-text-secondary">con problemas</p></li>
+                <li className={`rounded-lg border p-3 ${review.totals.minors > 0 ? "border-amber-300 bg-amber-50" : "border-border-primary"}`}><p className={`font-heading text-xl md:text-2xl font-bold leading-tight ${review.totals.minors > 0 ? "text-amber-900" : "text-text-primary"}`}>{review.totals.minors}</p><p className="font-body text-xs text-text-secondary">menores de 18</p></li>
               </ul>
 
               {Object.keys(review.totals.byClub).length > 0 && (
@@ -279,12 +279,12 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                 </p>
               )}
               {review.totals.minors > 0 && (
-                <p className="rounded-lg bg-amber-50 px-4 py-2.5 font-body text-sm text-amber-900">
+                <p className="rounded-lg bg-amber-50 px-4 py-2.5 font-body text-base leading-normal text-amber-900">
                   Hay {review.totals.minors} {review.totals.minors === 1 ? "jugador menor" : "jugadores menores"} de 18 años (marcados <strong>Menor</strong>). En la plataforma solo se muestran su nombre y su posición; el DNI y la fecha de nacimiento nunca son públicos.
                 </p>
               )}
               {review.totals.problems > 0 && (
-                <p role="status" className="rounded-lg bg-red-50 px-4 py-2.5 font-body text-sm text-red-800">
+                <p role="status" className="rounded-lg bg-red-50 px-4 py-2.5 font-body text-base leading-normal text-red-800">
                   Corrige las filas con problema y vuelve a revisar. <strong>No se carga nada mientras haya problemas.</strong>
                 </p>
               )}
@@ -301,7 +301,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                   <thead className="sticky top-0 bg-brand-50">
                     <tr className="border-b border-border-primary">
                       {["Fila", "Estado", "Jugador", "Club", "DNI", "Nacimiento", "Detalle"].map((h) => (
-                        <th key={h} scope="col" className="px-3 py-2 font-heading text-[11px] font-semibold uppercase tracking-wider text-text-secondary">{h}</th>
+                        <th key={h} scope="col" className="px-3 py-2 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -310,7 +310,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                       <tr key={r.row} className={`border-b border-border-primary last:border-0 ${r.status === "problem" ? "bg-red-50/60" : ""}`}>
                         <td className="px-3 py-2 font-body text-xs tabular-nums text-text-secondary">{r.row}</td>
                         <td className="px-3 py-2">
-                          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-[11px] font-bold ${STATUS[r.status].tone}`}>
+                          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${STATUS[r.status].tone}`}>
                             <span aria-hidden="true">{STATUS[r.status].mark}</span>
                             {STATUS[r.status].label}
                           </span>
@@ -320,7 +320,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                         <td className="px-3 py-2 font-body text-sm tabular-nums text-text-secondary">{r.dni ?? "—"}</td>
                         <td className="px-3 py-2 font-body text-sm tabular-nums text-text-secondary">
                           {dmy(r.birthDate)}
-                          {r.minor && <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 font-heading text-[10px] font-bold text-amber-900">Menor</span>}
+                          {r.minor && <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 font-heading text-xs font-semibold text-amber-900">Menor</span>}
                         </td>
                         <td className="px-3 py-2 font-body text-xs text-text-secondary">{r.reason ?? ""}</td>
                       </tr>
@@ -333,7 +333,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
 
           {step === "done" && result && (
             <div className="py-6 text-center" role="status">
-              <h3 className="font-heading text-xl font-bold text-text-primary">Se {result.created === 1 ? "cargó 1 jugador" : `cargaron ${result.created} jugadores`}</h3>
+              <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Se {result.created === 1 ? "cargó 1 jugador" : `cargaron ${result.created} jugadores`}</h3>
               <p className="mt-2 font-body text-sm text-text-secondary">
                 {result.loaded > 0 ? `${result.loaded} ya estaban cargados y se omitieron. ` : ""}
                 Ya aparecen en la lista como provisionales. Desde <strong>Asignar cuenta</strong> puedes invitar a cada jugador a reclamar su perfil.

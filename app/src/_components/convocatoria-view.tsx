@@ -96,7 +96,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
   if (error) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Esta convocatoria no existe</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Esta convocatoria no existe</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">
           El link puede estar incompleto o el torneo se eliminó. Pídele al organizador que te lo envíe de nuevo.
         </p>
@@ -142,7 +142,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
       {/* La columna (430 px en el celular, más ancha en escritorio) es solo del contenido: la barra de acción de abajo ocupa todo el ancho. */}
       <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col md:max-w-4xl lg:max-w-6xl">
       <header className="flex items-center justify-between px-4 py-3">
-        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+        <Link href="/" className="font-heading text-lg text-text-primary">
           Amateur
         </Link>
         <span
@@ -160,10 +160,10 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             {tournament.logoUrl && <TournamentLogo logoUrl={tournament.logoUrl} size="h-14 w-14" />}
             <div className="min-w-0">
               <p className="font-body text-xs text-brand-200">Convocatoria</p>
-              <h1 className="mt-1 font-heading text-2xl font-bold leading-tight @2xl:text-3xl">{tournament.name}</h1>
+              <h1 className="mt-1 font-heading text-2xl md:text-[32px] font-bold leading-tight @2xl:text-3xl">{tournament.name}</h1>
             </div>
           </div>
-          <p className="mt-2 font-body text-sm text-brand-200">
+          <p className="mt-2 font-body text-base leading-normal text-brand-200">
             {[tournament.category || "Libre", format].join(" · ")}
           </p>
           {/* Un torneo de temporada (especificación 012) lleva a la página de la temporada: campeones, General y goleador. */}
@@ -219,7 +219,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             <button
               key={t.key}
               onClick={() => pickTab(t.key)}
-              className={`shrink-0 cursor-pointer rounded-lg px-[7px] py-2 font-heading text-[13px] cancha:text-sm font-medium cancha:font-body cancha:font-bold transition-colors sm:px-3 ${
+              className={`shrink-0 cursor-pointer rounded-lg px-[7px] py-2 font-heading text-sm cancha:text-sm font-medium cancha:font-body cancha:font-bold transition-colors sm:px-3 ${
                 mainTab === t.key ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
               }`}
             >
@@ -245,7 +245,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
 
             {(tournament.registrationFee || tournament.refereeFee || tournament.rules.length > 0) && (
               <section className="mt-6 @2xl:mt-4">
-                <h2 className="font-heading text-lg font-bold text-text-primary">Bases del torneo</h2>
+                <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Bases del torneo</h2>
                 {(tournament.registrationFee || tournament.refereeFee) && (
                   <dl className="mt-2">
                     {tournament.registrationFee && <Detail label="Costo de inscripción">{tournament.registrationFee}</Detail>}
@@ -264,7 +264,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
 
             {tournament.sponsors.length > 0 && (
               <section className="mt-6 @2xl:col-span-2">
-                <h2 className="font-heading text-lg font-bold text-text-primary">Con el auspicio de</h2>
+                <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Con el auspicio de</h2>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {tournament.sponsors.map((s) => {
                     const logo = s.logoUrl ? (
@@ -326,13 +326,13 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             {/* Celular: una pestaña a la vez. Escritorio: la tabla y los goleadores, uno junto al otro. */}
             <div className="@2xl:grid @2xl:grid-cols-5 @2xl:items-start @2xl:gap-8">
               <div className={`mt-4 @2xl:col-span-3 ${resultadosTab === "tabla" ? "" : "hidden @2xl:block"}`}>
-                <h2 className="mb-3 hidden font-heading text-sm font-bold text-text-primary @2xl:block">Posiciones</h2>
+                <h2 className="mb-3 hidden font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary @2xl:block">Posiciones</h2>
                 <SeasonTables tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3" pub>
                   <StandingsTable standings={standings} qualifyCount={llaves} clubHref={clubHref} />
                 </SeasonTables>
               </div>
               <div className={`mt-4 @2xl:col-span-2 ${resultadosTab === "goleadores" ? "" : "hidden @2xl:block"}`}>
-                <h2 className="mb-3 hidden font-heading text-sm font-bold text-text-primary @2xl:block">Goleadores</h2>
+                <h2 className="mb-3 hidden font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary @2xl:block">Goleadores</h2>
                 <SeasonScorersTabs tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3" pub>
                   <ScorersList scorers={topScorers} clubHref={clubHref} />
                 </SeasonScorersTabs>
@@ -436,7 +436,7 @@ function JoinPanel({
   if (user.id === tournament.organizerId) {
     return (
       <div className="flex items-center justify-between gap-3">
-        <p className="font-body text-sm text-text-primary">Este es tu torneo.</p>
+        <p className="font-body text-base leading-normal text-text-primary">Este es tu torneo.</p>
         <Link href={`/torneos/${tournament.id}`} className={btnOutline}>
           Administrar
         </Link>

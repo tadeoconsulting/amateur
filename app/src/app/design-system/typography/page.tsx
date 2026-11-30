@@ -20,19 +20,19 @@ export default function TypographyPage() {
           Familias
         </h2>
         <div className="mt-6 space-y-6">
-          {/* Lexend */}
+          {/* Barlow Condensed */}
           <div className="rounded-xl border border-brand-200 bg-white p-6">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-heading text-lg font-bold text-text-primary">
-                Lexend
+                Barlow Condensed
               </h3>
               <code className="rounded bg-brand-300 px-2 py-0.5 text-xs text-text-secondary">
                 font-heading
               </code>
             </div>
             <p className="mt-1 font-body text-sm text-text-secondary">
-              Headings, botones, labels y enlaces. Diseñada para mejorar la
-              velocidad de lectura.
+              Títulos, botones, etiquetas y cifras. Condensada: la letra de
+              títulos oficial en todos los ámbitos y en la landing.
             </p>
             <div className="mt-5 space-y-4 border-t border-brand-200 pt-5">
               <div>
@@ -139,19 +139,19 @@ export default function TypographyPage() {
             </thead>
             <tbody className="divide-y divide-brand-200">
               {[
-                { size: "30px", family: "Lexend", weight: "Bold", use: "Page title (DS)", sample: "Crono DS" },
-                { size: "22px", family: "Lexend", weight: "Bold", use: "Screen heading", sample: "Bienvenid@" },
+                { size: "30px", family: "Barlow Condensed", weight: "Bold", use: "Page title (DS)", sample: "Crono DS" },
+                { size: "22px", family: "Barlow Condensed", weight: "Bold", use: "Screen heading", sample: "Bienvenid@" },
                 { size: "18px", family: "DM Sans", weight: "Regular", use: "Subtitle", sample: "Inicia sesión" },
                 { size: "16px", family: "DM Sans", weight: "Regular", use: "Body", sample: "Registra tu organización" },
-                { size: "14px", family: "Lexend", weight: "SemiBold", use: "Button / Link", sample: "Continuar con email" },
-                { size: "12px", family: "Lexend", weight: "Regular", use: "Caption / Label", sample: "Términos y condiciones" },
+                { size: "14px", family: "Barlow Condensed", weight: "SemiBold", use: "Button / Link", sample: "Continuar con email" },
+                { size: "12px", family: "Barlow Condensed", weight: "Regular", use: "Caption / Label", sample: "Términos y condiciones" },
                 { size: "11px", family: "Inter", weight: "Medium", use: "Badge / Tag", sample: "En curso" },
               ].map((row) => (
                 <tr key={row.size + row.use}>
                   <td className="px-4 py-3">
                     <span
                       className={`${
-                        row.family === "Lexend"
+                        row.family === "Barlow Condensed"
                           ? "font-heading"
                           : row.family === "DM Sans"
                             ? "font-body"
@@ -196,7 +196,7 @@ export default function TypographyPage() {
         <div className="mt-4 rounded-xl border border-brand-200 bg-white divide-y divide-brand-200">
           {[
             { var: "--font-sans", value: "Inter", tw: "font-sans" },
-            { var: "--font-heading", value: "Lexend", tw: "font-heading" },
+            { var: "--font-heading", value: "Barlow Condensed", tw: "font-heading" },
             { var: "--font-body", value: "DM Sans", tw: "font-body" },
           ].map((v) => (
             <div key={v.var} className="flex items-center justify-between gap-4 px-4 py-3">

@@ -87,7 +87,7 @@ export function PagosView({ clubId }: { clubId: string }) {
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
 
       <div className="flex items-center justify-end gap-2 px-4 pt-4">
-                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-heading text-sm font-bold text-text-primary hover:bg-btn-regular">
+                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular">
           <span aria-hidden="true">S/</span>
           {data?.settings.defined ? `Cuota ${formatSolesAmount(data.settings.monthlyFee).replace("S/ ", "")}` : "Definir cuota"}
         </button>
@@ -110,7 +110,7 @@ export function PagosView({ clubId }: { clubId: string }) {
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <p className="font-heading text-base font-bold text-text-primary" aria-live="polite">
+            <p className="font-heading text-lg text-text-primary" aria-live="polite">
               {monthLabel(data.month)}
               {data.month === data.currentMonth && <span className="ml-2 text-xs font-medium text-text-secondary">mes en curso</span>}
             </p>
@@ -123,7 +123,7 @@ export function PagosView({ clubId }: { clubId: string }) {
 
           {!data.settings.defined && data.players.length === 0 ? (
             <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
-              <p className="font-heading text-base font-bold text-text-primary">Define la cuota mensual para empezar</p>
+              <p className="font-heading text-lg text-text-primary">Define la cuota mensual para empezar</p>
               <p className="mt-1.5 font-body text-sm text-text-secondary">Con la cuota del club, cada jugador tendrá su mes por cobrar y podrás ir marcando quién pagó.</p>
               <button onClick={() => setSettingsOpen(true)} className={`${btnSolid} mt-4`}>
                 Definir cuota
@@ -133,7 +133,7 @@ export function PagosView({ clubId }: { clubId: string }) {
             <>
               <section aria-label="Resumen del mes" className="mx-4 mt-2 rounded-xl bg-btn-regular p-4">
                 <p className="font-body text-sm text-text-secondary">Recaudado</p>
-                <p className="font-heading text-2xl font-bold text-text-primary">
+                <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                   {formatSolesAmount(data.summary.collected)} <span className="text-base font-medium text-text-secondary">de {formatSolesAmount(data.summary.expected)}</span>
                 </p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={data.summary.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Porcentaje recaudado">

@@ -70,7 +70,7 @@ export function ClubSwitcher({
             <div className="mb-4 flex justify-center">
               <div className="h-1 w-10 rounded-full bg-brand-300" />
             </div>
-            <h2 id="club-switcher-title" className="mb-4 text-center font-heading text-lg font-bold text-text-primary">
+            <h2 id="club-switcher-title" className="mb-4 text-center font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
               ¿Con qué equipo sales hoy?
             </h2>
 
@@ -102,14 +102,14 @@ export function ClubSwitcher({
             </ul>
 
             {error && (
-              <p role="alert" className="mt-3 text-center font-body text-sm text-red-600">
+              <p role="alert" className="mt-3 text-center font-body text-base leading-normal text-red-600">
                 {error}
               </p>
             )}
             <button
               onClick={() => setOpen(false)}
               disabled={busyId !== null}
-              className="mt-4 w-full cursor-pointer py-2 text-center font-heading text-sm font-semibold text-text-primary underline disabled:opacity-60"
+              className="mt-4 w-full cursor-pointer py-2 text-center font-heading text-sm md:text-base font-bold text-text-primary underline disabled:opacity-60"
             >
               Cerrar
             </button>

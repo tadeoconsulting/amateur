@@ -25,7 +25,7 @@ export function SwitchAccount({ here, registerRole }: { here: string; registerRo
 
   return (
     <section className="mt-2 border-t border-border-primary pt-5" aria-labelledby="switch-account">
-      <h2 id="switch-account" className="font-heading text-sm font-bold text-text-primary">
+      <h2 id="switch-account" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
         ¿No es tu cuenta?
       </h2>
       <p className="mt-1 font-body text-xs text-text-secondary">

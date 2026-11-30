@@ -67,7 +67,7 @@ export default function AsignarGruposPage() {
       <BackHeader />
 
       <div className="px-4">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Asignar grupos</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Asignar grupos</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">
           {tournament.name}: cada equipo necesita un grupo antes de armar el fixture. Escribe el mismo nombre
           (por ejemplo &quot;A&quot;) para los equipos que compartan grupo.
@@ -88,7 +88,7 @@ export default function AsignarGruposPage() {
               <button
                 onClick={() => save(team.club.id)}
                 disabled={drafts[team.club.id] === undefined || savingId === team.club.id}
-                className="shrink-0 cursor-pointer font-heading text-xs font-bold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
+                className="shrink-0 cursor-pointer font-heading text-xs font-semibold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
               >
                 {savingId === team.club.id ? "..." : "Guardar"}
               </button>

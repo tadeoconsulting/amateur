@@ -324,7 +324,7 @@ export default function TournamentDetailPage() {
             {!isConvocatoria && (
               <>
                 {" | "}
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${badge.color}`}>
+                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${badge.color}`}>
                   {badge.text}
                 </span>
               </>
@@ -348,7 +348,7 @@ export default function TournamentDetailPage() {
             {tournament.seasonStage ? STAGE_LABEL[tournament.seasonStage] : "Torneo"} de{" "}
             <span className="font-heading font-bold text-text-primary">{tournament.season.name}</span>
           </span>
-          <span className="shrink-0 font-heading text-xs font-bold text-text-primary underline">Ver temporada</span>
+          <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Ver temporada</span>
         </Link>
       )}
 
@@ -389,7 +389,7 @@ export default function TournamentDetailPage() {
                   <button
                     onClick={() => removeTeam(team.club.id)}
                     disabled={removingId === team.club.id}
-                    className="shrink-0 cursor-pointer font-heading text-sm font-bold text-text-secondary underline disabled:opacity-40"
+                    className="shrink-0 cursor-pointer font-heading text-sm md:text-base font-bold text-text-secondary underline disabled:opacity-40"
                   >
                     Quitar
                   </button>
@@ -398,14 +398,14 @@ export default function TournamentDetailPage() {
             ))}
           </div>
 
-          {teamError && <p className="mt-3 font-body text-sm text-red-600">{teamError}</p>}
+          {teamError && <p className="mt-3 font-body text-base leading-normal text-red-600">{teamError}</p>}
 
           {seasonTeamsLocked ? (
             <p className="mt-5 text-center font-body text-sm text-text-secondary">Los equipos son los de la temporada: no se cambian.</p>
           ) : tournament._count.teams < (tournament.maxTeams ?? Infinity) ? (
             <Link
               href={`/torneos/${params.id}/agregar-equipo`}
-              className="mt-5 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+              className="mt-5 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
             >
               Agregar equipo
             </Link>
@@ -416,7 +416,7 @@ export default function TournamentDetailPage() {
           {(tournament.format === "grupos" || tournament.format === "copa") && tournament.teams.length >= 2 && (
             <Link
               href={`/torneos/${params.id}/grupos`}
-              className="mt-3 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+              className="mt-3 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
             >
               Asignar grupos
             </Link>
@@ -480,7 +480,7 @@ export default function TournamentDetailPage() {
               </svg>
             </div>
 
-            <h2 className="font-heading text-xl font-bold text-text-primary mb-2">
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-2">
               Invita tu primer equipo
             </h2>
             <p className="font-body text-sm text-text-secondary mb-8 max-w-[280px]">
@@ -489,14 +489,14 @@ export default function TournamentDetailPage() {
 
             <Link
               href={`/torneos/${params.id}/agregar-equipo`}
-              className="flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular mb-6"
+              className="flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular mb-6"
             >
               Agregar equipo
             </Link>
 
             <Link
               href={`/torneos/${params.id}/editar`}
-              className="font-heading text-sm font-bold text-text-primary underline"
+              className="font-heading text-sm md:text-base font-bold text-text-primary underline"
             >
               Editar torneo
             </Link>
@@ -571,7 +571,7 @@ export default function TournamentDetailPage() {
             {hasGroups
               ? [...byGroup.entries()].map(([groupName, rows]) => (
                   <div key={groupName}>
-                    <h3 className="mb-2 font-heading text-sm font-bold text-text-primary">{groupName || "Sin grupo"}</h3>
+                    <h3 className="mb-2 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{groupName || "Sin grupo"}</h3>
                     <StandingsTable rows={rows} advanceCount={advanceCount} showDescends={!noDescent} restOut={ligaLlaves !== null} clubHref={clubHref} />
                   </div>
                 ))
@@ -645,7 +645,7 @@ export default function TournamentDetailPage() {
                 <div className="h-1 w-10 rounded-full bg-brand-300" />
               </div>
 
-              <h3 className="mb-4 text-center font-heading text-lg font-bold text-text-primary">
+              <h3 className="mb-4 text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
                 Elige un torneo
               </h3>
 
@@ -733,7 +733,7 @@ export default function TournamentDetailPage() {
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => !undoingFixture && setConfirmUndoFixture(false)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-lg font-bold text-text-primary mb-3">¿Deshacer el fixture?</h3>
+            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">¿Deshacer el fixture?</h3>
             <p className="mb-6 text-center font-body text-sm text-text-secondary">
               Se borran los {matches.length} partidos programados y el torneo vuelve a inscripción — desde ahí podés armar uno nuevo. Solo se puede mientras nadie jugó.
             </p>
@@ -741,7 +741,7 @@ export default function TournamentDetailPage() {
               <button
                 onClick={() => setConfirmUndoFixture(false)}
                 disabled={undoingFixture}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>

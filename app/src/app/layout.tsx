@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Lexend, DM_Sans } from "next/font/google";
+import { Inter, Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -8,8 +8,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const lexend = Lexend({
-  variable: "--font-lexend",
+// La letra de títulos oficial (especificación 026, 2026-11-29): Barlow Condensed en todos los ámbitos, la misma de la landing
+// y del tema «Cancha». Reemplaza a Lexend.
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
 });
 
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} ${lexend.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="es" className={`${inter.variable} ${barlow.variable} ${dmSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <Providers>{children}</Providers>
       </body>

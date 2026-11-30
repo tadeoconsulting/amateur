@@ -1,6 +1,7 @@
 "use client";
 
 import { BackHeader } from "@/_components/back-header";
+import { BrandLogo } from "@/_components/brand-logo";
 import { MobileShell } from "@/_components/mobile-shell";
 
 export default function NavigationPage() {
@@ -19,6 +20,29 @@ export default function NavigationPage() {
           Usados en todas las pantallas mobile.
         </p>
       </header>
+
+      {/* BrandLogo */}
+      <Section title="BrandLogo (logo)">
+        <div className="flex flex-wrap items-center gap-8 rounded-xl border border-brand-200 bg-surface-primary p-6">
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">tono=&quot;auto&quot; (barras de la plataforma)</p>
+            <BrandLogo />
+          </div>
+          <div className="rounded-lg bg-[#0b0b0b] p-4">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#a3a3a3]">tono=&quot;blanco&quot; (landing)</p>
+            <BrandLogo tono="blanco" />
+          </div>
+        </div>
+        <p className="font-body text-sm text-text-secondary">
+          Con el tema «Cancha» (oscuro) muestra el logo blanco; con el tema claro, el texto «Amateur» hasta que haya un logo oscuro.
+          Cambia el tema arriba para ver los dos. Alto: 20 px en el celular y 24 px desde 768 px.
+        </p>
+        <CodeRef
+          component="BrandLogo"
+          path="@/_components/brand-logo.tsx"
+          props={['tono?: "auto" | "blanco"  // default: "auto"']}
+        />
+      </Section>
 
       {/* BackHeader */}
       <Section title="BackHeader">

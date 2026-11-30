@@ -63,18 +63,18 @@ export function AdminLoginForm({ next }: { next: string | null }) {
           </div>
           <div>
             <p className="font-heading text-sm font-bold text-text-primary">Amateur</p>
-            <p className="font-body text-[11px] text-text-secondary">Panel de administración</p>
+            <p className="font-body text-xs text-text-secondary">Panel de administración</p>
           </div>
         </div>
 
-        <h1 className="mb-1 font-heading text-xl font-bold text-text-primary">Ingreso de administrador</h1>
+        <h1 className="mb-1 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Ingreso de administrador</h1>
         <p className="mb-6 font-body text-sm text-text-secondary">Solo para cuentas de administración.</p>
 
         <form onSubmit={submit} className="flex flex-col gap-3">
           <TextField type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
           <PasswordInput placeholder="Contraseña" aria-label="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required maxLength={72} autoComplete="current-password" />
           {error && (
-            <p role="alert" className="font-body text-sm text-red-600">
+            <p role="alert" className="font-body text-base leading-normal text-red-600">
               {error}
             </p>
           )}

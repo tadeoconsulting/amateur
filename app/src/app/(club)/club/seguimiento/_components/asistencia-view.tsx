@@ -43,12 +43,12 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
     };
   }, [clubId, today]);
 
-  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">{error}</p>;
+  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">{error}</p>;
   if (!sessions) return <PageSpinner />;
   if (sessions.length === 0) {
     return (
       <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
-        <p className="font-heading text-base font-bold text-text-primary">No hay entrenamientos para pasar lista</p>
+        <p className="font-heading text-lg text-text-primary">No hay entrenamientos para pasar lista</p>
         <p className="mt-1.5 font-body text-sm text-text-secondary">Aparecen aquí desde el día de cada entrenamiento. Define tus horarios en Sesiones.</p>
         <button type="button" onClick={onOpenSesiones} className="mt-4 inline-flex cursor-pointer min-h-11 items-center rounded-lg bg-surface-secondary px-4 font-heading text-sm md:text-base font-bold text-text-invert">
           Ir a Sesiones
@@ -99,7 +99,7 @@ function Averages({ clubId }: { clubId: string }) {
     };
   }, [clubId, categoryId]);
 
-  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">{error}</p>;
+  if (error) return <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">{error}</p>;
   if (!data) return <PageSpinner />;
 
   return (
@@ -123,7 +123,7 @@ function Averages({ clubId }: { clubId: string }) {
         />
       )}
 
-      <h2 className="mt-5 font-heading text-xs font-bold uppercase tracking-wide text-text-secondary">Por jugador · menor asistencia primero</h2>
+      <h2 className="mt-5 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">Por jugador · menor asistencia primero</h2>
       <ul className="mt-1">
         {data.players.map((p) => (
           <li key={p.playerId} className="border-b border-brand-200 py-3 last:border-0">

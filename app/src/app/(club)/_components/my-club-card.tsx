@@ -18,10 +18,10 @@ export function MyClubCard({ club }: { club: MyClub }) {
     >
       <ClubCrest club={club} size="h-14 w-14" textSize="text-base" />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-heading text-base font-bold text-text-primary">{club.name}</p>
+        <p className="truncate font-heading text-lg text-text-primary">{club.name}</p>
         <p className="truncate font-body text-xs text-text-secondary">{displayShortName(club.shortName)}</p>
       </div>
-      <span className="shrink-0 font-heading text-xs font-bold text-text-primary underline">Editar</span>
+      <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Editar</span>
     </Link>
   );
 }

@@ -59,7 +59,7 @@ function TournamentCard({ tournament, colorIndex }: { tournament: TournamentList
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-base font-bold text-text-primary">{tournament.name}</p>
+          <p className="truncate font-heading text-lg leading-snug text-text-primary">{tournament.name}</p>
           <p className="mt-0.5 font-body text-xs text-text-secondary">
             {tournament.category || "Libre"} |{" "}
             {new Date(tournament.startDate).toLocaleDateString("es-PE", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
@@ -114,14 +114,14 @@ function EmptyState() {
         </svg>
       </div>
 
-      <h2 className="font-heading text-xl font-bold text-text-primary mb-2">Crea tu primer torneo</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-2">Crea tu primer torneo</h2>
       <p className="font-body text-sm text-text-secondary mb-8 max-w-[260px]">
         Sencillo y rápido, con el seguimiento adecuado y en tiempo real
       </p>
 
       <Link
         href="/crear-torneo"
-        className="w-full max-w-[300px] rounded-lg border border-border-primary py-3.5 text-center font-heading text-sm font-bold text-text-primary hover:bg-btn-regular transition-colors"
+        className="w-full max-w-[300px] rounded-lg border border-border-primary py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular transition-colors"
       >
         Crear torneo
       </Link>
@@ -186,7 +186,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Mis torneos</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mis torneos</h1>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -239,9 +239,9 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="truncate font-heading text-base font-bold text-text-primary">{t.name}</p>
+                      <p className="truncate font-heading text-lg leading-snug text-text-primary">{t.name}</p>
                       {canStart && (
-                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-heading text-[10px] font-bold text-ink">
+                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-heading text-xs font-semibold text-ink">
                           Activo
                         </span>
                       )}
@@ -285,9 +285,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   <button
                     disabled={!canStart}
                     onClick={() => canStart && router.push(`/torneos/${t.id}/iniciar`)}
-                    className={`w-full rounded-lg py-2.5 font-heading text-sm font-bold transition-colors ${
-                      canStart
-                        ? "cursor-pointer bg-surface-secondary text-text-invert hover:bg-brand-700"
+                    className={`w-full rounded-lg py-2.5 font-heading text-sm md:text-base font-bold transition-colors ${ canStart ? "cursor-pointer bg-surface-secondary text-text-invert hover:bg-brand-700"
                         : "bg-btn-disabled text-text-secondary cursor-not-allowed"
                     }`}
                   >
@@ -295,13 +293,13 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   </button>
                   <Link
                     href={`/torneos/${t.id}/agregar-equipo`}
-                    className="flex w-full items-center justify-center rounded-lg border border-border-primary py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                    className="flex w-full items-center justify-center rounded-lg border border-border-primary py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
                   >
                     Invitar equipos
                   </Link>
                   <Link
                     href={`/torneos/${t.id}/editar`}
-                    className="flex items-center justify-center font-heading text-sm font-semibold text-text-primary underline underline-offset-2"
+                    className="flex items-center justify-center font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
                   >
                     Editar bases de torneo
                   </Link>

@@ -76,7 +76,7 @@ export function CrearSedeModal({
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <h3 className="font-heading text-lg font-bold text-text-primary">Sede creada</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Sede creada</h3>
                 <p className="font-body text-sm text-text-secondary">
                   {nombre} se ha agregado correctamente.
                 </p>
@@ -89,7 +89,7 @@ export function CrearSedeModal({
               </div>
             ) : (
               <>
-                <h3 className="font-heading text-xl font-bold text-text-primary mb-6">Crear sede</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-6">Crear sede</h3>
 
                 <div className="flex flex-col gap-5">
                   {/* Nombre */}

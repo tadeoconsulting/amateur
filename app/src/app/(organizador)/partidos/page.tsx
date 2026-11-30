@@ -54,17 +54,17 @@ function PartidoRow({ m }: { m: MatchListItem }) {
       <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border-primary" />
       <div className="w-[92px] shrink-0 text-right">
         {m.status === "en_curso" ? (
-          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-bold ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
             <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(m.status, m.period)].dot}`} aria-hidden="true" />
             {m.period === "descanso" ? "Descanso" : "En vivo"}
           </span>
         ) : m.status === "finalizado" ? (
           <span className={`font-heading text-xs font-semibold ${MATCH_TONE.finished.text}`}>Final</span>
         ) : (
-          <span className="font-heading text-xs font-bold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
+          <span className="font-heading text-xs font-semibold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
         )}
-        {m.time !== "" && <p className="mt-0.5 font-body text-[11px] text-text-secondary">{formatMatchDate(m.date)}</p>}
-        {m.status === "programado" && <p className="mt-0.5 font-heading text-[11px] font-bold text-brand-500">Iniciar</p>}
+        {m.time !== "" && <p className="mt-0.5 font-body text-xs text-text-secondary">{formatMatchDate(m.date)}</p>}
+        {m.status === "programado" && <p className="mt-0.5 font-heading text-xs font-semibold text-brand-500">Iniciar</p>}
       </div>
     </Link>
   );
@@ -156,7 +156,7 @@ function PartidosContent({ organizerId }: { organizerId: string }) {
   return (
     <div className="flex min-h-dvh flex-col pb-4">
       <div className="px-4 pb-2 pt-4">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Partidos</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Partidos</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">Gestiona los partidos de tus torneos</p>
       </div>
 
@@ -204,7 +204,7 @@ function PartidosContent({ organizerId }: { organizerId: string }) {
                 .filter((t) => visibles.some((m) => m.tournamentId === t.id))
                 .map((t) => (
                   <section key={t.id} aria-label={t.name} className="flex flex-col gap-2">
-                    <h2 className="font-heading text-sm font-bold text-text-primary">{t.name}</h2>
+                    <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{t.name}</h2>
                     {porFecha(visibles.filter((m) => m.tournamentId === t.id), estado).map(([fecha, matches], i) => (
                       <FechaGrupo key={`${t.id}-${fecha}`} titulo={`Fecha ${fecha}`} rango={rangoDeFecha(matches)} matches={matches} abierta={i === 0} />
                     ))}

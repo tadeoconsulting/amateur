@@ -84,7 +84,7 @@ function EditForm({ season, onBack, onSaved }: { season: SeasonSummary; onBack: 
     <div className="w-full pb-10 md:mx-auto md:max-w-xl">
       <BackHeader onBack={onBack} label={season.name} />
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-xl font-bold text-text-primary">Editar temporada</h1>
+        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar temporada</h1>
 
         <form
           className="flex flex-col gap-6"
@@ -116,7 +116,7 @@ function EditForm({ season, onBack, onSaved }: { season: SeasonSummary; onBack: 
           )}
 
           {error && (
-            <p role="alert" className="font-body text-sm text-red-600">
+            <p role="alert" className="font-body text-base leading-normal text-red-600">
               {error}
             </p>
           )}

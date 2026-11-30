@@ -14,10 +14,10 @@ const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 // Colores y tipografías de la plataforma (globals.css): superficie #FAFAFA, tinta y bordes #1B1B1B,
-// texto secundario #6D6D6D y el verde de verificación #00CA81. Lexend para títulos y botón, Lato para el
+// texto secundario #6D6D6D y el verde de verificación #00CA81. Barlow Condensed para títulos y botón (la letra de títulos oficial, especificación 026), Lato para el
 // texto. Las fuentes se piden a Google Fonts (las respetan Apple Mail y otros; Gmail las ignora y usa
 // la de respaldo), así que siempre hay una tipografía de sistema detrás.
-const HEADING = "Lexend,'Helvetica Neue',Helvetica,Arial,sans-serif";
+const HEADING = "'Barlow Condensed','Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif";
 const BODY = "Lato,'Helvetica Neue',Helvetica,Arial,sans-serif";
 
 /** Marco común: la banda oscura con la marca, la tarjeta con borde y esquinas de 4px, y el botón del diseño. */
@@ -26,7 +26,7 @@ function layout({ title, paragraphs, buttonLabel, url, footer }: { title: string
     .map((p) => `<p style="margin:0 0 16px;font-family:${BODY};font-size:16px;line-height:24px;color:#1b1b1b">${p}</p>`)
     .join("");
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"></head>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet"></head>
 <body style="margin:0;padding:24px 12px;background:#fafafa">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="width:100%;max-width:480px;background:#ffffff;border:1px solid #1b1b1b;border-radius:4px;border-collapse:separate;overflow:hidden">

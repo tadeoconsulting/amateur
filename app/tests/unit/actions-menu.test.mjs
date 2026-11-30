@@ -49,9 +49,10 @@ test("el botón «Acciones» en el celular muestra solo el ícono", () => {
 
 // El encabezado del día («Por definir», «Dom 15 Nov») va a 14 px solo en el organizador (2026-11-16): la lista de fechas
 // la comparten el club, el jugador y el fan, que siguen igual.
+// Peso: seminegrita desde 2026-11-29 (font-heading text-xs siempre en seminegrita, especificación 026).
 test("el encabezado del día en la lista de fechas va a 14 px solo con el tema del organizador", () => {
   const fechas = readFileSync(new URL("../../src/_components/fixture-tabs.tsx", import.meta.url), "utf8");
-  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-bold/);
+  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-semibold/);
 });
 
 // Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans negrita, 14 px por
@@ -78,7 +79,9 @@ test("la campana va junto a la cuenta con 16 px y los títulos de las tarjetas a
   assert.match(leer("app/(organizador)/_components/notifications-link.tsx"), /size-11/, "área clicable de 44 px");
   assert.doesNotMatch(leer("app/(organizador)/torneos/page.tsx"), /\/notificaciones/, "ya no hay campana en «Mis torneos»");
   for (const ruta of ["app/(organizador)/torneos/page.tsx", "app/(jugador)/jugador/mis-torneos/page.tsx", "app/(jugador)/jugador/torneos/page.tsx"]) {
-    assert.match(leer(ruta), /font-heading text-base font-bold text-text-primary">\{t(ournament)?\.name\}/, `título a 16 px: ${ruta}`);
+    // Desde la escala tipográfica (especificación 026, 2026-11-29) el título de una tarjeta es un subtítulo: 16 px en celular, 18 px desde md.
+    // Y desde el mismo día el H4 es el único estilo de 18 px: `font-heading text-lg`, en celular y escritorio.
+    assert.match(leer(ruta), /font-heading text-lg leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título de tarjeta (H4): ${ruta}`);
   }
 });
 
@@ -106,7 +109,7 @@ test("los botones principales van a 14 px en celular y 16 px desde md", () => {
 test("el título de la franja del partido va a 14 px en el organizador", () => {
   for (const ruta of ["manual/page.tsx", "en-vivo/[matchId]/page.tsx", "partido/[matchId]/page.tsx", "resultado/[matchId]/page.tsx"]) {
     const fuente = readFileSync(new URL(`../../src/app/(organizador)/torneos/[id]/${ruta}`, import.meta.url), "utf8");
-    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-heading text-xs cancha:text-sm font-bold/, ruta);
+    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-heading text-xs cancha:text-sm font-semibold/, ruta);
   }
 });
 

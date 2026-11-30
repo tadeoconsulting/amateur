@@ -15,7 +15,7 @@ export function CompactStandings({
         <p className="font-heading text-sm font-semibold text-text-primary">Posiciones</p>
       </div>
       <div className="px-4">
-        <div className="flex items-center border-b border-brand-200 pb-2 text-[10px] font-medium uppercase tracking-wider text-text-secondary">
+        <div className="flex items-center border-b border-brand-200 pb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">
           <span className="flex-1">Equipo</span>
           <span className="w-8 text-center">PTS</span>
           <span className="w-7 text-center">PJ</span>
@@ -48,11 +48,11 @@ export function CompactStandings({
       <div className="flex items-center gap-4 px-4 py-2">
         <div className="flex items-center gap-1.5">
           <div className="h-2.5 w-2.5 rounded-sm bg-verification" />
-          <span className="text-[10px] text-text-secondary">Clasifica a liguilla</span>
+          <span className="text-xs text-text-secondary">Clasifica a liguilla</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="h-2.5 w-2.5 rounded-sm bg-red" />
-          <span className="text-[10px] text-text-secondary">Desciende</span>
+          <span className="text-xs text-text-secondary">Desciende</span>
         </div>
       </div>
       {onViewFull && (

@@ -24,7 +24,7 @@ function AttemptRow({ attempts, minSlots }: { attempts: Attempt[]; minSlots: num
             key={i}
             role="listitem"
             aria-label={a === undefined ? "Sin patear" : a.scored ? "Convirtió" : "Erró"}
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
               a === undefined
                 ? "border-border-primary text-transparent"
                 : a.scored
@@ -109,7 +109,7 @@ export function PenaltyShootout({
         <button
           onClick={() => onKick(false)}
           disabled={saving}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Spinner size={16} label="Guardando" />}
           Erró

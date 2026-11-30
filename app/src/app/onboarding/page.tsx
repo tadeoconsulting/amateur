@@ -37,7 +37,7 @@ export default function OnboardingPage() {
 
       {/* Content */}
       <div className="flex flex-1 flex-col items-center px-4 pt-8 pb-6">
-        <h1 className="font-heading text-[22px] font-bold leading-[26px] text-text-primary text-center">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary text-center">
           {slide.title}
         </h1>
 

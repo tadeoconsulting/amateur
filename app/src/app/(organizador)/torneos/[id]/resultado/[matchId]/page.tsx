@@ -218,7 +218,7 @@ export default function ResultadoPage() {
           event.type === "fase" ? (
             <div key={i} className="my-1 flex items-center gap-3">
               <div className="h-px flex-1 bg-border-primary" />
-              <span className="shrink-0 font-heading text-xs font-bold uppercase tracking-wide text-text-secondary">
+              <span className="shrink-0 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">
                 {event.title}
               </span>
               <div className="h-px flex-1 bg-border-primary" />
@@ -235,7 +235,7 @@ export default function ResultadoPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className={`font-heading text-xs font-bold ${getMinuteStyle(event.type)}`}>
+                  <span className={`font-heading text-xs font-semibold ${getMinuteStyle(event.type)}`}>
                     {event.minute}
                   </span>
                   <span className="font-heading text-sm font-bold">
@@ -260,13 +260,13 @@ export default function ResultadoPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-1">
-                        <span className="font-heading text-xs font-bold text-white">{event.player.name}</span>
+                        <span className="font-heading text-xs font-semibold text-white">{event.player.name}</span>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                           <circle cx="6" cy="6" r="5" fill="#4CAF50" />
                           <path d="M4 6l1.5 1.5L8 5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
-                      <span className="font-body text-[10px] text-white/70">{event.player.position}</span>
+                      <span className="font-body text-xs text-white/70">{event.player.position}</span>
                     </div>
                   </div>
                 )}
@@ -287,7 +287,7 @@ export default function ResultadoPage() {
       <div className="sticky bottom-0 bg-surface-primary px-4 pb-6 pt-3">
         <button
           onClick={() => router.push(`/torneos/${params.id}/en-vivo/${params.matchId}`)}
-          className="w-full cursor-pointer rounded-lg border border-border-primary py-3.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="w-full cursor-pointer rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Editar el resultado
         </button>
@@ -310,7 +310,7 @@ export default function ResultadoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -322,7 +322,7 @@ export default function ResultadoPage() {
       {/* Match card */}
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-bold text-text-primary">
+          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>
@@ -331,12 +331,12 @@ export default function ResultadoPage() {
             <div className="flex items-center gap-2.5 mb-2">
               <ClubCrest club={match.homeTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.homeTeam?.name ?? "Por definir"}</span>
-              {showScore && <span className="ml-auto font-heading text-base font-bold text-text-primary">{match.homeScore ?? 0}</span>}
+              {showScore && <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{match.homeScore ?? 0}</span>}
             </div>
             <div className="flex items-center gap-2.5">
               <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.awayTeam?.name ?? "Por definir"}</span>
-              {showScore && <span className="ml-auto font-heading text-base font-bold text-text-primary">{match.awayScore ?? 0}</span>}
+              {showScore && <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{match.awayScore ?? 0}</span>}
             </div>
           </div>
           <div className="mx-3 h-12 w-px bg-border-primary" />

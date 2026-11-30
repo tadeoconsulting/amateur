@@ -64,7 +64,7 @@ const roleBadgeColors: Record<string, string> = {
 function RoleBadge({ role }: { role: string }) {
   const label = selectableRoles.find((r) => r.key === role)?.label ?? role;
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${roleBadgeColors[role] || "bg-gray-100 text-gray-700"}`}>
+    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${roleBadgeColors[role] || "bg-gray-100 text-gray-700"}`}>
       {label}
     </span>
   );
@@ -193,9 +193,9 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
         <div className="w-full max-w-md rounded-2xl bg-surface-primary p-6 shadow-xl">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Usuario creado</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Usuario creado</h2>
           {isMesa && (
-            <p className="mt-2 font-body text-sm text-text-primary">
+            <p className="mt-2 font-body text-base leading-normal text-text-primary">
               {assignedCount > 0 ? `Asignada a ${assignedCount} ${assignedCount === 1 ? "torneo" : "torneos"}.` : "Todavía no tiene torneos: asígnaselos desde su ficha (Editar) o desde el torneo."}
               {assignedCount < mesaTournamentIds.length && " Algunos torneos no se pudieron asignar: revísalo en su ficha."}
             </p>
@@ -221,7 +221,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-lg rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Crear usuario</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Crear usuario</h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -399,7 +399,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -486,7 +486,7 @@ function EditUserModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-lg rounded-2xl bg-surface-primary p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-heading text-lg font-bold text-text-primary">
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Editar usuario — {user.firstName} {user.lastName}
           </h2>
           <button onClick={onClose} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
@@ -578,9 +578,7 @@ function EditUserModal({
                   key={role.key}
                   type="button"
                   onClick={() => toggleRole(role.key)}
-                  className={`cursor-pointer rounded-lg px-4 py-2 font-heading text-sm font-semibold transition-colors ${
-                    roles.includes(role.key)
-                      ? "bg-surface-secondary text-text-invert"
+                  className={`cursor-pointer rounded-lg px-4 py-2 font-heading text-sm md:text-base font-bold transition-colors ${ roles.includes(role.key) ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-secondary hover:border-brand-300"
                   }`}
                 >
@@ -605,7 +603,7 @@ function EditUserModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
@@ -666,7 +664,7 @@ function AdminUsuariosContent() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Usuarios</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Usuarios</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Gestiona todos los usuarios de la plataforma
           </p>
@@ -750,7 +748,7 @@ function AdminUsuariosContent() {
                 <tr key={user.id} className="border-b border-border-primary last:border-0 hover:bg-brand-50/50 transition-colors">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-heading text-xs font-bold text-text-primary">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-heading text-xs font-semibold text-text-primary">
                         {user.firstName[0]}{user.lastName[0]}
                       </div>
                       <div>

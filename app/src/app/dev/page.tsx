@@ -514,7 +514,7 @@ export default function DevIndexPage() {
                     <h2 className="font-semibold text-text-primary group-hover:underline">
                       {screen.name}
                     </h2>
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${st.color}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${st.color}`}>
                       {st.label}
                     </span>
                   </div>

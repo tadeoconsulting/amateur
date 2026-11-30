@@ -90,7 +90,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
       <header className="px-4 py-3">
         <Link
           href="/ajustes/sedes"
-          className="flex items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -100,7 +100,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-xl font-bold text-text-primary">Editar sede</h1>
+        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar sede</h1>
 
         <div className="flex flex-col gap-5">
           <div>
@@ -137,7 +137,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
           </div>
         </div>
 
-        {error && <p className="mt-4 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-4 font-body text-base leading-normal text-red-600">{error}</p>}
 
         <button
           onClick={handleSave}
@@ -160,7 +160,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => !deleting && setConfirmDelete(false)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-lg font-bold text-text-primary mb-3">¿Eliminar {sede.name}?</h3>
+            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">¿Eliminar {sede.name}?</h3>
             <p className="mb-6 text-center font-body text-sm text-text-secondary">
               Ya no aparecerá como opción al crear un torneo. Los torneos que ya la usan no cambian.
             </p>
@@ -168,7 +168,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
               <button
                 onClick={() => setConfirmDelete(false)}
                 disabled={deleting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>

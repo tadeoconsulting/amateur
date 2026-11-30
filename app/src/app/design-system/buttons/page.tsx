@@ -37,7 +37,7 @@ export default function ButtonsPage() {
         </h1>
         <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-text-secondary">
           Componentes interactivos importados desde la librería amateur 3.0 (IA).
-          Todos los botones usan <code className="rounded bg-brand-300 px-1 text-xs">font-heading</code> (Lexend).
+          Todos los botones usan <code className="rounded bg-brand-300 px-1 text-xs">font-heading</code> (Barlow Condensed).
           Hacé click para probar cada variante.
         </p>
       </header>
@@ -191,7 +191,7 @@ export default function ButtonsPage() {
             </thead>
             <tbody className="divide-y divide-brand-200 text-xs">
               {[
-                ["Font", "Lexend (font-heading)"],
+                ["Font", "Barlow Condensed (font-heading)"],
                 ["Border radius", "rounded (4px)"],
                 ["Padding M", "11px 16px"],
                 ["Padding S", "7px 16px"],

@@ -1,0 +1,51 @@
+// La escala tipográfica de la plataforma (especificación 026, confirmada por el usuario el 2026-11-29). Cada papel tiene UN estilo:
+// las pantallas usan estas clases (en un elemento del papel que corresponde) y el design system las muestra desde aquí. Las medidas
+// van en px y rem (1 rem = 16 px); «celular» es hasta 767 px y «escritorio» desde 768 px (`md:`).
+//
+// La landing conserva su propio estilo (`lc-display`) y no usa esta escala.
+
+// Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita salvo el H4. El nivel va con el elemento
+// (`<h1>`…`<h5>`; `<h6>` usa el H5), salvo el título de una tarjeta, que es un H4 aunque vaya en otro elemento.
+
+/** H1 · título de página: 24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,25. */
+export const titulo1 = "font-heading text-2xl md:text-[32px] font-bold leading-tight";
+
+/** H2 · título de sección: 20 px (1,25 rem) celular · 24 px (1,5 rem) escritorio · interlineado 1,25. */
+export const titulo2 = "font-heading text-xl md:text-2xl font-bold leading-tight";
+
+/** H3 · título de bloque: 18 px (1,125 rem) celular · 20 px (1,25 rem) escritorio · interlineado 1,375. */
+export const titulo3 = "font-heading text-lg md:text-xl font-bold leading-snug";
+
+/**
+ * H4 · subtítulo y título de tarjeta: 18 px (1,125 rem) en celular y escritorio · peso normal · interlineado 1,375. Desde el
+ * 2026-11-29 es el único estilo de 18 px en letra de títulos (une a `text-lg font-bold` y `text-base md:text-lg font-bold`).
+ */
+export const titulo4 = "font-heading text-lg leading-snug";
+
+/** H5 · encabezado chico (dentro de una tarjeta o de una lista): 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · interlineado 1,375. */
+export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug";
+
+/**
+ * Display · cifra grande (marcador, porcentaje, número de un paso): 48 px (3 rem) celular · 60 px (3,75 rem) escritorio ·
+ * interlineado 1. Une a `text-5xl` y `text-6xl` (2026-11-29). Sin familia: en la plataforma va con `font-heading font-bold`
+ * y en la landing con `lc-display`.
+ */
+export const display = "text-5xl md:text-6xl leading-none";
+
+/** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
+export const parrafo = "font-body text-base leading-normal";
+
+/** Párrafo secundario (descripciones y ayudas, en `text-text-secondary`): 14 px (0,875 rem) en ambos · interlineado 1,5. */
+export const parrafoSecundario = "font-body text-sm leading-normal";
+
+/** Botón o acción con letra de títulos: 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · negrita. Igual que `button-styles.ts`. */
+export const textoBoton = "font-heading text-sm md:text-base font-bold";
+
+/** Enlace dentro de un texto: hereda el tamaño del texto · seminegrita · subrayado. */
+export const enlace = "font-semibold underline underline-offset-2";
+
+/** Etiqueta de campo: 14 px (0,875 rem) en ambos · seminegrita. Es `labelText` de `label.tsx`. */
+export const etiquetaCampo = "font-body text-sm font-semibold";
+
+/** Metadato (fechas, contadores, notas): 12 px (0,75 rem) en ambos. Es el mínimo: nada por debajo de 12 px. */
+export const metadato = "font-body text-xs";

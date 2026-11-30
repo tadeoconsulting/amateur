@@ -22,7 +22,7 @@ export function ReleaseDialog({
           </svg>
         </button>
 
-        <h2 className="pr-8 font-heading text-xl font-bold text-text-primary">
+        <h2 className="pr-8 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Estas seguro de liberar a este jugador?
         </h2>
 
@@ -50,13 +50,13 @@ export function ReleaseDialog({
         <div className="mt-6 flex gap-3">
           <button
             onClick={onConfirm}
-            className="flex-1 rounded-xl border border-border-primary py-3 font-heading text-sm font-semibold text-text-primary"
+            className="flex-1 rounded-xl border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary"
           >
             Si, Liberar
           </button>
           <button
             onClick={onCancel}
-            className="flex-1 rounded-xl bg-verification py-3 font-heading text-sm font-semibold text-white"
+            className="flex-1 rounded-xl bg-verification py-3 font-heading text-sm md:text-base font-bold text-white"
           >
             Mantener jugador
           </button>

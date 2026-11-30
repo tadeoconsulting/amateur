@@ -117,7 +117,7 @@ export default function EditarCrucesPage() {
     }
   }
 
-  if (loadError) return <p role="alert" className="px-4 py-10 font-body text-sm text-red-600">{loadError}</p>;
+  if (loadError) return <p role="alert" className="px-4 py-10 font-body text-base leading-normal text-red-600">{loadError}</p>;
   if (!loaded) {
     return (
       <div className="flex items-center justify-center py-20">
@@ -146,7 +146,7 @@ export default function EditarCrucesPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="font-heading text-xl font-bold text-text-primary">Editar cruces</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar cruces</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Cambia un equipo o mueve un partido a otra fecha. Cada equipo juega una sola vez por fecha; los cambios se guardan juntos.
           {groups.includes(LLAVES) && " En las llaves se cambian los equipos de los cruces que aún no se juegan."}
@@ -219,9 +219,9 @@ export default function EditarCrucesPage() {
               <div className="flex items-center justify-between">
                 <span className="font-body text-xs text-text-secondary">{when(m)}{m.location ? ` · ${m.location}` : ""}</span>
                 {m.locked ? (
-                  <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-600">Ya empezó</span>
+                  <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600">Ya empezó</span>
                 ) : modified ? (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700">Modificado</span>
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">Modificado</span>
                 ) : null}
               </div>
 
@@ -234,7 +234,7 @@ export default function EditarCrucesPage() {
                     </Picklist>
                   </div>
                 ))}
-                <span className="order-2 font-heading text-xs font-bold text-text-secondary">vs</span>
+                <span className="order-2 font-heading text-xs font-semibold text-text-secondary">vs</span>
               </div>
 
               {!m.locked && !m.decisive && (
@@ -257,7 +257,7 @@ export default function EditarCrucesPage() {
         })}
 
         {resting.length > 0 && (
-          <p className="rounded-xl bg-btn-regular px-4 py-3 font-body text-sm text-text-primary">
+          <p className="rounded-xl bg-btn-regular px-4 py-3 font-body text-base leading-normal text-text-primary">
             <strong>Descansa:</strong> {resting.map(name).join(", ")}
           </p>
         )}
@@ -272,7 +272,7 @@ export default function EditarCrucesPage() {
       {/* Guardar */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-border-primary bg-surface-primary px-4 py-3">
         <div className="mx-auto flex max-w-[672px] flex-col gap-2">
-          {error && <p role="alert" className="font-body text-sm text-red-600">{error}</p>}
+          {error && <p role="alert" className="font-body text-base leading-normal text-red-600">{error}</p>}
           {saved && !dirty && <p role="status" className="font-body text-sm font-semibold text-text-primary">Cambios guardados.</p>}
           <div className="flex gap-2">
             <button

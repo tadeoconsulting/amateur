@@ -83,7 +83,7 @@ export default function FixturePage() {
   if (started || !plan.ok) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="font-heading text-lg font-bold text-text-primary">
+        <p className="font-heading text-lg text-text-primary">
           {started ? "Este torneo ya empezó" : "No se puede armar el fixture"}
         </p>
         <p className="font-body text-sm text-text-secondary">
@@ -91,7 +91,7 @@ export default function FixturePage() {
         </p>
         <Link
           href={started ? `/torneos/${params.id}/partidos` : `/torneos/${params.id}`}
-          className="font-heading text-sm font-semibold text-text-primary underline"
+          className="font-heading text-sm md:text-base font-bold text-text-primary underline"
         >
           {started ? "Ver fixture" : "Volver al torneo"}
         </Link>
@@ -164,7 +164,7 @@ export default function FixturePage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -194,7 +194,7 @@ export default function FixturePage() {
             <p className="font-body text-xs text-text-secondary">
               {tournament._count.teams} equipos | {formatLabel(tournament.format)} | {tournament.category || "Libre"}
               {" "}
-              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-xs font-bold text-ink">
                 Activo
               </span>
             </p>
@@ -226,7 +226,7 @@ export default function FixturePage() {
       <div className="flex-1 px-4">
         {/* Días que se jugarán */}
         <div className="mb-6">
-          <h3 className="font-heading text-sm font-bold text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Días que se jugarán
           </h3>
           <div className="flex gap-2">
@@ -234,9 +234,7 @@ export default function FixturePage() {
               <button
                 key={d.key}
                 onClick={() => toggleDay(d.key)}
-                className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full font-heading text-sm font-semibold transition-colors ${
-                  selectedDays.has(d.key)
-                    ? "bg-surface-secondary text-text-invert"
+                className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full font-heading text-sm md:text-base font-bold transition-colors ${ selectedDays.has(d.key) ? "bg-surface-secondary text-text-invert"
                     : "border border-border-primary text-text-primary"
                 }`}
               >
@@ -248,7 +246,7 @@ export default function FixturePage() {
 
         {/* Rango de fechas */}
         <div className="mb-6">
-          <h3 className="font-heading text-sm font-bold text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Rango de fechas
           </h3>
           <div className="flex gap-3">
@@ -267,7 +265,7 @@ export default function FixturePage() {
 
         {/* Rango de horario */}
         <div className="mb-6">
-          <h3 className="font-heading text-sm font-bold text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Rango de horario
           </h3>
           <div className="flex gap-3">
@@ -286,7 +284,7 @@ export default function FixturePage() {
 
         {/* Sede */}
         <div className="mb-6">
-          <h3 className="font-heading text-sm font-bold text-text-primary mb-3">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
             Sede
           </h3>
           <div className="flex gap-3">
@@ -318,7 +316,7 @@ export default function FixturePage() {
       {/* bottom-20: queda por encima de la barra de navegación inferior (si no, la tapa) */}
       <div className="sticky bottom-20 bg-surface-primary px-4 pb-3 pt-3">
         {error ? (
-          <p className="mb-3 font-body text-sm text-red-600">{error}</p>
+          <p className="mb-3 font-body text-base leading-normal text-red-600">{error}</p>
         ) : (
           <p className="mb-3 font-body text-xs text-text-secondary">
             {plan.matchdays} {plan.matchdays === 1 ? "fecha" : "fechas"} · {plan.matches.length} partidos. Las fechas que no

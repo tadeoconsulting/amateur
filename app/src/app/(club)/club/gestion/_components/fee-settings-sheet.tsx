@@ -79,7 +79,7 @@ export function FeeSettingsSheet({
           </p>
         )}
         {(error || (feeError && fee !== "")) && (
-          <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
+          <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">
             {error || feeError}
           </p>
         )}

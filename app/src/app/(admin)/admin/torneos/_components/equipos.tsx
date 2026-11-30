@@ -89,7 +89,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
           <button
             type="button"
             onClick={() => { setSearch(""); setOrganizerFilter([]); setTournamentFilter([]); setKindFilter([]); }}
-            className="cursor-pointer font-heading text-xs font-bold text-text-primary underline"
+            className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline"
           >
             Quitar filtros
           </button>
@@ -146,7 +146,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
                           return (
                             <li key={x.id} className="flex items-center gap-2 font-body text-sm text-text-primary">
                               <span className="truncate">{x.name}</span>
-                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${st.color}`}>{st.label}</span>
+                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${st.color}`}>{st.label}</span>
                             </li>
                           );
                         })}
@@ -163,7 +163,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
                       <Link
                         href={`/admin/clubes?buscar=${encodeURIComponent(t.name)}`}
                         aria-label={`Ver la ficha de ${t.name} en Clubes`}
-                        className="font-heading text-xs font-bold text-text-primary underline underline-offset-2 hover:text-brand-700"
+                        className="font-heading text-xs font-semibold text-text-primary underline underline-offset-2 hover:text-brand-700"
                       >
                         Ver en Clubes
                       </Link>

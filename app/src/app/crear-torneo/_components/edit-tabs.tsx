@@ -22,8 +22,7 @@ export function EditTabs({ current, basePath }: { current: EditTab; basePath: st
           href={`${basePath}${t.path}`}
           replace
           aria-current={t.key === current ? "page" : undefined}
-          className={`flex-1 rounded-lg px-2 py-2 text-center font-heading text-sm font-semibold transition-colors ${
-            t.key === current ? "bg-surface-primary text-text-primary shadow-sm" : "text-text-secondary hover:text-text-primary"
+          className={`flex-1 rounded-lg px-2 py-2 text-center font-heading text-sm md:text-base font-bold transition-colors ${ t.key === current ? "bg-surface-primary text-text-primary shadow-sm" : "text-text-secondary hover:text-text-primary"
           }`}
         >
           {t.label}

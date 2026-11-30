@@ -111,7 +111,7 @@ export default function BuscarDelegadoPage() {
       <BackHeader />
 
       <div className="flex-1 px-4">
-        <h1 className="font-heading text-xl font-bold text-text-primary">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
           Agregar Director Técnico
         </h1>
 
@@ -174,11 +174,11 @@ export default function BuscarDelegadoPage() {
                           Si todavía no tiene cuenta, invítalo por correo:
                         </p>
                         <TextField type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} placeholder="correo@ejemplo.com" />
-                        {inviteError && <p className="font-body text-sm text-red-600">{inviteError}</p>}
+                        {inviteError && <p className="font-body text-base leading-normal text-red-600">{inviteError}</p>}
                         <button
                           onClick={handleInvite}
                           disabled={!inviteEmail.trim() || inviting}
-                          className="w-full cursor-pointer rounded-lg border border-brand-900 py-2.5 font-heading text-sm font-semibold text-text-primary disabled:opacity-40"
+                          className="w-full cursor-pointer rounded-lg border border-brand-900 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-40"
                         >
                           {inviting ? "Enviando..." : "Invitar por correo"}
                         </button>
@@ -194,11 +194,11 @@ export default function BuscarDelegadoPage() {
 
       {/* Bottom button */}
       <div className="px-4 pb-6 pt-4">
-        {error && <p className="mb-2 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mb-2 font-body text-base leading-normal text-red-600">{error}</p>}
         <button
           onClick={handleSave}
           disabled={!selectedId || saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-40"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
         >
           {saving ? "Guardando..." : "Guardar Cambios"}
         </button>

@@ -17,6 +17,7 @@ const navSections = [
       { label: "Overview", href: "/design-system" },
       { label: "Color", href: "/design-system/color" },
       { label: "Typography", href: "/design-system/typography" },
+      { label: "Tipografías en uso", href: "/design-system/tipografias" },
       { label: "Tokens", href: "/design-system/tokens" },
     ],
   },

@@ -90,7 +90,7 @@ export function DireccionModal({
                       onClick={() => handleSelectResult(result.address)}
                       className="w-full text-left py-4 border-b border-brand-200 last:border-0 cursor-pointer hover:bg-brand-300 -mx-2 px-2 rounded"
                     >
-                      <p className="font-body text-sm text-text-primary leading-snug">{result.address}</p>
+                      <p className="font-body text-base leading-normal text-text-primary">{result.address}</p>
                       <p className="font-body text-xs text-text-secondary mt-1">{result.district}</p>
                     </button>
                   </li>
@@ -102,7 +102,7 @@ export function DireccionModal({
                 {/* Todavía no hay un buscador de direcciones conectado: se puede usar lo escrito tal cual. */}
                 <button
                   onClick={() => handleSelectResult(query.trim())}
-                  className="mt-3 cursor-pointer font-heading text-sm font-semibold text-text-primary underline"
+                  className="mt-3 cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline"
                 >
                   Usar &ldquo;{query.trim()}&rdquo; como dirección
                 </button>
@@ -114,7 +114,7 @@ export function DireccionModal({
           <div className="px-5 pb-6 pt-2 border-t border-brand-200">
             <button
               onClick={() => handleSelectResult("Ubicación actual detectada")}
-              className="flex items-center gap-2 text-text-primary font-heading text-sm font-semibold cursor-pointer mx-auto"
+              className="flex items-center gap-2 text-text-primary font-heading text-sm md:text-base font-bold cursor-pointer mx-auto"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M17 3L3 10l5.5 1.5L10 17l7-14z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

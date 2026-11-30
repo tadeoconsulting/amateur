@@ -89,12 +89,12 @@ export default function CrearTorneoPaso3Page() {
 
         {/* Titles */}
         {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
-        <h1 className="font-heading text-[22px] font-bold text-text-primary leading-tight mb-6">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary mb-6">
           Establece las bases{!editing && <span className="font-body text-base font-normal text-text-secondary"> (opcional)</span>}
         </h1>
 
         {/* Minutos y jugadores */}
-        <h2 className="font-heading text-base font-bold text-text-primary mb-4">
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-4">
           Minutos y jugadores
         </h2>
 
@@ -130,7 +130,7 @@ export default function CrearTorneoPaso3Page() {
 
         {format === "copa" && (
           <div className="mb-6">
-            <h2 className="font-heading text-base font-bold text-text-primary mb-4">
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-4">
               Cuadro de eliminación
             </h2>
             <div className="flex items-center justify-between">
@@ -145,9 +145,7 @@ export default function CrearTorneoPaso3Page() {
                     role="radio"
                     aria-checked={clasificanPorGrupo === n}
                     onClick={() => setClasificanPorGrupo(n)}
-                    className={`h-11 w-11 cursor-pointer rounded-lg border font-heading text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${
-                      clasificanPorGrupo === n
-                        ? "border-border-primary bg-surface-secondary text-text-invert"
+                    className={`h-11 w-11 cursor-pointer rounded-lg border font-heading text-sm md:text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ clasificanPorGrupo === n ? "border-border-primary bg-surface-secondary text-text-invert"
                         : "border-border-primary text-text-primary hover:bg-btn-regular"
                     }`}
                   >
@@ -164,7 +162,7 @@ export default function CrearTorneoPaso3Page() {
 
         {format === "liga" && (
           <div className="mb-6">
-            <h2 className="font-heading text-base font-bold text-text-primary mb-4">
+            <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-4">
               Llaves
             </h2>
             <div className="flex items-center justify-between gap-3">
@@ -179,9 +177,7 @@ export default function CrearTorneoPaso3Page() {
                     role="radio"
                     aria-checked={llaves === n}
                     onClick={() => setLlaves(n)}
-                    className={`h-11 min-w-11 cursor-pointer rounded-lg border px-2 font-heading text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${
-                      llaves === n
-                        ? "border-border-primary bg-surface-secondary text-text-invert"
+                    className={`h-11 min-w-11 cursor-pointer rounded-lg border px-2 font-heading text-sm md:text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ llaves === n ? "border-border-primary bg-surface-secondary text-text-invert"
                         : "border-border-primary text-text-primary hover:bg-btn-regular"
                     }`}
                   >
@@ -223,7 +219,7 @@ export default function CrearTorneoPaso3Page() {
         </label>
 
         {/* Costos del torneo */}
-        <h2 className="font-heading text-base font-bold text-text-primary mb-4">
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-4">
           Costos del torneo
         </h2>
 
@@ -244,7 +240,7 @@ export default function CrearTorneoPaso3Page() {
         </div>
 
         {/* Descripción de las bases */}
-        <h2 className="font-heading text-base font-bold text-text-primary mb-4">
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-4">
           Descripción de las bases
         </h2>
 
@@ -276,7 +272,7 @@ export default function CrearTorneoPaso3Page() {
 
         {/* Bottom actions */}
         <div className="mt-auto pt-6 flex flex-col gap-3">
-          {error && <p className="font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
           <button
             onClick={handleCrearTorneo}
             disabled={saving || torneoCreado}
@@ -286,7 +282,7 @@ export default function CrearTorneoPaso3Page() {
           </button>
           <button
             onClick={() => router.push(exitHref)}
-            className="w-full py-3 font-heading text-sm font-semibold text-text-primary cursor-pointer"
+            className="w-full py-3 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
           >
             Cancelar
           </button>

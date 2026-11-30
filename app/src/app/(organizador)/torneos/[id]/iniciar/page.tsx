@@ -123,7 +123,7 @@ export default function IniciarTorneoPage() {
             strokeLinejoin="round"
           />
         </svg>
-        <h1 className="font-heading text-xl font-bold text-text-primary">Fixture</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Fixture</h1>
       </div>
 
       {/* Tournament info pill */}
@@ -147,7 +147,7 @@ export default function IniciarTorneoPage() {
             <p className="font-body text-xs text-text-secondary">
               {tournament._count.teams} equipos | {formatLabel(tournament.format)} | {tournament.category || "Libre"}
               {" "}
-              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-[10px] font-bold text-ink">
+              <span className="inline-flex items-center rounded-full bg-verification px-1.5 py-0.5 text-xs font-bold text-ink">
                 Activo
               </span>
             </p>
@@ -203,7 +203,7 @@ export default function IniciarTorneoPage() {
           </svg>
         </div>
 
-        <h2 className="font-heading text-xl font-bold text-text-primary mb-2">
+        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary mb-2">
           El torneo ya puede empezar
         </h2>
         <p className="font-body text-sm text-text-secondary leading-relaxed max-w-[280px] mb-2">
@@ -212,7 +212,7 @@ export default function IniciarTorneoPage() {
         {groupPlan && !groupPlan.ok && (
           <Link
             href={`/torneos/${params.id}/grupos`}
-            className="mb-6 font-heading text-sm font-bold text-text-primary underline"
+            className="mb-6 font-heading text-sm md:text-base font-bold text-text-primary underline"
           >
             Asignar grupos
           </Link>
@@ -224,7 +224,7 @@ export default function IniciarTorneoPage() {
           </p>
         )}
         <div className="mt-6 flex w-full flex-col gap-3">
-          {error && <p className="font-body text-sm text-red-600">{error}</p>}
+          {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
           {tournament.status === "en_curso" && (
             <Link
               href={`/torneos/${params.id}/partidos`}
@@ -281,7 +281,7 @@ export default function IniciarTorneoPage() {
           )}
           <Link
             href="/crear-torneo"
-            className="mt-1 flex items-center justify-center font-heading text-sm font-semibold text-text-primary underline underline-offset-2"
+            className="mt-1 flex items-center justify-center font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
           >
             Editar bases de torneo
           </Link>
@@ -293,7 +293,7 @@ export default function IniciarTorneoPage() {
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => setConfirmMode(null)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] animate-slide-up rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-lg font-bold text-text-primary mb-3">
+            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">
               ¿Seguro que deseas iniciar el torneo?
             </h3>
             <p className="mb-6 text-center font-body text-sm text-text-secondary">
@@ -305,7 +305,7 @@ export default function IniciarTorneoPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setConfirmMode(null)}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
               >
                 Cancelar
               </button>
@@ -323,7 +323,7 @@ export default function IniciarTorneoPage() {
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => !starting && setShowDayPicker(false)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] animate-slide-up rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-lg font-bold text-text-primary mb-1">¿Qué día se juega?</h3>
+            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-1">¿Qué día se juega?</h3>
             <p className="mb-5 text-center font-body text-sm text-text-secondary">
               Todos los partidos del cuadro se programan ese día, uno detrás de otro.
             </p>
@@ -350,7 +350,7 @@ export default function IniciarTorneoPage() {
               </div>
             </div>
             {error && (
-              <p role="alert" className="mb-3 font-body text-sm text-text-primary">
+              <p role="alert" className="mb-3 font-body text-base leading-normal text-text-primary">
                 {error}
               </p>
             )}
@@ -358,7 +358,7 @@ export default function IniciarTorneoPage() {
               <button
                 onClick={() => setShowDayPicker(false)}
                 disabled={starting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>

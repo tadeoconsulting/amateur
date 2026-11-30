@@ -85,7 +85,7 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <p className="font-heading text-base font-bold text-text-primary" aria-live="polite">
+            <p className="font-heading text-lg text-text-primary" aria-live="polite">
               {monthLabel(data.month)}
               {data.month === data.currentMonth && <span className="ml-2 text-xs font-medium text-text-secondary">mes en curso</span>}
             </p>
@@ -188,7 +188,7 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
               ].map(([label, value]) => (
                 <div key={label as string} className="rounded-xl bg-btn-regular px-4 py-3">
                   <dt className="font-body text-xs text-text-secondary">{label}</dt>
-                  <dd className="font-heading text-2xl font-bold text-text-primary tabular-nums">{value}</dd>
+                  <dd className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -212,7 +212,7 @@ function Summary({ data }: { data: Dashboard }) {
     <div className="mt-3 flex flex-col gap-2 px-4">
       <section aria-label="Recaudado del mes" className="rounded-xl bg-btn-regular p-4">
         <p className="font-body text-sm text-text-secondary">Recaudado en {monthName(data.month)}</p>
-        <p className="font-heading text-5xl font-bold leading-tight text-text-primary tabular-nums">{hasFees ? `${cobro.percent}%` : "Sin cuotas"}</p>
+        <p className="font-heading text-5xl md:text-6xl leading-none font-bold text-text-primary tabular-nums">{hasFees ? `${cobro.percent}%` : "Sin cuotas"}</p>
         {hasFees ? (
           <>
             <p className="font-body text-sm text-text-secondary">
@@ -234,12 +234,12 @@ function Summary({ data }: { data: Dashboard }) {
       <div className="grid grid-cols-2 gap-2">
         <section aria-label="Asistencia promedio" className="rounded-xl bg-btn-regular p-4">
           <p className="font-body text-xs text-text-secondary">Asistencia promedio</p>
-          <p className="font-heading text-2xl font-bold text-text-primary tabular-nums">{asistencia.percent === null ? "Sin datos" : `${asistencia.percent}%`}</p>
+          <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{asistencia.percent === null ? "Sin datos" : `${asistencia.percent}%`}</p>
           <p className="font-body text-xs text-text-secondary">{asistencia.sessions === 0 ? "nada marcado este mes" : countLabel(asistencia.sessions, "entrenamiento", "entrenamientos")}</p>
         </section>
         <section aria-label="Morosos" className="rounded-xl bg-btn-regular p-4">
           <p className="font-body text-xs text-text-secondary">Con deuda vencida</p>
-          <p className="font-heading text-2xl font-bold text-text-primary tabular-nums">{morosos.count}</p>
+          <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{morosos.count}</p>
           <p className="font-body text-xs text-text-secondary">{morosos.count === 0 ? "nadie por ahora" : `${formatSolesAmount(morosos.overdue)} vencido`}</p>
         </section>
       </div>
@@ -250,7 +250,7 @@ function Summary({ data }: { data: Dashboard }) {
 function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <section className="mt-8 px-4" aria-label={title}>
-      <h2 className="font-heading text-lg font-bold text-text-primary">{title}</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
       {subtitle && <p className="mb-2 font-body text-xs text-text-secondary">{subtitle}</p>}
       {children}
     </section>
@@ -260,7 +260,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
 function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-brand-200 p-5 text-center">
-      <p className="font-heading text-base font-bold text-text-primary">{title}</p>
+      <p className="font-heading text-lg text-text-primary">{title}</p>
       <p className="mt-1.5 font-body text-sm text-text-secondary">{text}</p>
       {children && <div className="mt-4 flex justify-center">{children}</div>}
     </div>

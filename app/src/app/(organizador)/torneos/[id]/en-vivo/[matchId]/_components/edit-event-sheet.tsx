@@ -83,7 +83,7 @@ export function EditEventSheet({
           <div className="mb-4 flex justify-center">
             <div className="h-1 w-10 rounded-full bg-brand-300" />
           </div>
-          <h3 className="text-center font-heading text-lg font-bold text-text-primary">Editar {event.title}</h3>
+          <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Editar {event.title}</h3>
           <p className="mb-4 text-center font-body text-xs text-text-secondary">{event.teamName}</p>
 
           <div className="flex flex-col gap-4">
@@ -110,7 +110,7 @@ export function EditEventSheet({
             )}
           </div>
 
-          {error && <p role="alert" className="mt-4 font-body text-sm text-red-600">{error}</p>}
+          {error && <p role="alert" className="mt-4 font-body text-base leading-normal text-red-600">{error}</p>}
 
           {confirmDelete ? (
             <div className="mt-5 rounded-xl bg-btn-regular p-4" role="alertdialog" aria-label={`Eliminar ${event.title}`}>
@@ -123,14 +123,14 @@ export function EditEventSheet({
                 <button
                   onClick={onDelete}
                   disabled={saving}
-                  className="min-h-12 flex-1 cursor-pointer rounded-lg bg-red-600 px-3 font-heading text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-40"
+                  className="min-h-12 flex-1 cursor-pointer rounded-lg bg-red-600 px-3 font-heading text-sm md:text-base font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-40"
                 >
                   {saving ? "Eliminando..." : "Sí, eliminar"}
                 </button>
                 <button
                   onClick={() => setConfirmDelete(false)}
                   disabled={saving}
-                  className="min-h-12 flex-1 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
+                  className="min-h-12 flex-1 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-surface-primary disabled:opacity-40"
                 >
                   No
                 </button>
@@ -148,7 +148,7 @@ export function EditEventSheet({
               <button
                 onClick={onClose}
                 disabled={saving}
-                className="w-full cursor-pointer py-2 font-heading text-sm font-semibold text-text-primary disabled:opacity-40"
+                className="w-full cursor-pointer py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-40"
               >
                 Cancelar
               </button>
@@ -156,7 +156,7 @@ export function EditEventSheet({
                 <button
                   onClick={() => setConfirmDelete(true)}
                   disabled={saving}
-                  className="w-full cursor-pointer py-2 font-heading text-sm font-bold text-red-600 underline disabled:opacity-40"
+                  className="w-full cursor-pointer py-2 font-heading text-sm md:text-base font-bold text-red-600 underline disabled:opacity-40"
                 >
                   Eliminar {event.title}
                 </button>

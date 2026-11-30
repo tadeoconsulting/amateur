@@ -65,7 +65,7 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
       </p>
 
       {notice && (
-        <p role={notice.ok ? "status" : "alert"} className={`mb-4 rounded-lg px-4 py-2.5 font-body text-sm ${notice.ok ? "bg-field-green/10 text-text-primary" : "bg-red-50 text-red-700"}`}>
+        <p role={notice.ok ? "status" : "alert"} className={`mb-4 rounded-lg px-4 py-2.5 font-body text-base leading-normal ${notice.ok ? "bg-field-green/10 text-text-primary" : "bg-red-50 text-red-700"}`}>
           {notice.text}
         </p>
       )}

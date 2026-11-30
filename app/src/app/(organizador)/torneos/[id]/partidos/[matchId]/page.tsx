@@ -147,7 +147,7 @@ export default function MatchDetailPage() {
             {match.status === "programado" && (
               <span className="text-xs text-text-secondary">{match.time === "" ? UNSCHEDULED_LABEL : match.time}</span>
             )}
-            <span className="mt-0.5 text-[10px] text-text-secondary">Fecha {match.matchday}</span>
+            <span className="mt-0.5 text-xs text-text-secondary">Fecha {match.matchday}</span>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ export default function MatchDetailPage() {
           className="animate-goal-celebration mx-4 mt-3 rounded-xl px-4 py-3 text-center"
           style={{ backgroundColor: (celebrating.teamId === match.homeTeam?.id ? match.homeTeam?.color : match.awayTeam?.color) ?? "#1B1B1B" }}
         >
-          <p className="font-heading text-base font-bold text-white">
+          <p className="font-heading text-lg text-white">
             ¡Gooooolll! {celebrating.teamId === match.homeTeam?.id ? match.homeTeam?.name : match.awayTeam?.name}
           </p>
         </div>

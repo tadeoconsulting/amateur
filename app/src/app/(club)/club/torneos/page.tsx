@@ -79,7 +79,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-xl font-bold text-text-primary">Torneos</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Torneos</h1>
         </div>
         <div className="flex items-center gap-2">
           <Link href="/club/torneos/buscar" aria-label="Buscar torneo" className="p-1 text-text-primary">
@@ -115,7 +115,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
           Solicitudes
           {invitesPending > 0 && (
             <>
-              <span aria-hidden="true" className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-[11px] font-bold leading-5 text-text-primary">
+              <span aria-hidden="true" className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-xs font-bold leading-5 text-text-primary">
                 {invitesPending}
               </span>
               <span className="sr-only"> ({invitesPending} invitaciones por responder)</span>
@@ -160,7 +160,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-heading text-sm font-bold text-text-primary">{t.name}</h3>
+                  <h3 className="font-heading text-lg leading-snug text-text-primary">{t.name}</h3>
                   <p className="mt-0.5 font-body text-xs text-text-secondary">
                     {categoryOf(t)} | {new Date(t.startDate).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
                   </p>
@@ -198,7 +198,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                 <path d="M6 3h12v5a6 6 0 01-12 0V3z" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M8 14v3M16 14v3M7 17h10a1 1 0 011 1v2H6v-2a1 1 0 011-1z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <h2 className="font-heading text-base font-bold text-text-primary">Sin solicitudes pendientes</h2>
+              <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Sin solicitudes pendientes</h2>
               <p className="mt-2 max-w-[280px] text-sm text-text-secondary">
                 Aquí verás las invitaciones de organizadores y las solicitudes que envíes a un torneo.
               </p>
@@ -230,7 +230,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-heading text-sm font-bold text-text-primary">{t.name}</h3>
+                      <h3 className="font-heading text-lg leading-snug text-text-primary">{t.name}</h3>
                       {/* "Pendiente" solo mientras todavía se puede responder: una solicitud de un
                           torneo que ya empezó no está pendiente de nada, queda como historial. */}
                       {isOpen && <RequestStatusChip status="pending" />}

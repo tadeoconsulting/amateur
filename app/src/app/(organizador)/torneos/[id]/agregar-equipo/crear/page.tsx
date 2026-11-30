@@ -119,7 +119,7 @@ export default function CrearEquipoPage() {
           </svg>
         </div>
 
-        <h1 className="font-heading text-2xl font-bold text-text-primary mb-3">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary mb-3">
           ¡Es un gran equipo!
         </h1>
         <p className="font-body text-sm text-text-secondary leading-relaxed max-w-[280px] mb-10">
@@ -143,7 +143,7 @@ export default function CrearEquipoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm font-semibold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -258,7 +258,7 @@ export default function CrearEquipoPage() {
 
       {/* Submit */}
       <div className="mt-8 px-4">
-        {error && <p className="mb-3 font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="mb-3 font-body text-base leading-normal text-red-600">{error}</p>}
         <button
           onClick={handleSubmit}
           disabled={!canSubmit || saving}

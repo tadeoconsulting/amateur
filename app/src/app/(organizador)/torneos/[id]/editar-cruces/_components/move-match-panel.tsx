@@ -36,7 +36,7 @@ export function MoveMatchPanel({
 
   return (
     <div className="mt-3 rounded-lg bg-btn-regular p-3">
-      <p className="font-body text-sm text-text-primary">
+      <p className="font-body text-base leading-normal text-text-primary">
         Mover <strong>{name(match.homeTeamId)} vs {name(match.awayTeamId)}</strong> a otra fecha. Ese partido se intercambia con uno de la fecha que elijas.
       </p>
 
@@ -56,7 +56,7 @@ export function MoveMatchPanel({
                 <span className="font-body text-sm text-text-primary">
                   {name(c.homeTeamId)} vs {name(c.awayTeamId)}
                   <span className="block text-xs text-text-secondary">{when(c)}{c.location ? ` · ${c.location}` : ""}</span>
-                  {shares(c) && <span className="block text-[11px] font-semibold text-text-secondary">Comparte un equipo con el que mueves</span>}
+                  {shares(c) && <span className="block text-xs font-semibold text-text-secondary">Comparte un equipo con el que mueves</span>}
                 </span>
               </label>
             ))}

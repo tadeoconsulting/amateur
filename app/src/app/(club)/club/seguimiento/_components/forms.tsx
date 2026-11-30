@@ -17,7 +17,7 @@ const DURATIONS = [60, 75, 90, 120];
 function ErrorLine({ message }: { message: string }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
+    <p role="alert" className="rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">
       {message}
     </p>
   );

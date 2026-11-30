@@ -14,7 +14,7 @@ export function PublicMatchView({ tournamentId, matchId, publicPath }: { tournam
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-surface-primary md:max-w-4xl lg:max-w-6xl">
       <header className="flex items-center justify-between px-4 py-3">
-        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+        <Link href="/" className="font-heading text-lg text-text-primary">
           Amateur
         </Link>
       </header>

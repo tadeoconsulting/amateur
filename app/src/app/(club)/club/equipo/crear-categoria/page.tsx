@@ -186,11 +186,11 @@ function CrearCategoriaContent({ clubId }: { clubId: string }) {
         </div>
 
         {/* Create button */}
-        {error && <p className="font-body text-sm text-red-600">{error}</p>}
+        {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
         <button
           onClick={handleCreate}
           disabled={!gender || !category || saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm font-semibold text-text-invert disabled:opacity-40"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
         >
           {saving ? "Creando..." : "Crear categoría"}
         </button>
@@ -207,7 +207,7 @@ function CrearCategoriaContent({ clubId }: { clubId: string }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-lg font-bold text-text-primary">Elige un DT</h3>
+              <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Elige un DT</h3>
               <button onClick={() => setShowDtSheet(false)} className="cursor-pointer text-text-primary">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                   <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

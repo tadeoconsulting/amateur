@@ -59,7 +59,7 @@ export function ConfirmDelete({
         className="w-full max-w-md rounded-2xl bg-surface-primary p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id={titleId} className="font-heading text-lg font-bold text-text-primary">
+        <h2 id={titleId} className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           {title}
         </h2>
         <div className="mt-3 flex flex-col gap-2 font-body text-sm text-text-secondary">{children}</div>
@@ -74,7 +74,7 @@ export function ConfirmDelete({
         )}
 
         {error && (
-          <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 font-body text-sm text-red-700">
+          <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 font-body text-base leading-normal text-red-700">
             {error}
           </p>
         )}
@@ -84,7 +84,7 @@ export function ConfirmDelete({
             type="button"
             onClick={onClose}
             disabled={working}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -92,7 +92,7 @@ export function ConfirmDelete({
             type="button"
             onClick={confirm}
             disabled={!matches || working}
-            className="cursor-pointer rounded-lg bg-red-600 px-5 py-2.5 font-heading text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer rounded-lg bg-red-600 px-5 py-2.5 font-heading text-sm md:text-base font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {working ? "Eliminando..." : confirmLabel}
           </button>

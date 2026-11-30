@@ -1,0 +1,72 @@
+# 026 · Escala tipográfica y tipografías en uso
+
+**Estado:** 🟢 **en PR (2026-11-29).**
+**Origen:** el usuario pidió ver **todos los tipos de letra que existen hoy**, en un apartado con pestañas como el de Tabs, para compararlos y unificarlos.
+**Toca:** el design system (página nueva), los estilos únicos `src/_components/type-styles.ts`, las pantallas (migración de la escala) y un script. No cambia la API ni la base de datos.
+
+## Qué hay
+- **Página** `/design-system/tipografias` («Tipografías en uso», en Foundations).
+  - Pestañas `segmented` por **papel** (pedido del usuario, 2026-11-28), con cuántos estilos tiene cada uno: **Títulos**, **Subtítulos**, **Párrafos**, **Clickeables** (botones, enlaces, tabs: todo lo que se toca) y **Etiquetas** (lo que no es ninguno de los anteriores: etiquetas de campo, metadatos, chips, cifras).
+  - Arriba de cada papel, la **escala propuesta** (por confirmar), en px y rem, para celular y escritorio.
+  - Debajo, los estilos de hoy en ese papel, con filtro de orden (**Más usados** / **Por tamaño**). Cada fila es una combinación real de clases dibujada con esas mismas clases: muestra las clases, el **tamaño y el peso medidos** en el navegador (cambian con el botón de tema y con el ancho), cuántas veces se usa, en cuántos archivos y los tres archivos donde más aparece.
+- **Script** `app/scripts/inventario-tipografias.mjs`: recorre `src/` (sin el design system) y genera `src/app/design-system/tipografias/inventario.ts`. Se vuelve a correr cuando cambien los estilos: `node scripts/inventario-tipografias.mjs` desde `app/`.
+
+## Cómo se deduce el papel (en este orden)
+1. **Clickeable:** el elemento es `<button>`, `<a>`, `<Link>` o `<summary>`, o las clases tienen `cursor-pointer` / `hover:`, o es un estilo de `button-styles.ts`.
+2. **Título:** `<h1>`/`<h2>`, la letra de titulares de la landing, o 20 px o más.
+3. **Subtítulo:** `<h3>`…`<h6>`, o `font-heading` de 16 a 18 px.
+4. **Párrafo:** `font-body` de 14 px o más (o sin tamaño).
+5. **Etiqueta:** lo demás.
+Es una deducción para revisar; no se aplica sola.
+
+## Foto al 2026-11-28
+77 combinaciones de papel y estilo, 1633 usos: títulos 19 estilos (226 usos), subtítulos 7 (73), párrafos 8 (429), clickeables 25 (353), etiquetas 18 (552). Hay tamaños fuera de la escala (`[10px]`, `[11px]`, `[13px]`, `[22px]`, `[32px]`) y un mismo estilo con papeles distintos (`font-heading text-sm font-bold` es título, subtítulo, botón y etiqueta).
+
+## Escala (confirmada por el usuario el 2026-11-29)
+| Papel | Estilo | Celular | Escritorio |
+|---|---|---|---|
+| Título | **H1** · título de página | 24 px (1,5 rem) | 32 px (2 rem) |
+| Título | **H2** · título de sección | 20 px (1,25 rem) | 24 px (1,5 rem) |
+| Título | **H3** · título de bloque | 18 px (1,125 rem) | 20 px (1,25 rem) |
+| Título | **H4** · subtítulo y título de tarjeta · peso normal | 18 px (1,125 rem) | 18 px (1,125 rem) |
+| Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
+| Display | **Cifra grande** (marcador, porcentaje, número de un paso) · `display` | 48 px (3 rem) | 60 px (3,75 rem) |
+| Párrafo | Párrafo, font-body | 16 px (1 rem) | 16 px |
+| Párrafo | Párrafo secundario, font-body | 14 px (0,875 rem) | 14 px |
+| Clickeable | Botón, font-heading negrita | 14 px | 16 px |
+| Clickeable | Enlace, seminegrita y subrayado | hereda | hereda |
+| Clickeable | Tab, font-body negrita | 14 px | 14 px |
+| Etiqueta | Etiqueta de campo, font-body seminegrita | 14 px | 14 px |
+| Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
+
+**H2 alineado (2026-11-29):** `font-heading text-xl md:text-2xl font-bold`, `font-heading text-2xl font-bold` (cifras y textos destacados de los dashboards de club y admin, «Estás al día», goleador destacado, el «vs» de la planilla) y `lc-display text-xl sm:text-2xl` (la franja de la landing, y el texto del hero) eran tres estilos para lo mismo. Ahora todos son el H2: 20 px celular, 24 px escritorio (`text-xl md:text-2xl`, con `leading-tight` en la plataforma). 24 px solo existe como escritorio del H2 o celular del H1; lo cuida una prueba.
+
+**18 px único (2026-11-29):** `font-heading text-lg font-bold`, `font-heading text-base md:text-lg font-bold` y `font-heading text-lg` eran tres estilos; el usuario eligió **`font-heading text-lg`** (18 px en celular y escritorio, peso normal) como el único. Es el nuevo **H4** (antes 16/18 px en negrita): títulos de tarjeta, `<h4>` y los 19 usos que quedaban (13 en negrita de 18 px, 6 de 16/18 px). No se pisó el texto «Amateur» de respaldo del logo (lleva `cancha:hidden`). `text-lg font-bold` solo queda como celular del H3. Lo cuida una prueba.
+
+**Sin títulos de 16 px (2026-11-29):** los `font-heading text-base font-bold` que no eran botón ni enlace pasaron al H4 (`font-heading text-lg`, 17 títulos: nombres de club, estados vacíos, encabezados de tarjeta, la celebración de gol, el mes del calendario) y el texto «Amateur» de respaldo del logo también. Los que son **cifras** (marcadores, dorsales, goles: 7) siguen en 16 px negrita con `tabular-nums`: son datos, no títulos, y el inventario los cuenta como etiquetas. Los botones de 16 px no cambian (tienen su propia regla). El inventario ahora lee los tamaños fluidos de la landing (`text-[clamp(…)]`), que antes salían como 16 px, y no cuenta `type-styles.ts`.
+
+**Letra de títulos oficial (2026-11-29):** **Barlow Condensed** (la de `lc-display` y del tema «Cancha») es la letra de títulos (`font-heading`) en **todos los ámbitos**, también los de tema claro (club, jugador, admin, invitaciones, ayuda). Reemplaza a Lexend, que deja de cargarse: `app/layout.tsx` carga Barlow Condensed (400–800) como `--font-barlow-condensed` y `globals.css` la usa en `--f-heading`. También los correos (`email-templates.ts`) y los textos del design system (Buttons, Tokens, Typography). Los tamaños no cambian; como es condensada, ocupa menos ancho que Lexend.
+
+**Etiqueta en letra de títulos (2026-11-29):** `font-heading text-xs font-bold` y `font-heading text-xs font-semibold` eran dos pesos para lo mismo; ahora todo es **seminegrita** (67 cadenas en 40 archivos). Los ajustes `cancha:font-bold` del organizador quedan. Las pruebas del encabezado del día y de la franja del partido conservan los 14 px del organizador y pasan a seminegrita. Lo cuida una prueba.
+
+**Display (2026-11-29):** el usuario pidió que `text-5xl` y `text-6xl` sean uno solo: `text-5xl md:text-6xl leading-none`, en la plataforma (porcentaje del Dashboard del club, marcador de la planilla) y en la landing (marcador del hero, números de «Cómo funciona»). Los titulares de la landing que llegan a 72 px (`text-5xl sm:text-7xl`) son otro estilo y quedan. Lo cuida una prueba en `tipografia-escala.test.mjs`.
+
+**Títulos en cinco niveles (2026-11-29):** el usuario pidió manejar los títulos por niveles, iguales en celular y escritorio en cantidad. Todos en letra de títulos; en negrita salvo el H4. El nivel va con el elemento (`<h1>`…`<h5>`; `<h6>` usa el H5); el título de una tarjeta es un H4 en cualquier elemento. El antiguo «subtítulo» es el H4 y la pestaña «Subtítulos» se unió a «Títulos».
+
+Los estilos viven en **`src/_components/type-styles.ts`** (`titulo1` … `titulo5`, `parrafo`, `parrafoSecundario`, `textoBoton`, `enlace`, `etiquetaCampo`, `metadato`) y el design system los muestra desde ahí (página «Tipografías en uso»). El **título de una tarjeta** (el nombre de un torneo en una lista) es un subtítulo.
+
+## Cómo se aplicó (2026-11-29)
+Migración automática sobre `src/` (sin la landing, el design system ni los correos), 500 cadenas en 137 archivos:
+- **R1** `<h1>` con letra de títulos → título de página (83).
+- **R2** `<h2>` → título de sección (97), salvo las sobrelíneas en mayúsculas.
+- **R3** `<h3>`…`<h6>` → subtítulo (39), ídem. Con los cinco niveles, los `<h3>` pasaron al H3 (37) y el `<h4>` quedó en el H4.
+- **R4** `<p>` en DM Sans de 14 px sin peso ni color secundario → párrafo de 16 px (101). Los de `text-text-secondary` quedan en 14 px (párrafo secundario).
+- **R5** botón o enlace (`<button>`, `<a>`, `<Link>`) con letra de títulos de 14 px → texto de botón, 14 px celular y 16 px escritorio (138). No se tocaron la navegación, los tabs ni los selectores (tienen su medida: especificación 024).
+- **R6** 10 y 11 px → 12 px; 13 px → 14 px (73, también contadores e insignias). Las iniciales dentro de un escudo (`textSize` de `ClubCrest`) quedan: son parte del dibujo.
+- **No se pisaron** las cadenas con variantes `cancha:`: son ajustes ya decididos para el organizador (por ejemplo «Volver» en DM Sans y el encabezado del día a 14 px, 2026-11-16).
+- La landing conserva su estilo (`lc-display`).
+
+La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por debajo de 12 px y cada `<h1>`…`<h6>` con letra de títulos con las medidas de su nivel (o del H4, si es el título de una tarjeta).
+
+## Pendiente
+- Los estilos que quedan fuera de la escala en el inventario (sobre todo etiquetas y clickeables de letra de títulos chicos, y los de `cancha:`) se revisan con el usuario pantalla por pantalla.

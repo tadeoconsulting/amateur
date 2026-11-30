@@ -19,7 +19,7 @@ export function ClubAvatar({
   return (
     <div
       aria-hidden="true"
-      className="flex shrink-0 items-center justify-center rounded-full font-heading text-xs font-bold text-white"
+      className="flex shrink-0 items-center justify-center rounded-full font-heading text-xs font-semibold text-white"
       style={{ width: size, height: size, backgroundColor: color ?? "var(--color-brand-500)" }}
     >
       {shortName.slice(0, 3).toUpperCase()}

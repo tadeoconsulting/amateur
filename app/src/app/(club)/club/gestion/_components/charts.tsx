@@ -22,7 +22,7 @@ function Tooltip({ tip }: { tip: Tip }) {
   if (!tip) return null;
   return (
     <div role="status" className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg bg-surface-secondary px-3 py-2 text-text-invert shadow-lg" style={{ left: `${Math.min(80, Math.max(20, tip.x))}%` }}>
-      <p className="font-heading text-xs font-bold">{tip.title}</p>
+      <p className="font-heading text-xs font-semibold">{tip.title}</p>
       {tip.lines.map((l) => (
         <p key={l} className="font-body text-xs">
           {l}

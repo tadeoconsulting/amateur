@@ -36,7 +36,7 @@ export function ModalidadModal({
         </div>
 
         <div className="px-5 pb-6">
-          <h3 className="font-heading text-xl font-bold text-text-primary mb-2">
+          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-2">
             Modalidad del torneo
           </h3>
           <p className="font-body text-sm text-text-secondary mb-6">
@@ -48,9 +48,7 @@ export function ModalidadModal({
               <button
                 key={m}
                 onClick={() => setSelected(m)}
-                className={`rounded py-2.5 font-heading text-sm font-semibold cursor-pointer transition-colors ${
-                  selected === m
-                    ? "bg-surface-secondary text-text-invert"
+                className={`rounded py-2.5 font-heading text-sm md:text-base font-bold cursor-pointer transition-colors ${ selected === m ? "bg-surface-secondary text-text-invert"
                     : "border border-border-primary text-text-primary hover:bg-btn-regular"
                 }`}
               >

@@ -102,7 +102,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
           </svg>
         </Link>
         <div className="min-w-0">
-          <h1 className="font-heading text-xl font-bold text-text-primary">Pasar lista</h1>
+          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Pasar lista</h1>
           {data && (
             <p className="truncate font-body text-xs text-text-secondary">
               {dayLabel(data.session.date)} · {timeRange(data.session.time, data.session.durationMin).replace("–", " a ")} · {data.session.categoryName ?? "Todo el club"} · {data.session.placeName}
@@ -162,7 +162,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
                     onClick={() => setStatus(p.playerId, nextAttendance(p.status))}
                     disabled={!data.canMark}
                     aria-label={`${p.name}: ${PILL[key].label}. Toca para cambiar`}
-                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-heading text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
+                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-heading text-sm md:text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
                   >
                     {PILL[key].label}
                   </button>

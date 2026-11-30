@@ -115,13 +115,13 @@ export function AvatarCropper({
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 px-4">
       <div className="w-full max-w-sm rounded-2xl bg-surface-alt p-5">
-        <h2 className="mb-4 text-center font-heading text-lg font-bold text-text-primary">Foto de perfil</h2>
+        <h2 className="mb-4 text-center font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Foto de perfil</h2>
 
         {!imageUrl ? (
           <div className="flex flex-col items-center gap-4 py-8">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-3 font-heading text-sm font-semibold text-text-invert"
+              className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-3 font-heading text-sm md:text-base font-bold text-text-invert"
             >
               Elegir imagen
             </button>
@@ -176,13 +176,13 @@ export function AvatarCropper({
             <div className="mt-5 flex gap-3">
               <button
                 onClick={reset}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-2.5 font-heading text-sm font-semibold text-text-primary"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-2.5 font-heading text-sm md:text-base font-bold text-text-primary"
               >
                 Elegir otra
               </button>
               <button
                 onClick={confirmCrop}
-                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-heading text-sm font-semibold text-text-invert"
+                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-heading text-sm md:text-base font-bold text-text-invert"
               >
                 Usar esta foto
               </button>

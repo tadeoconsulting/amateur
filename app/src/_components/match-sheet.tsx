@@ -77,7 +77,7 @@ export function MatchSheet({
     <div className="px-4 pb-10 pt-4">
       <Link
         href={backHref}
-        className="inline-flex min-h-11 items-center gap-1 font-heading text-sm font-semibold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+        className="inline-flex min-h-11 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -98,16 +98,16 @@ export function MatchSheet({
             <p className="font-body text-xs text-white/80">{phase}</p>
             <div className="rounded-2xl bg-surface-secondary px-7 py-3 text-center font-heading font-bold tabular-nums text-text-invert">
               {played ? (
-                <span className="text-5xl">
+                <span className="text-5xl md:text-6xl leading-none">
                   {match.homeScore ?? 0} - {match.awayScore ?? 0}
                 </span>
               ) : match.time === "" ? (
-                <span className="text-2xl">vs</span>
+                <span className="text-xl md:text-2xl leading-tight">vs</span>
               ) : (
                 <span className="text-3xl">{formatTime12(match.time)}</span>
               )}
             </div>
-            <p className="font-heading text-xs font-bold">
+            <p className="font-heading text-xs font-semibold">
               {live ? (
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
                   <span className="h-2 w-2 animate-pulse rounded-full bg-current motion-reduce:animate-none" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function MatchSheet({
 
         <aside aria-label="Contexto del partido" className="sticky top-20 flex flex-col gap-6">
           <section aria-labelledby="forma-titulo" className="rounded-xl border border-border-primary p-4">
-            <h2 id="forma-titulo" className="font-heading text-sm font-bold text-text-primary">
+            <h2 id="forma-titulo" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
               Forma de los equipos
             </h2>
             <p className="mt-0.5 font-body text-xs text-text-secondary">Últimos 5 partidos del torneo, de izquierda a derecha.</p>
@@ -146,7 +146,7 @@ export function MatchSheet({
 
           {showTable && (
             <section aria-labelledby="tabla-titulo">
-              <h2 id="tabla-titulo" className="mb-3 font-heading text-sm font-bold text-text-primary">
+              <h2 id="tabla-titulo" className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                 Posiciones
               </h2>
               <StandingsTable standings={standings ?? []} qualifyCount={qualifyCount} compact highlightClubIds={[home?.id, away?.id].filter((x): x is string => !!x)} clubHref={clubHref} />
@@ -154,7 +154,7 @@ export function MatchSheet({
           )}
 
           <section aria-labelledby="info-titulo" className="rounded-xl border border-border-primary p-4">
-            <h2 id="info-titulo" className="font-heading text-sm font-bold text-text-primary">
+            <h2 id="info-titulo" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
               Información del partido
             </h2>
             <dl className="mt-3 flex flex-col gap-3">
@@ -201,12 +201,12 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
       {href ? (
         <Link href={href} className="mb-2 flex w-fit max-w-full items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-text-primary">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-heading text-xs font-bold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className="truncate font-heading text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
         </Link>
       ) : (
         <div className="mb-2 flex items-center gap-2">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-heading text-xs font-bold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className="truncate font-heading text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
         </div>
       )}
       {entries.length === 0 ? (
@@ -219,9 +219,9 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
               aria-label={`${RESULT_STYLE[e.result].label} ${e.goalsFor} a ${e.goalsAgainst} ${e.home ? "contra" : "visitando a"} ${e.opponent?.name ?? "un rival"}`}
               className="flex w-11 flex-col items-center gap-1"
             >
-              <span className="font-body text-[10px] uppercase text-text-secondary">{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
-              <span className={`flex h-7 w-full items-center justify-center rounded-md font-heading text-xs font-bold ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
-              <span className="font-body text-[11px] tabular-nums text-text-secondary">
+              <span className="font-body text-xs uppercase text-text-secondary">{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
+              <span className={`flex h-7 w-full items-center justify-center rounded-md font-heading text-xs font-semibold ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
+              <span className="font-body text-xs tabular-nums text-text-secondary">
                 {e.goalsFor}-{e.goalsAgainst}
               </span>
             </li>

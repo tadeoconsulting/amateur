@@ -29,19 +29,19 @@ export default function JugadorMiClubPage() {
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-xl font-bold text-text-primary">Mi club</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mi club</h1>
       </div>
 
       {loading && <PageSpinner />}
       {error && (
-        <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
+        <p role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-base leading-normal text-brand-900">
           {error}
         </p>
       )}
 
       {clubs && clubs.length === 0 && (
         <div className="px-6 pt-20 text-center">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Todavía no estás en un club</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Todavía no estás en un club</h2>
           <p className="mt-2 text-sm text-text-secondary">Cuando te unas a un equipo verás aquí tus entrenamientos, tu asistencia y tus pagos.</p>
           <Link href="/jugador/equipos" className="mt-4 inline-block text-sm font-medium text-text-primary underline">
             Ir a Mis Equipos
@@ -75,13 +75,13 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
       <div className="mt-3 flex items-center gap-3 px-4">
         <ClubCrest club={progress.club} size="h-12 w-12" textSize="text-sm" />
         <div className="min-w-0">
-          <p className="truncate font-heading text-base font-bold text-text-primary">{progress.club.name}</p>
+          <p className="truncate font-heading text-lg text-text-primary">{progress.club.name}</p>
           <p className="font-body text-xs text-text-secondary">{progress.categoryName ? `Categoría ${progress.categoryName}` : "Todo el club"}</p>
         </div>
       </div>
 
       <section className="mt-6 px-4" aria-labelledby="mc-sessions">
-        <h2 id="mc-sessions" className="font-heading text-lg font-bold text-text-primary">
+        <h2 id="mc-sessions" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Próximos entrenamientos
         </h2>
         {progress.sessions.length === 0 ? (
@@ -106,7 +106,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
       </section>
 
       <section className="mt-8 px-4" aria-labelledby="mc-attendance">
-        <h2 id="mc-attendance" className="font-heading text-lg font-bold text-text-primary">
+        <h2 id="mc-attendance" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Mi asistencia
         </h2>
         <div className="mt-2 rounded-xl bg-btn-regular p-4">
@@ -137,7 +137,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
       </section>
 
       <section className="mt-8 px-4" aria-labelledby="mc-payments">
-        <h2 id="mc-payments" className="font-heading text-lg font-bold text-text-primary">
+        <h2 id="mc-payments" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
           Mis pagos
         </h2>
         {!pay.defined ? (
@@ -158,7 +158,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               ) : (
                 <>
                   <p className="font-body text-sm text-text-secondary">Estado</p>
-                  <p className="font-heading text-2xl font-bold text-text-primary">Estás al día</p>
+                  <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Estás al día</p>
                 </>
               )}
               {pay.dueMonths > 0 && (

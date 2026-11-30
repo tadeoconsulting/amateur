@@ -39,16 +39,16 @@ export function MatchRow({
   // La hora a la que se jugó (la real de inicio o, si no hay, la programada), al final: estado, grupo (si hay) y hora.
   const playedAt = match.status === "finalizado" ? playedTimeLabel(match) : null;
   const statusLabel = live ? (
-    <span className={`inline-flex items-center gap-1 font-heading text-xs font-bold ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
+    <span className={`inline-flex items-center gap-1 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
       <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(match.status, match.period)].dot} motion-reduce:animate-none`} aria-hidden="true" />
       {match.period === "descanso" ? "Descanso" : "En vivo"}
     </span>
   ) : match.status === "finalizado" ? (
-    <span className={`font-heading text-xs font-bold ${MATCH_TONE.finished.text}`}>Final</span>
+    <span className={`font-heading text-xs font-semibold ${MATCH_TONE.finished.text}`}>Final</span>
   ) : isUnscheduled(match) ? (
     <span className="font-body text-xs text-text-secondary">{UNSCHEDULED_LABEL}</span>
   ) : (
-    <span className="font-heading text-xs font-bold tabular-nums text-text-primary">{formatTime12(match.time)}</span>
+    <span className="font-heading text-xs font-semibold tabular-nums text-text-primary">{formatTime12(match.time)}</span>
   );
 
   const content = (
@@ -69,7 +69,7 @@ export function MatchRow({
         </div>
         <div className="w-20 shrink-0 text-right">
           {statusLabel}
-          {match.groupName && <p className="mt-0.5 truncate font-body text-[11px] text-text-secondary">{match.groupName}</p>}
+          {match.groupName && <p className="mt-0.5 truncate font-body text-xs text-text-secondary">{match.groupName}</p>}
           {playedAt && <p className="mt-0.5 font-body text-xs tabular-nums text-text-secondary">{playedAt}</p>}
         </div>
       </div>
@@ -89,7 +89,7 @@ export function MatchRow({
             {played ? `${match.homeScore ?? "-"} - ${match.awayScore ?? "-"}` : isUnscheduled(match) ? "vs" : formatTime12(match.time)}
           </span>
           {(played || isUnscheduled(match)) && statusLabel}
-          {match.groupName && <span className="font-body text-[11px] text-text-secondary">{match.groupName}</span>}
+          {match.groupName && <span className="font-body text-xs text-text-secondary">{match.groupName}</span>}
           {playedAt && <span className="font-body text-xs tabular-nums text-text-secondary">{playedAt}</span>}
         </div>
         <div className="flex min-w-0 items-center gap-3">

@@ -92,7 +92,7 @@ export default function ClubTorneoDetallePage() {
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-lg font-bold text-text-primary">{tournament.name}</h1>
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">{tournament.name}</h1>
       </div>
 
       {/* Tournament card */}
@@ -108,7 +108,7 @@ export default function ClubTorneoDetallePage() {
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <h3 className="font-heading text-sm font-bold text-text-primary">{tournament.name}</h3>
+            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{tournament.name}</h3>
             <p className="mt-0.5 font-body text-xs text-text-secondary">
               {tournament.category || "Libre"} | {new Date(tournament.startDate).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
             </p>
@@ -216,7 +216,7 @@ export default function ClubTorneoDetallePage() {
           {/* Próximos partidos: del club logueado, no de todo el torneo (ver myUpcomingMatches) */}
           {myUpcomingMatches.length > 0 && (
             <div className="mt-4">
-              <h3 className="px-4 font-heading text-sm font-bold text-text-primary">Próximos partidos</h3>
+              <h3 className="px-4 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Próximos partidos</h3>
               <div className="mt-2 flex gap-3 overflow-x-auto px-4 pb-2">
                 {myUpcomingMatches.slice(0, 3).map((m) => (
                   <Link
@@ -225,19 +225,19 @@ export default function ClubTorneoDetallePage() {
                     className="flex w-56 shrink-0 flex-col rounded-xl border border-border-primary p-3"
                   >
                     {m.status === "en_curso" ? (
-                      <span className={`inline-flex items-center gap-1 font-heading text-[10px] font-bold ${MATCH_TONE[matchTone(m.status, m.period)].text}`}>
+                      <span className={`inline-flex items-center gap-1 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(m.status, m.period)].text}`}>
                         <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(m.status, m.period)].dot}`} />
                         {m.period === "descanso" ? "Descanso" : "En vivo"}
                       </span>
                     ) : (
-                      <span className="font-body text-[10px] text-text-secondary">{formatWhen(m)}</span>
+                      <span className="font-body text-xs text-text-secondary">{formatWhen(m)}</span>
                     )}
                     <div className="mt-2 flex items-center justify-between">
                       <span className="font-body text-xs text-text-primary">{m.homeTeam ? displayShortName(m.homeTeam.shortName) : "?"}</span>
-                      <span className="font-heading text-xs font-bold text-text-secondary">vs</span>
+                      <span className="font-heading text-xs font-semibold text-text-secondary">vs</span>
                       <span className="font-body text-xs text-text-primary">{m.awayTeam ? displayShortName(m.awayTeam.shortName) : "?"}</span>
                     </div>
-                    <span className="mt-1 font-body text-[10px] text-text-secondary">{m.location}</span>
+                    <span className="mt-1 font-body text-xs text-text-secondary">{m.location}</span>
                   </Link>
                 ))}
               </div>
@@ -246,7 +246,7 @@ export default function ClubTorneoDetallePage() {
 
           {/* Todos los partidos del torneo, con los del club destacados */}
           <div className="mt-4">
-            <h3 className="px-4 font-heading text-sm font-bold text-text-primary">Todos los partidos</h3>
+            <h3 className="px-4 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Todos los partidos</h3>
             <div className="mt-2">
               <FixtureWithStandings
                 syncUrl

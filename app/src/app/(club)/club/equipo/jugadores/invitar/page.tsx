@@ -12,7 +12,7 @@ export default function ClubInvitarPage() {
       <div className="space-y-4 px-4">
         {/* Search community card */}
         <div className="rounded-xl bg-[#b5ffd8] p-4">
-          <h2 className="font-heading text-lg font-bold text-text-primary">
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
             Busca talento en la comunidad
           </h2>
           <p className="mt-2 text-sm text-text-secondary">
@@ -20,7 +20,7 @@ export default function ClubInvitarPage() {
           </p>
           <Link
             href="/club/equipo/jugadores/buscar"
-            className="mt-4 block rounded-xl border border-brand-900 bg-white py-3 text-center font-heading text-sm font-semibold text-text-primary"
+            className="mt-4 block rounded-xl border border-brand-900 bg-white py-3 text-center font-heading text-sm md:text-base font-bold text-text-primary"
           >
             Buscar jugador
           </Link>

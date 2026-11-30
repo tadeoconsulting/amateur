@@ -49,7 +49,7 @@ function Invitations({ onJoined }: { onJoined: () => void }) {
 
   return (
     <div className="mt-6 px-4">
-      <h2 className="font-heading text-sm font-bold text-text-primary">Invitaciones</h2>
+      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Invitaciones</h2>
       <div className="mt-2 space-y-2">
         {invitations.map((inv) => (
           <div key={inv.token} className="rounded border border-border-primary bg-btn-regular px-4 py-3">
@@ -71,7 +71,7 @@ function Invitations({ onJoined }: { onJoined: () => void }) {
               <button
                 onClick={() => respond(inv, "decline")}
                 disabled={busy === inv.token}
-                className="flex-1 cursor-pointer rounded border border-border-primary py-2 font-heading text-sm font-bold text-text-primary disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded border border-border-primary py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
               >
                 Rechazar
               </button>
@@ -112,7 +112,7 @@ function ClubCard({ club, active, busy, onChoose }: { club: PlayerClub; active: 
         <button
           onClick={onChoose}
           disabled={busy}
-          className="relative cursor-pointer font-heading text-sm font-semibold text-text-invert underline disabled:opacity-50"
+          className="relative cursor-pointer font-heading text-sm md:text-base font-bold text-text-invert underline disabled:opacity-50"
         >
           Elegir
         </button>
@@ -157,7 +157,7 @@ function MyTeams({ userId }: { userId: string }) {
       <BackHeader onBack={() => router.push("/jugador/ajustes")} />
 
       <div className="px-4">
-        <h1 className="font-heading text-[22px] font-bold leading-[26px] text-text-primary">
+        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
           {clubs.length > 0 ? "¿Con qué equipo sales a la cancha hoy?" : "Mis equipos"}
         </h1>
       </div>
@@ -173,7 +173,7 @@ function MyTeams({ userId }: { userId: string }) {
         </div>
       ) : (
         <div className="flex flex-col items-center px-6 pt-16 text-center">
-          <h2 className="font-heading text-lg font-bold text-text-primary">Aún no perteneces a ningún equipo</h2>
+          <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Aún no perteneces a ningún equipo</h2>
           <p className="mt-2 text-sm text-text-secondary">
             Busca un equipo y pide unirte, pídele a tu club su link de invitación, o espera a que te inviten.
           </p>
@@ -190,7 +190,7 @@ function MyTeams({ userId }: { userId: string }) {
           </svg>
           {clubs.length > 0 ? "Agregar un equipo" : "Buscar equipos"}
         </Link>
-        <Link href="/jugador/ajustes/perfil/editar" className="py-2 text-center font-heading text-sm font-bold text-text-primary underline">
+        <Link href="/jugador/ajustes/perfil/editar" className="py-2 text-center font-heading text-sm md:text-base font-bold text-text-primary underline">
           Editar perfil
         </Link>
       </div>
