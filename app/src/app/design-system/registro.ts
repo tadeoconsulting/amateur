@@ -26,6 +26,7 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/tabs.tsx", pagina: "tabs" },
   { archivo: "_components/brand-logo.tsx", pagina: "navigation" },
   { archivo: "_components/type-styles.ts", pagina: "tipografias" },
+  { archivo: "_components/notifications-bell.tsx", pagina: "navigation" },
 ];
 
 export const pendientes: string[] = [

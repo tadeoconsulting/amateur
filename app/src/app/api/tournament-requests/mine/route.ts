@@ -7,15 +7,23 @@ import { delegateClubWhere } from "@/_lib/club-delegate-server";
  * Solicitudes e invitaciones **pendientes** de los clubes de quien tiene la sesión,
  * con el resumen del torneo. Es lo que llena la pestaña Solicitudes del club.
  * Filtro opcional: ?tournamentId=
+ *
+ * Con `?avisos=1`, en cambio, devuelve los avisos de los últimos 30 días: los clubes que un administrador inscribió
+ * directamente (`kind = "vinculo"`, especificación 028). Son los que muestra la campana del club.
  */
+const AVISO_DIAS = 30;
+
 export async function GET(request: NextRequest) {
   const auth = await requireUser();
   if ("response" in auth) return auth.response;
 
   const tournamentId = request.nextUrl.searchParams.get("tournamentId");
+  const avisos = request.nextUrl.searchParams.get("avisos") === "1";
   const rows = await prisma.tournamentRequest.findMany({
     where: {
-      status: "pending",
+      ...(avisos
+        ? { kind: "vinculo", createdAt: { gte: new Date(Date.now() - AVISO_DIAS * 24 * 60 * 60 * 1000) } }
+        : { status: "pending" }),
       club: delegateClubWhere(auth.user.id), // el principal y los co-delegados ven las mismas solicitudes
       tournament: { deletedAt: null },
       ...(tournamentId ? { tournamentId } : {}),

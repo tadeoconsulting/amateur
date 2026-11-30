@@ -138,10 +138,24 @@ export async function POST(
     );
   }
 
+  // Un administrador que inscribe un club ajeno lo vincula sin pedirle que acepte, y le deja el aviso para la campana del
+  // club (especificación 028): una solicitud de tipo `vinculo`, ya aceptada. Si había una invitación o solicitud pendiente
+  // de ese club, pasa a ser el aviso (hay una sola fila por torneo y club).
+  const adminLink = isAdmin(user) && club.ownerId !== user.id;
+
   try {
-    const enrollment = await withOpenTournament(id, (tx) =>
-      tx.tournamentTeam.create({ data: { tournamentId: id, clubId, groupName }, include: { club: { select: CLUB_ENROLLED_SELECT } } })
-    );
+    const enrollment = await withOpenTournament(id, async (tx) => {
+      const created = await tx.tournamentTeam.create({ data: { tournamentId: id, clubId, groupName }, include: { club: { select: CLUB_ENROLLED_SELECT } } });
+      if (adminLink) {
+        const now = new Date();
+        await tx.tournamentRequest.upsert({
+          where: { tournamentId_clubId: { tournamentId: id, clubId } },
+          create: { tournamentId: id, clubId, kind: "vinculo", status: "accepted", createdById: user.id, createdAt: now, resolvedAt: now },
+          update: { kind: "vinculo", status: "accepted", createdById: user.id, createdAt: now, resolvedAt: now },
+        });
+      }
+      return created;
+    });
     return Response.json(enrollment, { status: 201 });
   } catch (error) {
     return enrollmentFailure(error);

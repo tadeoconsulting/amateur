@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -256,6 +257,14 @@ function AdminTorneosContent() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex justify-end gap-2">
+                        {/* Especificación 028: abre «Agregar equipo» del torneo, donde el administrador vincula clubes sin invitación. */}
+                        <Link
+                          href={`/torneos/${t.id}/agregar-equipo/buscar`}
+                          aria-label={`Vincular equipos a ${t.name}`}
+                          className="rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold whitespace-nowrap text-text-primary transition-colors hover:bg-btn-regular"
+                        >
+                          Vincular equipos
+                        </Link>
                         <button
                           onClick={() => setEditingId(t.id)}
                           aria-label={`Editar ${t.name}`}

@@ -7,7 +7,7 @@ import { AccountMenu } from "@/_components/account-menu";
 import { MobileTopBar } from "@/_components/mobile-top-bar";
 import { TopNav } from "@/_components/top-nav";
 import { navName } from "@/_lib/nav-identity";
-import { NotificationsLink } from "./_components/notifications-link";
+import { NotificationsBell } from "@/_components/notifications-bell";
 import { BottomNav, isOrganizadorNavActive, organizadorNavItems } from "./_components/bottom-nav";
 
 // Sistema "Cancha" (especificación 020): las fuentes de la landing, cargadas solo para este ámbito.
@@ -37,7 +37,7 @@ export default function OrganizadorLayout({
   // La campana va a la izquierda de la cuenta, separada por 16 px (`gap-4`).
   const account = user ? (
     <div className="flex items-center gap-4">
-      <NotificationsLink />
+      <NotificationsBell href="/notificaciones" />
       <AccountMenu name={navName("organizador", user)} roleLabel="Organizador de torneo" role="ORGANIZADOR" settingsHref="/ajustes" />
     </div>
   ) : null;
