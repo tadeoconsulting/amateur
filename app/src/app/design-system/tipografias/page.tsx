@@ -14,7 +14,7 @@ const landingDisplay = Barlow_Condensed({ variable: "--font-lc-display", subsets
 // `scripts/inventario-tipografias.mjs`), agrupada por su papel (título, subtítulo, párrafo, clickeable, etiqueta) y dibujada
 // con esas mismas clases para compararlas. Arriba de cada papel va la ESCALA (confirmada el 2026-11-29), con los estilos reales
 // de `@/_components/type-styles`.
-// Con el botón de tema del design system se ve en «Cancha» (Barlow Condensed + DM Sans) y en claro (Lexend + DM Sans).
+// Con el botón de tema del design system se ve en «Cancha» y en claro: los dos con Barlow Condensed + DM Sans (2026-11-29).
 
 type Propuesta = { nombre: string; clases: string; medida: string; constante?: string };
 
