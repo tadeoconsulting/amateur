@@ -51,7 +51,7 @@ export default function TournamentComponentsPage() {
             <ChampionBanner club={campeonEjemplo} nivel="temporada" contexto="Temporada 2026" />
           </div>
           <p className="mt-6 mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
-            Sello para listas y cabeceras · texto 12 px · escudo 20 px
+            Sello para listas y cabeceras · texto 14 px · trofeo 18 px · escudo 24 px
           </p>
           <div className="flex flex-wrap gap-2">
             <ChampionSeal club={campeonEjemplo} />

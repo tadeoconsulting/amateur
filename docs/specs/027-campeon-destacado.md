@@ -18,8 +18,10 @@
 | Bloque de temporada: escudo | 80 px | 96 px |
 | Bloque de temporada: nombre del club | Display, 48 px | Display, 60 px |
 | Bloque de temporada: borde y trofeo | dorados | dorados |
-| Sello «Campeón» en listas y cabeceras: texto | 12 px | 12 px |
-| Sello «Campeón»: escudo | 20 px | 20 px |
+| Sello «Campeón» en listas y cabeceras: texto | 14 px (párrafo secundario) | 14 px |
+| Sello «Campeón»: trofeo y escudo | 18 y 24 px | 18 y 24 px |
+
+El sello empezó en 12 px (metadato); el usuario pidió el siguiente tamaño del design system, 14 px en celular y escritorio (2026-11-30).
 
 ## Quién es el campeón
 Se reutiliza la regla de la especificación 012 (`tournamentChampion` en `_lib/season.ts`), ahora para cualquier torneo:

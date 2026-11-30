@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ChampionClub } from "@/_lib/api";
 import { ClubCrest } from "./club-crest";
-import { display, metadato, titulo1 } from "./type-styles";
+import { display, metadato, parrafoSecundario, titulo1 } from "./type-styles";
 
 /** Trofeo (copa con asas). Hereda el color del texto. */
 export function TrophyIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -94,15 +94,15 @@ export function ChampionBanner({
 }
 
 /**
- * Sello «Campeón» para una tarjeta de lista o una cabecera (especificación 027): trofeo, escudo de 20 px y el nombre
- * corto del club en 12 px. Sin `club`, solo dice «Campeón» (la cabecera del propio club campeón).
+ * Sello «Campeón» para una tarjeta de lista o una cabecera (especificación 027): trofeo de 18 px, escudo de 24 px y el
+ * nombre corto del club en 14 px (párrafo secundario), en celular y escritorio. Sin `club`, solo dice «Campeón» (la cabecera del propio club campeón).
  */
 export function ChampionSeal({ club, label = "Campeón", className = "" }: { club?: ChampionClub | null; label?: string; className?: string }) {
   return (
-    <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full bg-tint-yellow py-0.5 pr-2.5 pl-1.5 ${className}`}>
-      <TrophyIcon className="h-4 w-4 shrink-0 text-oro" />
-      {club && <ClubCrest club={club} size="h-5 w-5" textSize="text-[8px]" />}
-      <span className="truncate font-body text-xs text-text-primary">
+    <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full bg-tint-yellow py-1 pr-3 pl-2 ${className}`}>
+      <TrophyIcon className="h-[18px] w-[18px] shrink-0 text-oro" />
+      {club && <ClubCrest club={club} size="h-6 w-6" textSize="text-[9px]" />}
+      <span className={`truncate text-text-primary ${parrafoSecundario}`}>
         <span className="font-semibold">{label}</span>
         {club && <> · {club.shortName || club.name}</>}
       </span>
