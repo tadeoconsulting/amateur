@@ -46,6 +46,11 @@ export function organizerHistory(items: HistorySource[], now: number = Date.now(
   const events: HistoryEvent[] = [];
 
   for (const s of items) {
+    // Un administrador inscribió al club directamente (especificación 028): un solo hecho, sin resolución.
+    if (s.kind === "vinculo") {
+      if (inWindow(s.createdAt)) events.push({ id: `${s.id}:created`, at: s.createdAt, text: `Amateur inscribió a ${s.clubName} en ${s.tournamentName}` });
+      continue;
+    }
     const pendingRequest = s.kind === "request" && s.status === "pending";
     if (!pendingRequest && inWindow(s.createdAt)) {
       const text =

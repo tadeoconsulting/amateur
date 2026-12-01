@@ -1,7 +1,8 @@
 // Reglas de las solicitudes e invitaciones de equipos a un torneo. Sin dependencias
 // de servidor: las usan la API, la UI y las pruebas.
 
-export type RequestKind = "request" | "invite";
+/** `vinculo`: un administrador inscribió al club directamente (especificación 028). Es solo un aviso: nace aceptado. */
+export type RequestKind = "request" | "invite" | "vinculo";
 export type RequestStatus = "pending" | "accepted" | "declined" | "cancelled";
 export type RequestAction = "accept" | "decline" | "cancel";
 /** Lado de la conversación: quien organiza el torneo o quien dirige el club. */

@@ -2,6 +2,7 @@
 
 import { BackHeader } from "@/_components/back-header";
 import { BrandLogo } from "@/_components/brand-logo";
+import { NotificationsBell } from "@/_components/notifications-bell";
 import { MobileShell } from "@/_components/mobile-shell";
 
 export default function NavigationPage() {
@@ -42,6 +43,29 @@ export default function NavigationPage() {
           path="@/_components/brand-logo.tsx"
           props={['tono?: "auto" | "blanco"  // default: "auto"']}
         />
+      </Section>
+
+      {/* NotificationsBell (especificación 028) */}
+      <Section title="NotificationsBell (campana)">
+        <div className="flex flex-wrap items-center gap-8 rounded-xl border border-brand-200 bg-surface-primary p-6">
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">Sin nada nuevo</p>
+            <NotificationsBell href="#" />
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">count=3</p>
+            <NotificationsBell href="#" count={3} />
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">count=12 (9+)</p>
+            <NotificationsBell href="#" count={12} />
+          </div>
+        </div>
+        <p className="font-body text-sm text-text-secondary">
+          Va en la barra de arriba del organizador y del club, a 16 px a la izquierda de la cuenta. Área de toque de 44 px; el número
+          (12 px) cuenta lo que hay sin ver.
+        </p>
+        <CodeRef component="NotificationsBell" path="@/_components/notifications-bell.tsx" props={["href: string", "count?: number  // default: 0"]} />
       </Section>
 
       {/* BackHeader */}

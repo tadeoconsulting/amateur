@@ -61,3 +61,8 @@ test("un estado resuelto sin fecha de resolución no inventa un hecho", () => {
   const events = organizerHistory([item({ status: "accepted", createdAt: daysAgo(30), resolvedAt: null })], NOW);
   assert.deepEqual(events, []);
 });
+
+test("un vínculo del administrador es un solo aviso, sin resolución (especificación 028)", () => {
+  const events = organizerHistory([item({ kind: "vinculo", status: "accepted", createdAt: daysAgo(1), resolvedAt: daysAgo(1) })], NOW);
+  assert.deepEqual(events.map((e) => e.text), ["Amateur inscribió a Sport Lima en Copa Amistad"]);
+});

@@ -75,8 +75,10 @@ test("los tabs únicos van a 14 px (16 px con size=base) y la barra de abajo a 1
 test("la campana va junto a la cuenta con 16 px y los títulos de las tarjetas a 16 px", () => {
   const leer = (ruta) => readFileSync(new URL(`../../src/${ruta}`, import.meta.url), "utf8");
   const layout = leer("app/(organizador)/layout.tsx");
-  assert.match(layout, /<div className="flex items-center gap-4">\s*<NotificationsLink \/>\s*<AccountMenu/, "campana a la izquierda de la cuenta, a 16 px");
-  assert.match(leer("app/(organizador)/_components/notifications-link.tsx"), /size-11/, "área clicable de 44 px");
+  assert.match(layout, /<div className="flex items-center gap-4">\s*<NotificationsBell href="\/notificaciones" \/>\s*<AccountMenu/, "campana a la izquierda de la cuenta, a 16 px");
+  assert.match(leer("_components/notifications-bell.tsx"), /size-11/, "área clicable de 44 px");
+  // El club tiene la misma campana, con lo que hay sin ver (especificación 028).
+  assert.match(leer("app/(club)/layout.tsx"), /<div className="flex items-center gap-4">\s*<NotificationsBell href="\/club\/notificaciones" count=\{/, "campana del club junto a la cuenta");
   assert.doesNotMatch(leer("app/(organizador)/torneos/page.tsx"), /\/notificaciones/, "ya no hay campana en «Mis torneos»");
   for (const ruta of ["app/(organizador)/torneos/page.tsx", "app/(jugador)/jugador/mis-torneos/page.tsx", "app/(jugador)/jugador/torneos/page.tsx"]) {
     // Desde la escala tipográfica (especificación 026, 2026-11-29) el título de una tarjeta es un subtítulo: 16 px en celular, 18 px desde md.

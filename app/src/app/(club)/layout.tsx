@@ -8,6 +8,8 @@ import { MobileTopBar } from "@/_components/mobile-top-bar";
 import { TopNav } from "@/_components/top-nav";
 import { navName } from "@/_lib/nav-identity";
 import { ClubBottomNav, clubNavItems, isClubNavActive, useClubNavBadges } from "./_components/club-bottom-nav";
+import { NotificationsBell } from "@/_components/notifications-bell";
+import { useClubAvisos } from "./_components/club-avisos";
 
 export default function ClubLayout({
   children,
@@ -18,6 +20,8 @@ export default function ClubLayout({
   const { user } = useAuth();
   const { club } = useMyClub();
   const badges = useClubNavBadges();
+  // La campana (especificación 028): avisos sin ver (un administrador inscribió al club) más invitaciones por responder.
+  const { unseen } = useClubAvisos();
   const isDetailView = pathname === "/club" || /^\/club\/torneos\/.+/.test(pathname) || /^\/club\/jugadores\/.+/.test(pathname) || /^\/club\/equipo\/.+/.test(pathname) || /^\/club\/ajustes\/.+/.test(pathname) || /^\/club\/gestion\/.+/.test(pathname);
   // Escritorio: la pantalla de un torneo es ancha (fixture con la tabla al lado); el resto, una columna
   // cómoda de lectura. En el celular todo sigue en 430 px.
@@ -31,7 +35,13 @@ export default function ClubLayout({
   }));
 
   // El nombre de su club, o el suyo mientras no tiene uno (especificación 001).
-  const account = user ? <AccountMenu name={navName("club", user, club)} roleLabel="Delegado" role="CLUB_OWNER" settingsHref="/club/ajustes" /> : null;
+  // La campana va a la izquierda de la cuenta, separada por 16 px (`gap-4`), como en el organizador.
+  const account = user ? (
+    <div className="flex items-center gap-4">
+      <NotificationsBell href="/club/notificaciones" count={unseen + (badges["/club/torneos"] ?? 0)} />
+      <AccountMenu name={navName("club", user, club)} roleLabel="Delegado" role="CLUB_OWNER" settingsHref="/club/ajustes" />
+    </div>
+  ) : null;
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface-primary">

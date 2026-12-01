@@ -18,6 +18,7 @@ export default function BuscarEquipoPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { user } = useAuth();
+  const isAdmin = user?.roles.includes("ADMIN") ?? false;
   const { data: clubs } = useApi(() => getClubs());
   const { data: tournament, refetch } = useApi(() => getTournament(params.id));
   const { data: requests, refetch: refetchRequests } = useApi(() => getTournamentRequests(params.id, { status: "pending" }));
@@ -75,7 +76,7 @@ export default function BuscarEquipoPage() {
         const data = await res.json().catch(() => ({}));
         return { ok: res.ok, error: res.ok ? null : (data.error ?? null) };
       },
-      `${club.name} se unió al torneo`
+      isAdmin && club.ownerId !== user?.id ? `Vinculaste a ${club.name}: su delegado recibió el aviso` : `${club.name} se unió al torneo`
     );
   const invite = (club: ClubListItem) =>
     act(club, () => createRequest(params.id, club.id), `Invitación enviada a ${club.name}`);
@@ -131,12 +132,14 @@ export default function BuscarEquipoPage() {
         </button>
       );
     }
-    // Un club propio se agrega directo; el de otro dueño debe aceptar una invitación.
+    // Un club propio se agrega directo; el de otro dueño debe aceptar una invitación. Un administrador vincula cualquier
+    // club al instante y su delegado recibe el aviso en la campana (especificación 028).
     const own = club.ownerId === user?.id;
+    const direct = own || isAdmin;
     return (
-      <button onClick={() => (own ? add(club) : invite(club))} disabled={locked || !isOpen || isFull} className={btnOutline}>
+      <button onClick={() => (direct ? add(club) : invite(club))} disabled={locked || !isOpen || isFull} className={btnOutline}>
         {spinner}
-        {own ? "Agregar" : "Invitar"}
+        {own ? "Agregar" : isAdmin ? "Vincular" : "Invitar"}
       </button>
     );
   }
@@ -208,7 +211,9 @@ export default function BuscarEquipoPage() {
           {isOpen && isFull && " · El torneo ya tiene todos sus equipos."}
         </p>
         <p className="mt-1 font-body text-xs text-text-secondary">
-          Al invitar a un equipo, su delegado debe aceptar para que quede inscrito.
+          {isAdmin
+            ? "Como administrador, «Vincular» inscribe al equipo al instante y su delegado recibe un aviso en la campana."
+            : "Al invitar a un equipo, su delegado debe aceptar para que quede inscrito."}
         </p>
       </div>
 
