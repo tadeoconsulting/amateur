@@ -10,6 +10,7 @@ import { clubRecord, clubStanding, groupByDay, teamForm } from "@/_lib/fixture";
 import { formatMatchDate, UNSCHEDULED_LABEL } from "@/_lib/match-format";
 import { clubPublicPath } from "@/_lib/slug";
 import { ClubCrest } from "@/_components/club-crest";
+import { ChampionSeal } from "@/_components/champion-banner";
 import { MatchRow } from "@/_components/match-row";
 import { FormRow } from "@/_components/match-sheet";
 import { Tabs } from "@/_components/tabs";
@@ -97,6 +98,8 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
           <div className="min-w-0">
             <p className="font-body text-xs text-white/80">{[tournament.name, info.groupName].filter(Boolean).join(" · ")}</p>
             <h1 className="mt-0.5 font-heading text-2xl md:text-[32px] font-bold leading-tight @2xl:text-3xl">{club.name}</h1>
+            {/* Campeón del torneo (especificación 027). */}
+            {info.isChampion && <ChampionSeal className="mt-2" />}
           </div>
         </div>
       </section>

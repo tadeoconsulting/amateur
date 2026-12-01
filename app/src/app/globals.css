@@ -30,6 +30,8 @@
   --c-tint-yellow: #FEFCBF;
   --c-tint-blue: #BEE3F8;
   --c-tint-sky: #d4e5ff;
+  /* Oro del campeón (especificación 027): en claro, un dorado oscuro que se lee sobre blanco. */
+  --c-oro: #9A6B12;
   --f-heading: var(--font-barlow-condensed); /* Barlow Condensed en todos los ámbitos (especificación 026) */
   --f-body: var(--font-dm-sans);
 }
@@ -62,6 +64,7 @@
   --c-tint-yellow: #38351c;
   --c-tint-blue: #1c2b3a;
   --c-tint-sky: #1c2b3a;
+  --c-oro: #F8E294;
   --f-heading: var(--font-cancha-display);
   --f-body: var(--font-cancha-body);
   background: var(--c-surface-primary);
@@ -113,6 +116,14 @@
   --color-tint-yellow: var(--c-tint-yellow);
   --color-tint-blue: var(--c-tint-blue);
   --color-tint-sky: var(--c-tint-sky);
+  --color-oro: var(--c-oro);
+
+  /* Campeón (especificación 027): el bloque es siempre oscuro, como la landing, en cualquier tema; el oro es el
+     amarillo de Crono DS. */
+  --color-campeon-fondo: #101512;
+  --color-campeon-texto: #f3f4ed;
+  --color-campeon-secundario: #adb5ad;
+  --color-campeon-oro: #F8E294;
 
   /* Crono DS — Semantic: Accent */
   --color-error: #FF6363;
@@ -188,6 +199,22 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-menu-in { animation: none; }
+}
+
+/* Campeón (especificación 027): el bloque entra una vez con un leve rebote y el trofeo brilla. */
+@keyframes champion-in {
+  0% { transform: translateY(8px) scale(0.97); opacity: 0; }
+  60% { transform: translateY(0) scale(1.01); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes champion-shine {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(248, 226, 148, 0)); }
+  50% { filter: drop-shadow(0 0 10px rgba(248, 226, 148, 0.7)); }
+}
+.animate-champion-in { animation: champion-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-champion-shine { animation: champion-shine 1.6s ease-in-out 0.4s 2; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-champion-in, .animate-champion-shine { animation: none; }
 }
 
 /* Partido en vivo: la barra de progreso pulsa una vez cuando el partido llega a "finalizado". */

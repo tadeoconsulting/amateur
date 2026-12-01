@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionBanner } from "@/_components/champion-banner";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -197,6 +198,16 @@ export default function JugadorTorneoDetailPage() {
 
       {/* Tarjeta del torneo y su selector. `key`: si cambia la persona se vuelve a pedir su lista. */}
       <TournamentSwitcher key={user?.id ?? "anon"} userId={user?.id ?? null} currentId={id} tournament={tournamentDetail} />
+
+      {/* Campeón (especificación 027). */}
+      {tournamentDetail?.champion && (
+        <ChampionBanner
+          club={tournamentDetail.champion}
+          contexto={tournamentDetail.name}
+          href={clubHref?.(tournamentDetail.champion.id)}
+          className="mx-4 mt-3"
+        />
+      )}
 
       {/* Tabs. "Compartir" va fuera de la fila que se desplaza, para que siempre se vea. */}
       <div className="mt-6 flex items-center gap-1.5 px-4">

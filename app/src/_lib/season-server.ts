@@ -3,9 +3,10 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { isAdmin, type CurrentUser } from "./auth";
 import { newTournamentSlug } from "./tournament-slug";
-import { computeLiveStandings, computeStandings } from "./standings";
+import { computeLiveStandings } from "./standings";
 import { matchClock } from "./match-live";
-import { countsForGeneral, finalOutdated, seasonChampion, seasonStatus, tournamentChampion, type SeasonStage } from "./season";
+import { countsForGeneral, finalOutdated, seasonChampion, seasonStatus, type SeasonStage } from "./season";
+import { championIdOf } from "./champion-server";
 
 type Db = Prisma.TransactionClient | typeof prisma;
 
@@ -168,19 +169,8 @@ export async function createSeasonTournament(input: {
   }
 }
 
-/** Campeón de un torneo de la temporada (null si todavía no terminó). */
-async function championOf(t: SeasonTournament, db: Db): Promise<string | null> {
-  if (t.status !== "finalizado") return null;
-  const [teams, matches] = await Promise.all([
-    db.tournamentTeam.findMany({ where: { tournamentId: t.id }, select: { clubId: true } }),
-    db.match.findMany({
-      where: { tournamentId: t.id, status: "finalizado" },
-      select: { status: true, decisive: true, nextMatchId: true, winnerTeamId: true, homeTeamId: true, awayTeamId: true, homeScore: true, awayScore: true, walkover: true },
-    }),
-  ]);
-  const standings = computeStandings(teams.map((x) => ({ clubId: x.clubId, groupName: null })), matches.filter(countsForGeneral));
-  return tournamentChampion(t, standings, matches);
-}
+/** Campeón de un torneo de la temporada (null si todavía no terminó). La regla es la misma para cualquier torneo (especificación 027). */
+const championOf = (t: SeasonTournament, db: Db) => championIdOf(t, db);
 
 /** La temporada como la devuelve la API: sus torneos con su campeón, su estado, el campeón de temporada y el aviso de la decisión G. */
 export async function seasonSummary(season: SeasonRecord, db: Db = prisma) {
