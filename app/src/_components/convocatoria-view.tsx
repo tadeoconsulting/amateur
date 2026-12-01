@@ -1,5 +1,6 @@
 "use client";
 
+import { ChampionBanner } from "./champion-banner";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -203,6 +204,11 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             )}
           </div>
         </section>
+
+        {/* Campeón (especificación 027): lo primero que busca el fan de un torneo terminado. */}
+        {tournament.champion && (
+          <ChampionBanner club={tournament.champion} contexto={tournament.name} href={clubHref(tournament.champion.id)} className="mt-4" />
+        )}
 
         {/* Un fan que abre este link no solo viene a inscribir un equipo: quiere seguir el
          * torneo — fixture, tabla, goleadores — igual que lo ve un organizador o un club. */}

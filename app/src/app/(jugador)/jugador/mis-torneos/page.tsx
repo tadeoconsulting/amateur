@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { getMatches } from "@/_lib/api";
+import { getMatches, getTournaments } from "@/_lib/api";
+import { ChampionSeal } from "@/_components/champion-banner";
 import { useApi } from "@/_lib/use-api";
 import { useAuth } from "@/lib/auth-context";
 
@@ -16,6 +17,9 @@ function Spinner() {
 function JugadorMisTorneosContent({ userId }: { userId: string }) {
   // Los torneos del jugador son los de los partidos de su club (mismo dato que "Actividad").
   const { data: matches, loading } = useApi(() => getMatches({ playerId: userId }));
+  // Solo para el sello del campeón de los torneos terminados (especificación 027).
+  const { data: withChampion } = useApi(() => getTournaments({ playerId: userId, status: "finalizado" }));
+  const championOf = new Map((withChampion ?? []).map((t) => [t.id, t.champion]));
 
   if (loading) return <Spinner />;
 
@@ -51,7 +55,10 @@ function JugadorMisTorneosContent({ userId }: { userId: string }) {
                     />
                   </svg>
                 </div>
-                <span className="min-w-0 flex-1 truncate font-heading text-lg leading-snug text-text-primary">{t.name}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-heading text-lg leading-snug text-text-primary">{t.name}</span>
+                  {championOf.get(t.id) && <ChampionSeal club={championOf.get(t.id)} className="mt-1" />}
+                </span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-text-primary">
                   <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

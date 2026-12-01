@@ -3,6 +3,7 @@
 import { LiveDot, LiveStandingsNotice, PlaceMove, PointsDelta } from "@/_components/live-standings";
 import { placeChanges } from "@/_lib/standings";
 import { useParams, useRouter } from "next/navigation";
+import { ChampionBanner } from "@/_components/champion-banner";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import { useState } from "react";
 import Link from "next/link";
@@ -350,6 +351,16 @@ export default function TournamentDetailPage() {
           </span>
           <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Ver temporada</span>
         </Link>
+      )}
+
+      {/* Campeón (especificación 027): arriba de las pestañas, cuando el torneo ya terminó. */}
+      {tournament.champion && (
+        <ChampionBanner
+          club={tournament.champion}
+          contexto={tournament.name}
+          href={clubHref(tournament.champion.id)}
+          className="mx-4 mt-3"
+        />
       )}
 
       {/* Tabs de sección (especificación 024). El menú «Acciones» (especificación 021) va como `trailing`: fuera de la fila que se desplaza, para que siempre se vea. */}

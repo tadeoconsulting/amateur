@@ -1,6 +1,6 @@
 # 026 · Escala tipográfica y tipografías en uso
 
-**Estado:** 🟢 **en PR (2026-11-29).**
+**Estado:** ✅ **mergeada (PR #200, 2026-11-29).**
 **Origen:** el usuario pidió ver **todos los tipos de letra que existen hoy**, en un apartado con pestañas como el de Tabs, para compararlos y unificarlos.
 **Toca:** el design system (página nueva), los estilos únicos `src/_components/type-styles.ts`, las pantallas (migración de la escala) y un script. No cambia la API ni la base de datos.
 

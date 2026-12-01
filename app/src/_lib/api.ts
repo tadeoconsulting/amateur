@@ -41,7 +41,12 @@ export interface TournamentListItem {
   /** Temporada a la que pertenece y en qué etapa (especificación 012); null fuera de una temporada. */
   seasonId: string | null;
   seasonStage: SeasonStage | null;
+  /** Club campeón si el torneo terminó (especificación 027). */
+  champion: ChampionClub | null;
 }
+
+/** El club campeón de un torneo terminado (especificación 027). */
+export type ChampionClub = { id: string; name: string; shortName: string; logoUrl: string | null; color: string | null };
 
 export interface TournamentDetail {
   id: string;
@@ -92,6 +97,8 @@ export interface TournamentDetail {
     };
   }[];
   _count: { matches: number; teams: number };
+  /** Club campeón si el torneo terminó (especificación 027). */
+  champion: ChampionClub | null;
 }
 
 /** Como aparece un sponsor colgado de un torneo (convocatoria pública, detalle de torneo). */
@@ -314,6 +321,8 @@ export function getStandings(tournamentId: string, opts?: ReadOptions) {
 export interface ClubInTournament {
   club: { id: string; name: string; shortName: string; logoUrl: string | null; color: string | null };
   groupName: string | null;
+  /** El club ganó el torneo (especificación 027). */
+  isChampion: boolean;
   tournament: { id: string; name: string; format: string; playoffTeams: number | null; slug: string | null; organizerSlug: string | null };
   /** `name` ya viene listo para mostrar: un menor de 18 sale abreviado ("Luigui F."). */
   players: { id: string; name: string; position: string | null; number: number | null; goals: number }[];
