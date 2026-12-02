@@ -1,6 +1,6 @@
 # 027 · Campeón destacado
 
-**Estado:** 🟡 **en construcción, solo en local (2026-11-30).** Sin PR hasta que el usuario lo pida.
+**Estado:** ✅ **mergeada (PR #202, 2026-11-30).**
 **Origen:** el usuario vio un torneo terminado con campeón que no se destacaba: «debemos destacarlo para que la experiencia de fútbol sea ideal».
 **Toca:** las API de torneos (detalle y lista), un componente nuevo (`ChampionBanner` y `ChampionSeal`), las pantallas del organizador, la página pública, el club y el jugador, y el design system. No cambia la base de datos.
 

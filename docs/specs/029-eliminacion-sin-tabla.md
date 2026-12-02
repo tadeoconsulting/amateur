@@ -1,6 +1,6 @@
 # 029 · Eliminación sin tabla: partidos y llaves en una sola pestaña
 
-**Estado:** 🟡 **en construcción, solo en local (2026-12-01).** Sin PR hasta que el usuario lo pida.
+**Estado:** 🟢 **en PR (2026-12-01).**
 **Origen:** «Los torneos por eliminación no deben tener tablas: no suman puntos, es por llaves y no hay acumulado. Partidos y llaves son lo mismo: un tipo de vista los diferencia, pero son parte del mismo tab».
 **Toca:** las cuatro pantallas de un torneo (organizador, página pública, club y jugador), la página del club dentro del torneo, un componente nuevo y el design system. No cambia la API ni la base de datos.
 

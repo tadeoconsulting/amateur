@@ -1,6 +1,6 @@
 # 028 · El administrador vincula equipos a un torneo
 
-**Estado:** 🟡 **en construcción, solo en local (2026-11-30).** Sin PR hasta que el usuario lo pida.
+**Estado:** ✅ **mergeada (PR #203, 2026-11-30).** Falta la prueba de punta a punta (el administrador vincula y el delegado ve el aviso).
 **Origen:** «Como administrador, al crear un torneo necesito vincular los equipos directamente».
 **Toca:** la API de inscripción de equipos, las solicitudes (un tipo nuevo, sin migración), la pantalla «Agregar equipo» del torneo, Admin → Torneos, y una campana nueva en el perfil del club con su pantalla de notificaciones. No cambia la base de datos.
 
