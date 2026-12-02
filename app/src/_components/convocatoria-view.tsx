@@ -25,7 +25,8 @@ import { PageSpinner, Spinner } from "@/_components/spinner";
 import { RequestStatusChip } from "@/_components/request-status-chip";
 import { Toast } from "@/_components/toast";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
-import { FixtureWithStandings } from "@/_components/fixture-with-standings";
+import { TournamentMatches } from "@/_components/tournament-matches";
+import { isKnockoutOnly } from "@/_lib/knockout";
 import { Tabs } from "@/_components/tabs";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import { TeamsList } from "@/_components/teams-list";
@@ -79,6 +80,8 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
   const standings = standingsData ?? [];
   // Cuántos de la tabla pasan a llaves; solo una liga puede tenerlas.
   const llaves = tournament?.format === "liga" ? (tournament.playoffTeams ?? null) : null;
+  // Eliminación y relámpago (especificación 029): sin tabla; Partidos y Llaves van juntos.
+  const knockoutOnly = isKnockoutOnly(tournament?.format ?? "");
   const topScorers = scorersData ?? [];
   // El fan que abre el link ve el seguimiento del torneo — no solo la convocatoria — así que
   // esta pantalla también se suscribe a tiempo real, igual que las de organizador y club (ver
@@ -297,13 +300,14 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
 
         {mainTab === "equipos" && (
           <div className="-mx-4">
-            <TeamsList teams={tournament.teams} standings={standings} clubHref={clubHref} />
+            <TeamsList teams={tournament.teams} standings={knockoutOnly ? [] : standings} clubHref={clubHref} />
           </div>
         )}
 
         {mainTab === "fixture" && (
           <div className="mt-4">
-            <FixtureWithStandings
+            <TournamentMatches
+              format={tournament.format}
               bleed
               syncUrl
               matches={matches}
@@ -318,26 +322,31 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
 
         {mainTab === "resultados" && (
           <div className="mt-4">
-            <Tabs
-              label="Resultados"
-              className="pb-1 @2xl:hidden"
-              value={resultadosTab}
-              onChange={pickResultados}
-              tabs={[
-                { key: "tabla", label: "Tabla" },
-                { key: "goleadores", label: "Goleadores" },
-              ]}
-            />
+            {/* Eliminación (especificación 029): no hay tabla, solo goleadores. */}
+            {!knockoutOnly && (
+              <Tabs
+                label="Resultados"
+                className="pb-1 @2xl:hidden"
+                value={resultadosTab}
+                onChange={pickResultados}
+                tabs={[
+                  { key: "tabla", label: "Tabla" },
+                  { key: "goleadores", label: "Goleadores" },
+                ]}
+              />
+            )}
 
             {/* Celular: una pestaña a la vez. Escritorio: la tabla y los goleadores, uno junto al otro. */}
             <div className="@2xl:grid @2xl:grid-cols-5 @2xl:items-start @2xl:gap-8">
+              {!knockoutOnly && (
               <div className={`mt-4 @2xl:col-span-3 ${resultadosTab === "tabla" ? "" : "hidden @2xl:block"}`}>
                 <h2 className="mb-3 hidden font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary @2xl:block">Posiciones</h2>
                 <SeasonTables tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3" pub>
                   <StandingsTable standings={standings} qualifyCount={llaves} clubHref={clubHref} />
                 </SeasonTables>
               </div>
-              <div className={`mt-4 @2xl:col-span-2 ${resultadosTab === "goleadores" ? "" : "hidden @2xl:block"}`}>
+              )}
+              <div className={`mt-4 ${knockoutOnly ? "@2xl:col-span-5" : `@2xl:col-span-2 ${resultadosTab === "goleadores" ? "" : "hidden @2xl:block"}`}`}>
                 <h2 className="mb-3 hidden font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary @2xl:block">Goleadores</h2>
                 <SeasonScorersTabs tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3" pub>
                   <ScorersList scorers={topScorers} clubHref={clubHref} />

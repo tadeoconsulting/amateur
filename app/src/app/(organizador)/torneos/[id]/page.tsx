@@ -26,13 +26,14 @@ import { copyText } from "@/_lib/share";
 import { TournamentActions } from "./_components/tournament-actions";
 import { competitionView } from "@/_lib/share-view";
 import { Toast } from "@/_components/toast";
-import { FixtureWithStandings } from "@/_components/fixture-with-standings";
 import { ClubCrest } from "@/_components/club-crest";
 import { PlayerAvatar } from "@/_components/player-avatar";
 import { RequestsPanel } from "./_components/requests-panel";
 import { MatchEditor } from "./_components/match-editor";
 import { TeamsList } from "@/_components/teams-list";
 import { BracketView } from "./_components/bracket-view";
+import { TournamentMatches } from "@/_components/tournament-matches";
+import { isKnockoutOnly } from "@/_lib/knockout";
 import { formatLabel } from "@/_lib/tournament-labels";
 import { STAGE_LABEL } from "@/_lib/season";
 import { SeasonScorersTabs, SeasonTables } from "@/_components/season-results";
@@ -255,10 +256,13 @@ export default function TournamentDetailPage() {
     !hasBracket &&
     ((tournament.format === "copa" && groupMatches.length > 0 && groupMatches.every((m) => m.status === "finalizado")) ||
       (hasLigaLlaves && leagueMatches.length > 0 && leagueMatches.every((m) => m.status === "finalizado")));
-  const showLlaves = hasBracket || canBuildBracket;
-  const visibleTabs = competenciaTabs.filter((t) => t.key !== "llaves" || showLlaves);
+  // Eliminación y relámpago (especificación 029): se juegan por llaves y no suman puntos, así que no hay tabla, y Partidos y
+  // Llaves son una sola pestaña con dos vistas (Cuadro y Lista).
+  const knockoutOnly = isKnockoutOnly(tournament.format);
+  const showLlaves = !knockoutOnly && (hasBracket || canBuildBracket);
+  const visibleTabs = competenciaTabs.filter((t) => (t.key !== "llaves" || showLlaves) && !(knockoutOnly && t.key === "tabla"));
   // Si la pestaña elegida dejó de existir (por ejemplo al deshacer el fixture), se vuelve a Partidos.
-  const shownTab: Tab = activeTab === "llaves" && !showLlaves ? "partidos" : activeTab;
+  const shownTab: Tab = !visibleTabs.some((t) => t.key === activeTab) ? "partidos" : activeTab;
   // Con un solo torneo no hay nada que elegir: la tarjeta no abre el selector ni muestra la flecha.
   const canSwitch = tournaments.length > 1;
 
@@ -524,7 +528,8 @@ export default function TournamentDetailPage() {
           {/* Un partido sin terminar va directo a la pantalla en vivo (ahí está "Iniciar partido");
             "resultado" es solo la crónica de uno finalizado — igual que en el hub de partidos. */}
           {/* La tabla al lado solo si es una sola tabla: con grupos (copa) una lista mezclada no dice quién clasifica. */}
-          <FixtureWithStandings
+<TournamentMatches
+            format={tournament.format}
             syncUrl
             clubHref={clubHref}
             matches={matches}
@@ -535,6 +540,20 @@ export default function TournamentDetailPage() {
             onAdd={() => setEditor({ match: null })}
             onViewFullTable={() => setActiveTab("tabla")}
             stickyTop="@4xl:top-20"
+            cuadro={
+              <div className="@4xl:mx-auto @4xl:max-w-3xl">
+                <BracketView
+                  tournamentId={params.id}
+                  tournament={tournament}
+                  matches={matches}
+                  standings={standings ?? []}
+                  onChanged={() => {
+                    refetch();
+                    refetchMatches();
+                  }}
+                />
+              </div>
+            }
           />
         </div>
       )}
@@ -605,7 +624,7 @@ export default function TournamentDetailPage() {
         );
       })()}
 
-      {!isConvocatoria && shownTab === "equipos" && <TeamsList teams={tournament.teams} standings={standings ?? []} showDelegate clubHref={clubHref} />}
+      {!isConvocatoria && shownTab === "equipos" && <TeamsList teams={tournament.teams} standings={knockoutOnly ? [] : (standings ?? [])} showDelegate clubHref={clubHref} />}
 
       {!isConvocatoria && shownTab === "goleadores" && scorers && (
         <div className="mt-4 px-4 @4xl:mx-auto @4xl:max-w-3xl">

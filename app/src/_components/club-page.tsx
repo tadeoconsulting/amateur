@@ -6,7 +6,8 @@ import { useState } from "react";
 import { getClubInTournament, getMatches, getStandings, type ClubInTournament, type MatchListItem } from "@/_lib/api";
 import { useApi } from "@/_lib/use-api";
 import { useTournamentRealtime } from "@/_lib/use-tournament-realtime";
-import { clubRecord, clubStanding, groupByDay, teamForm } from "@/_lib/fixture";
+import { clubRecord, clubStanding, groupByDay, roundLabel, teamForm } from "@/_lib/fixture";
+import { clubBracketStatus, isKnockoutOnly } from "@/_lib/knockout";
 import { formatMatchDate, UNSCHEDULED_LABEL } from "@/_lib/match-format";
 import { clubPublicPath } from "@/_lib/slug";
 import { ClubCrest } from "@/_components/club-crest";
@@ -14,6 +15,7 @@ import { ChampionSeal } from "@/_components/champion-banner";
 import { MatchRow } from "@/_components/match-row";
 import { FormRow } from "@/_components/match-sheet";
 import { Tabs } from "@/_components/tabs";
+import { titulo2 } from "@/_components/type-styles";
 import { ShareViewButton } from "@/_components/share-view-button";
 import { PageSpinner } from "@/_components/spinner";
 
@@ -73,6 +75,9 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
   const clubPath = clubPublicPath({ id: tournament.id, slug: tournament.slug, organizerSlug: tournament.organizerSlug }, club.id);
   const standing = clubStanding(standingsData ?? [], clubId);
   const qualifyCount = tournament.format === "liga" ? tournament.playoffTeams : null;
+  // Eliminación y relámpago (especificación 029): sin tabla, no hay «puesto»; se dice en qué ronda está el club.
+  const knockoutOnly = isKnockoutOnly(tournament.format);
+  const bracketStatus = knockoutOnly ? clubBracketStatus(clubId, matchesData ?? [], roundLabel) : null;
   const color = club.color ?? FALLBACK_COLOR;
 
   return (
@@ -107,7 +112,11 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
       <div className="mt-4 flex flex-col gap-6 px-4 @4xl:grid @4xl:grid-cols-[minmax(0,1fr)_20rem] @4xl:items-start @4xl:gap-8">
         {/* La posición va primero en el celular y al lado en escritorio: siempre a la vista, sin tener que buscarla. */}
         <aside aria-label="Posición en la tabla" className="@4xl:order-2 @4xl:sticky @4xl:top-4">
-          {standing && <PositionCard standing={standing} qualifyCount={qualifyCount} tableHref={`${tournamentPath}?vista=resultados&sub=tabla`} />}
+          {knockoutOnly ? (
+            bracketStatus && <BracketStatusCard status={bracketStatus} cuadroHref={`${tournamentPath}?modo=cuadro`} />
+          ) : (
+            standing && <PositionCard standing={standing} qualifyCount={qualifyCount} tableHref={`${tournamentPath}?vista=resultados&sub=tabla`} />
+          )}
         </aside>
 
         <div className="min-w-0">
@@ -135,6 +144,19 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
 }
 
 const ordinal = (n: number) => `${n}.º`;
+
+/** En eliminación, en lugar del puesto en la tabla: en qué ronda del cuadro está el club o dónde quedó (especificación 029). */
+function BracketStatusCard({ status, cuadroHref }: { status: NonNullable<ReturnType<typeof clubBracketStatus>>; cuadroHref: string }) {
+  return (
+    <section className="rounded-xl border border-border-primary p-4">
+      <h2 className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">En el cuadro</h2>
+      <p className={`mt-2 ${titulo2} text-text-primary`}>{status.label}</p>
+      <Link href={cuadroHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+        Ver el cuadro
+      </Link>
+    </section>
+  );
+}
 
 function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNullable<ReturnType<typeof clubStanding>>; qualifyCount: number | null; tableHref: string }) {
   const qualifies = qualifyCount !== null ? standing.rank <= qualifyCount : null;

@@ -14,7 +14,8 @@ import { formatLabel } from "@/_lib/tournament-labels";
 import { formatWhen } from "@/_lib/match-format";
 import { ShareViewButton } from "@/_components/share-view-button";
 import { clubView } from "@/_lib/share-view";
-import { FixtureWithStandings } from "@/_components/fixture-with-standings";
+import { TournamentMatches } from "@/_components/tournament-matches";
+import { isKnockoutOnly } from "@/_lib/knockout";
 import { Tabs } from "@/_components/tabs";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
 import { SeasonScorersTabs, SeasonTables } from "@/_components/season-results";
@@ -65,6 +66,8 @@ export default function ClubTorneoDetallePage() {
   const standings = standingsData ?? [];
   // Cuántos de la tabla pasan a llaves; solo una liga puede tenerlas.
   const llaves = tournament.format === "liga" ? (tournament.playoffTeams ?? null) : null;
+  // Eliminación y relámpago (especificación 029): sin tabla; Partidos y Llaves van juntos.
+  const knockoutOnly = isKnockoutOnly(tournament.format);
   const topScorers = scorersData ?? [];
   // Cada equipo de las tablas lleva a su página dentro de este torneo.
   const clubHref = (clubId: string) => clubPublicPath({ id, slug: tournament.slug, organizerSlug: tournament.organizer.organizerSlug }, clubId);
@@ -180,7 +183,8 @@ export default function ClubTorneoDetallePage() {
 
           {torneoSubTab === "partidos" && (
             <div className="mt-4">
-              <FixtureWithStandings
+              <TournamentMatches
+                format={tournament.format}
                 syncUrl
                 matches={tournamentMatches}
                 standings={standings}
@@ -210,7 +214,7 @@ export default function ClubTorneoDetallePage() {
               <p className="mt-4 px-4 font-body text-sm text-text-secondary">
                 {tournament._count.teams} equipos inscritos de {tournament.maxTeams} cupos.
               </p>
-              <TeamsList teams={tournament.teams} standings={standings} clubHref={clubHref} />
+              <TeamsList teams={tournament.teams} standings={knockoutOnly ? [] : standings} clubHref={clubHref} />
             </>
           )}
         </>
@@ -254,7 +258,8 @@ export default function ClubTorneoDetallePage() {
           <div className="mt-4">
             <h3 className="px-4 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Todos los partidos</h3>
             <div className="mt-2">
-              <FixtureWithStandings
+              <TournamentMatches
+                format={tournament.format}
                 syncUrl
                 matches={tournamentMatches}
                 standings={standings}
@@ -277,19 +282,22 @@ export default function ClubTorneoDetallePage() {
       {detailTab === "resultados" && (
         <>
           {/* Sub-tabs */}
-          <Tabs
-            label="Resultados"
-            className="mt-4 px-4 pb-1"
-            value={resultadosSubTab}
-            onChange={setResultadosSubTab}
-            tabs={[
-              { key: "tabla", label: "Tabla" },
-              { key: "goleadores", label: "Goleadores" },
-            ]}
-          />
+          {/* Eliminación (especificación 029): no hay tabla, solo goleadores. */}
+          {!knockoutOnly && (
+            <Tabs
+              label="Resultados"
+              className="mt-4 px-4 pb-1"
+              value={resultadosSubTab}
+              onChange={setResultadosSubTab}
+              tabs={[
+                { key: "tabla", label: "Tabla" },
+                { key: "goleadores", label: "Goleadores" },
+              ]}
+            />
+          )}
 
           {/* En un torneo de temporada (especificación 012), pestañas de cada etapa y de la General. */}
-          {resultadosSubTab === "tabla" && (
+          {!knockoutOnly && resultadosSubTab === "tabla" && (
             <div className="mt-4 px-4 @4xl:mx-auto @4xl:max-w-4xl">
               <SeasonTables tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3">
                 <StandingsTable standings={standings} qualifyCount={llaves} clubHref={clubHref} />
@@ -297,7 +305,7 @@ export default function ClubTorneoDetallePage() {
             </div>
           )}
 
-          {resultadosSubTab === "goleadores" && (
+          {(knockoutOnly || resultadosSubTab === "goleadores") && (
             <div className="mt-4 px-4 @4xl:mx-auto @4xl:max-w-3xl">
               <SeasonScorersTabs tournament={tournament} clubHref={clubHref} version={liveVersion} className="pb-3">
                 <ScorersList scorers={topScorers} clubHref={clubHref} />
