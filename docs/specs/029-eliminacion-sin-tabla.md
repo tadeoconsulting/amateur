@@ -22,6 +22,8 @@
 | Resultados: Tabla y Goleadores | Resultados: Goleadores |
 | Club: «1.º de 8, 3 puntos» | Club: «En el cuadro: Juega semifinal» |
 
+Cada cruce del cuadro lleva el día y la hora (o «Por definir»), arriba a la derecha, en el mismo 12 px del estado; los penales van junto al estado (2026-12-01).
+
 El organizador sigue armando y editando desde la misma pestaña: la vista Cuadro lleva el armado de llaves, y la vista Lista el «+» para agregar un partido y el lápiz para editar.
 
 ## Componentes

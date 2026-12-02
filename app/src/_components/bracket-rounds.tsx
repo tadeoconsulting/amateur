@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { MatchListItem } from "@/_lib/api";
 import { roundLabel } from "@/_lib/fixture";
 import { MATCH_TONE, matchTone } from "@/_lib/match-tone";
-import { UNSCHEDULED_LABEL } from "@/_lib/match-format";
+import { UNSCHEDULED_LABEL, formatWhen } from "@/_lib/match-format";
 import { ClubCrest } from "./club-crest";
 import { titulo2 } from "./type-styles";
 
@@ -34,12 +34,15 @@ export function BracketMatchCard({ match, href, mine = false }: { match: MatchLi
         >
           {match.status === "en_curso" && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${MATCH_TONE[matchTone(match.status, match.period)].dot}`} aria-hidden="true" />}
           {match.status === "en_curso" ? (match.period === "descanso" ? "Descanso" : "En vivo") : match.status === "finalizado" ? "Finalizado" : "Por jugar"}
+        
+          {decidedByPenalties(match) && (
+            <span className="font-normal text-text-secondary">
+              · Penales {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
+            </span>
+          )}
         </span>
-        {decidedByPenalties(match) && (
-          <span className="font-body text-xs text-text-secondary">
-            Penales {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
-          </span>
-        )}
+        {/* Día y hora del cruce (o «Por definir» si todavía no los tiene), en el mismo 12 px del estado. */}
+        <span className="font-body text-xs text-text-secondary">{formatWhen(match)}</span>
       </div>
       <div className="flex flex-col gap-1.5">
         <TeamRow team={match.homeTeam} score={match.homeScore} showScore={showScore} isWinner={match.winnerTeamId === match.homeTeamId} />
