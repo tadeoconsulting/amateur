@@ -1,72 +1,11 @@
 "use client";
 
-import { MATCH_TONE, matchTone } from "@/_lib/match-tone";
-import Link from "next/link";
 import { useState } from "react";
 import type { MatchListItem, StandingsRow, TournamentDetail } from "@/_lib/api";
-import { roundLabel } from "@/_lib/fixture";
-import { UNSCHEDULED_LABEL } from "@/_lib/match-format";
 import { btnSolid } from "@/_components/button-styles";
 import { Spinner } from "@/_components/spinner";
-import { ClubCrest } from "@/_components/club-crest";
+import { BracketRounds } from "@/_components/bracket-rounds";
 import { LigaBracketBuilder } from "./liga-bracket-builder";
-
-/** ¿Un partido decisivo se cerró por penales? (marcador igualado pero con ganador). */
-function decidedByPenalties(m: MatchListItem) {
-  return m.status === "finalizado" && m.winnerTeamId !== null && m.homeScore === m.awayScore;
-}
-
-function TeamRow({ team, score, isWinner, showScore }: { team: MatchListItem["homeTeam"]; score: number | null; isWinner: boolean; showScore: boolean }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <ClubCrest club={team} size="h-7 w-7" textSize="text-[10px]" />
-      <span className={`flex-1 truncate font-body text-sm ${team ? "text-text-primary" : "text-text-secondary italic"} ${isWinner ? "font-bold" : ""}`}>
-        {team?.name ?? UNSCHEDULED_LABEL}
-      </span>
-      {showScore && <span className={`font-heading text-sm tabular-nums text-text-primary ${isWinner ? "font-bold" : ""}`}>{score ?? "-"}</span>}
-    </div>
-  );
-}
-
-function BracketMatchCard({ tournamentId, match }: { tournamentId: string; match: MatchListItem }) {
-  const tbd = !match.homeTeamId || !match.awayTeamId;
-  const showScore = match.status === "en_curso" || match.status === "finalizado";
-  const href = tbd
-    ? null
-    : match.status === "finalizado"
-      ? `/torneos/${tournamentId}/resultado/${match.id}`
-      : `/torneos/${tournamentId}/en-vivo/${match.id}`;
-
-  const content = (
-    <div className={`rounded-xl border border-border-primary p-3 ${href ? "transition-colors hover:bg-btn-regular" : ""}`}>
-      <div className="mb-2 flex items-center justify-between">
-        <span
-          className={`inline-flex items-center gap-1.5 font-body text-xs ${match.status === "en_curso" ? `font-semibold ${MATCH_TONE[matchTone(match.status, match.period)].text}` : "text-text-secondary"}`}
-        >
-          {match.status === "en_curso" && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${MATCH_TONE[matchTone(match.status, match.period)].dot}`} aria-hidden="true" />}
-          {match.status === "en_curso" ? (match.period === "descanso" ? "Descanso" : "En vivo") : match.status === "finalizado" ? "Finalizado" : "Por jugar"}
-        </span>
-        {decidedByPenalties(match) && (
-          <span className="font-body text-xs text-text-secondary">
-            Penales {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
-          </span>
-        )}
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <TeamRow team={match.homeTeam} score={match.homeScore} showScore={showScore} isWinner={match.winnerTeamId === match.homeTeamId} />
-        <TeamRow team={match.awayTeam} score={match.awayScore} showScore={showScore} isWinner={match.winnerTeamId === match.awayTeamId} />
-      </div>
-    </div>
-  );
-
-  return href ? (
-    <Link href={href} className="block">
-      {content}
-    </Link>
-  ) : (
-    content
-  );
-}
 
 /** El cuadro de eliminación de un torneo `eliminacion`, `relampago` o la fase de cuadro de
  * `copa` (especificación 007): las llaves, ronda por ronda, con "Por definir" en los
@@ -169,23 +108,11 @@ export function BracketView({
     );
   }
 
-  const totalRounds = Math.max(...bracketMatches.map((m) => m.matchday));
-  const rounds = [...new Set(bracketMatches.map((m) => m.matchday))].sort((a, b) => a - b);
-
+  // Las llaves ronda por ronda: el cuadro compartido por todos los perfiles (especificación 029).
   return (
-    <div className="flex flex-col gap-6 px-4">
-      {rounds.map((round) => (
-        <div key={round}>
-          <h2 className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{roundLabel(round, totalRounds)}</h2>
-          <div className="flex flex-col gap-3">
-            {bracketMatches
-              .filter((m) => m.matchday === round)
-              .map((m) => (
-                <BracketMatchCard key={m.id} tournamentId={tournamentId} match={m} />
-              ))}
-          </div>
-        </div>
-      ))}
-    </div>
+    <BracketRounds
+      matches={matches}
+      hrefFor={(m) => `/torneos/${tournamentId}/${m.status === "finalizado" ? "resultado" : "en-vivo"}/${m.id}`}
+    />
   );
 }

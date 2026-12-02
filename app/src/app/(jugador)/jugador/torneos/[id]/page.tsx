@@ -12,7 +12,8 @@ import { UNSCHEDULED_LABEL } from "@/_lib/match-format";
 import { roundLabel } from "@/_lib/fixture";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import { ClubCrest } from "@/_components/club-crest";
-import { FixtureWithStandings } from "@/_components/fixture-with-standings";
+import { TournamentMatches } from "@/_components/tournament-matches";
+import { isKnockoutOnly } from "@/_lib/knockout";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
 import { SeasonScorersTabs, SeasonTables } from "@/_components/season-results";
 import { useTournamentRealtime } from "@/_lib/use-tournament-realtime";
@@ -174,8 +175,10 @@ export default function JugadorTorneoDetailPage() {
   // cuadro de ejemplo fijo en cualquier torneo).
   const bracketMatches = allMatches.filter((m) => m.decisive);
   const hasBracket = bracketMatches.length > 0;
-  const visibleTabs = tabs.filter((t) => t !== "Llaves" || hasBracket);
-  const shownTab: Tab = activeTab === "Llaves" && !hasBracket ? "Partidos" : activeTab;
+  // Eliminación y relámpago (especificación 029): sin tabla, y Partidos y Llaves son una sola pestaña con dos vistas.
+  const knockoutOnly = isKnockoutOnly(tournamentDetail?.format ?? "");
+  const visibleTabs = tabs.filter((t) => (t !== "Llaves" || (hasBracket && !knockoutOnly)) && !(knockoutOnly && t === "Tabla"));
+  const shownTab: Tab = !visibleTabs.includes(activeTab) ? "Partidos" : activeTab;
   const bracketRounds = [...new Set(bracketMatches.map((m) => m.matchday))].sort((a, b) => a - b);
   const totalRounds = bracketRounds.length > 0 ? Math.max(...bracketRounds) : 0;
   const currentRound = llavesRound !== null && bracketRounds.includes(llavesRound) ? llavesRound : (bracketRounds[bracketRounds.length - 1] ?? 0);
@@ -244,7 +247,8 @@ export default function JugadorTorneoDetailPage() {
       {/* Tab content */}
       <div className="mt-4 px-4">
         {shownTab === "Partidos" && (
-          <FixtureWithStandings
+          <TournamentMatches
+            format={tournamentDetail?.format ?? ""}
             bleed
             syncUrl
             hrefFor={(m) => `/jugador/torneos/${id}/partido/${m.id}`}
@@ -345,7 +349,7 @@ export default function JugadorTorneoDetailPage() {
 
         {shownTab === "Equipos" && (
           <div className="-mx-4">
-            <TeamsList teams={tournamentDetail?.teams ?? []} standings={standings} clubHref={clubHref} />
+            <TeamsList teams={tournamentDetail?.teams ?? []} standings={knockoutOnly ? [] : standings} clubHref={clubHref} />
           </div>
         )}
       </div>

@@ -28,6 +28,9 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/type-styles.ts", pagina: "tipografias" },
   { archivo: "_components/champion-banner.tsx", pagina: "tournament" },
   { archivo: "_components/notifications-bell.tsx", pagina: "navigation" },
+  { archivo: "_components/tournament-matches.tsx", pagina: "tournament" },
+  { archivo: "_components/matches-view-switch.tsx", pagina: "tournament" },
+  { archivo: "_components/bracket-rounds.tsx", pagina: "tournament" },
 ];
 
 export const pendientes: string[] = [

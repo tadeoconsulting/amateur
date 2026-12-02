@@ -8,10 +8,31 @@ import { PlayerListRow } from "@/_components/player-list-row";
 import { MatchTimeline } from "@/_components/match-timeline";
 import { TopScorerRow } from "@/_components/top-scorer-row";
 import { ChampionBanner, ChampionSeal } from "@/_components/champion-banner";
+import { BracketRounds } from "@/_components/bracket-rounds";
+import { MatchesViewSwitch } from "@/_components/matches-view-switch";
+import { TournamentMatches } from "@/_components/tournament-matches";
+import type { MatchListItem } from "@/_lib/api";
 import { tournaments, standings, matches, playerSanctions, matchEvents, players, clubs } from "@/_lib/mock-data";
 
 /** Club inventado para los ejemplos del campeón (el repo es público: nada de datos reales). */
 const campeonEjemplo = { id: "ejemplo", name: "Deportivo Los Halcones", shortName: "HAL", logoUrl: null, color: "#1E88E5" };
+
+/** Un cuadro inventado de 4 equipos (semifinales y final) para los ejemplos de eliminación. */
+const cuadroEjemplo: MatchListItem[] = (() => {
+  const team = (id: string, name: string, shortName: string, color: string) => ({ id, name, shortName, logoUrl: null, color });
+  const [halcones, tigres, lobos, aguilas] = [
+    team("h", "Deportivo Los Halcones", "HAL", "#1E88E5"),
+    team("t", "Club Tigres del Sur", "TIG", "#FB8C00"),
+    team("l", "Lobos FC", "LOB", "#8E24AA"),
+    team("a", "Águilas Unidas", "AGU", "#43A047"),
+  ];
+  const base = { tournamentId: "ejemplo", date: "2026-12-06", time: "16:00", location: "Cancha 1", groupName: null, decisive: true, phase: "regulacion" as const, nextMatchId: null, nextMatchSlot: null, penaltyHomeScore: null, penaltyAwayScore: null, _count: { events: 0 } };
+  return [
+    { ...base, id: "s1", matchday: 1, status: "finalizado", homeTeamId: "h", awayTeamId: "t", homeScore: 2, awayScore: 1, winnerTeamId: "h", homeTeam: halcones, awayTeam: tigres },
+    { ...base, id: "s2", matchday: 1, status: "finalizado", homeTeamId: "l", awayTeamId: "a", homeScore: 1, awayScore: 1, winnerTeamId: "a", penaltyHomeScore: 3, penaltyAwayScore: 4, homeTeam: lobos, awayTeam: aguilas },
+    { ...base, id: "f", matchday: 2, status: "programado", homeTeamId: "h", awayTeamId: "a", homeScore: null, awayScore: null, winnerTeamId: null, homeTeam: halcones, awayTeam: aguilas },
+  ];
+})();
 
 export default function TournamentComponentsPage() {
   const tournament = tournaments[0];
@@ -65,6 +86,42 @@ export default function TournamentComponentsPage() {
           props={[
             "ChampionBanner: club: ChampionClub, nivel?: \"torneo\" | \"temporada\", contexto?: string, href?: string",
             "ChampionSeal: club?: ChampionClub | null, label?: string",
+          ]}
+        />
+      </Section>
+
+      {/* Eliminación (especificación 029) */}
+      <Section title="TournamentMatches, MatchesViewSwitch y BracketRounds (eliminación)">
+        <div className="rounded-xl border border-brand-200 bg-surface-primary p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Eliminación y relámpago: sin tabla, y Partidos y Llaves en una sola pestaña con dos vistas · Cuadro (por omisión) y Lista
+          </p>
+          <div className="mx-auto max-w-[430px] md:max-w-2xl">
+            <TournamentMatches format="eliminacion" matches={cuadroEjemplo} standings={[]} qualifyCount={null} onViewFullTable={() => {}} />
+          </div>
+        </div>
+        <p className="font-body text-sm text-text-secondary">
+          Con liga, copa y los demás formatos, <code className="rounded bg-brand-300 px-1 text-xs">TournamentMatches</code> muestra el fixture por fechas con la
+          tabla al lado. El selector de vista es el tab <code className="rounded bg-brand-300 px-1 text-xs">segmented</code> de segundo nivel.
+        </p>
+        <div className="rounded-xl border border-brand-200 bg-surface-primary p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            MatchesViewSwitch con BracketRounds (el cuadro de solo lectura, con los cruces del club Halcones resaltados)
+          </p>
+          <div className="mx-auto max-w-[430px] md:max-w-2xl">
+            <MatchesViewSwitch
+              cuadro={<BracketRounds matches={cuadroEjemplo} highlightClubId="h" />}
+              lista={<p className="px-4 py-8 text-center font-body text-sm text-text-secondary">Aquí va el fixture por fechas.</p>}
+            />
+          </div>
+        </div>
+        <CodeRef
+          component="TournamentMatches, MatchesViewSwitch, BracketRounds"
+          path="@/_components/tournament-matches.tsx"
+          props={[
+            "TournamentMatches: format: string, matches, standings, qualifyCount, hrefFor?, highlightClubId?, onEdit?, onAdd?, onViewFullTable, bleed?, syncUrl?, cuadro?",
+            "MatchesViewSwitch: cuadro: ReactNode, lista: ReactNode, syncUrl?: boolean  // ?modo=cuadro|lista",
+            "BracketRounds: matches, hrefFor?, highlightClubId?",
           ]}
         />
       </Section>
