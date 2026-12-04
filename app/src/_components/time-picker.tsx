@@ -111,7 +111,7 @@ export function TimePicker({
               <button
                 key={item}
                 onClick={() => step === "hour" ? handleHourSelect(item) : handleMinuteSelect(item)}
-                className="flex w-full cursor-pointer items-center px-5 py-3 font-body text-sm text-text-primary transition-colors hover:bg-btn-regular"
+                className="flex w-full cursor-pointer items-center px-5 py-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
               >
                 {item}
               </button>

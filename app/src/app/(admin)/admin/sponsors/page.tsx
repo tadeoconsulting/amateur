@@ -98,14 +98,14 @@ function CreateSponsorModal({ onClose, onCreated }: { onClose: () => void; onCre
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Creando..." : "Crear sponsor"}
           </button>
@@ -214,7 +214,7 @@ function EditSponsorModal({
           <button
             onClick={handleSave}
             disabled={saving}
-            className="cursor-pointer self-start rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer self-start rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar datos"}
           </button>
@@ -254,7 +254,7 @@ function EditSponsorModal({
         <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cerrar
           </button>
@@ -304,7 +304,7 @@ export default function AdminSponsorsPage() {
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -362,7 +362,7 @@ export default function AdminSponsorsPage() {
                         href={s.website}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-body text-sm text-brand-700 underline"
+                        className="font-body text-sm font-semibold text-brand-700 underline"
                       >
                         {s.website.replace(/^https?:\/\//, "")}
                       </a>
@@ -376,7 +376,7 @@ export default function AdminSponsorsPage() {
                   <td className="px-4 py-3 text-right">
                     <button
                       onClick={() => setEditingSponsor(s)}
-                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                     >
                       Editar
                     </button>

@@ -240,7 +240,7 @@ function EditPlayerModal({
                 type="button"
                 onClick={() => setShowCropper(true)}
                 disabled={savingPhoto}
-                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
               >
                 {savingPhoto ? "Guardando..." : avatarUrl ? "Cambiar foto" : "Subir foto"}
               </button>
@@ -249,7 +249,7 @@ function EditPlayerModal({
                   type="button"
                   onClick={() => void savePhoto(async () => null)}
                   disabled={savingPhoto}
-                  className="cursor-pointer font-body text-xs text-text-secondary underline disabled:opacity-50"
+                  className="cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-50"
                 >
                   Quitar foto
                 </button>
@@ -338,14 +338,14 @@ function EditPlayerModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar"}
           </button>
@@ -502,8 +502,8 @@ function EditProvisionalModal({
         </div>
 
         <div className="mt-6 flex justify-end gap-3">
-          <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
-          <button onClick={handleSave} disabled={saving} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">
+          <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
+          <button onClick={handleSave} disabled={saving} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">
             {saving ? "Guardando..." : "Guardar"}
           </button>
         </div>
@@ -600,7 +600,7 @@ export default function AdminJugadoresPage() {
         </div>
         <button
           onClick={() => setImporting(true)}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12v3.5A1.5 1.5 0 005.5 17h9a1.5 1.5 0 001.5-1.5V12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -626,7 +626,7 @@ export default function AdminJugadoresPage() {
           <option value="provisional">Provisionales (sin cuenta)</option>
         </Picklist>
         {(clubFilter.length > 0 || kind !== "all") && (
-          <button type="button" onClick={() => { setClubFilter([]); setKind("all"); }} className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline">
+          <button type="button" onClick={() => { setClubFilter([]); setKind("all"); }} className="cursor-pointer font-body text-sm font-semibold text-text-primary underline">
             Quitar filtros
           </button>
         )}
@@ -745,21 +745,21 @@ export default function AdminJugadoresPage() {
                         {player.provisional && (
                           <button
                             onClick={() => setLinkingId(player.id)}
-                            className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                            className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                           >
                             Asignar cuenta
                           </button>
                         )}
                         <button
                         onClick={() => setEditingPlayer(player)}
-                        className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                        className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                       >
                         Editar
                       </button>
                         <button
                           onClick={() => setDeleting(player)}
                           aria-label={`Eliminar a ${player.user.firstName} ${player.user.lastName}`}
-                          className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                          className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                         >
                           Eliminar
                         </button>

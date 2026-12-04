@@ -35,7 +35,7 @@ function Tooltip({ tip }: { tip: Tip }) {
 /** El botón que alterna entre el gráfico y su tabla. */
 export function ViewToggle({ table, onChange }: { table: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button onClick={() => onChange(!table)} aria-pressed={table} className="min-h-11 cursor-pointer px-1 font-body text-xs text-text-secondary underline">
+    <button onClick={() => onChange(!table)} aria-pressed={table} className="min-h-11 cursor-pointer px-1 font-body text-sm font-semibold text-text-secondary underline">
       {table ? "Ver gráfico" : "Ver como tabla"}
     </button>
   );

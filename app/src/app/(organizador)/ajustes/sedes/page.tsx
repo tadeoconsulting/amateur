@@ -20,7 +20,7 @@ export default function SedesPage() {
       <header className="px-4 py-3">
         <Link
           href="/ajustes"
-          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -70,7 +70,7 @@ export default function SedesPage() {
       <div className="px-4 pb-4 pt-8 text-center">
         <Link
           href="/ajustes/sedes/agregar"
-          className="font-heading text-base font-bold text-text-primary underline underline-offset-2"
+          className="font-body text-base font-bold text-text-primary underline underline-offset-2"
         >
           Agregar sede
         </Link>

@@ -80,7 +80,7 @@ export function StandingsTable({
                   {clubHref ? (
                     <Link href={clubHref(row.clubId)} aria-label={`Ver a ${row.clubName}`} className="-mx-1 flex min-h-8 items-center gap-2 rounded px-1 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-text-primary">
                       <ClubCrest club={row} />
-                      <span className="truncate font-heading text-xs font-semibold text-text-primary underline-offset-2 hover:underline">{displayShortName(row.shortName)}</span>
+                      <span className="truncate font-body text-sm font-semibold text-text-primary underline-offset-2 hover:underline">{displayShortName(row.shortName)}</span>
                       {row.live && <LiveDot />}
                     </Link>
                   ) : (

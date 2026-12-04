@@ -396,7 +396,7 @@ function MultiPicklist({
                 type="button"
                 onClick={() => onChange([])}
                 disabled={selected.length === 0}
-                className="cursor-pointer font-body text-xs font-bold text-text-primary underline disabled:cursor-default disabled:opacity-40 disabled:no-underline"
+                className="cursor-pointer font-body text-sm font-semibold text-text-primary underline disabled:cursor-default disabled:opacity-40 disabled:no-underline"
               >
                 Limpiar
               </button>
@@ -479,7 +479,7 @@ function MenuPicklist({ items, label, trigger, triggerStyle = "outline", header,
   const triggerClass =
     triggerStyle === "ghost"
       ? "inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-lg px-2 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
-      : "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border-primary px-0 font-body text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary sm:px-4";
+      : "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border-primary px-0 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary sm:px-4";
 
   return (
     <div ref={rootRef} className={`relative ${triggerStyle === "ghost" ? "min-w-0" : "shrink-0"} ${className}`.trim()}>

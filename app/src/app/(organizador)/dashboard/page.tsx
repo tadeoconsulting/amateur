@@ -152,7 +152,7 @@ function SolicitudesPendientes({ tournaments }: { tournaments: TournamentListIte
             </Link>
           ))}
           {items.length > preview.length && (
-            <Link href="/notificaciones" className="text-center font-heading text-xs font-semibold text-text-primary underline">
+            <Link href="/notificaciones" className="text-center font-body text-sm font-semibold text-text-primary underline">
               Ver las {items.length} solicitudes
             </Link>
           )}

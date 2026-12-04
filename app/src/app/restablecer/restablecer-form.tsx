@@ -52,7 +52,7 @@ export function RestablecerForm({ token }: { token: string }) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-4 py-6">
-      <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+      <Link href="/" className="font-body text-lg font-bold text-text-primary">
         Amateur
       </Link>
 

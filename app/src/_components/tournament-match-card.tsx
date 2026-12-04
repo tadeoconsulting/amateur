@@ -67,7 +67,7 @@ export function TournamentMatchCard({
         </div>
       </Link>
       {showDefineLineup && (
-        <button className="mt-3 w-full rounded-lg bg-btn-primary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-btn-secondary">
+        <button className="mt-3 w-full rounded-lg bg-btn-primary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-btn-secondary">
           Definir titulares
         </button>
       )}

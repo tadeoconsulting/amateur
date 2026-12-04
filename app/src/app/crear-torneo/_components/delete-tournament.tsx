@@ -58,7 +58,7 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
     <>
       <button
         onClick={openDialog}
-        className="w-full cursor-pointer py-3 font-heading text-sm md:text-base font-bold text-error"
+        className="w-full cursor-pointer py-3 font-body text-base font-bold text-error"
       >
         Eliminar torneo
       </button>
@@ -94,14 +94,14 @@ export function DeleteTournament({ tournamentId, tournamentName }: { tournamentI
               <button
                 onClick={() => setOpen(false)}
                 disabled={deleting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={confirmDelete}
                 disabled={!canConfirm}
-                className="flex-1 cursor-pointer rounded-lg bg-error py-3 font-heading text-sm md:text-base font-bold text-white transition-opacity disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg bg-error py-3 font-body text-base font-bold text-white transition-opacity disabled:opacity-40"
               >
                 {deleting ? "Eliminando..." : "Sí, eliminar"}
               </button>

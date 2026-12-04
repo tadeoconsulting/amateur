@@ -109,7 +109,7 @@ export function PenaltyShootout({
         <button
           onClick={() => onKick(false)}
           disabled={saving}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Spinner size={16} label="Guardando" />}
           Erró
@@ -117,7 +117,7 @@ export function PenaltyShootout({
         <button
           onClick={() => onKick(true)}
           disabled={saving}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Spinner size={16} label="Guardando" />}
           Convirtió
@@ -128,7 +128,7 @@ export function PenaltyShootout({
         <button
           onClick={onUndo}
           disabled={saving}
-          className="mx-auto mt-4 block cursor-pointer font-heading text-xs font-semibold text-text-secondary underline disabled:opacity-40"
+          className="mx-auto mt-4 block cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-40"
         >
           Deshacer último intento
         </button>

@@ -84,7 +84,7 @@ export function ConfirmDelete({
             type="button"
             onClick={onClose}
             disabled={working}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -92,7 +92,7 @@ export function ConfirmDelete({
             type="button"
             onClick={confirm}
             disabled={!matches || working}
-            className="cursor-pointer rounded-lg bg-red-600 px-5 py-2.5 font-heading text-sm md:text-base font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer rounded-lg bg-red-600 px-5 py-2.5 font-body text-base font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {working ? "Eliminando..." : confirmLabel}
           </button>

@@ -137,7 +137,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
           ) : (
             <Link
               href="/jugador/equipos/buscar"
-              className="rounded-full border border-dashed border-border-primary px-3 py-1.5 font-body text-xs text-text-secondary hover:bg-btn-regular"
+              className="rounded-full border border-dashed border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-secondary hover:bg-btn-regular"
             >
               Sin equipo · Buscar equipos
             </Link>

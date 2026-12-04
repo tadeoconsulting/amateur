@@ -463,14 +463,14 @@ export function TournamentModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSubmit}
             disabled={saving || loading || (editing && !original)}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Guardando..." : editing ? "Guardar cambios" : "Crear torneo"}
           </button>

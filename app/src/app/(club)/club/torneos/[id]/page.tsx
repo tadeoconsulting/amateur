@@ -148,7 +148,7 @@ export default function ClubTorneoDetallePage() {
             <button
               key={tab.key}
               onClick={() => setDetailTab(tab.key)}
-              className={`cursor-pointer rounded-lg px-5 py-2.5 font-heading text-sm font-medium transition-colors ${
+              className={`cursor-pointer rounded-lg px-5 py-2.5 font-body text-sm font-semibold transition-colors ${
                 detailTab === tab.key
                   ? "bg-surface-secondary text-text-invert"
                   : "border border-border-primary text-text-primary"

@@ -109,7 +109,7 @@ export function ClubSwitcher({
             <button
               onClick={() => setOpen(false)}
               disabled={busyId !== null}
-              className="mt-4 w-full cursor-pointer py-2 text-center font-heading text-sm md:text-base font-bold text-text-primary underline disabled:opacity-60"
+              className="mt-4 w-full cursor-pointer py-2 text-center font-body text-base font-bold text-text-primary underline disabled:opacity-60"
             >
               Cerrar
             </button>

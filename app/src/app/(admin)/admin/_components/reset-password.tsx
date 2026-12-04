@@ -62,7 +62,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
     setCopied((await copyText(generated)) ? "yes" : "no");
   }
 
-  const option = "flex cursor-pointer items-start gap-2 font-body text-sm text-text-primary";
+  const option = "flex cursor-pointer items-start gap-2 font-body text-sm font-semibold text-text-primary";
 
   return (
     <div className="flex flex-col gap-3 border-t border-border-primary pt-4">
@@ -72,7 +72,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
         <button
           type="button"
           onClick={start}
-          className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Restablecer contraseña
         </button>
@@ -106,7 +106,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
                 <button
                   type="button"
                   onClick={() => setShowCustom((v) => !v)}
-                  className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary"
+                  className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary"
                 >
                   {showCustom ? "Ocultar" : "Mostrar"}
                 </button>
@@ -124,7 +124,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
               type="button"
               onClick={reset}
               disabled={step === "working" || (mode === "custom" && custom.length === 0)}
-              className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+              className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
             >
               {step === "working" ? "Guardando..." : mode === "custom" ? "Guardar contraseña" : "Generar y restablecer"}
             </button>
@@ -132,7 +132,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
               type="button"
               onClick={() => setStep("idle")}
               disabled={step === "working"}
-              className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
+              className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -152,7 +152,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
             <button
               type="button"
               onClick={copy}
-              className="shrink-0 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+              className="shrink-0 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
             >
               Copiar
             </button>

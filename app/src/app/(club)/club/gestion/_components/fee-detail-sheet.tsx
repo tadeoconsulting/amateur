@@ -272,7 +272,7 @@ function MonthBlock({ base, m, busy, run }: { base: string; m: PlayerFeeHistory[
           </button>
         </div>
       ) : (
-        <button onClick={() => setCorrecting(true)} className="mt-2 min-h-11 cursor-pointer font-body text-xs text-text-secondary underline">
+        <button onClick={() => setCorrecting(true)} className="mt-2 min-h-11 cursor-pointer font-body text-sm font-semibold text-text-secondary underline">
           Corregir el monto de este mes
         </button>
       )}

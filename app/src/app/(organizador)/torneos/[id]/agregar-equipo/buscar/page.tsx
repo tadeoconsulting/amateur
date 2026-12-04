@@ -176,7 +176,7 @@ export default function BuscarEquipoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex min-h-11 cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex min-h-11 cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180" aria-hidden="true">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

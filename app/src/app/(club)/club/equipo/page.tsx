@@ -364,7 +364,7 @@ function ClubEquipoContent({
           <div className="mt-6 px-4">
             <Link
               href="/club/equipo/crear-categoria"
-              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-invert"
+              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-body text-base font-bold text-text-invert"
             >
               Agregar categoría
             </Link>
@@ -410,7 +410,7 @@ function ClubEquipoContent({
           <div className="mt-6 px-4">
             <Link
               href="/club/equipo/buscar-delegado"
-              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-invert"
+              className="block w-full rounded-xl bg-brand-900 py-3.5 text-center font-body text-base font-bold text-text-invert"
             >
               Agregar planilla
             </Link>

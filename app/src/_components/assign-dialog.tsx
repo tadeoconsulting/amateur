@@ -87,7 +87,7 @@ export function AssignDialog({
         <button
           onClick={() => selected && onConfirm(selected)}
           disabled={!selected}
-          className="mt-4 w-full rounded-xl bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
+          className="mt-4 w-full rounded-xl bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-40"
         >
           Guardar cambios
         </button>

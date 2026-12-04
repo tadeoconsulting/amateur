@@ -91,7 +91,7 @@ export default function FixturePage() {
         </p>
         <Link
           href={started ? `/torneos/${params.id}/partidos` : `/torneos/${params.id}`}
-          className="font-heading text-sm md:text-base font-bold text-text-primary underline"
+          className="font-body text-base font-bold text-text-primary underline"
         >
           {started ? "Ver fixture" : "Volver al torneo"}
         </Link>
@@ -164,7 +164,7 @@ export default function FixturePage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -211,7 +211,7 @@ export default function FixturePage() {
           <button
             key={day}
             onClick={() => selectFecha(day)}
-            className={`shrink-0 cursor-pointer rounded-lg px-4 py-2 font-heading text-xs font-semibold transition-colors ${
+            className={`shrink-0 cursor-pointer rounded-lg px-4 py-2 font-body text-sm font-semibold transition-colors ${
               active === day
                 ? "bg-surface-secondary text-text-invert"
                 : "border border-border-primary text-text-primary"
@@ -234,7 +234,7 @@ export default function FixturePage() {
               <button
                 key={d.key}
                 onClick={() => toggleDay(d.key)}
-                className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full font-heading text-sm md:text-base font-bold transition-colors ${ selectedDays.has(d.key) ? "bg-surface-secondary text-text-invert"
+                className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full font-body text-base font-bold transition-colors ${ selectedDays.has(d.key) ? "bg-surface-secondary text-text-invert"
                     : "border border-border-primary text-text-primary"
                 }`}
               >
@@ -290,7 +290,7 @@ export default function FixturePage() {
           <div className="flex gap-3">
             <button
               onClick={() => setSede("local")}
-              className={`flex-1 cursor-pointer rounded-lg px-3 py-3 font-body text-sm transition-colors ${
+              className={`flex-1 cursor-pointer rounded-lg px-3 py-3 font-body text-sm font-semibold transition-colors ${
                 sede === "local"
                   ? "bg-surface-secondary text-text-invert"
                   : "border border-border-primary text-text-primary"
@@ -300,7 +300,7 @@ export default function FixturePage() {
             </button>
             <button
               onClick={() => setSede("torneo")}
-              className={`flex-1 cursor-pointer rounded-lg px-3 py-3 font-body text-sm transition-colors ${
+              className={`flex-1 cursor-pointer rounded-lg px-3 py-3 font-body text-sm font-semibold transition-colors ${
                 sede === "torneo"
                   ? "bg-surface-secondary text-text-invert"
                   : "border border-border-primary text-text-primary"
@@ -326,7 +326,7 @@ export default function FixturePage() {
         <button
           onClick={guardar}
           disabled={saving}
-          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
+          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
         >
           {saving ? "Creando fixture..." : "Guardar"}
         </button>

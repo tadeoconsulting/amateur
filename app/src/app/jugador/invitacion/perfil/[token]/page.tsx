@@ -53,7 +53,7 @@ export default function ReclamarPerfilPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-4 pb-10">
       <header className="py-3">
-        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+        <Link href="/" className="font-body text-lg font-bold text-text-primary">
           Amateur
         </Link>
       </header>

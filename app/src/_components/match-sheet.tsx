@@ -77,7 +77,7 @@ export function MatchSheet({
     <div className="px-4 pb-10 pt-4">
       <Link
         href={backHref}
-        className="inline-flex min-h-11 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+        className="inline-flex min-h-11 items-center gap-1 font-body text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

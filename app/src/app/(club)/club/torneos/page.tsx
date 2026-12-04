@@ -97,7 +97,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
       <div className="flex gap-2 px-4 mt-2">
         <button
           onClick={() => setMainTab("mis_torneos")}
-          className={`min-h-11 cursor-pointer rounded-lg px-5 font-heading text-sm font-medium transition-colors ${
+          className={`min-h-11 cursor-pointer rounded-lg px-5 font-body text-sm font-semibold transition-colors ${
             mainTab === "mis_torneos"
               ? "bg-surface-secondary text-text-invert"
               : "border border-border-primary text-text-primary"
@@ -107,7 +107,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
         </button>
         <button
           onClick={() => setMainTab("solicitudes")}
-          className={`min-h-11 cursor-pointer rounded-lg px-5 font-heading text-sm font-medium transition-colors ${
+          className={`min-h-11 cursor-pointer rounded-lg px-5 font-body text-sm font-semibold transition-colors ${
             mainTab === "solicitudes"
               ? "bg-surface-secondary text-text-invert"
               : "border border-border-primary text-text-primary"

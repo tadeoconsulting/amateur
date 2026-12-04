@@ -80,7 +80,7 @@ export default function PartidoDetailPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -203,13 +203,13 @@ export default function PartidoDetailPage() {
       <div className="flex gap-3 px-4 pb-6 pt-3">
         <button
           onClick={() => router.push(`/torneos/${params.id}/configurar/${params.matchId}`)}
-          className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+          className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
         >
           Re programar
         </button>
         <button
           onClick={() => router.push(`/torneos/${params.id}/en-vivo/${params.matchId}`)}
-          className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           Iniciar el partido
         </button>

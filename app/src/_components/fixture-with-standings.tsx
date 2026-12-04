@@ -55,7 +55,7 @@ export function FixtureWithStandings({
           <button
             type="button"
             onClick={onViewFullTable}
-            className="mt-3 min-h-11 w-full cursor-pointer rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+            className="mt-3 min-h-11 w-full cursor-pointer rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
           >
             Ver tabla completa y goleadores
           </button>

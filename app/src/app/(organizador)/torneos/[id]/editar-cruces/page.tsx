@@ -24,7 +24,7 @@ import { Tabs } from "@/_components/tabs";
 type Team = { id: string; name: string; shortName: string };
 type Loaded = { matches: EditableMatch[]; teams: Team[]; rounds: number };
 
-const BTN = "cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40";
+const BTN = "cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40";
 
 /** "Sáb 3 Oct · 06:30 pm" o "Por definir". El día viene como `YYYY-MM-DD`. */
 const when = (m: EditableMatch) => (m.time === "" ? "Por definir" : `${formatMatchDate(`${m.date}T00:00:00.000Z`)} · ${formatTime12(m.time)}`);
@@ -137,7 +137,7 @@ export default function EditarCrucesPage() {
   return (
     <div className="flex min-h-dvh flex-col pb-28">
       <header className="px-4 py-3">
-        <button onClick={() => router.back()} className="flex cursor-pointer items-center gap-1 font-heading text-base max-md:text-sm font-semibold text-text-primary">
+        <button onClick={() => router.back()} className="flex cursor-pointer items-center gap-1 font-body text-base font-bold max-md:text-sm text-text-primary">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -172,7 +172,7 @@ export default function EditarCrucesPage() {
               <li key={`${p.groupName}-${p.matchday}-${p.teamId}`}>
                 <button
                   onClick={() => { setGroup(p.groupName ?? ""); setMatchday(p.matchday); setMoving(null); }}
-                  className="cursor-pointer text-left font-body text-sm text-red-800 underline"
+                  className="cursor-pointer text-left font-body text-sm font-semibold text-red-800 underline"
                 >
                   {dayLabel(p.matchday, p.groupName === LLAVES)}: {name(p.teamId)} juega dos veces.
                 </button>
@@ -278,7 +278,7 @@ export default function EditarCrucesPage() {
             <button
               onClick={save}
               disabled={!okToSave || saving}
-              className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {saving ? "Guardando..." : dirty ? `Guardar cambios (${changes.length} ${changes.length === 1 ? "partido" : "partidos"})` : "Guardar cambios"}
             </button>

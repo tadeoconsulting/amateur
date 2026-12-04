@@ -90,7 +90,7 @@ export function MatchDetail({
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este partido no existe</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">El link puede estar incompleto o el partido ya no está en el torneo.</p>
         {href && (
-          <Link href={href} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-heading text-sm md:text-base font-bold text-text-primary">
+          <Link href={href} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-body text-base font-bold text-text-primary">
             {backLabel}
           </Link>
         )}

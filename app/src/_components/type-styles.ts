@@ -75,8 +75,17 @@ export const metadato = "font-body text-xs";
 /** Párrafo mínimo: 10 px (0,625 rem) · solo regular · interlineado 1,5. El único lugar donde se permite 10 px. */
 export const parrafo10 = "font-body text-[10px] leading-normal";
 
-/** Botón o acción con letra de títulos: 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · negrita. Igual que `button-styles.ts`. */
-export const textoBoton = "font-heading text-sm md:text-base font-bold";
+// Clickeables (botones, tabs, filas y enlaces de acción): tres estilos, todos en DM Sans (`font-body`) y fijos en celular y escritorio
+// (2026-12-04). Un clickeable con otro tamaño se reparte por cercanía: 12 y 14 px a 14 px seminegrita; 16 px a 16 px negrita; 18 px a 18 px negrita.
+
+/** Clickeable 18 px (1,125 rem) · negrita. */
+export const clickeable18 = "font-body text-lg font-bold";
+/** Clickeable 16 px (1 rem) · negrita: los botones (`button-styles.ts`), el tab del nivel principal y la barra de abajo. */
+export const clickeable16 = "font-body text-base font-bold";
+/** Clickeable 14 px (0,875 rem) · seminegrita: los tabs, los enlaces de acción y las filas de las tablas. */
+export const clickeable14 = "font-body text-sm font-semibold";
+/** Botón: es el clickeable de 16 px. Igual que `button-styles.ts`. */
+export const textoBoton = clickeable16;
 
 /** Enlace dentro de un texto: hereda el tamaño del texto · seminegrita · subrayado. */
 export const enlace = "font-semibold underline underline-offset-2";

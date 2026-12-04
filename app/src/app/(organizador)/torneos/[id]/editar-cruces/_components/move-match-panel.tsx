@@ -68,11 +68,11 @@ export function MoveMatchPanel({
         <button
           onClick={() => other && onSwap(other)}
           disabled={!other}
-          className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert disabled:cursor-not-allowed disabled:opacity-40"
         >
           Intercambiar
         </button>
-        <button onClick={onCancel} className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-xs font-semibold text-text-primary">
+        <button onClick={onCancel} className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-sm font-semibold text-text-primary">
           Cancelar
         </button>
       </div>

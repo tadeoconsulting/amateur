@@ -151,7 +151,7 @@ export function LinkAccountModal({
               onReview={(email) => { setQuery(email); setChosen(null); setSummary(null); setError(null); setTab("account"); }}
             />
             <div className="mt-6 flex justify-end">
-              <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cerrar</button>
+              <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cerrar</button>
             </div>
           </>
         ) : (
@@ -186,7 +186,7 @@ export function LinkAccountModal({
                       onClick={() => void choose(a)}
                       disabled={isAdminAccount}
                       title={isAdminAccount ? "Una cuenta de administrador no puede ser jugadora" : undefined}
-                      className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+                      className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Elegir
                     </button>
@@ -242,14 +242,14 @@ export function LinkAccountModal({
 
         <div className="mt-6 flex justify-end gap-3">
           {chosen ? (
-            <button onClick={() => { setChosen(null); setSummary(null); setError(null); }} disabled={working} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50">
+            <button onClick={() => { setChosen(null); setSummary(null); setError(null); }} disabled={working} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50">
               Elegir otra cuenta
             </button>
           ) : (
-            <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
+            <button onClick={onClose} className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular">Cancelar</button>
           )}
           {chosen && (
-            <button onClick={() => void confirm()} disabled={!summary || working} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">
+            <button onClick={() => void confirm()} disabled={!summary || working} className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50">
               {working ? "Guardando..." : summary?.mode === "merge" ? "Unir perfiles" : "Vincular cuenta"}
             </button>
           )}

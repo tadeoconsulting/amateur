@@ -106,14 +106,14 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
                       onClick={() => restore(t)}
                       disabled={restoring === t.id}
                       aria-label={`Restaurar ${t.name}`}
-                      className="cursor-pointer rounded-lg bg-surface-secondary px-3 py-1.5 font-heading text-xs font-semibold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+                      className="cursor-pointer rounded-lg bg-surface-secondary px-3 py-1.5 font-body text-sm font-semibold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
                     >
                       {restoring === t.id ? "Restaurando..." : "Restaurar"}
                     </button>
                     <button
                       onClick={() => setPermanent(t)}
                       aria-label={`Eliminar definitivamente ${t.name}`}
-                      className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                      className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                     >
                       Eliminar definitivamente
                     </button>

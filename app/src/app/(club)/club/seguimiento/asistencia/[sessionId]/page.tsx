@@ -162,7 +162,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
                     onClick={() => setStatus(p.playerId, nextAttendance(p.status))}
                     disabled={!data.canMark}
                     aria-label={`${p.name}: ${PILL[key].label}. Toca para cambiar`}
-                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-heading text-sm md:text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
+                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-body text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
                   >
                     {PILL[key].label}
                   </button>

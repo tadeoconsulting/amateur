@@ -87,7 +87,7 @@ export function PagosView({ clubId }: { clubId: string }) {
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
 
       <div className="flex items-center justify-end gap-2 px-4 pt-4">
-                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular">
+                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular">
           <span aria-hidden="true">S/</span>
           {data?.settings.defined ? `Cuota ${formatSolesAmount(data.settings.monthlyFee).replace("S/ ", "")}` : "Definir cuota"}
         </button>

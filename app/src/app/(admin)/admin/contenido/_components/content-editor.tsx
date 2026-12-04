@@ -9,7 +9,7 @@ import { TextField, TextArea } from "@/_components/text-field";
 type Draft = ContentSection & { uid: number };
 
 const ICON_BTN =
-  "cursor-pointer rounded-lg border border-border-primary px-2.5 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40";
+  "cursor-pointer rounded-lg border border-border-primary px-2.5 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40";
 
 const plain = (list: Draft[]): ContentSection[] => list.map(({ category, title, body }) => ({ category, title, body }));
 
@@ -164,7 +164,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
                   type="button"
                   onClick={() => remove(s.uid)}
                   aria-label={`Quitar la sección ${i + 1}`}
-                  className="cursor-pointer rounded-lg border border-red-200 px-2.5 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                  className="cursor-pointer rounded-lg border border-red-200 px-2.5 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                 >
                   Quitar
                 </button>
@@ -201,7 +201,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
         type="button"
         onClick={add}
         disabled={sections.length >= limits.sections}
-        className="mt-4 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-4 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
       >
         + Agregar sección
       </button>
@@ -211,7 +211,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
           type="button"
           onClick={() => save(plain(sections), "Publicado. Ya se ve en la plataforma.")}
           disabled={saving || (!dirty && !usingDefaults)}
-          className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving ? "Guardando..." : "Guardar y publicar"}
         </button>
@@ -222,7 +222,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
             setSections(withUids(JSON.parse(saved)));
           }}
           disabled={saving || !dirty}
-          className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline disabled:cursor-not-allowed disabled:opacity-40"
+          className="cursor-pointer font-body text-base font-bold text-text-primary underline disabled:cursor-not-allowed disabled:opacity-40"
         >
           Descartar cambios
         </button>
@@ -231,7 +231,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
             type="button"
             onClick={restoreDefaults}
             disabled={saving}
-            className="ml-auto cursor-pointer font-heading text-xs font-semibold text-text-secondary underline hover:text-text-primary"
+            className="ml-auto cursor-pointer font-body text-sm font-semibold text-text-secondary underline hover:text-text-primary"
           >
             Volver al texto de partida
           </button>

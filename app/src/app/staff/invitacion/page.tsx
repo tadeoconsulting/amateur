@@ -108,7 +108,7 @@ function InvitacionStaffContent() {
         <p className="max-w-[300px] text-sm text-text-secondary">
           {previewError ?? "La invitación no es válida"}. Pídele al club que te comparta un link nuevo.
         </p>
-        <Link href="/" className="mt-2 font-heading text-sm md:text-base font-bold text-text-primary underline">
+        <Link href="/" className="mt-2 font-body text-base font-bold text-text-primary underline">
           Ir al inicio
         </Link>
       </div>
@@ -120,7 +120,7 @@ function InvitacionStaffContent() {
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-surface-primary px-6 text-center">
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Listo, ya eres parte de {clubName}</h1>
         <p className="max-w-[300px] text-sm text-text-secondary">Te sumaste como {roleLabel.toLowerCase()}.</p>
-        <Link href="/" className="mt-2 font-heading text-sm md:text-base font-bold text-text-primary underline">
+        <Link href="/" className="mt-2 font-body text-base font-bold text-text-primary underline">
           Ir al inicio
         </Link>
       </div>
@@ -147,7 +147,7 @@ function InvitacionStaffContent() {
           <button
             onClick={accept}
             disabled={saving}
-            className="mt-6 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
+            className="mt-6 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-50"
           >
             {saving ? "Uniéndote..." : `Unirme como ${roleLabel.toLowerCase()}`}
           </button>
@@ -180,7 +180,7 @@ function InvitacionStaffContent() {
           <button
             onClick={handleCreate}
             disabled={!isFormValid || saving}
-            className="mt-2 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
+            className="mt-2 w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-50"
           >
             {saving ? "Creando cuenta..." : "Crear cuenta y unirme"}
           </button>

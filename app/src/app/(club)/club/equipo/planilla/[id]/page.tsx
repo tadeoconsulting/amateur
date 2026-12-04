@@ -169,7 +169,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-50"
         >
           Guardar rol
         </button>
@@ -233,14 +233,14 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowDeleteDialog(false)}
-                className="flex-1 cursor-pointer rounded-xl border border-brand-900 py-3 text-center font-heading text-sm md:text-base font-bold text-text-primary"
+                className="flex-1 cursor-pointer rounded-xl border border-brand-900 py-3 text-center font-body text-base font-bold text-text-primary"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleDelete}
                 disabled={saving}
-                className="flex-1 cursor-pointer rounded-xl bg-brand-900 py-3 text-center font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded-xl bg-brand-900 py-3 text-center font-body text-base font-bold text-text-invert disabled:opacity-50"
               >
                 Sí, quitar
               </button>

@@ -64,7 +64,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
       <section className="px-4 py-20 text-center">
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este equipo no juega en este torneo</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">El enlace puede estar incompleto o el equipo ya no está inscrito.</p>
-        <Link href={tournamentPath} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-heading text-sm md:text-base font-bold text-text-primary">
+        <Link href={tournamentPath} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-body text-base font-bold text-text-primary">
           Volver al torneo
         </Link>
       </section>
@@ -84,7 +84,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
     // `@container`: lo de adentro se adapta al ancho de la columna (una sola en el celular; con la posición al lado en escritorio).
     <div className="@container w-full pb-10">
       <div className="px-4 pt-1">
-        <Link href={tournamentPath} className="inline-flex min-h-11 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+        <Link href={tournamentPath} className="inline-flex min-h-11 items-center gap-1 font-body text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -151,7 +151,7 @@ function BracketStatusCard({ status, cuadroHref }: { status: NonNullable<ReturnT
     <section className="rounded-xl border border-border-primary p-4">
       <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">En el cuadro</h2>
       <p className={`mt-2 ${titulo2} text-text-primary`}>{status.label}</p>
-      <Link href={cuadroHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+      <Link href={cuadroHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
         Ver el cuadro
       </Link>
     </section>
@@ -184,7 +184,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
           {qualifies ? "Clasifica a las llaves" : "Fuera de los clasificados"}
         </p>
       )}
-      <Link href={tableHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
+      <Link href={tableHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
         Ver la tabla completa
       </Link>
     </section>

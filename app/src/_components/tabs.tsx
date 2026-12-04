@@ -53,7 +53,7 @@ export function Tabs<K extends string>(props: TabsProps<K>) {
 }
 
 const pill =
-  "min-h-11 shrink-0 cursor-pointer rounded-lg px-4 py-2 font-body font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary disabled:cursor-not-allowed disabled:opacity-40";
+  "min-h-11 shrink-0 cursor-pointer rounded-lg px-4 py-2 font-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary disabled:cursor-not-allowed disabled:opacity-40";
 const pillOn = "bg-surface-secondary text-text-invert";
 const pillOff = "border border-border-primary text-text-primary";
 
@@ -134,7 +134,7 @@ function SectionTabs<K extends string>({ tabs, label, value, onChange, className
             aria-selected={value === tab.key}
             disabled={tab.disabled}
             onClick={() => onChange(tab.key)}
-            className={`${pill} ${size === "base" ? "text-base" : "text-sm"} ${value === tab.key ? pillOn : pillOff}`}
+            className={`${pill} ${size === "base" ? "text-base font-bold" : "text-sm font-semibold"} ${value === tab.key ? pillOn : pillOff}`}
           >
             {tab.leading}
             {tab.label}
@@ -202,7 +202,7 @@ function SegmentedTabs<K extends string>({ tabs, label, value, onChange, classNa
           aria-selected={value === tab.key}
           disabled={tab.disabled}
           onClick={() => onChange(tab.key)}
-          className={`flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-body text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary disabled:cursor-not-allowed disabled:opacity-40 ${
+          className={`flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-body text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary disabled:cursor-not-allowed disabled:opacity-40 ${
             value === tab.key ? "bg-surface-primary text-text-primary shadow-sm" : "text-text-secondary hover:text-text-primary"
           }`}
         >
@@ -226,7 +226,7 @@ function FilterTabs<K extends string>({ tabs, label, value, onChange, className 
           aria-pressed={value === tab.key}
           disabled={tab.disabled}
           onClick={() => onChange(tab.key)}
-          className={`${pill} inline-flex items-center gap-1.5 text-sm ${value === tab.key ? pillOn : `${pillOff} hover:bg-btn-regular`}`}
+          className={`${pill} inline-flex items-center gap-1.5 text-sm font-semibold ${value === tab.key ? pillOn : `${pillOff} hover:bg-btn-regular`}`}
         >
           {tab.leading}
           <span className="max-w-[180px] truncate">{tab.label}</span>

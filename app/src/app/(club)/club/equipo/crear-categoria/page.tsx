@@ -190,7 +190,7 @@ function CrearCategoriaContent({ clubId }: { clubId: string }) {
         <button
           onClick={handleCreate}
           disabled={!gender || !category || saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-40"
         >
           {saving ? "Creando..." : "Crear categoría"}
         </button>

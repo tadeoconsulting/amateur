@@ -20,7 +20,7 @@ export default function ClubInvitarPage() {
           </p>
           <Link
             href="/club/equipo/jugadores/buscar"
-            className="mt-4 block rounded-xl border border-brand-900 bg-white py-3 text-center font-heading text-sm md:text-base font-bold text-text-primary"
+            className="mt-4 block rounded-xl border border-brand-900 bg-white py-3 text-center font-body text-base font-bold text-text-primary"
           >
             Buscar jugador
           </Link>

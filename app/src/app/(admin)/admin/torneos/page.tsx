@@ -125,7 +125,7 @@ function AdminTorneosContent() {
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -169,7 +169,7 @@ function AdminTorneosContent() {
           <button
             type="button"
             onClick={() => { setSearch(""); setStatusFilter([]); setOrganizerFilter([]); setFormatFilter([]); }}
-            className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline"
+            className="cursor-pointer font-body text-sm font-semibold text-text-primary underline"
           >
             Quitar filtros
           </button>
@@ -261,21 +261,21 @@ function AdminTorneosContent() {
                         <Link
                           href={`/torneos/${t.id}/agregar-equipo/buscar`}
                           aria-label={`Vincular equipos a ${t.name}`}
-                          className="rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold whitespace-nowrap text-text-primary transition-colors hover:bg-btn-regular"
+                          className="rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold whitespace-nowrap text-text-primary transition-colors hover:bg-btn-regular"
                         >
                           Vincular equipos
                         </Link>
                         <button
                           onClick={() => setEditingId(t.id)}
                           aria-label={`Editar ${t.name}`}
-                          className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                          className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                         >
                           Editar
                         </button>
                         <button
                           onClick={() => setDeleting(t)}
                           aria-label={`Eliminar ${t.name}`}
-                          className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                          className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                         >
                           Eliminar
                         </button>

@@ -152,8 +152,8 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
     }
   }
 
-  const ghost = "min-h-11 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-50";
-  const solid = "min-h-11 cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50";
+  const ghost = "min-h-11 cursor-pointer rounded-lg border border-border-primary px-4 py-2.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-50";
+  const solid = "min-h-11 cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50";
 
   const shown = review ? (onlyProblems ? review.rows.filter((r) => r.status === "problem") : review.rows) : [];
 
@@ -188,7 +188,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                   {SCOPES.map((s) => (
                     <label
                       key={s.value}
-                      className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-heading text-sm font-semibold transition-colors ${
+                      className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 font-body text-sm font-semibold transition-colors ${
                         scope === s.value ? "border-brand-500 bg-brand-50 text-text-primary" : "border-border-primary text-text-secondary hover:bg-btn-regular"
                       }`}
                     >
@@ -249,7 +249,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                   <div className="flex items-center gap-2">
                     {fileNote && <span className="font-body text-xs text-text-secondary">{fileNote}</span>}
                     <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,text/csv" className="sr-only" id="ip-archivo" onChange={(e) => void onFile(e.target.files?.[0])} />
-                    <label htmlFor="ip-archivo" className="inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-within:outline-2">Subir un CSV</label>
+                    <label htmlFor="ip-archivo" className="inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-within:outline-2">Subir un CSV</label>
                   </div>
                 </div>
                 <TextArea id="ip-filas" value={text} onChange={(e) => { setText(e.target.value); setFileNote(null); }} rows={9} spellCheck={false} aria-describedby="ip-filas-ayuda" placeholder={"Nombres\tApellidos\tClub\tDNI\tFecha de nacimiento\nAna María\tNúñez Peña\tLGK\t12345678\t05/02/1990"} />
@@ -289,7 +289,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                 </p>
               )}
               {review.totals.problems > 0 && (
-                <label className="flex w-fit cursor-pointer items-center gap-2 font-body text-sm text-text-primary">
+                <label className="flex w-fit cursor-pointer items-center gap-2 font-body text-sm font-semibold text-text-primary">
                   <input type="checkbox" checked={onlyProblems} onChange={(e) => setOnlyProblems(e.target.checked)} className="h-4 w-4" />
                   Mostrar solo las filas con problemas
                 </label>

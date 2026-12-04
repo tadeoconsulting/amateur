@@ -90,7 +90,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
       <header className="px-4 py-3">
         <Link
           href="/ajustes/sedes"
-          className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -142,7 +142,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
         <button
           onClick={handleSave}
           disabled={!nombre.trim() || saving}
-          className="mt-8 w-full cursor-pointer rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-8 w-full cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? "Guardando..." : "Guardar cambios"}
         </button>
@@ -150,7 +150,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
         <button
           onClick={() => setConfirmDelete(true)}
           disabled={deleting}
-          className="mt-4 w-full cursor-pointer py-2 text-center font-heading text-sm font-medium text-text-primary underline disabled:opacity-50"
+          className="mt-4 w-full cursor-pointer py-2 text-center font-body text-sm font-semibold text-text-primary underline disabled:opacity-50"
         >
           Eliminar sede
         </button>
@@ -168,14 +168,14 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
               <button
                 onClick={() => setConfirmDelete(false)}
                 disabled={deleting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleDelete}
                 disabled={deleting}
-                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
               >
                 {deleting ? "Eliminando..." : "Sí, eliminar"}
               </button>

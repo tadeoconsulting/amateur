@@ -106,7 +106,7 @@ export default function MesaHomePage() {
         </section>
       ))}
 
-      <Link href="/mesa/contrasena" className="self-center font-heading text-sm md:text-base font-bold text-text-secondary underline underline-offset-2">
+      <Link href="/mesa/contrasena" className="self-center font-body text-base font-bold text-text-secondary underline underline-offset-2">
         Cambiar mi contraseña
       </Link>
     </div>

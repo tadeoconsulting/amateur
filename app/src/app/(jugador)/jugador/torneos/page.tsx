@@ -216,7 +216,7 @@ function JugadorTorneosContent({
                 <h3 className="min-w-0 flex-1 truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</h3>
                 <Link
                   href={`/jugador/torneos/${t.id}`}
-                  className="flex shrink-0 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary underline"
+                  className="flex shrink-0 items-center gap-1 font-body text-base font-bold text-text-primary underline"
                 >
                   Ver torneo
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

@@ -143,7 +143,7 @@ export function AuthModal({
           <div className="flex gap-1 bg-brand-300 rounded-lg p-1 mb-8">
             <button
               onClick={() => { setView("login"); setError(""); }}
-              className={`flex-1 py-2.5 text-sm font-heading font-bold rounded-md transition-colors cursor-pointer ${
+              className={`flex-1 py-2.5 font-body text-sm font-semibold rounded-md transition-colors cursor-pointer ${
                 view === "login"
                   ? "bg-surface-primary text-text-primary shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
@@ -153,7 +153,7 @@ export function AuthModal({
             </button>
             <button
               onClick={() => { setView("register"); setError(""); }}
-              className={`flex-1 py-2.5 text-sm font-heading font-bold rounded-md transition-colors cursor-pointer ${
+              className={`flex-1 py-2.5 font-body text-sm font-semibold rounded-md transition-colors cursor-pointer ${
                 view === "register"
                   ? "bg-surface-primary text-text-primary shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
@@ -218,7 +218,7 @@ export function AuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer disabled:opacity-50"
+              className="w-full rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer disabled:opacity-50"
             >
               {loading ? "Cargando..." : view === "login" ? "Iniciar sesión" : "Crear cuenta"}
             </button>
@@ -228,7 +228,7 @@ export function AuthModal({
           {view === "login" && (
             <button
               onClick={() => setForgot(true)}
-              className="mt-4 w-full text-center font-heading text-sm font-semibold text-text-primary underline cursor-pointer"
+              className="mt-4 w-full text-center font-body text-sm font-semibold text-text-primary underline cursor-pointer"
             >
               Olvidé mi contraseña
             </button>

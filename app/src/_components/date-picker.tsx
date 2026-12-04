@@ -164,7 +164,7 @@ export function DatePicker({
                     setOpen(false);
                   }
                 }}
-                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm transition-colors ${
+                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm font-semibold transition-colors ${
                   isSelected(d.day, d.current)
                     ? "bg-surface-secondary text-text-invert font-bold"
                     : d.current

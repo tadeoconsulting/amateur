@@ -78,7 +78,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
           <button
             onClick={() => (tab === "horarios" ? setScheduleSheet("new") : tab === "lugares" ? setPlaceSheet("new") : setSessionSheet("new"))}
             disabled={noPlaces && tab !== "lugares"}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
           >
             {tab === "horarios" ? "Nuevo horario" : tab === "lugares" ? "Nuevo lugar" : "Nuevo entrenamiento"}
           </button>
@@ -204,7 +204,7 @@ function SessionGroup({ title, sessions, today, onOpen }: { title: string; sessi
                     </span>
                   </button>
                   {s.canMark && (
-                    <Link href={`/club/seguimiento/asistencia/${s.id}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular">
+                    <Link href={`/club/seguimiento/asistencia/${s.id}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular">
                       Pasar lista
                     </Link>
                   )}

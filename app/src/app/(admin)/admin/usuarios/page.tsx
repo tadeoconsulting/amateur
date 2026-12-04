@@ -208,7 +208,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           </code>
           <button
             onClick={onCreated}
-            className="mt-5 w-full cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-heading text-sm md:text-base font-bold text-text-invert"
+            className="mt-5 w-full cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-body text-base font-bold text-text-invert"
           >
             Listo
           </button>
@@ -243,7 +243,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
                   key={role.key}
                   type="button"
                   onClick={() => toggleRole(role.key)}
-                  className={`cursor-pointer rounded-lg px-3 py-1.5 font-heading text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 font-body text-sm font-semibold transition-colors ${
                     form.roles.includes(role.key)
                       ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-secondary hover:border-brand-300"
@@ -311,7 +311,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
                   key={s}
                   type="button"
                   onClick={() => set("gender", form.gender === s ? "" : s)}
-                  className={`flex-1 cursor-pointer rounded-lg py-2 text-center font-heading text-xs font-semibold transition-colors ${
+                  className={`flex-1 cursor-pointer rounded-lg py-2 text-center font-body text-sm font-semibold transition-colors ${
                     form.gender === s
                       ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-secondary hover:border-brand-300"
@@ -338,7 +338,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
                 <ul className="max-h-44 overflow-y-auto rounded-lg border border-border-primary">
                   {allTournaments.map((t, i) => (
                     <li key={t.id} className={i > 0 ? "border-t border-border-primary" : ""}>
-                      <label className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 font-body text-sm text-text-primary">
+                      <label className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 font-body text-sm font-semibold text-text-primary">
                         <input type="checkbox" checked={mesaTournamentIds.includes(t.id)} onChange={() => toggleMesaTournament(t.id)} className="h-4 w-4" />
                         <span className="min-w-0 truncate">{t.name}</span>
                       </label>
@@ -399,14 +399,14 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Creando..." : "Crear usuario"}
           </button>
@@ -549,7 +549,7 @@ function EditUserModal({
                     key={s}
                     type="button"
                     onClick={() => set("gender", form.gender === s ? "" : s)}
-                    className={`flex-1 cursor-pointer rounded-lg py-2.5 text-center font-heading text-xs font-semibold transition-colors ${
+                    className={`flex-1 cursor-pointer rounded-lg py-2.5 text-center font-body text-sm font-semibold transition-colors ${
                       form.gender === s
                         ? "bg-surface-secondary text-text-invert"
                         : "border border-border-primary text-text-secondary hover:border-brand-300"
@@ -578,7 +578,7 @@ function EditUserModal({
                   key={role.key}
                   type="button"
                   onClick={() => toggleRole(role.key)}
-                  className={`cursor-pointer rounded-lg px-4 py-2 font-heading text-sm md:text-base font-bold transition-colors ${ roles.includes(role.key) ? "bg-surface-secondary text-text-invert"
+                  className={`cursor-pointer rounded-lg px-4 py-2 font-body text-base font-bold transition-colors ${ roles.includes(role.key) ? "bg-surface-secondary text-text-invert"
                       : "border border-border-primary text-text-secondary hover:border-brand-300"
                   }`}
                 >
@@ -603,14 +603,14 @@ function EditUserModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar"}
           </button>
@@ -671,7 +671,7 @@ function AdminUsuariosContent() {
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -693,7 +693,7 @@ function AdminUsuariosContent() {
         <div className="flex gap-1.5">
           <button
             onClick={() => { setRoleFilter(null); setTimeout(refetch, 0); }}
-            className={`cursor-pointer rounded-lg px-3 py-2 font-heading text-xs font-semibold transition-colors ${
+            className={`cursor-pointer rounded-lg px-3 py-2 font-body text-sm font-semibold transition-colors ${
               !roleFilter ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-secondary hover:border-brand-300"
             }`}
           >
@@ -703,7 +703,7 @@ function AdminUsuariosContent() {
             <button
               key={role.key}
               onClick={() => { setRoleFilter(role.key); setTimeout(refetch, 0); }}
-              className={`cursor-pointer rounded-lg px-3 py-2 font-heading text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-lg px-3 py-2 font-body text-sm font-semibold transition-colors ${
                 roleFilter === role.key ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-secondary hover:border-brand-300"
               }`}
             >
@@ -802,7 +802,7 @@ function AdminUsuariosContent() {
                   <td className="px-4 py-3 text-right">
                     <button
                       onClick={() => setEditingUser(user)}
-                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                     >
                       Editar
                     </button>

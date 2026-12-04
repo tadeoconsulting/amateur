@@ -22,12 +22,12 @@ export const fecha = "2026-12-03";
 export const inventario: EstiloEnUso[] = [
   {
     "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
+    "familia": "font-body",
+    "tamano": "base",
     "peso": "bold",
-    "variantes": "md:text-base",
-    "usos": 213,
-    "nArchivos": 86,
+    "variantes": "",
+    "usos": 233,
+    "nArchivos": 92,
     "archivos": [
       "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
       "app/(admin)/admin/clubes/page.tsx",
@@ -36,49 +36,21 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "xs",
+    "familia": "font-body",
+    "tamano": "sm",
     "peso": "semibold",
     "variantes": "",
-    "usos": 58,
-    "nArchivos": 31,
+    "usos": 110,
+    "nArchivos": 56,
     "archivos": [
       "app/(admin)/admin/usuarios/page.tsx",
-      "app/(admin)/admin/jugadores/page.tsx",
-      "app/(admin)/admin/torneos/page.tsx"
+      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
+      "app/(admin)/admin/jugadores/page.tsx"
     ]
   },
   {
     "rol": "clickeable",
     "familia": "font-body",
-    "tamano": "sm",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 16,
-    "nArchivos": 12,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/configurar/[matchId]/page.tsx",
-      "app/(organizador)/torneos/[id]/fixture/page.tsx",
-      "_components/avatar-cropper.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "base",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 9,
-    "nArchivos": 9,
-    "archivos": [
-      "_components/back-header.tsx",
-      "app/(club)/_components/club-bottom-nav.tsx",
-      "app/(organizador)/_components/bottom-nav.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
     "tamano": "lg",
     "peso": "bold",
     "variantes": "",
@@ -88,126 +60,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/convocatoria-view.tsx",
       "_components/public-club-view.tsx",
       "_components/public-match-view.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-body",
-    "tamano": "xs",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 9,
-    "nArchivos": 8,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "app/(admin)/admin/clubes/page.tsx",
-      "app/(admin)/admin/jugadores/page.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "base",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 9,
-    "nArchivos": 4,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/_components/match-editor.tsx",
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "app/(organizador)/ajustes/page.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "medium",
-    "variantes": "",
-    "usos": 7,
-    "nArchivos": 6,
-    "archivos": [
-      "app/(club)/club/torneos/page.tsx",
-      "_components/share-view-button.tsx",
-      "app/(admin)/admin/layout.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 5,
-    "nArchivos": 4,
-    "archivos": [
-      "app/(landing)/_components/auth-modal.tsx",
-      "_components/button-styles.ts",
-      "app/(admin)/admin/_components/import-players-modal.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-body",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(club)/club/gestion/_components/dashboard-view.tsx",
-      "_components/picklist.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 3,
-    "archivos": [
-      "app/(admin)/admin/_components/import-players-modal.tsx",
-      "app/(landing)/_components/auth-modal.tsx",
-      "app/(landing)/_components/forgot-password-panel.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-body",
-    "tamano": "sm",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "_components/picklist.tsx",
-      "_components/tabs.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 1,
-    "archivos": [
-      "app/onboarding/page.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "medium",
-    "variantes": "cancha:font-bold cancha:text-sm",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/convocatoria-view.tsx"
     ]
   },
   {
@@ -236,86 +88,14 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "cancha:font-bold",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/fixture-tabs.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-body",
-    "tamano": "xs",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/picklist.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
     "familia": "font-body",
     "tamano": null,
-    "peso": "bold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/tabs.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "cancha:text-base",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/top-nav.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "xs",
     "peso": "normal",
     "variantes": "",
     "usos": 1,
     "nArchivos": 1,
     "archivos": [
-      "app/(jugador)/_components/jugador-bottom-nav.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-body",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx"
-    ]
-  },
-  {
-    "rol": "clickeable",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "cancha:font-bold",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/page.tsx"
+      "_components/tabs.tsx"
     ]
   },
   {
