@@ -62,7 +62,7 @@ export function AdminLoginForm({ next }: { next: string | null }) {
             </svg>
           </div>
           <div>
-            <p className="font-heading text-sm font-bold text-text-primary">Amateur</p>
+            <p className="font-body text-sm font-semibold text-text-primary">Amateur</p>
             <p className="font-body text-xs text-text-secondary">Panel de administración</p>
           </div>
         </div>

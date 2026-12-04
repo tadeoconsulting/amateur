@@ -90,5 +90,14 @@ export const textoBoton = clickeable16;
 /** Enlace dentro de un texto: hereda el tamaño del texto · seminegrita · subrayado. */
 export const enlace = "font-semibold underline underline-offset-2";
 
-/** Etiqueta de campo: 14 px (0,875 rem) en ambos · seminegrita. Es `labelText` de `label.tsx`. */
-export const etiquetaCampo = "font-body text-sm font-semibold";
+// Etiquetas (rótulos de campos, chips, estados, encabezados de columna, cifras chicas): tres estilos, todos en DM Sans y seminegrita, fijos en
+// celular y escritorio (2026-12-04). Un rótulo en letra de títulos de 12 a 16 px pasa a DM Sans.
+
+/** Etiqueta 16 px (1 rem) · seminegrita: cifras de una fila (marcadores, minutos) y rótulos destacados. */
+export const etiqueta16 = "font-body text-base font-semibold";
+/** Etiqueta 14 px (0,875 rem) · seminegrita: la etiqueta de un campo (`labelText` de `label.tsx`), nombres en listas y chips. */
+export const etiqueta14 = "font-body text-sm font-semibold";
+/** Metadato 12 px (0,75 rem) · seminegrita: chips de estado, encabezados de columna y contadores. El texto en regular de 12 px es `metadato`. */
+export const etiqueta12 = "font-body text-xs font-semibold";
+/** Etiqueta de campo: es la etiqueta de 14 px. */
+export const etiquetaCampo = etiqueta14;

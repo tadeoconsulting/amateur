@@ -64,7 +64,7 @@ export function ChampionBanner({
           />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-wider text-campeon-oro">
+          <p className="flex items-center gap-1.5 font-body text-xs font-semibold uppercase tracking-wider text-campeon-oro">
             <TrophyIcon className="animate-champion-shine h-4 w-4" />
             {temporada ? "Campeón de la temporada" : "Campeón"}
           </p>

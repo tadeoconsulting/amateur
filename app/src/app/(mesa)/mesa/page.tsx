@@ -83,16 +83,16 @@ export default function MesaHomePage() {
                     <div className="flex items-center gap-2">
                       <ClubCrest club={m.homeTeam} size="h-6 w-6" textSize="text-[8px]" />
                       <span className="truncate font-body text-sm text-text-primary">{m.homeTeam?.name ?? "Por definir"}</span>
-                      {m.status !== "programado" && <span className="ml-auto font-heading text-sm font-bold tabular-nums text-text-primary">{m.homeScore ?? 0}</span>}
+                      {m.status !== "programado" && <span className="ml-auto font-body text-sm font-semibold tabular-nums text-text-primary">{m.homeScore ?? 0}</span>}
                     </div>
                     <div className="mt-1 flex items-center gap-2">
                       <ClubCrest club={m.awayTeam} size="h-6 w-6" textSize="text-[8px]" />
                       <span className="truncate font-body text-sm text-text-primary">{m.awayTeam?.name ?? "Por definir"}</span>
-                      {m.status !== "programado" && <span className="ml-auto font-heading text-sm font-bold tabular-nums text-text-primary">{m.awayScore ?? 0}</span>}
+                      {m.status !== "programado" && <span className="ml-auto font-body text-sm font-semibold tabular-nums text-text-primary">{m.awayScore ?? 0}</span>}
                     </div>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <span className={`font-heading text-xs font-semibold ${m.status === "programado" ? "text-text-secondary" : MATCH_TONE[matchTone(m.status, m.period)].text}`}>{statusLabel(m)}</span>
+                    <span className={`font-body text-xs font-semibold  ${m.status === "programado" ? "text-text-secondary" : MATCH_TONE[matchTone(m.status, m.period)].text}`}>{statusLabel(m)}</span>
                     {t.open && m.homeTeam && m.awayTeam && (
                       <Link href={`/mesa/torneos/${t.id}/en-vivo/${m.id}`} className={`${m.status === "finalizado" ? btnOutline : btnSolid} !min-h-10 !px-3 !text-xs`}>
                         {m.status === "finalizado" ? "Ver" : "Gestionar"}

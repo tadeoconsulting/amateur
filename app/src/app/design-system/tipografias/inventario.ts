@@ -114,44 +114,16 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 104,
-    "nArchivos": 60,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "_components/convocatoria-view.tsx",
-      "_components/match-row.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
+    "familia": "font-body",
     "tamano": "xs",
     "peso": "semibold",
     "variantes": "",
-    "usos": 98,
-    "nArchivos": 41,
+    "usos": 114,
+    "nArchivos": 51,
     "archivos": [
       "_components/tournament-results.tsx",
       "app/(admin)/admin/clubes/page.tsx",
       "app/(admin)/admin/jugadores/page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 24,
-    "nArchivos": 21,
-    "archivos": [
-      "app/crear-torneo/page.tsx",
-      "app/(admin)/admin/_components/link-account-modal.tsx",
-      "_components/club-page.tsx"
     ]
   },
   {
@@ -170,9 +142,9 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "etiqueta",
-    "familia": "font-heading",
+    "familia": "font-body",
     "tamano": "base",
-    "peso": "bold",
+    "peso": "semibold",
     "variantes": "",
     "usos": 10,
     "nArchivos": 6,
@@ -185,15 +157,15 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "etiqueta",
     "familia": "font-body",
-    "tamano": "xs",
+    "tamano": "sm",
     "peso": "semibold",
     "variantes": "",
-    "usos": 9,
-    "nArchivos": 7,
+    "usos": 8,
+    "nArchivos": 5,
     "archivos": [
-      "app/(admin)/admin/torneos/_components/tournament-modal.tsx",
-      "_components/notifications-bell.tsx",
-      "app/(admin)/admin/_components/import-players-modal.tsx"
+      "_components/match-row.tsx",
+      "app/(mesa)/mesa/page.tsx",
+      "_components/bracket-rounds.tsx"
     ]
   },
   {
@@ -220,46 +192,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 2,
     "archivos": [
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
-      "_components/club-page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "cancha:text-sm",
-    "usos": 4,
-    "nArchivos": 4,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
-      "app/(organizador)/torneos/[id]/manual/page.tsx",
-      "app/(organizador)/torneos/[id]/partido/[matchId]/page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(landing)/_components/auth-modal.tsx",
-      "app/crear-torneo/_components/mapa-modal.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-heading",
-    "tamano": "sm",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "_components/bracket-rounds.tsx",
       "_components/club-page.tsx"
     ]
   },
@@ -316,6 +248,20 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "parrafo",
     "familia": "font-body",
+    "tamano": "sm",
+    "peso": "semibold",
+    "variantes": "",
+    "usos": 131,
+    "nArchivos": 72,
+    "archivos": [
+      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
+      "_components/convocatoria-view.tsx",
+      "app/(admin)/admin/clubes/page.tsx"
+    ]
+  },
+  {
+    "rol": "parrafo",
+    "familia": "font-body",
     "tamano": "base",
     "peso": "normal",
     "variantes": "",
@@ -325,20 +271,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/delegates-panel.tsx",
       "app/(admin)/admin/_components/reset-password.tsx",
       "app/delegado/co-delegado/[token]/page.tsx"
-    ]
-  },
-  {
-    "rol": "parrafo",
-    "familia": "font-body",
-    "tamano": "sm",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 9,
-    "nArchivos": 7,
-    "archivos": [
-      "_components/convocatoria-view.tsx",
-      "app/crear-torneo/paso-3/page.tsx",
-      "_components/label.tsx"
     ]
   },
   {

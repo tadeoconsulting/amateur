@@ -179,7 +179,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
         <strong className="font-heading">{standing.points}</strong> {standing.points === 1 ? "punto" : "puntos"} · {standing.played} PJ
       </p>
       {qualifies !== null && (
-        <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-heading text-xs font-semibold ${qualifies ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
+        <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-body text-xs font-semibold  ${qualifies ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
           <span aria-hidden="true">{qualifies ? "✓" : "✕"}</span>
           {qualifies ? "Clasifica a las llaves" : "Fuera de los clasificados"}
         </p>
@@ -237,17 +237,17 @@ function PlayersTab({ players }: { players: ClubInTournament["players"] }) {
           <li key={p.id} className="flex items-center gap-3 border-b border-border-primary px-4 py-3 last:border-0">
             <span
               aria-label={p.number != null ? `Número ${p.number}` : undefined}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-alt font-heading text-xs font-semibold tabular-nums text-text-primary"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-alt font-body text-xs font-semibold tabular-nums text-text-primary"
             >
               {p.number ?? "–"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-heading text-sm font-semibold text-text-primary">{p.name}</p>
+              <p className="truncate font-body text-sm font-semibold text-text-primary">{p.name}</p>
               {p.position && <p className="font-body text-xs text-text-secondary">{p.position}</p>}
             </div>
             {p.goals > 0 && (
               <p className="shrink-0 font-body text-xs text-text-secondary">
-                <strong className="font-heading text-sm text-text-primary">{p.goals}</strong> {p.goals === 1 ? "gol" : "goles"}
+                <strong className="font-body text-sm font-semibold text-text-primary">{p.goals}</strong> {p.goals === 1 ? "gol" : "goles"}
               </p>
             )}
           </li>

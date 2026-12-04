@@ -152,7 +152,7 @@ export function ContentEditor({ kind, onDirtyChange }: { kind: ContentKind; onDi
         {sections.map((s, i) => (
           <li key={s.uid} className="rounded-xl border border-border-primary bg-surface-primary p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Sección {i + 1}</span>
+              <span className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Sección {i + 1}</span>
               <div className="flex gap-1.5">
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Subir la sección ${i + 1}`} className={ICON_BTN}>
                   Subir

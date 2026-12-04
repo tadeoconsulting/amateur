@@ -174,7 +174,7 @@ export function LinkAccountModal({
                 return (
                   <div key={a.id} className="flex items-center justify-between gap-3 rounded-lg border border-border-primary px-3 py-2.5">
                     <div className="min-w-0">
-                      <p className="truncate font-heading text-sm font-semibold text-text-primary">{a.firstName} {a.lastName}</p>
+                      <p className="truncate font-body text-sm font-semibold text-text-primary">{a.firstName} {a.lastName}</p>
                       <p className="truncate font-body text-xs text-text-secondary">{a.email}{a.dni ? ` · DNI ${a.dni}` : ""}</p>
                       <p className="font-body text-xs text-text-secondary">
                         {a.playerProfiles.length > 0
@@ -204,7 +204,7 @@ export function LinkAccountModal({
           <div className="flex flex-col gap-3">
             <div className="rounded-lg border border-border-primary px-3 py-2.5">
               <p className="font-body text-xs text-text-secondary">Cuenta elegida</p>
-              <p className="font-heading text-sm font-semibold text-text-primary">{chosen.firstName} {chosen.lastName}</p>
+              <p className="font-body text-sm font-semibold text-text-primary">{chosen.firstName} {chosen.lastName}</p>
               <p className="font-body text-xs text-text-secondary">{chosen.email}</p>
             </div>
 

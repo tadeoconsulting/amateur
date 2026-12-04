@@ -124,7 +124,7 @@ function TitularesForm({
 
       {/* Counter */}
       <div className="mx-4 mt-2 rounded-xl border border-border-primary p-3 text-center">
-        <p className="font-heading text-sm font-bold text-text-primary">
+        <p className="font-body text-sm font-semibold text-text-primary">
           Titulares | <span className="text-verification">{selected.size}</span>/{maxTitulares} jugadores
         </p>
       </div>
@@ -154,7 +154,7 @@ function TitularesForm({
               <PlayerAvatar avatarUrl={player.user.avatarUrl} size="h-9 w-9" iconSize={14} iconClass="text-text-secondary" />
 
               <div className="min-w-0 flex-1">
-                <p className="font-heading text-sm font-semibold text-text-primary">
+                <p className="font-body text-sm font-semibold text-text-primary">
                   {player.user.firstName} {player.user.lastName}
                 </p>
                 <p className="font-body text-xs text-text-secondary">{player.position ?? "Sin posicion"}</p>

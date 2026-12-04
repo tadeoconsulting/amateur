@@ -140,7 +140,7 @@ export function UpdateFinishedMatchSheet({
                 onClick={() => setStep(o.step)}
                 className="flex min-h-14 w-full cursor-pointer flex-col items-start rounded-xl border border-border-primary px-4 py-3 text-left transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
               >
-                <span className="font-heading text-sm font-bold text-text-primary">{o.title}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{o.title}</span>
                 <span className="font-body text-xs text-text-secondary">{o.hint}</span>
               </button>
             ))}
@@ -175,7 +175,7 @@ export function UpdateFinishedMatchSheet({
 
             {needsWinner && (
               <div role="group" aria-label="Quién avanza" className="rounded-xl bg-btn-regular p-3">
-                <p className="font-heading text-sm font-bold text-text-primary">Empate en un cruce de eliminación</p>
+                <p className="font-body text-sm font-semibold text-text-primary">Empate en un cruce de eliminación</p>
                 <p className="mb-2 mt-0.5 font-body text-xs text-text-secondary">Este partido no puede terminar empatado: elige quién avanza.</p>
                 <div className="flex gap-2">
                   {([["home", home.name], ["away", away.name]] as const).map(([side, name]) => (

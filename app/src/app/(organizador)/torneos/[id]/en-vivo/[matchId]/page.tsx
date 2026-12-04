@@ -412,7 +412,7 @@ export default function EnVivoPage() {
       {/* Match card with scores */}
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
+          <span className="font-body text-xs font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>
@@ -422,19 +422,19 @@ export default function EnVivoPage() {
             <div className="flex items-center gap-2.5 mb-2">
               <ClubCrest club={match.homeTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.homeTeam?.name ?? "Por definir"}</span>
-              <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{homeScore}</span>
+              <span className="ml-auto font-body text-base font-semibold tabular-nums text-text-primary">{homeScore}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />
               <span className="font-body text-sm text-text-primary">{match.awayTeam?.name ?? "Por definir"}</span>
-              <span className="ml-auto font-heading text-base font-bold tabular-nums text-text-primary">{awayScore}</span>
+              <span className="ml-auto font-body text-base font-semibold tabular-nums text-text-primary">{awayScore}</span>
             </div>
           </div>
 
           <div className="mx-3 h-12 w-px bg-border-primary" />
 
           <div className="text-right">
-            <p className={`font-heading text-sm font-bold ${MATCH_TONE[tone].text}`}>
+            <p className={`font-body text-sm font-semibold  ${MATCH_TONE[tone].text}`}>
               {manual ? "Manual" : match.walkover ? "W.O." : <>{minutes}:{seconds.toString().padStart(2, "0")}&quot;</>}
             </p>
             <p className="font-body text-xs text-text-secondary">
@@ -461,7 +461,7 @@ export default function EnVivoPage() {
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className={`font-heading text-sm font-bold ${MATCH_TONE[tone].text}`}>{matchDuration}&apos;</span>
+        <span className={`font-body text-sm font-semibold  ${MATCH_TONE[tone].text}`}>{matchDuration}&apos;</span>
       </div>
 
       {/* Los dos tiempos: terminar el primero, el descanso y empezar el segundo. */}
@@ -478,7 +478,7 @@ export default function EnVivoPage() {
       )}
       {onBreak && (
         <div className="mx-4 mb-5 rounded-xl bg-btn-regular px-4 py-4 text-center">
-          <p className="font-heading text-sm font-bold text-text-primary">Descanso</p>
+          <p className="font-body text-sm font-semibold text-text-primary">Descanso</p>
           <p className="mb-3 mt-1 font-body text-xs text-text-secondary">
             El cronómetro está detenido en {minutes}&apos;. El 2.º tiempo sigue desde el minuto {halfMinutes(minutesPerHalf)}.
           </p>
@@ -503,7 +503,7 @@ export default function EnVivoPage() {
           contando (y dejando el minuto de las jugadas fuera de rango). */}
       {stale && (
         <div role="alert" className="mx-4 mb-5 rounded-xl border border-border-primary bg-btn-regular px-4 py-3">
-          <p className="font-heading text-sm font-bold text-text-primary">Este partido lleva {formatLiveFor(match.startedAt, now)} en juego</p>
+          <p className="font-body text-sm font-semibold text-text-primary">Este partido lleva {formatLiveFor(match.startedAt, now)} en juego</p>
           <p className="mt-1 font-body text-xs text-text-secondary">
             El cronómetro se detuvo en {minutes}&apos;. Si ya terminó, finalízalo para cerrar el marcador.
           </p>
@@ -544,7 +544,7 @@ export default function EnVivoPage() {
       )}
       {finished && (
         <div className="mx-4 mb-5 rounded-xl bg-btn-regular px-4 py-4 text-center">
-          <p className={(match.decisive && match.winnerTeamId && homeScore === awayScore && match.penaltyHomeScore !== null) || match.walkover ? "mb-1 font-heading text-sm font-bold text-text-primary" : "mb-3 font-heading text-sm font-bold text-text-primary"}>
+          <p className={(match.decisive && match.winnerTeamId && homeScore === awayScore && match.penaltyHomeScore !== null) || match.walkover ? "mb-1 font-body text-sm font-semibold text-text-primary" : "mb-3 font-body text-sm font-semibold text-text-primary"}>
             {match.walkover ? "Partido finalizado · W.O." : "Partido finalizado"}
           </p>
           {match.walkover && match.homeTeam && match.awayTeam && (
@@ -644,7 +644,7 @@ export default function EnVivoPage() {
             )}
             {selectedAction === "penal" && (
               <div className="mb-2 px-1 py-2">
-                <p className="mb-2 font-heading text-sm font-bold text-text-primary">¿Cómo terminó el penal?</p>
+                <p className="mb-2 font-body text-sm font-semibold text-text-primary">¿Cómo terminó el penal?</p>
                 <div className="flex gap-2">
                   {PENAL_OUTCOMES.map((o) => (
                     <button
@@ -665,7 +665,7 @@ export default function EnVivoPage() {
             )}
             {isCambio && (
               <div className="mb-1 flex items-center justify-between gap-3 px-1 py-2">
-                <p className="font-heading text-sm font-bold text-text-primary">{pickingIn ? "¿Quién entra?" : "¿Quién sale?"}</p>
+                <p className="font-body text-sm font-semibold text-text-primary">{pickingIn ? "¿Quién entra?" : "¿Quién sale?"}</p>
                 {pickingIn && (
                   <button type="button" onClick={() => { setChoosingIn(false); setSelectedPlayerIn(null); }} className="cursor-pointer font-body text-sm font-semibold text-text-secondary underline">
                     Sale: {outPlayer ? `${outPlayer.user.firstName} ${outPlayer.user.lastName}` : "—"} · Cambiar
@@ -703,7 +703,7 @@ export default function EnVivoPage() {
                   {/* Name + position */}
                   <div className="min-w-0 flex-1 text-left">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate font-heading text-sm font-semibold text-text-primary">
+                      <span className="truncate font-body text-sm font-semibold text-text-primary">
                         {player.user.firstName} {player.user.lastName}
                       </span>
                       {/* Card indicators */}
@@ -722,7 +722,7 @@ export default function EnVivoPage() {
                   </div>
 
                   {/* Jersey number */}
-                  <span className="font-heading text-base font-bold tabular-nums text-text-primary">{player.number}</span>
+                  <span className="font-body text-base font-semibold tabular-nums text-text-primary">{player.number}</span>
                 </button>
               );
             })}
@@ -798,7 +798,7 @@ export default function EnVivoPage() {
                               value={editMinute}
                               onChange={(e) => setEditMinute(e.target.value)}
                               autoFocus
-                              className={`w-12 rounded border border-current/40 bg-transparent px-1 py-0.5 font-heading text-xs font-semibold ${minuteStyle}`}
+                              className={`w-12 rounded border border-current/40 bg-transparent px-1 py-0.5 font-body text-xs font-semibold  ${minuteStyle}`}
                             />
                             <button
                               onClick={() => saveEditedMinute(event.id)}
@@ -829,7 +829,7 @@ export default function EnVivoPage() {
                             {event.minute}&apos;
                           </button>
                         )}
-                        <span className="font-heading text-sm font-bold">
+                        <span className="font-body text-sm font-semibold">
                           {event.type === "penal" && event.rawType === "penal" ? penalTitle(event.scored, event.detail) : isEventType(event.rawType) ? EVENT_TITLES[event.rawType] : "Cambio"}
                         </span>
                       </div>
@@ -919,7 +919,7 @@ export default function EnVivoPage() {
 
           {confirmEnd ? (
             <div className="rounded-xl bg-btn-regular p-4" role="alertdialog" aria-label="Finalizar partido">
-              <p className="text-center font-heading text-sm font-bold text-text-primary">
+              <p className="text-center font-body text-sm font-semibold text-text-primary">
                 {inFirstHalf ? "¿Finalizar el partido en el 1.er tiempo?" : onBreak ? "¿Finalizar el partido en el descanso?" : "¿Finalizar el partido?"}
               </p>
               <p className="mt-1 text-center font-body text-xs text-text-secondary">

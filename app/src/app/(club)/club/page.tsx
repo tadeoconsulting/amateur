@@ -119,7 +119,7 @@ function CreateClubForm({ next }: { next: string }) {
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 font-heading text-sm font-semibold text-text-primary">Color del equipo</legend>
+          <legend className="mb-1.5 font-body text-sm font-semibold text-text-primary">Color del equipo</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color del equipo">
             {COLORS.map((c) => {
               const selected = color === c.value;

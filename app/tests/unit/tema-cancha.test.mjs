@@ -104,10 +104,10 @@ test("los tabs usan DM Sans (16 px negrita o 14 px seminegrita) dentro de «Canc
 // DM Sans, y el menú superior en 16 px. Siempre con la variante `cancha:` para no tocar los otros ámbitos.
 test("el nombre del torneo y «Volver» van en DM Sans, y el menú superior en 16 px", () => {
   const pagina = readFileSync(new URL("../../src/app/(organizador)/torneos/[id]/page.tsx", import.meta.url), "utf8");
-  assert.match(pagina, /font-heading text-sm font-bold text-text-invert cancha:font-body/, "nombre del torneo");
+  assert.match(pagina, /font-body text-sm font-semibold text-text-invert/, "nombre del torneo (etiqueta de 14 px seminegrita en DM Sans)");
   assert.match(pagina, /font-body text-sm font-semibold text-text-primary/, "«Volver» (clickeable de 14 px seminegrita en DM Sans)");
   const cabecera = readFileSync(new URL("../../src/_components/tournament-header.tsx", import.meta.url), "utf8");
-  assert.match(cabecera, /font-heading text-sm font-bold text-text-invert cancha:font-body/, "cabecera del torneo");
+  assert.match(cabecera, /font-body text-sm font-semibold text-text-invert/, "cabecera del torneo");
   const menu = readFileSync(new URL("../../src/_components/top-nav.tsx", import.meta.url), "utf8");
   assert.match(menu, /font-body text-base font-bold/, "menú superior a 16 px negrita");
 });

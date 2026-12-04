@@ -114,7 +114,7 @@ export function EditEventSheet({
 
           {confirmDelete ? (
             <div className="mt-5 rounded-xl bg-btn-regular p-4" role="alertdialog" aria-label={`Eliminar ${event.title}`}>
-              <p className="text-center font-heading text-sm font-bold text-text-primary">¿Eliminar {event.deleteLabel}?</p>
+              <p className="text-center font-body text-sm font-semibold text-text-primary">¿Eliminar {event.deleteLabel}?</p>
               <p className="mt-1 text-center font-body text-xs text-text-secondary">
                 Se borra la jugada{event.affectsScore ? " y se quita del marcador" : ""}
                 {event.playerId ? " y de las estadísticas del jugador" : ""}.

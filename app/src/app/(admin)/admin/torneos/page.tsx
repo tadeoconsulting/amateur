@@ -205,7 +205,7 @@ function AdminTorneosContent() {
                 <SortTh label="Ubicación" sortKey="location" sort={sort} onToggle={toggle} />
                 <SortTh label="Organizador" sortKey="organizer" sort={sort} onToggle={toggle} />
                 <SortTh label="Estado" sortKey="status" sort={sort} onToggle={toggle} align="center" />
-                <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
+                <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -217,7 +217,7 @@ function AdminTorneosContent() {
                       <div className="flex items-center gap-3">
                         <TournamentLogo logoUrl={t.logoUrl} size="h-9 w-9" />
                         <div className="min-w-0">
-                          <p className="font-heading text-sm font-semibold text-text-primary">{t.name}</p>
+                          <p className="font-body text-sm font-semibold text-text-primary">{t.name}</p>
                           {t.category && (
                             <p className="font-body text-xs text-text-secondary">{t.category}</p>
                           )}
@@ -230,12 +230,12 @@ function AdminTorneosContent() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="font-heading text-sm font-bold text-text-primary">
+                      <span className="font-body text-sm font-semibold text-text-primary">
                         {t.teamsCount}/{t.maxTeams}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="font-heading text-sm font-bold text-text-primary">{t.matchesCount}</span>
+                      <span className="font-body text-sm font-semibold text-text-primary">{t.matchesCount}</span>
                     </td>
                     <td className="px-4 py-3">
                       <span className="font-body text-sm text-text-secondary">

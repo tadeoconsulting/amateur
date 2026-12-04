@@ -280,7 +280,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
                       // eslint-disable-next-line @next/next/no-img-element -- logo de sponsor: URL externa arbitraria.
                       <img src={s.logoUrl} alt={s.name} className="h-12 max-w-[140px] rounded-lg border border-border-primary bg-white object-contain p-1.5" />
                     ) : (
-                      <div className="flex h-12 items-center rounded-lg border border-border-primary px-3 font-heading text-sm font-bold text-text-primary">
+                      <div className="flex h-12 items-center rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary">
                         {s.name}
                       </div>
                     );
@@ -366,7 +366,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
         <div className="hidden min-w-0 items-center gap-3 md:flex">
           {tournament.logoUrl && <TournamentLogo logoUrl={tournament.logoUrl} size="h-10 w-10" />}
           <div className="min-w-0">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">{tournament.name}</p>
+            <p className="truncate font-body text-sm font-semibold text-text-primary">{tournament.name}</p>
             <p className="truncate font-body text-xs text-text-secondary">
               {teams}
               {max !== null && ` de ${max}`} equipos
@@ -527,7 +527,7 @@ function JoinPanel({
       )}
 
       {enrolledIds.has(club.id) ? (
-        <p role="status" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-verification/20 font-heading text-sm font-bold text-text-primary">
+        <p role="status" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-verification/20 font-body text-sm font-semibold text-text-primary">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

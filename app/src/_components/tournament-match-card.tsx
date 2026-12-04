@@ -36,7 +36,7 @@ export function TournamentMatchCard({
       >
         {match.group && (
           <div className="border-l-4 border-l-brand-900 bg-surface-alt px-3 py-1.5">
-            <span className="font-heading text-xs font-semibold text-text-primary">{match.group}</span>
+            <span className="font-body text-xs font-semibold text-text-primary">{match.group}</span>
           </div>
         )}
         <div className="flex">

@@ -231,7 +231,7 @@ function EditPlayerModal({
         )}
 
         <div className="flex flex-col gap-4">
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del jugador</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del jugador</p>
 
           <div className="flex items-center gap-4">
             <PlayerAvatar avatarUrl={avatarUrl} size="h-16 w-16" iconSize={30} />
@@ -283,7 +283,7 @@ function EditPlayerModal({
           </div>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">En el equipo</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">En el equipo</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -465,7 +465,7 @@ function EditProvisionalModal({
           </div>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">En el equipo</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">En el equipo</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -659,7 +659,7 @@ export default function AdminJugadoresPage() {
                 <SortTh label="Posición" sortKey="position" sort={sort} onToggle={toggle} align="center" />
                 <SortTh label="#" sortKey="number" sort={sort} onToggle={toggle} align="center" />
                 <SortTh label="Estado" sortKey="status" sort={sort} onToggle={toggle} align="center" />
-                <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
+                <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -672,15 +672,15 @@ export default function AdminJugadoresPage() {
                         {player.user.avatarUrl ? (
                           <PlayerAvatar avatarUrl={player.user.avatarUrl} size="h-9 w-9" />
                         ) : (
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-heading text-xs font-semibold text-blue-700">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-body text-xs font-semibold text-blue-700">
                             {player.user.firstName[0]}{player.user.lastName[0]}
                           </div>
                         )}
                         <div>
-                          <p className="font-heading text-sm font-semibold text-text-primary">
+                          <p className="font-body text-sm font-semibold text-text-primary">
                             {player.user.firstName} {player.user.lastName}
                             {player.provisional && (
-                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-heading text-xs font-semibold text-text-secondary">Provisional</span>
+                              <span className="ml-2 inline-flex rounded-full bg-brand-100 px-2 py-0.5 align-middle font-body text-xs font-semibold text-text-secondary">Provisional</span>
                             )}
                           </p>
                           {player.provisional ? (
@@ -704,7 +704,7 @@ export default function AdminJugadoresPage() {
                     <td className="px-4 py-3">
                       {player.club ? (
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-heading text-xs font-semibold text-text-primary">
+                          <span className="inline-flex rounded bg-brand-100 px-1.5 py-0.5 font-body text-xs font-semibold text-text-primary">
                             {displayShortName(player.club.shortName)}
                           </span>
                           <span className="font-body text-sm text-text-secondary">{player.club.name}</span>
@@ -731,7 +731,7 @@ export default function AdminJugadoresPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="font-heading text-sm font-bold text-text-primary">
+                      <span className="font-body text-sm font-semibold text-text-primary">
                         {player.number ?? "—"}
                       </span>
                     </td>

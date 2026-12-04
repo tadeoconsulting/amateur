@@ -93,7 +93,7 @@ export default function PartidoDetailPage() {
       <div className="mx-4 mb-4 rounded-xl border border-border-primary overflow-hidden">
         {/* Group header */}
         <div className="bg-btn-regular px-4 py-2">
-          <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">
+          <span className="font-body text-xs font-semibold text-text-primary">
             {match.groupName || "General"}
           </span>
         </div>
@@ -114,7 +114,7 @@ export default function PartidoDetailPage() {
           <div className="mx-3 h-12 w-px bg-border-primary" />
 
           <div className="text-right">
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               Fecha {match.matchday}
             </p>
             <p className="font-body text-xs text-text-secondary">

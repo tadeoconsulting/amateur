@@ -161,12 +161,12 @@ export function MatchDetail({
       <div className="mx-4 mt-2 rounded-xl border border-border-primary p-4">
         <div className="flex justify-center">
           {live && (
-            <span className={`rounded-full px-3 py-1 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
+            <span className={`rounded-full px-3 py-1 font-body text-xs font-semibold  ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
               {onBreak ? "Descanso" : stale ? "En juego" : `${clock.minute}' En vivo`}
             </span>
           )}
-          {finished && <span className={`rounded-full px-3 py-1 font-heading text-xs font-semibold ${MATCH_TONE.finished.chip}`}>{match.walkover ? "FT · W.O." : "FT · Finalizado"}</span>}
-          {scheduled && <span className="rounded-full bg-surface-alt px-3 py-1 font-heading text-xs font-semibold text-text-secondary">{formatWhen(match)}</span>}
+          {finished && <span className={`rounded-full px-3 py-1 font-body text-xs font-semibold  ${MATCH_TONE.finished.chip}`}>{match.walkover ? "FT · W.O." : "FT · Finalizado"}</span>}
+          {scheduled && <span className="rounded-full bg-surface-alt px-3 py-1 font-body text-xs font-semibold text-text-secondary">{formatWhen(match)}</span>}
         </div>
 
         <div className="mt-4 flex items-center justify-between">
@@ -276,7 +276,7 @@ function Timeline({ plays, match }: { plays: MatchEventItem[]; match: MatchListI
             <li key={minute} className="relative mb-4 flex items-center">
               <div className="flex w-[calc(50%-16px)] flex-col items-end gap-1 pr-3">{side(match.homeTeam?.id, "home")}</div>
               <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border-primary bg-surface-primary">
-                <span className="font-heading text-xs font-semibold text-text-primary">{minute}&apos;</span>
+                <span className="font-body text-xs font-semibold text-text-primary">{minute}&apos;</span>
               </div>
               <div className="flex w-[calc(50%-16px)] flex-col items-start gap-1 pl-3">{side(match.awayTeam?.id, "away")}</div>
             </li>

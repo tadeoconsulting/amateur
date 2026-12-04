@@ -141,7 +141,7 @@ export default function IniciarTorneoPage() {
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">
+            <p className="truncate font-body text-sm font-semibold text-text-primary">
               {tournament.name}
             </p>
             <p className="font-body text-xs text-text-secondary">

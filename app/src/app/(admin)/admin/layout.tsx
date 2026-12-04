@@ -121,7 +121,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </svg>
           </div>
           <div className="hidden xl:block">
-            <p className="font-heading text-sm font-bold text-text-primary">Amateur</p>
+            <p className="font-body text-sm font-semibold text-text-primary">Amateur</p>
             <p className="font-body text-xs text-text-secondary">Panel de admin</p>
           </div>
         </div>

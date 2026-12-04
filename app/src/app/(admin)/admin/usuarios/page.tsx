@@ -258,7 +258,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           <hr className="border-border-primary" />
 
           {/* Datos personales */}
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos personales</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos personales</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -352,7 +352,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           {isOrganizador && (
             <>
               <hr className="border-border-primary" />
-              <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos de organizador</p>
+              <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos de organizador</p>
 
               <div>
                 <Label className="mb-1 block">Nombre de la organización</Label>
@@ -365,7 +365,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           {isJugador && (
             <>
               <hr className="border-border-primary" />
-              <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos de jugador</p>
+              <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos de jugador</p>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -591,7 +591,7 @@ function EditUserModal({
 
         {user.roles.includes("MESA") && (
           <div className="mt-6 flex flex-col gap-3 border-t border-border-primary pt-4">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Torneos de la mesa</p>
+            <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Torneos de la mesa</p>
             <MesaTournaments user={{ id: user.id, firstName: user.firstName }} initial={user.mesaTournaments ?? []} />
           </div>
         )}
@@ -738,7 +738,7 @@ function AdminUsuariosContent() {
                 <SortTh label="Roles" sortKey="roles" sort={sort} onToggle={toggle} />
                 <SortTh label="Club / Torneos" sortKey="clubs" sort={sort} onToggle={toggle} />
                 <SortTh label="Creado" sortKey="created" sort={sort} onToggle={toggle} />
-                <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   Acciones
                 </th>
               </tr>
@@ -748,11 +748,11 @@ function AdminUsuariosContent() {
                 <tr key={user.id} className="border-b border-border-primary last:border-0 hover:bg-brand-50/50 transition-colors">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-heading text-xs font-semibold text-text-primary">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-200 font-body text-xs font-semibold text-text-primary">
                         {user.firstName[0]}{user.lastName[0]}
                       </div>
                       <div>
-                        <p className="font-heading text-sm font-semibold text-text-primary">
+                        <p className="font-body text-sm font-semibold text-text-primary">
                           {user.firstName} {user.lastName}
                         </p>
                         {user.phone && (

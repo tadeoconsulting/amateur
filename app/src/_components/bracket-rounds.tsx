@@ -18,7 +18,7 @@ function TeamRow({ team, score, isWinner, showScore }: { team: MatchListItem["ho
       <span className={`flex-1 truncate font-body text-sm ${team ? "text-text-primary" : "text-text-secondary italic"} ${isWinner ? "font-bold" : ""}`}>
         {team?.name ?? UNSCHEDULED_LABEL}
       </span>
-      {showScore && <span className={`font-heading text-sm tabular-nums text-text-primary ${isWinner ? "font-bold" : ""}`}>{score ?? "-"}</span>}
+      {showScore && <span className={`font-body text-sm font-semibold tabular-nums text-text-primary ${isWinner ? "font-bold" : ""}`}>{score ?? "-"}</span>}
     </div>
   );
 }

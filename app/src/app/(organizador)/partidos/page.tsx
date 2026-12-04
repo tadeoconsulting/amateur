@@ -47,24 +47,24 @@ function PartidoRow({ m }: { m: MatchListItem }) {
           <div key={i} className={`flex items-center gap-2 ${i === 0 ? "mb-1.5" : ""}`}>
             <ClubCrest club={side.team} size="h-6 w-6" textSize="text-[8px]" />
             <span className="min-w-0 flex-1 truncate font-body text-sm text-text-primary">{side.team?.name ?? "Por definir"}</span>
-            {conMarcador && <span className="shrink-0 font-heading text-base font-bold tabular-nums text-text-primary">{side.score ?? 0}</span>}
+            {conMarcador && <span className="shrink-0 font-body text-base font-semibold tabular-nums text-text-primary">{side.score ?? 0}</span>}
           </div>
         ))}
       </div>
       <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border-primary" />
       <div className="w-[92px] shrink-0 text-right">
         {m.status === "en_curso" ? (
-          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-body text-xs font-semibold  ${MATCH_TONE[matchTone(m.status, m.period)].soft}`}>
             <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(m.status, m.period)].dot}`} aria-hidden="true" />
             {m.period === "descanso" ? "Descanso" : "En vivo"}
           </span>
         ) : m.status === "finalizado" ? (
-          <span className={`font-heading text-xs font-semibold ${MATCH_TONE.finished.text}`}>Final</span>
+          <span className={`font-body text-xs font-semibold  ${MATCH_TONE.finished.text}`}>Final</span>
         ) : (
-          <span className="font-heading text-xs font-semibold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
+          <span className="font-body text-xs font-semibold text-text-primary">{m.time === "" ? UNSCHEDULED_LABEL : formatTime12(m.time)}</span>
         )}
         {m.time !== "" && <p className="mt-0.5 font-body text-xs text-text-secondary">{formatMatchDate(m.date)}</p>}
-        {m.status === "programado" && <p className="mt-0.5 font-heading text-xs font-semibold text-brand-500">Iniciar</p>}
+        {m.status === "programado" && <p className="mt-0.5 font-body text-xs font-semibold text-brand-500">Iniciar</p>}
       </div>
     </Link>
   );
@@ -76,7 +76,7 @@ function FechaGrupo({ titulo, rango, matches, abierta }: { titulo: string; rango
     <details open={abierta} className="group overflow-hidden rounded-xl border border-border-primary">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 bg-btn-regular px-3 py-2.5 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
-          <span className="font-heading text-sm font-bold text-text-primary">{titulo}</span>
+          <span className="font-body text-sm font-semibold text-text-primary">{titulo}</span>
           <span className="ml-2 font-body text-xs text-text-secondary">{rango}</span>
         </span>
         <span className="flex shrink-0 items-center gap-2">

@@ -65,10 +65,11 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
   {
     key: "etiqueta",
     label: "Etiquetas",
-    que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, metadatos, chips, cifras. 12 px o menos, o font-heading chico.",
+    que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, chips, estados y cifras chicas. Tres estilos, en DM Sans y seminegrita: 16, 14 y 12 px.",
     propuesta: [
-      { nombre: "Etiqueta de campo", clases: tipo.etiquetaCampo, medida: "14 px (0,875 rem) en ambos, el componente Label" },
-      { nombre: "Metadato", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · es el párrafo de 12 px" },
+      { nombre: "Etiqueta 16 px · seminegrita", clases: tipo.etiqueta16, medida: "16 px (1 rem) en ambos · DM Sans · cifras de una fila (marcadores, minutos) y rótulos destacados" },
+      { nombre: "Etiqueta 14 px · seminegrita", clases: tipo.etiqueta14, medida: "14 px (0,875 rem) en ambos · DM Sans · la etiqueta de un campo (el componente Label), nombres en listas y chips" },
+      { nombre: "Metadato 12 px · seminegrita", clases: tipo.etiqueta12, medida: "12 px (0,75 rem) en ambos · DM Sans · chips de estado, encabezados de columna y contadores. El texto de 12 px en regular es un párrafo" },
     ],
   },
 ];

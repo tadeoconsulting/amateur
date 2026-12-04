@@ -244,7 +244,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                     <div className="flex items-center gap-2">
                       <p className="truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</p>
                       {canStart && (
-                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-heading text-xs font-semibold text-ink">
+                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-body text-xs font-semibold text-ink">
                           Activo
                         </span>
                       )}

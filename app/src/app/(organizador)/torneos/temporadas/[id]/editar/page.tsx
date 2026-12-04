@@ -103,7 +103,7 @@ function EditForm({ season, onBack, onSaved }: { season: SeasonSummary; onBack: 
 
           {finalLocked ? (
             <div className="rounded-xl border border-border-primary p-4">
-              <p className="font-heading text-sm font-bold text-text-primary">
+              <p className="font-body text-sm font-semibold text-text-primary">
                 Fase final: {FINAL_FORMAT_LABEL[season.finalFormat]}
                 {season.finalTeams !== null && ` (clasifican ${season.finalTeams})`}
               </p>

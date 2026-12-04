@@ -66,7 +66,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
 
   return (
     <div className="flex flex-col gap-3 border-t border-border-primary pt-4">
-      <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Contraseña</p>
+      <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Contraseña</p>
 
       {step === "idle" && (
         <button

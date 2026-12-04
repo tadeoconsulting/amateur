@@ -101,7 +101,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
 
     {created && (
       <div role="status" className="flex flex-col gap-2 rounded-xl border border-border-primary bg-btn-regular p-4">
-        <p className="font-heading text-sm font-bold text-text-primary">Listo: {created.name} ya es mesa de este torneo</p>
+        <p className="font-body text-sm font-semibold text-text-primary">Listo: {created.name} ya es mesa de este torneo</p>
         {created.temporaryPassword ? (
           <>
             <p className="font-body text-sm text-text-secondary">
@@ -132,7 +132,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
           {mesas.map((m, i) => (
             <li key={m.userId} className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-border-primary" : ""}`}>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-heading text-sm font-bold text-text-primary">{m.name}</p>
+                <p className="truncate font-body text-sm font-semibold text-text-primary">{m.name}</p>
                 <p className="truncate font-body text-xs text-text-secondary">{m.email}</p>
               </div>
               {removing === m.userId ? (

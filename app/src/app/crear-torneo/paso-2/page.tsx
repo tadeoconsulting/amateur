@@ -73,7 +73,7 @@ export default function CrearTorneoPaso2Page() {
         {editing ? <EditTabs current="modalidad" basePath={basePath} /> : <StepIndicator current={2} total={3} />}
 
         {/* Titles */}
-        {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
+        {!editing && <p className="font-body text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary mb-8">
           Define la modalidad
         </h1>

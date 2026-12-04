@@ -80,7 +80,7 @@ export default function ManualFixturePage() {
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">
+            <p className="truncate font-body text-sm font-semibold text-text-primary">
               {tournament.name}
             </p>
             <p className="font-body text-xs text-text-secondary">
@@ -146,7 +146,7 @@ export default function ManualFixturePage() {
                   >
                     {/* Group header */}
                     <div className="flex items-center justify-between bg-btn-regular px-4 py-2">
-                      <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">{group}</span>
+                      <span className="font-body text-xs font-semibold text-text-primary">{group}</span>
                       {scheduled && match.location && (
                         <div className="flex items-center gap-1 text-text-secondary">
                           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -177,7 +177,7 @@ export default function ManualFixturePage() {
                       {/* Configured: show date/time — Unconfigured: show Configurar */}
                       {scheduled ? (
                         <div className="text-right">
-                          <p className="font-heading text-sm font-bold text-text-primary">
+                          <p className="font-body text-sm font-semibold text-text-primary">
                             {formatTime12(match.time)}
                           </p>
                           <p className="font-body text-xs text-text-secondary">

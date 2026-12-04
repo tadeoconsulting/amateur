@@ -56,7 +56,7 @@ function Invitations({ onJoined }: { onJoined: () => void }) {
             <div className="flex items-center gap-3">
               <ClubCrest club={inv.club} size="h-10 w-10" textSize="text-xs" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-heading text-sm font-bold text-text-primary">{inv.club.name}</p>
+                <p className="truncate font-body text-sm font-semibold text-text-primary">{inv.club.name}</p>
                 <p className="truncate text-xs text-text-secondary">Te invitó {inv.invitedBy}</p>
               </div>
             </div>
@@ -98,7 +98,7 @@ function ClubCard({ club, active, busy, onChoose }: { club: PlayerClub; active: 
         <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white/90">
           <ClubCrest club={club} size="size-11" textSize="text-[11px]" />
         </div>
-        <span className="font-heading text-sm font-bold text-surface-primary">{club.name}</span>
+        <span className="font-body text-sm font-semibold text-surface-primary">{club.name}</span>
         {active && (
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-label="Equipo actual" className="shrink-0 text-verification">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
@@ -107,7 +107,7 @@ function ClubCard({ club, active, busy, onChoose }: { club: PlayerClub; active: 
         )}
       </div>
       {active ? (
-        <span className="relative font-heading text-sm font-semibold text-text-invert/70">Seleccionado</span>
+        <span className="relative font-body text-sm font-semibold text-text-invert/70">Seleccionado</span>
       ) : (
         <button
           onClick={onChoose}

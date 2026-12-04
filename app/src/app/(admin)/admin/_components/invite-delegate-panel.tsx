@@ -101,7 +101,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
       {invitation && (
         <div className="flex flex-col gap-3 rounded-xl border border-border-primary p-4">
           <div>
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {status === "expired" ? `Venció el ${longDate(invitation.expiresAt)}` : `Invitación vigente · vence el ${longDate(invitation.expiresAt)}`}
               {status === "pending" && <span className="ml-2 font-body text-xs font-normal text-text-secondary">({daysLeft(invitation.expiresAt)} {daysLeft(invitation.expiresAt) === 1 ? "día" : "días"})</span>}
             </p>

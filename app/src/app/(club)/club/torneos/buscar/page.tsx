@@ -152,7 +152,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
       {/* Sin equipo: no se puede solicitar hasta crear uno */}
       {!club && (
         <div role="status" className="mx-4 mt-4 rounded-xl bg-yellow/30 p-4">
-          <p className="font-heading text-sm font-bold text-text-primary">Primero crea tu equipo</p>
+          <p className="font-body text-sm font-semibold text-text-primary">Primero crea tu equipo</p>
           <p className="mt-1 font-body text-base leading-normal text-text-primary">Para pedir unirte a un torneo necesitas un equipo.</p>
           <Link href="/club?next=/club/torneos/buscar" className={`${btnSolid} mt-3 w-full`}>
             Crear mi equipo
@@ -214,7 +214,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
 
 function EnrolledBadge() {
   return (
-    <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-verification/20 font-heading text-sm font-bold text-brand-900">
+    <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-verification/20 font-body text-sm font-semibold text-brand-900">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>

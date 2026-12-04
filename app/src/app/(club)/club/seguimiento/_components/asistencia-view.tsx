@@ -62,7 +62,7 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
         <li key={s.id} className="border-b border-brand-200 last:border-0">
           <Link href={`/club/seguimiento/asistencia/${s.id}`} className="flex min-h-14 items-center justify-between gap-3 py-3">
             <span className="min-w-0">
-              <span className="block font-heading text-sm font-bold text-text-primary">{relativeDayLabel(s.date, today)}</span>
+              <span className="block font-body text-sm font-semibold text-text-primary">{relativeDayLabel(s.date, today)}</span>
               <span className="block truncate font-body text-xs text-text-secondary">
                 {timeRange(s.time, s.durationMin).replace("–", " a ")} · {s.categoryName ?? "Todo el club"} · {s.placeName}
               </span>
@@ -128,8 +128,8 @@ function Averages({ clubId }: { clubId: string }) {
         {data.players.map((p) => (
           <li key={p.playerId} className="border-b border-brand-200 py-3 last:border-0">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 truncate font-heading text-sm font-bold text-text-primary">{p.name}</span>
-              <span className="shrink-0 font-heading text-sm font-bold text-text-primary">{p.percent === null ? "Sin datos" : `${p.percent}%`}</span>
+              <span className="min-w-0 truncate font-body text-sm font-semibold text-text-primary">{p.name}</span>
+              <span className="shrink-0 font-body text-sm font-semibold text-text-primary">{p.percent === null ? "Sin datos" : `${p.percent}%`}</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={p.percent ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={`Asistencia de ${p.name}`}>
               <div className={`h-full rounded-full ${p.percent !== null && p.percent < 50 ? "bg-red" : "bg-verification"}`} style={{ width: `${p.percent ?? 0}%` }} />

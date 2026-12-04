@@ -110,7 +110,7 @@ export default function MatchDetailPage() {
       {/* Match Info Card */}
       <div className="mx-4 mt-2 overflow-hidden rounded-xl border border-brand-200">
         <div className="border-l-4 border-l-brand-900 bg-surface-alt px-3 py-1.5">
-          <span className="font-heading text-xs font-semibold text-text-primary">
+          <span className="font-body text-xs font-semibold text-text-primary">
             {match.groupName ?? "Partido"} | {match.time === "" ? UNSCHEDULED_LABEL : formatShortDate(match.date)}
           </span>
         </div>

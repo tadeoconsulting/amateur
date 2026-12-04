@@ -26,7 +26,7 @@ function LogoThumb({ url, name }: { url: string | null; name: string }) {
     return <img src={url} alt="" className="h-9 w-9 shrink-0 rounded-lg border border-border-primary object-contain" />;
   }
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-200 font-heading text-xs font-semibold text-text-primary">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-200 font-body text-xs font-semibold text-text-primary">
       {name.slice(0, 2).toUpperCase()}
     </div>
   );
@@ -197,7 +197,7 @@ function EditSponsorModal({
         )}
 
         <div className="flex flex-col gap-4">
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del sponsor</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del sponsor</p>
           <div>
             <Label className="mb-1 block">Nombre *</Label>
             <TextField value={form.name} onChange={(e) => set("name", e.target.value)} />
@@ -220,7 +220,7 @@ function EditSponsorModal({
           </button>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">
             Torneos que auspicia
           </p>
           <TextField value={tournamentSearch} onChange={(e) => setTournamentSearch(e.target.value)} placeholder="Buscar torneo..." />
@@ -344,7 +344,7 @@ export default function AdminSponsorsPage() {
                 <SortTh label="Sponsor" sortKey="sponsor" sort={sort} onToggle={toggle} />
                 <SortTh label="Sitio web" sortKey="website" sort={sort} onToggle={toggle} />
                 <SortTh label="Torneos" sortKey="tournaments" sort={sort} onToggle={toggle} align="center" />
-                <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
+                <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -353,7 +353,7 @@ export default function AdminSponsorsPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <LogoThumb url={s.logoUrl} name={s.name} />
-                      <span className="font-heading text-sm font-semibold text-text-primary">{s.name}</span>
+                      <span className="font-body text-sm font-semibold text-text-primary">{s.name}</span>
                     </div>
                   </td>
                   <td className="px-4 py-3">
@@ -371,7 +371,7 @@ export default function AdminSponsorsPage() {
                     )}
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className="font-heading text-sm font-bold text-text-primary">{s.tournamentsCount}</span>
+                    <span className="font-body text-sm font-semibold text-text-primary">{s.tournamentsCount}</span>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button

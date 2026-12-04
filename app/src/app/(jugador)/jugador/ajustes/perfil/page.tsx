@@ -167,12 +167,12 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
                 <table className="w-full text-left font-body text-xs">
                   <thead>
                     <tr className="border-b border-border-primary bg-btn-regular">
-                      <th className="px-3 py-2 font-heading text-xs font-semibold text-text-secondary">Torneo</th>
-                      <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">PJ</th>
-                      <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">G</th>
-                      <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">A</th>
-                      <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">TA</th>
-                      <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">TR</th>
+                      <th className="px-3 py-2 font-body text-xs font-semibold text-text-secondary">Torneo</th>
+                      <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">PJ</th>
+                      <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">G</th>
+                      <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">A</th>
+                      <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">TA</th>
+                      <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">TR</th>
                     </tr>
                   </thead>
                   <tbody>

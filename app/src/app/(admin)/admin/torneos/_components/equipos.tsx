@@ -124,7 +124,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
                   <SortTh label="Organizador" sortKey="organizer" sort={sort} onToggle={toggle} />
                   <SortTh label="Tipo" sortKey="kind" sort={sort} onToggle={toggle} align="center" />
                   <SortTh label="Jugadores" sortKey="players" sort={sort} onToggle={toggle} align="center" />
-                  <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Ficha</th>
+                  <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Ficha</th>
                 </tr>
               </thead>
               <tbody>
@@ -134,7 +134,7 @@ export function TorneosEquipos({ statusLabels }: { statusLabels: StatusLabels })
                       <div className="flex items-center gap-3">
                         <ClubCrest club={t} size="h-9 w-9" textSize="text-[10px]" />
                         <div className="min-w-0">
-                          <p className="truncate font-heading text-sm font-bold text-text-primary">{t.name}</p>
+                          <p className="truncate font-body text-sm font-semibold text-text-primary">{t.name}</p>
                           <p className="font-body text-xs text-text-secondary">{t.shortName}</p>
                         </div>
                       </div>

@@ -183,7 +183,7 @@ export default function ConfigurarPartidoPage() {
           {/* Day headers */}
           <div className="mb-2 grid grid-cols-7">
             {dayHeaders.map((h, i) => (
-              <div key={i} className="text-center font-heading text-xs font-semibold text-text-secondary">
+              <div key={i} className="text-center font-body text-xs font-semibold text-text-secondary">
                 {h}
               </div>
             ))}

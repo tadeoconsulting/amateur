@@ -117,7 +117,7 @@ function OwnFeeForm({ base, playerId, data, clubFee, busy, run }: { base: string
     return (
       <div className="flex items-center justify-between gap-3 rounded-xl bg-btn-regular px-3 py-3">
         <div className="min-w-0">
-          <p className="font-heading text-sm font-bold text-text-primary">
+          <p className="font-body text-sm font-semibold text-text-primary">
             {data.ownAmount === null ? `${formatSolesAmount(clubFee)} · la del club` : data.ownAmount === 0 ? "Sin cuota" : `${formatSolesAmount(data.ownAmount)} · monto propio`}
           </p>
           {data.startMonth && <p className="font-body text-xs text-text-secondary">Se cobra desde {monthLabel(data.startMonth).toLowerCase()}</p>}

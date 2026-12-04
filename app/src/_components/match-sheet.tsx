@@ -107,7 +107,7 @@ export function MatchSheet({
                 <span className="text-3xl">{formatTime12(match.time)}</span>
               )}
             </div>
-            <p className="font-heading text-xs font-semibold">
+            <p className="font-body text-xs font-semibold">
               {live ? (
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
                   <span className="h-2 w-2 animate-pulse rounded-full bg-current motion-reduce:animate-none" aria-hidden="true" />
@@ -201,12 +201,12 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
       {href ? (
         <Link href={href} className="mb-2 flex w-fit max-w-full items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-text-primary">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-heading text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className="truncate font-body text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
         </Link>
       ) : (
         <div className="mb-2 flex items-center gap-2">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-heading text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className="truncate font-body text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
         </div>
       )}
       {entries.length === 0 ? (
@@ -220,7 +220,7 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
               className="flex w-11 flex-col items-center gap-1"
             >
               <span className="font-body text-xs uppercase text-text-secondary">{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
-              <span className={`flex h-7 w-full items-center justify-center rounded-md font-heading text-xs font-semibold ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
+              <span className={`flex h-7 w-full items-center justify-center rounded-md font-body text-xs font-semibold  ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
               <span className="font-body text-xs tabular-nums text-text-secondary">
                 {e.goalsFor}-{e.goalsAgainst}
               </span>
@@ -236,7 +236,7 @@ function Info({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div>
       <dt className="font-body text-xs text-text-secondary">{label}</dt>
-      <dd className="font-heading text-sm font-semibold text-text-primary">{children}</dd>
+      <dd className="font-body text-sm font-semibold text-text-primary">{children}</dd>
     </div>
   );
 }

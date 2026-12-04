@@ -166,7 +166,7 @@ export default function EditarCrucesPage() {
       {/* Lo que hay que arreglar antes de guardar */}
       {twice.length > 0 && (
         <div role="alert" className="mx-4 mt-4 rounded-xl border border-red-200 bg-red-50 p-3">
-          <p className="font-heading text-sm font-bold text-red-800">Antes de guardar, arregla esto:</p>
+          <p className="font-body text-sm font-semibold text-red-800">Antes de guardar, arregla esto:</p>
           <ul className="mt-1 flex flex-col gap-1">
             {twice.map((p) => (
               <li key={`${p.groupName}-${p.matchday}-${p.teamId}`}>
@@ -184,7 +184,7 @@ export default function EditarCrucesPage() {
       )}
       {repeated.length > 0 && (
         <div role="status" className="mx-4 mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3">
-          <p className="font-heading text-sm font-bold text-amber-800">Revisa estos cruces (se pueden guardar):</p>
+          <p className="font-body text-sm font-semibold text-amber-800">Revisa estos cruces (se pueden guardar):</p>
           <ul className="mt-1 list-disc pl-5">
             {repeated.map((p) => (
               <li key={p.matchIds.join("-")} className="font-body text-sm text-amber-800">
@@ -234,7 +234,7 @@ export default function EditarCrucesPage() {
                     </Picklist>
                   </div>
                 ))}
-                <span className="order-2 font-heading text-xs font-semibold text-text-secondary">vs</span>
+                <span className="order-2 font-body text-xs font-semibold text-text-secondary">vs</span>
               </div>
 
               {!m.locked && !m.decisive && (

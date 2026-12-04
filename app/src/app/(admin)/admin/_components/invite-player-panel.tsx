@@ -109,7 +109,7 @@ export function InvitePlayerPanel({
       {invitation && status !== "locked" && status !== "review" && (
         <div className="flex flex-col gap-3 rounded-xl border border-border-primary p-4">
           <div>
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {status === "expired" ? `Venció el ${longDate(invitation.expiresAt)}` : `Invitación vigente · vence el ${longDate(invitation.expiresAt)}`}
               {status === "pending" && <span className="ml-2 font-body text-xs font-normal text-text-secondary">({daysLeft(invitation.expiresAt)} {daysLeft(invitation.expiresAt) === 1 ? "día" : "días"})</span>}
             </p>
@@ -163,7 +163,7 @@ export function InvitePlayerPanel({
 
       {invitation && status === "review" && invitation.acceptedBy && (
         <div className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <p className="font-heading text-sm font-bold text-amber-900">Falta unir los perfiles</p>
+          <p className="font-body text-sm font-semibold text-amber-900">Falta unir los perfiles</p>
           <p className="font-body text-base leading-normal text-amber-900">
             <strong>{invitation.acceptedBy.name}</strong> ({invitation.acceptedBy.email}) aceptó la invitación y confirmó el DNI, pero su cuenta ya tiene una ficha en este equipo. Unir los perfiles lo decide un admin.
           </p>
@@ -175,7 +175,7 @@ export function InvitePlayerPanel({
 
       {invitation && status === "locked" && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-          <p className="font-heading text-sm font-bold text-red-800">Invitación bloqueada</p>
+          <p className="font-body text-sm font-semibold text-red-800">Invitación bloqueada</p>
           <p className="font-body text-base leading-normal text-red-800">Se escribió un DNI equivocado demasiadas veces. Crea una nueva para volver a intentar.</p>
         </div>
       )}

@@ -96,7 +96,7 @@ export default function AdminDashboardPage() {
                 <span className="font-body text-sm text-text-secondary">
                   {roleLabels[role] || role}
                 </span>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
                     {status.replace("_", " ")}
                   </span>
                 </div>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function AdminDashboardPage() {
                     {status.replace("_", " ")}
                   </span>
                 </div>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>

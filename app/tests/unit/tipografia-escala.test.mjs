@@ -262,3 +262,18 @@ test("los clickeables usan uno de los tres estilos en DM Sans (18 y 16 px negrit
   }
   assert.deepEqual(malos, [], "usa clickeable18, clickeable16 o clickeable14 de @/_components/type-styles");
 });
+
+// Etiquetas (2026-12-04): tres estilos en DM Sans y seminegrita (16, 14 y 12 px). Un rótulo de 12 o 14 px ya no va en letra de títulos: solo los
+// encabezados `<h1>`…`<h6>` (que tienen su propio nivel) llevan `font-heading` en esos tamaños.
+test("los rótulos de 12 y 14 px van en DM Sans, no en letra de títulos", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    for (const linea of texto.split("\n")) {
+      const c = linea.split(/[\s"`{}=<>]+/);
+      if (!c.includes("font-heading") || !(c.includes("text-xs") || c.includes("text-sm"))) continue;
+      if (/<h[1-6]\b/.test(linea) || c.includes("text-xl") || c.includes("text-2xl")) continue;
+      malos.push(`${archivo}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa etiqueta14 o etiqueta12 de @/_components/type-styles (font-body font-semibold)");
+});

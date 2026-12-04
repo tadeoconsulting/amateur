@@ -319,7 +319,7 @@ export default function TournamentDetailPage() {
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-sm font-bold text-text-invert cancha:font-body cancha:text-text-primary">
+          <p className="truncate font-body text-sm font-semibold text-text-invert">
             {tournament.name}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-brand-500 cancha:text-text-secondary">
@@ -353,7 +353,7 @@ export default function TournamentDetailPage() {
             {tournament.seasonStage ? STAGE_LABEL[tournament.seasonStage] : "Torneo"} de{" "}
             <span className="font-heading font-bold text-text-primary">{tournament.season.name}</span>
           </span>
-          <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Ver temporada</span>
+          <span className="shrink-0 font-body text-xs font-semibold text-text-primary underline">Ver temporada</span>
         </Link>
       )}
 
@@ -391,7 +391,7 @@ export default function TournamentDetailPage() {
               <div key={team.id} className="flex items-center gap-3 border-b border-brand-200 py-3.5 last:border-0">
                 <ClubCrest club={team.club} size="h-10 w-10" textSize="text-xs" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-heading text-sm font-bold text-text-primary">{team.club.name}</p>
+                  <p className="truncate font-body text-sm font-semibold text-text-primary">{team.club.name}</p>
                   <p className="mt-0.5 truncate font-body text-xs text-text-secondary">
                     {team.club.isTemporary
                       ? "Equipo temporal"
@@ -705,7 +705,7 @@ export default function TournamentDetailPage() {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`truncate font-heading text-sm font-bold ${isSelected ? "text-text-invert" : "text-text-primary"}`}>
+                        <p className={`truncate font-body text-sm font-semibold  ${isSelected ? "text-text-invert" : "text-text-primary"}`}>
                           {t.name}
                         </p>
                         <p className={`mt-0.5 text-xs ${isSelected ? "text-brand-500" : "text-text-secondary"}`}>

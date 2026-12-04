@@ -42,7 +42,7 @@ export function MapaModal({
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="var(--color-surface-secondary)" />
             </svg>
-            <span className="font-heading text-xs text-text-secondary bg-surface-primary/80 px-3 py-1 rounded-full">
+            <span className="font-body text-xs font-semibold text-text-secondary bg-surface-primary/80 px-3 py-1 rounded-full">
               Vista de mapa
             </span>
           </div>
@@ -50,7 +50,7 @@ export function MapaModal({
 
         {/* Address confirmation */}
         <div className="px-5 pt-5 pb-6">
-          <p className="font-heading text-sm font-bold text-text-primary mb-2">
+          <p className="font-body text-sm font-semibold text-text-primary mb-2">
             Verificar la ubicación:
           </p>
 

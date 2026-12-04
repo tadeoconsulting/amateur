@@ -108,7 +108,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
         <li className="flex items-center gap-3 px-4 py-3">
           <Initials name={data.principal.name} />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">
+            <p className="truncate font-body text-sm font-semibold text-text-primary">
               {data.principal.name}
               {data.principal.userId === me && <span className="font-body text-base font-normal text-text-secondary"> (tú)</span>}
             </p>
@@ -124,7 +124,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
               <div className="flex items-center gap-3">
                 <Initials name={d.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-heading text-sm font-bold text-text-primary">
+                  <p className="truncate font-body text-sm font-semibold text-text-primary">
                     {d.name}
                     {isMe && <span className="font-body text-base font-normal text-text-secondary"> (tú)</span>}
                   </p>

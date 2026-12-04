@@ -88,7 +88,7 @@ export default function CrearTorneoPaso3Page() {
         {editing ? <EditTabs current="bases" basePath={basePath} /> : <StepIndicator current={3} total={3} />}
 
         {/* Titles */}
-        {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
+        {!editing && <p className="font-body text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary mb-6">
           Establece las bases{!editing && <span className="font-body text-base font-normal text-text-secondary"> (opcional)</span>}
         </h1>

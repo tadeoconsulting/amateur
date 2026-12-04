@@ -67,7 +67,7 @@ export default function CrearTorneoPage() {
         {editing ? <EditTabs current="info" basePath={basePath} /> : <StepIndicator current={1} total={3} />}
 
         {/* Titles */}
-        {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
+        {!editing && <p className="font-body text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary mb-8">
           Información del torneo
         </h1>
@@ -125,7 +125,7 @@ export default function CrearTorneoPage() {
                     onClick={() => handleSelectSede(s)}
                     className="w-full text-left px-4 py-3 border-b border-brand-200 last:border-0 hover:bg-brand-300 cursor-pointer"
                   >
-                    <p className="font-heading text-sm font-semibold text-text-primary">{s.nombre}</p>
+                    <p className="font-body text-sm font-semibold text-text-primary">{s.nombre}</p>
                     <p className="font-body text-xs text-text-secondary mt-0.5">{s.direccion}</p>
                   </button>
                 ))}
@@ -137,7 +137,7 @@ export default function CrearTorneoPage() {
                     <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
                     <path d="M9 5v8M5 9h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
-                  <span className="font-heading text-sm font-semibold text-field-dark">Crear nueva sede</span>
+                  <span className="font-body text-sm font-semibold text-field-dark">Crear nueva sede</span>
                 </button>
               </div>
             )}
