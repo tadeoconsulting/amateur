@@ -72,7 +72,7 @@ for (const archivo of archivos(SRC)) {
       if (f && !f[1]) familia = f[2];
       else if (s && !s[1]) tamano = s[2];
       else if (w && !w[1]) peso = w[2];
-      else if (s || w) variantes.push(t);
+      else if (s || w || t === "normal-case") variantes.push(t); // `normal-case`: los titulares de la landing en altas y bajas (2026-12-03)
     }
     if (!familia) continue;
     const rol = papel({ familia, tamano, clasesTexto: m[1], tag: etiqueta(texto, m.index), archivo: rel });

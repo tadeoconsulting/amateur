@@ -711,7 +711,7 @@ export const inventario: EstiloEnUso[] = [
     "familia": "lc-display",
     "tamano": "[clamp(3.25rem,11.5vw,6.5rem)]",
     "peso": "normal",
-    "variantes": "",
+    "variantes": "normal-case",
     "usos": 5,
     "nArchivos": 5,
     "archivos": [
@@ -751,7 +751,7 @@ export const inventario: EstiloEnUso[] = [
     "familia": "lc-display",
     "tamano": "[clamp(4rem,15vw,10.5rem)]",
     "peso": "normal",
-    "variantes": "",
+    "variantes": "normal-case",
     "usos": 1,
     "nArchivos": 1,
     "archivos": [

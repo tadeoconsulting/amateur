@@ -13,7 +13,7 @@ export function HowItWorks() {
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-12 max-w-2xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em]">02 / Cómo funciona</p>
-          <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]">
+          <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case">
             De la cancha
             <br />a la pantalla.
           </h2>

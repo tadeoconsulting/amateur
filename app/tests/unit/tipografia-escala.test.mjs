@@ -177,3 +177,17 @@ test("los titulares grandes de la landing usan el titularLanding de type-styles"
   }
   assert.deepEqual(malos, [], `usa ${titularLanding}`);
 });
+
+// Los titulares grandes de la landing van en altas y bajas (2026-12-03): `lc-display` pone mayúsculas, así que llevan `normal-case`.
+test("los titulares grandes de la landing van en altas y bajas (normal-case)", () => {
+  const dir = fileURLToPath(new URL("../../src/app/(landing)/_components/", import.meta.url));
+  const malos = [];
+  for (const n of readdirSync(dir)) {
+    if (!n.endsWith(".tsx")) continue;
+    for (const linea of readFileSync(join(dir, n), "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      if (clases.includes("lc-display") && clases.some((c) => /^text-\[clamp\(/.test(c)) && !clases.includes("normal-case")) malos.push(`${n}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "agrega normal-case al titular");
+});

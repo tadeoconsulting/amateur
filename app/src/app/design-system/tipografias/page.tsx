@@ -30,7 +30,7 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
       { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "18 px (1,125 rem) en ambos · negrita · interlineado 1,375. El único estilo de 18 px" },
       { nombre: "H5 · Encabezado chico", clases: tipo.titulo5, medida: "14 px (0,875 rem) · 16 px (1 rem) · interlineado 1,375" },
       { nombre: "86%", clases: `tabular-nums ${tipo.display}`, medida: "Display · cifra grande: 48 px (3 rem) celular · 60 px (3,75 rem) escritorio · interlineado 1. Une a text-5xl y text-6xl; también en la landing" },
-      { nombre: "Fixture", clases: tipo.titularLanding, medida: "Titular de la landing (lc-display): 52 px (3,25 rem) en celular, hasta 104 px (6,5 rem) en pantallas anchas · 11,5 % del ancho · mayúsculas. El único titular grande de la landing; solo ella lo usa" },
+      { nombre: "Fixture", clases: tipo.titularLanding, medida: "Titular de la landing (lc-display): 52 px (3,25 rem) en celular, hasta 104 px (6,5 rem) en pantallas anchas · 11,5 % del ancho · altas y bajas (normal-case). El único titular grande de la landing; solo ella lo usa" },
     ],
   },
   {
@@ -128,7 +128,7 @@ export default function TipografiasPage() {
       />
       <p className="mt-4 max-w-2xl font-body text-sm text-text-secondary">{actual.que}</p>
 
-      <section className="mt-6 rounded-xl border border-verification/60 p-4">
+      <section className={`${landingDisplay.variable} mt-6 rounded-xl border border-verification/60 p-4`}>
         <p className="font-body text-xs font-semibold uppercase tracking-wider text-verification">Escala · confirmada el 2026-11-29</p>
         <div className="mt-3 space-y-4">
           {actual.propuesta.map((p) => (

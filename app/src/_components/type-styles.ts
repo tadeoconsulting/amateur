@@ -34,11 +34,11 @@ export const display = "font-heading text-5xl md:text-6xl font-bold leading-none
 
 /**
  * Titular de la landing: de 52 px (3,25 rem) en un celular a 104 px (6,5 rem) en pantallas anchas, según el ancho (11,5 % de la
- * pantalla) · mayúsculas, interlineado 0,93 y espaciado -0,015 em de `lc-display`. Desde el 2026-12-03 es el único titular
+ * pantalla) · altas y bajas (`normal-case`; `lc-display` pone mayúsculas por omisión), con el interlineado 0,93 y el espaciado -0,015 em de `lc-display`. Desde el 2026-12-03 es el único titular
  * grande de la landing: reemplaza a cinco variantes (`clamp(3rem,9vw,6.5rem)`, `clamp(3rem,8vw,6rem)`, `text-5xl sm:text-7xl` y
  * el cambio `lg:` del hero). Solo la landing lo usa; la plataforma no.
  */
-export const titularLanding = "lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]";
+export const titularLanding = "lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case";
 
 /** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
 export const parrafo = "font-body text-base leading-normal";

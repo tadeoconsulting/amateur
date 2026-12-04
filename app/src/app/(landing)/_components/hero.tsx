@@ -9,7 +9,7 @@ export function Hero({ onOpenAuth }: { onOpenAuth: (view: "login" | "register") 
             <span className="lc-live-dot" aria-hidden="true" />
             El fútbol es tuyo
           </p>
-          <h1 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]">
+          <h1 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case">
             Tu torneo.
             <br />
             Tu <span className="text-transparent [-webkit-text-stroke:2px_var(--lc-lime)]">comunidad</span>

@@ -6,7 +6,7 @@ export function Effort() {
     <section className="px-4 py-20 sm:px-6 sm:py-28">
       <ScrollReveal className="mx-auto max-w-7xl">
         <p className="mb-8 text-xs font-bold uppercase tracking-[0.16em]">03 / Tu esfuerzo cuenta</p>
-        <h2 className="lc-display text-[clamp(4rem,15vw,10.5rem)]">
+        <h2 className="lc-display text-[clamp(4rem,15vw,10.5rem)] normal-case">
           No es solo
           <br />
           un <span className="text-[var(--lc-lime)]">partido.</span>
