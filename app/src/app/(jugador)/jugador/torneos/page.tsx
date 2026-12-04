@@ -161,7 +161,7 @@ function JugadorTorneosContent({
             <path d="M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             <path d="M7 12l3 3 6-6" stroke="#fafafa" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight tracking-wide text-text-primary">Actividad</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight tracking-wide text-text-primary">Actividad</h1>
         </div>
         {/* Con varios equipos el botón abre el diálogo para cambiar de equipo. Con uno solo es una
             etiqueta: no navega ni abre nada (no hay otro equipo que elegir). */}

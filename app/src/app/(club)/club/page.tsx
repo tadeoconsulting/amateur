@@ -84,7 +84,7 @@ function CreateClubForm({ next }: { next: string }) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-4 pb-8 pt-8">
-      <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Crea tu equipo</h1>
+      <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Crea tu equipo</h1>
       <p className="mt-2 font-body text-sm text-text-secondary">
         Con tu equipo puedes pedir unirte a torneos, sumar jugadores y recibir invitaciones de organizadores.
       </p>

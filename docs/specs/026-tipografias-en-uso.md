@@ -25,9 +25,9 @@ Es una deducción para revisar; no se aplica sola.
 ## Escala (confirmada por el usuario el 2026-11-29)
 | Papel | Estilo | Celular | Escritorio |
 |---|---|---|---|
-| Título | **H1** · título de página | 24 px (1,5 rem) | 32 px (2 rem) |
+| Título | **H1** · título de página | 36 px (2,25 rem) | 36 px (2,25 rem) |
 | Título | **H2** · título de sección | 20 px (1,25 rem) | 24 px (1,5 rem) |
-| Título | **H3** · título de bloque | 18 px (1,125 rem) | 20 px (1,25 rem) |
+| Título | **H3** · título de bloque | 20 px (1,25 rem) | 20 px (1,25 rem) |
 | Título | **H4** · subtítulo y título de tarjeta · peso normal | 18 px (1,125 rem) | 18 px (1,125 rem) |
 | Título | **H5** · encabezado chico | 14 px (0,875 rem) | 16 px (1 rem) |
 | Display | **Cifra grande** (marcador, porcentaje, número de un paso) · `display` | 48 px (3 rem) | 60 px (3,75 rem) |
@@ -40,6 +40,13 @@ Es una deducción para revisar; no se aplica sola.
 | Etiqueta | Metadato, font-body | 12 px (0,75 rem), el mínimo | 12 px |
 
 **H2 alineado (2026-11-29):** `font-heading text-xl md:text-2xl font-bold`, `font-heading text-2xl font-bold` (cifras y textos destacados de los dashboards de club y admin, «Estás al día», goleador destacado, el «vs» de la planilla) y `lc-display text-xl sm:text-2xl` (la franja de la landing, y el texto del hero) eran tres estilos para lo mismo. Ahora todos son el H2: 20 px celular, 24 px escritorio (`text-xl md:text-2xl`, con `leading-tight` en la plataforma). 24 px solo existe como escritorio del H2 o celular del H1; lo cuida una prueba.
+
+**Un estilo por tamaño (2026-12-03):** el usuario revisó el inventario y eligió, en cada grupo de estilos parecidos, el que queda; el resto se reemplazó en las pantallas y en la landing:
+- **20 px:** `font-heading text-xl font-bold` (H3). Reemplaza a `text-lg font-bold md:text-xl` (18/20 px): 37 usos en 26 archivos.
+- **48/60 px:** `font-heading text-5xl font-bold md:text-6xl` (display). Reemplaza a `lc-display text-5xl md:text-6xl` (marcador del hero y números de «Cómo funciona») y suma la familia y el peso al marcador de la planilla.
+- **36 px:** `font-heading text-4xl font-bold` (H1). Reemplaza a `text-2xl font-bold md:text-[32px]` (24/32 px, 83 títulos de página), a `text-[32px]` (la selección de perfil) y a `lc-display text-4xl` (los títulos de pasos de la landing). El H1 es ahora un solo tamaño en celular y escritorio, y se quitaron los `@2xl:text-3xl` de la cabecera de club y de torneo.
+- **24 px:** el H2 `font-heading text-xl font-bold md:text-2xl`, que ya quedó el 2026-12-03 (abajo).
+Los titulares de la landing de 72 px y más siguen con `lc-display`. Lo cuida una prueba en `tipografia-escala.test.mjs`.
 
 **H2 único (2026-12-03):** quedaban dos filas para lo mismo, `font-heading text-xl font-bold md:text-2xl` y `lc-display text-xl md:text-2xl` (la franja lima de la landing). El usuario eligió la primera; la franja pasa a `font-heading text-xl md:text-2xl font-bold leading-tight`, igual que el H2 de la plataforma, y por eso pierde las mayúsculas y el interlineado apretado de `lc-display`. Ya no hay ningún `lc-display` de 20/24 px; lo cuida una prueba. En el inventario quedan, como etiquetas, 4 cifras con el mismo estilo (`tabular-nums`).
 

@@ -592,7 +592,7 @@ export default function AdminJugadoresPage() {
     <div className="px-8 py-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Jugadores</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Jugadores</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Todos los jugadores registrados en la plataforma
             {provisionalCount > 0 && ` · ${provisionalCount} ${provisionalCount === 1 ? "provisional (sin cuenta)" : "provisionales (sin cuenta)"}`}

@@ -2,19 +2,19 @@
 // las pantallas usan estas clases (en un elemento del papel que corresponde) y el design system las muestra desde aquí. Las medidas
 // van en px y rem (1 rem = 16 px); «celular» es hasta 767 px y «escritorio» desde 768 px (`md:`).
 //
-// La landing conserva su propio estilo (`lc-display`) y no usa esta escala.
+// La landing usa estos mismos estilos para los títulos de 20 a 60 px; conserva `lc-display` solo para sus titulares grandes (72 px y más).
 
 // Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita salvo el H4. El nivel va con el elemento
 // (`<h1>`…`<h5>`; `<h6>` usa el H5), salvo el título de una tarjeta, que es un H4 aunque vaya en otro elemento.
 
-/** H1 · título de página: 24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,25. */
-export const titulo1 = "font-heading text-2xl md:text-[32px] font-bold leading-tight";
+/** H1 · título de página: 36 px (2,25 rem) en celular y escritorio · interlineado 1,25. Desde el 2026-12-03 es un solo tamaño (antes 24/32 px). */
+export const titulo1 = "font-heading text-4xl font-bold leading-tight";
 
 /** H2 · título de sección: 20 px (1,25 rem) celular · 24 px (1,5 rem) escritorio · interlineado 1,25. */
 export const titulo2 = "font-heading text-xl md:text-2xl font-bold leading-tight";
 
-/** H3 · título de bloque: 18 px (1,125 rem) celular · 20 px (1,25 rem) escritorio · interlineado 1,375. */
-export const titulo3 = "font-heading text-lg md:text-xl font-bold leading-snug";
+/** H3 · título de bloque: 20 px (1,25 rem) en celular y escritorio · interlineado 1,375. Desde el 2026-12-03 es un solo tamaño (antes 18/20 px). */
+export const titulo3 = "font-heading text-xl font-bold leading-snug";
 
 /**
  * H4 · subtítulo y título de tarjeta: 18 px (1,125 rem) en celular y escritorio · peso normal · interlineado 1,375. Desde el
@@ -27,10 +27,10 @@ export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug
 
 /**
  * Display · cifra grande (marcador, porcentaje, número de un paso): 48 px (3 rem) celular · 60 px (3,75 rem) escritorio ·
- * interlineado 1. Une a `text-5xl` y `text-6xl` (2026-11-29). Sin familia: en la plataforma va con `font-heading font-bold`
- * y en la landing con `lc-display`.
+ * interlineado 1. Une a `text-5xl` y `text-6xl` (2026-11-29). Desde el 2026-12-03 lleva la familia y el peso
+ * (`font-heading font-bold`), también en la landing, donde ya no se usa `lc-display` para esto.
  */
-export const display = "text-5xl md:text-6xl leading-none";
+export const display = "font-heading text-5xl md:text-6xl font-bold leading-none";
 
 /** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
 export const parrafo = "font-body text-base leading-normal";

@@ -83,7 +83,7 @@ export function EditEventSheet({
           <div className="mb-4 flex justify-center">
             <div className="h-1 w-10 rounded-full bg-brand-300" />
           </div>
-          <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Editar {event.title}</h3>
+          <h3 className="text-center font-heading text-xl font-bold leading-snug text-text-primary">Editar {event.title}</h3>
           <p className="mb-4 text-center font-body text-xs text-text-secondary">{event.teamName}</p>
 
           <div className="flex flex-col gap-4">

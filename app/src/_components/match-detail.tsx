@@ -87,7 +87,7 @@ export function MatchDetail({
     const href = typeof backHref === "string" ? backHref : null;
     return (
       <div className="flex flex-col items-center px-6 py-20 text-center">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Este partido no existe</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este partido no existe</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">El link puede estar incompleto o el partido ya no está en el torneo.</p>
         {href && (
           <Link href={href} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-heading text-sm md:text-base font-bold text-text-primary">
@@ -155,7 +155,7 @@ export function MatchDetail({
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">{live ? "En vivo" : finished ? "Resultado" : "Partido"}</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">{live ? "En vivo" : finished ? "Resultado" : "Partido"}</h1>
       </div>
 
       <div className="mx-4 mt-2 rounded-xl border border-border-primary p-4">

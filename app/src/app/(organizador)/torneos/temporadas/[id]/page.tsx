@@ -67,7 +67,7 @@ export default function TemporadaPage() {
 
       <div className="mx-4 mt-2 rounded-xl bg-surface-secondary px-4 py-3">
         <div className="flex items-start justify-between gap-2">
-          <h1 className="min-w-0 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-invert">{season.name}</h1>
+          <h1 className="min-w-0 font-heading text-4xl font-bold leading-tight text-text-invert">{season.name}</h1>
           <SeasonStatusChip status={season.status} />
         </div>
         <p className="mt-0.5 font-body text-xs text-brand-500">
@@ -223,7 +223,7 @@ function NextStep({
         create();
       }}
     >
-      <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{title}</h3>
+      <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">{title}</h3>
       <p className="mt-1 mb-4 font-body text-xs text-text-secondary">{help}</p>
       <div className="flex flex-col gap-4">
         <div>

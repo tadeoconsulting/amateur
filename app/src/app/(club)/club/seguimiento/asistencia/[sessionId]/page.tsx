@@ -102,7 +102,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
           </svg>
         </Link>
         <div className="min-w-0">
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Pasar lista</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Pasar lista</h1>
           {data && (
             <p className="truncate font-body text-xs text-text-secondary">
               {dayLabel(data.session.date)} · {timeRange(data.session.time, data.session.durationMin).replace("–", " a ")} · {data.session.categoryName ?? "Todo el club"} · {data.session.placeName}

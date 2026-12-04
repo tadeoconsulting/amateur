@@ -62,7 +62,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
   if (error || !info) {
     return (
       <section className="px-4 py-20 text-center">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Este equipo no juega en este torneo</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este equipo no juega en este torneo</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">El enlace puede estar incompleto o el equipo ya no está inscrito.</p>
         <Link href={tournamentPath} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-heading text-sm md:text-base font-bold text-text-primary">
           Volver al torneo
@@ -102,7 +102,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
           </span>
           <div className="min-w-0">
             <p className="font-body text-xs text-white/80">{[tournament.name, info.groupName].filter(Boolean).join(" · ")}</p>
-            <h1 className="mt-0.5 font-heading text-2xl md:text-[32px] font-bold leading-tight @2xl:text-3xl">{club.name}</h1>
+            <h1 className="mt-0.5 font-heading text-4xl font-bold leading-tight">{club.name}</h1>
             {/* Campeón del torneo (especificación 027). */}
             {info.isChampion && <ChampionSeal className="mt-2" />}
           </div>
@@ -206,7 +206,7 @@ function MatchesTab({ matches, tournamentPath }: { matches: MatchListItem[]; tou
         <div className="flex flex-col gap-3">
           {sections.map((section) => (
             <section key={section.key} aria-label={section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL} className="@container overflow-hidden rounded-xl border border-border-primary">
-              <h3 className="bg-btn-regular px-4 py-2 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
+              <h3 className="bg-btn-regular px-4 py-2 font-heading text-xl font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
               {section.matches.map((match, i) => (
                 <MatchRow key={match.id} match={match} first={i === 0} href={`${tournamentPath}/partido/${match.id}`} />
               ))}

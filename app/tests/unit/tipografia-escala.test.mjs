@@ -82,7 +82,7 @@ test("las cifras grandes usan el display único (48 px celular, 60 px escritorio
       if (sueltoSeis || (cinco && !conPar)) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: text-5xl md:text-6xl leading-none");
+  assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: font-heading text-5xl md:text-6xl font-bold leading-none");
 });
 
 // H2 único (2026-12-03): `lc-display text-xl md:text-2xl` (la franja de la landing) era un segundo estilo para lo mismo que
@@ -106,9 +106,10 @@ test("no hay un segundo estilo de sección: `lc-display` no lleva text-xl ni md:
   assert.deepEqual(malos, [], "el H2 es font-heading text-xl font-bold md:text-2xl");
 });
 
-// H2 (2026-11-29): «text-xl md:text-2xl», «text-2xl» y el «text-xl sm:text-2xl» de la landing eran tres estilos para lo mismo;
-// ahora 24 px solo existe como escritorio del H2 (`md:text-2xl`) o celular del H1 (`text-2xl md:text-[32px]`).
-test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto", () => {
+// Escala de títulos (2026-12-03): el H1 es `font-heading text-4xl font-bold` (36 px fijo), el H3 `font-heading text-xl font-bold` (20 px
+// fijo), el display `font-heading text-5xl md:text-6xl font-bold` y el H2 sigue en `text-xl md:text-2xl`. Ya no existen los
+// tamaños 24/32 px del H1 ni 18/20 px del H3, ni una versión `lc-display` de estos estilos.
+test("los estilos de título son uno por nivel: sin 24/32 px del H1 ni 18/20 px del H3, y sin `lc-display` de 36 a 60 px", () => {
   const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
   const todos = (dir) =>
     readdirSync(dir).flatMap((n) => {
@@ -121,11 +122,13 @@ test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto",
   for (const p of todos(raiz)) {
     for (const linea of readFileSync(p, "utf8").split("\n")) {
       const clases = linea.split(/[\s"`{}]+/);
-      const suelto = clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-[32px]"));
-      if (suelto) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+      const h1Viejo = clases.includes("md:text-[32px]") || clases.includes("text-[32px]") || clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-2xl"));
+      const h3Viejo = clases.includes("font-heading") && clases.includes("text-lg") && clases.includes("md:text-xl");
+      const lcViejo = clases.includes("lc-display") && (clases.includes("text-4xl") || (clases.includes("text-5xl") && clases.includes("md:text-6xl")));
+      if (h1Viejo || h3Viejo || lcViejo) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa titulo2 (text-xl md:text-2xl) o titulo1 (text-2xl md:text-[32px]) de @/_components/type-styles");
+  assert.deepEqual(malos, [], "usa titulo1 (text-4xl), titulo3 (text-xl) o display de @/_components/type-styles");
 });
 
 // El nivel va con el elemento; el título de una tarjeta es un H4 en cualquier elemento salvo <h1>.

@@ -653,11 +653,11 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "2xl",
+    "tamano": "4xl",
     "peso": "bold",
-    "variantes": "md:text-[32px]",
-    "usos": 83,
-    "nArchivos": 65,
+    "variantes": "",
+    "usos": 86,
+    "nArchivos": 68,
     "archivos": [
       "app/jugador/invitacion/page.tsx",
       "app/staff/invitacion/page.tsx",
@@ -667,11 +667,11 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "lg",
+    "tamano": "xl",
     "peso": "bold",
-    "variantes": "md:text-xl",
-    "usos": 37,
-    "nArchivos": 26,
+    "variantes": "",
+    "usos": 41,
+    "nArchivos": 30,
     "archivos": [
       "app/(organizador)/torneos/[id]/fixture/page.tsx",
       "app/(club)/club/torneos/[id]/page.tsx",
@@ -709,15 +709,15 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "xl",
+    "tamano": "5xl",
     "peso": "bold",
-    "variantes": "",
+    "variantes": "md:text-6xl",
     "usos": 4,
     "nArchivos": 4,
     "archivos": [
       "_components/match-sheet.tsx",
-      "app/(landing)/_components/auth-modal.tsx",
-      "app/(landing)/_components/forgot-password-panel.tsx"
+      "app/(club)/club/gestion/_components/dashboard-view.tsx",
+      "app/(landing)/_components/hero.tsx"
     ]
   },
   {
@@ -731,19 +731,6 @@ export const inventario: EstiloEnUso[] = [
     "archivos": [
       "app/(jugador)/jugador/mi-club/page.tsx",
       "app/(club)/club/seguimiento/_components/asistencia-view.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "5xl",
-    "peso": "normal",
-    "variantes": "md:text-6xl",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(landing)/_components/hero.tsx",
-      "app/(landing)/_components/how-it-works.tsx"
     ]
   },
   {
@@ -786,18 +773,6 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "5xl",
-    "peso": "bold",
-    "variantes": "md:text-6xl",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(club)/club/gestion/_components/dashboard-view.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
     "familia": "lc-display",
     "tamano": "[clamp(3rem,9vw,6.5rem)]",
     "peso": "normal",
@@ -835,18 +810,6 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "lc-display",
-    "tamano": "4xl",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/how-it-works.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
     "tamano": "[clamp(3rem,8vw,6rem)]",
     "peso": "normal",
     "variantes": "",
@@ -854,30 +817,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 1,
     "archivos": [
       "app/(landing)/_components/roles.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "4xl",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/partido/[matchId]/page.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "[32px]",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/seleccion-perfil/page.tsx"
     ]
   }
 ];

@@ -24,12 +24,12 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     label: "Títulos",
     que: "Cinco niveles, del título de la página al encabezado chico: <h1>…<h6>, o letra de títulos de 16 px o más. El título de una tarjeta es un H4.",
     propuesta: [
-      { nombre: "H1 · Título de página", clases: tipo.titulo1, medida: "24 px (1,5 rem) celular · 32 px (2 rem) escritorio · interlineado 1,25" },
+      { nombre: "H1 · Título de página", clases: tipo.titulo1, medida: "36 px (2,25 rem) en celular y escritorio · interlineado 1,25" },
       { nombre: "H2 · Título de sección", clases: tipo.titulo2, medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,25. El único estilo de sección, también en la franja de la landing" },
-      { nombre: "H3 · Título de bloque", clases: tipo.titulo3, medida: "18 px (1,125 rem) · 20 px (1,25 rem) · interlineado 1,375" },
+      { nombre: "H3 · Título de bloque", clases: tipo.titulo3, medida: "20 px (1,25 rem) en celular y escritorio · interlineado 1,375" },
       { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "18 px (1,125 rem) en ambos · peso normal · interlineado 1,375. El único estilo de 18 px" },
       { nombre: "H5 · Encabezado chico", clases: tipo.titulo5, medida: "14 px (0,875 rem) · 16 px (1 rem) · interlineado 1,375" },
-      { nombre: "86%", clases: `font-heading font-bold tabular-nums ${tipo.display}`, medida: "Display · cifra grande: 48 px (3 rem) celular · 60 px (3,75 rem) escritorio · interlineado 1. Une a text-5xl y text-6xl; en la landing va con lc-display" },
+      { nombre: "86%", clases: `tabular-nums ${tipo.display}`, medida: "Display · cifra grande: 48 px (3 rem) celular · 60 px (3,75 rem) escritorio · interlineado 1. Une a text-5xl y text-6xl; en la landing va con lc-display" },
     ],
   },
   {

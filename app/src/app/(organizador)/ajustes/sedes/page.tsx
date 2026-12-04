@@ -30,7 +30,7 @@ export default function SedesPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-4 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mis sedes</h1>
+        <h1 className="mb-4 font-heading text-4xl font-bold leading-tight text-text-primary">Mis sedes</h1>
 
         <div className="flex flex-col">
           {loading ? (

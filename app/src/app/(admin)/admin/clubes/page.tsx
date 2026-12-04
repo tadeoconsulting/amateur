@@ -641,7 +641,7 @@ function EditClubModal({
                 temporal todavía no tiene delegado. */}
             {!club.isTemporary && (
               <div className="mt-6 border-t border-border-primary pt-4">
-                <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Delegados del equipo</h3>
+                <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">Delegados del equipo</h3>
                 <DelegatesPanel clubId={club.id} />
               </div>
             )}
@@ -733,7 +733,7 @@ function AdminClubesContent() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Clubes</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Clubes</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Gestiona los clubes de la plataforma
           </p>

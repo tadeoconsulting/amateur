@@ -188,7 +188,7 @@ function SessionGroup({ title, sessions, today, onOpen }: { title: string; sessi
       <h2 className="font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</h2>
       {days.map((day) => (
         <div key={day} className="mt-3">
-          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{relativeDayLabel(day, today)}</h3>
+          <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">{relativeDayLabel(day, today)}</h3>
           <ul className="mt-1">
             {sessions
               .filter((s) => s.date === day)

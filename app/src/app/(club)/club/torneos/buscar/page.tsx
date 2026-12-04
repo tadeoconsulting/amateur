@@ -132,7 +132,7 @@ function BuscarTorneos({ club }: { club: MyClub | null }) {
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Buscar torneo</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Buscar torneo</h1>
       </div>
 
       {/* Search */}

@@ -100,7 +100,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar sede</h1>
+        <h1 className="mb-6 font-heading text-4xl font-bold leading-tight text-text-primary">Editar sede</h1>
 
         <div className="flex flex-col gap-5">
           <div>
@@ -160,7 +160,7 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
         <>
           <div className="fixed inset-0 z-[110] bg-black/40" onClick={() => !deleting && setConfirmDelete(false)} />
           <div className="fixed inset-x-0 bottom-0 z-[110] mx-auto max-w-[430px] rounded-t-2xl bg-surface-primary px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <h3 className="text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-3">¿Eliminar {sede.name}?</h3>
+            <h3 className="text-center font-heading text-xl font-bold leading-snug text-text-primary mb-3">¿Eliminar {sede.name}?</h3>
             <p className="mb-6 text-center font-body text-sm text-text-secondary">
               Ya no aparecerá como opción al crear un torneo. Los torneos que ya la usan no cambian.
             </p>

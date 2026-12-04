@@ -73,7 +73,7 @@ export default function SeleccionPerfilPage() {
       <div className="flex flex-1 flex-col px-4">
         {/* Logo */}
         <div className="flex flex-1 items-center justify-center">
-          <span className="font-heading text-[32px] font-bold tracking-tight text-text-primary">
+          <span className="font-heading text-4xl font-bold tracking-tight text-text-primary">
             amateur
           </span>
         </div>

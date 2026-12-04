@@ -333,7 +333,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
 
           {step === "done" && result && (
             <div className="py-6 text-center" role="status">
-              <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Se {result.created === 1 ? "cargó 1 jugador" : `cargaron ${result.created} jugadores`}</h3>
+              <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">Se {result.created === 1 ? "cargó 1 jugador" : `cargaron ${result.created} jugadores`}</h3>
               <p className="mt-2 font-body text-sm text-text-secondary">
                 {result.loaded > 0 ? `${result.loaded} ya estaban cargados y se omitieron. ` : ""}
                 Ya aparecen en la lista como provisionales. Desde <strong>Asignar cuenta</strong> puedes invitar a cada jugador a reclamar su perfil.

@@ -84,7 +84,7 @@ function EditForm({ season, onBack, onSaved }: { season: SeasonSummary; onBack: 
     <div className="w-full pb-10 md:mx-auto md:max-w-xl">
       <BackHeader onBack={onBack} label={season.name} />
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar temporada</h1>
+        <h1 className="mb-6 font-heading text-4xl font-bold leading-tight text-text-primary">Editar temporada</h1>
 
         <form
           className="flex flex-col gap-6"

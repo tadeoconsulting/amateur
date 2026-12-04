@@ -36,7 +36,7 @@ export function CompetenciaModal({
         </div>
 
         <div className="px-5 pb-6">
-          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary mb-2">
+          <h3 className="font-heading text-xl font-bold leading-snug text-text-primary mb-2">
             Tipo de competencia
           </h3>
           <p className="font-body text-sm text-text-secondary mb-6">

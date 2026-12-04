@@ -80,7 +80,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Torneos</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Torneos</h1>
         </div>
         <div className="flex items-center gap-2">
           <Link href="/club/torneos/buscar" aria-label="Buscar torneo" className="p-1 text-text-primary">

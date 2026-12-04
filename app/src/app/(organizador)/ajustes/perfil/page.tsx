@@ -92,7 +92,7 @@ export default function PerfilPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Perfil</h1>
+        <h1 className="mb-6 font-heading text-4xl font-bold leading-tight text-text-primary">Perfil</h1>
 
         {error && <p className="mb-4 font-body text-base leading-normal text-red-600">{error}</p>}
 

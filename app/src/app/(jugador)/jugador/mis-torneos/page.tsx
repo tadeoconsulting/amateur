@@ -29,7 +29,7 @@ function JugadorMisTorneosContent({ userId }: { userId: string }) {
 
   return (
     <div className="w-full pb-8">
-      <h1 className="px-4 pt-4 font-heading text-2xl md:text-[32px] font-bold leading-tight tracking-wide text-text-primary">Torneos</h1>
+      <h1 className="px-4 pt-4 font-heading text-4xl font-bold leading-tight tracking-wide text-text-primary">Torneos</h1>
 
       {tournaments.length === 0 ? (
         <div className="flex flex-col items-center px-6 pt-32 text-center">

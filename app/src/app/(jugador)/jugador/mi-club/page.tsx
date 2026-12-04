@@ -29,7 +29,7 @@ export default function JugadorMiClubPage() {
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mi club</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Mi club</h1>
       </div>
 
       {loading && <PageSpinner />}

@@ -54,7 +54,7 @@ export default function ManualFixturePage() {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Fixture</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Fixture</h1>
         </div>
         <button className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
