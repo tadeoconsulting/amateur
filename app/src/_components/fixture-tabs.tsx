@@ -94,7 +94,7 @@ export function FixtureTabs({
       <div className="flex flex-col gap-4 px-4">
         {sections.map((section) => (
           <section key={section.key} aria-label={section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL} className="@container overflow-hidden rounded-xl border border-border-primary">
-            <h3 className="bg-btn-regular px-4 py-2 font-heading text-xs cancha:text-sm font-semibold text-text-primary">
+            <h3 className="bg-btn-regular px-4 py-2 font-heading text-base font-bold leading-snug text-text-primary">
               {section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}
             </h3>
             {section.matches.map((match, i) => (

@@ -149,7 +149,7 @@ const ordinal = (n: number) => `${n}.º`;
 function BracketStatusCard({ status, cuadroHref }: { status: NonNullable<ReturnType<typeof clubBracketStatus>>; cuadroHref: string }) {
   return (
     <section className="rounded-xl border border-border-primary p-4">
-      <h2 className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">En el cuadro</h2>
+      <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">En el cuadro</h2>
       <p className={`mt-2 ${titulo2} text-text-primary`}>{status.label}</p>
       <Link href={cuadroHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
         Ver el cuadro
@@ -162,7 +162,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
   const qualifies = qualifyCount !== null ? standing.rank <= qualifyCount : null;
   return (
     <section className="rounded-xl border border-border-primary p-4">
-      <h2 className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
+      <h2 className="flex items-center gap-2 font-heading text-base font-bold leading-snug text-text-secondary">
         Posición en la tabla
         {standing.live && (
           <span className="inline-flex items-center gap-1 rounded-full bg-red/10 px-2 py-0.5 text-xs text-red">

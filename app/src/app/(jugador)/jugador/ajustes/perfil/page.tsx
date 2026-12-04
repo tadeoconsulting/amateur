@@ -162,7 +162,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
 
             {/* Desglose por torneo — un jugador puede haber jugado en varios */}
             <div className="mt-6">
-              <h4 className="font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">Por torneo</h4>
+              <h4 className="font-heading text-base font-bold leading-snug text-text-secondary">Por torneo</h4>
               <div className="mt-2 overflow-hidden rounded-xl border border-border-primary">
                 <table className="w-full text-left font-body text-xs">
                   <thead>

@@ -681,15 +681,15 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "semibold",
+    "tamano": "base",
+    "peso": "bold",
     "variantes": "",
-    "usos": 8,
-    "nArchivos": 5,
+    "usos": 9,
+    "nArchivos": 6,
     "archivos": [
       "_components/mesa-manager.tsx",
       "_components/club-page.tsx",
-      "app/(club)/club/seguimiento/_components/asistencia-view.tsx"
+      "_components/fixture-tabs.tsx"
     ]
   },
   {
@@ -718,18 +718,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/match-sheet.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
       "app/(landing)/_components/hero.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "cancha:text-sm",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/fixture-tabs.tsx"
     ]
   },
   {

@@ -22,8 +22,11 @@ export const titulo3 = "font-heading text-xl font-bold leading-snug";
  */
 export const titulo4 = "font-heading text-lg font-bold leading-snug";
 
-/** H5 · encabezado chico (dentro de una tarjeta o de una lista): 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · interlineado 1,375. */
-export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug";
+/**
+ * H5 · encabezado chico (dentro de una tarjeta o de una lista): 16 px (1 rem) en celular y escritorio · negrita · interlineado 1,375.
+ * Desde el 2026-12-03 reemplaza a las versiones de 12 px (`text-xs font-semibold`) y de 14/16 px (`text-sm md:text-base`).
+ */
+export const titulo5 = "font-heading text-base font-bold leading-snug";
 
 /**
  * Display · cifra grande (marcador, porcentaje, número de un paso): 48 px (3 rem) celular · 60 px (3,75 rem) escritorio ·

@@ -49,10 +49,10 @@ test("el botón «Acciones» en el celular muestra solo el ícono", () => {
 
 // El encabezado del día («Por definir», «Dom 15 Nov») va a 14 px solo en el organizador (2026-11-16): la lista de fechas
 // la comparten el club, el jugador y el fan, que siguen igual.
-// Peso: seminegrita desde 2026-11-29 (font-heading text-xs siempre en seminegrita, especificación 026).
-test("el encabezado del día en la lista de fechas va a 14 px solo con el tema del organizador", () => {
+// Desde el 2026-12-03 es el H5 (especificación 026): 16 px en negrita en todos los perfiles; ya no hay 12 px ni 14 px de organizador.
+test("el encabezado del día en la lista de fechas es el H5: 16 px en negrita", () => {
   const fechas = readFileSync(new URL("../../src/_components/fixture-tabs.tsx", import.meta.url), "utf8");
-  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-semibold/);
+  assert.match(fechas, /<h3 className="[^"]*font-heading text-base font-bold leading-snug/);
 });
 
 // Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans negrita, 14 px por

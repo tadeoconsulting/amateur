@@ -169,8 +169,9 @@ for (const [etiqueta, estilo, nombre] of [
   ["h6", titulo5, "titulo5"],
 ]) {
   test(`los <${etiqueta}> con letra de títulos usan ${nombre}`, () => {
+    // El H4 (título de tarjeta) y el H5 (encabezado chico, 16 px desde el 2026-12-03) valen en cualquier elemento salvo <h1>.
     const esTarjeta = (clases) =>
-      etiqueta !== "h1" && medidas(titulo4).every((t) => clases.includes(t)) && !clases.some((c) => c.startsWith("md:text-"));
+      etiqueta !== "h1" && [titulo4, titulo5].some((e) => medidas(e).every((t) => clases.includes(t))) && !clases.some((c) => c.startsWith("md:text-"));
     const malos = [];
     const re = new RegExp(`<${etiqueta}\\b[^>]*?className=\\{?["\`]([^"\`]*font-heading[^"\`]*)["\`]`, "g");
     for (const { archivo, texto } of fuentes) {
