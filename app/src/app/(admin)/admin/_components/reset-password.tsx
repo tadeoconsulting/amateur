@@ -146,7 +146,7 @@ export function ResetPassword({ userId, userLabel }: { userId: string; userLabel
             Contraseña temporal de {userLabel}. Cópiala ahora: no se vuelve a mostrar. Entrégasela por un canal seguro.
           </p>
           <div className="mt-2 flex items-center gap-2">
-            <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-btn-regular px-3 py-2 font-mono text-base tracking-wider text-text-primary">
+            <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-btn-regular px-3 py-2 font-body text-base tracking-wider text-text-primary">
               {generated}
             </code>
             <button

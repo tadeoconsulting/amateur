@@ -110,7 +110,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
           <div className="min-w-0 flex-1">
             <p className="truncate font-heading text-sm font-bold text-text-primary">
               {data.principal.name}
-              {data.principal.userId === me && <span className="font-body font-normal text-text-secondary"> (tú)</span>}
+              {data.principal.userId === me && <span className="font-body text-base font-normal text-text-secondary"> (tú)</span>}
             </p>
             <p className="font-body text-xs text-text-secondary">Delegado principal</p>
           </div>
@@ -126,7 +126,7 @@ export function DelegatesPanel({ clubId }: { clubId: string }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-heading text-sm font-bold text-text-primary">
                     {d.name}
-                    {isMe && <span className="font-body font-normal text-text-secondary"> (tú)</span>}
+                    {isMe && <span className="font-body text-base font-normal text-text-secondary"> (tú)</span>}
                   </p>
                   <p className="truncate font-body text-xs text-text-secondary">Co-delegado{d.email ? ` · ${d.email}` : ""}</p>
                 </div>
