@@ -122,7 +122,7 @@ function NuevaTemporada({ organizerId }: { organizerId: string }) {
                     }`}
                   >
                     <span className="min-w-0">
-                      <span className="block truncate font-heading text-sm font-bold text-text-primary">{t.name}</span>
+                      <span className="block truncate font-body text-sm font-semibold text-text-primary">{t.name}</span>
                       <span className="block font-body text-xs text-text-secondary">
                         {t.teamsCount}/{t.maxTeams ?? "?"} equipos
                       </span>

@@ -96,7 +96,7 @@ export default function AdminDashboardPage() {
                 <span className="font-body text-sm text-text-secondary">
                   {roleLabels[role] || role}
                 </span>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
                     {status.replace("_", " ")}
                   </span>
                 </div>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function AdminDashboardPage() {
                     {status.replace("_", " ")}
                   </span>
                 </div>
-                <span className="font-heading text-sm font-bold text-text-primary">{count}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{count}</span>
               </div>
             ))}
           </div>
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
         <div className="flex gap-3">
           <Link
             href="/admin/usuarios?crear=true"
-            className="flex items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+            className="flex items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
           </Link>
           <Link
             href="/admin/clubes?crear=true"
-            className="flex items-center gap-2 rounded-lg border border-border-primary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="flex items-center gap-2 rounded-lg border border-border-primary px-4 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

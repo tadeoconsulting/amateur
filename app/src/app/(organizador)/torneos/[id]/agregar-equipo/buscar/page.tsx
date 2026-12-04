@@ -176,7 +176,7 @@ export default function BuscarEquipoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex min-h-11 cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex min-h-11 cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180" aria-hidden="true">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -231,7 +231,7 @@ export default function BuscarEquipoPage() {
               <li key={club.id} className="flex items-center gap-3 border-b border-brand-200 py-3 last:border-0">
                 <ClubAvatar shortName={club.shortName} color={club.color} logoUrl={club.logoUrl} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-heading text-sm font-bold text-text-primary">{club.name}</p>
+                  <p className="truncate font-body text-sm font-semibold text-text-primary">{club.name}</p>
                   <p className="mt-0.5 truncate font-body text-xs text-text-secondary">
                     {club.delegadoNombre ? (
                       <>

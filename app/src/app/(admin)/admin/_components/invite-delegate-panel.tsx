@@ -37,7 +37,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
 
   const typed = email.trim();
   const emailInvalid = typed !== "" && !EMAIL_OK.test(typed);
-    const ghost = "min-h-10 cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-50";
+    const ghost = "min-h-10 cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-50";
 
   async function call(request: () => Promise<Response>, ok: (data: Record<string, unknown>) => string) {
     setBusy(true);
@@ -101,7 +101,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
       {invitation && (
         <div className="flex flex-col gap-3 rounded-xl border border-border-primary p-4">
           <div>
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {status === "expired" ? `Venció el ${longDate(invitation.expiresAt)}` : `Invitación vigente · vence el ${longDate(invitation.expiresAt)}`}
               {status === "pending" && <span className="ml-2 font-body text-xs font-normal text-text-secondary">({daysLeft(invitation.expiresAt)} {daysLeft(invitation.expiresAt) === 1 ? "día" : "días"})</span>}
             </p>
@@ -133,7 +133,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
                 {emailInvalid ? "Escribe un correo válido (nombre@dominio.com)." : "Se crea un enlace nuevo y el anterior deja de funcionar."}
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => void create(typed)} disabled={busy || !EMAIL_OK.test(typed)} className="min-h-10 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
+                <button type="button" onClick={() => void create(typed)} disabled={busy || !EMAIL_OK.test(typed)} className="min-h-10 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
                   {busy ? "Enviando..." : "Enviar a este correo"}
                 </button>
                 <button type="button" onClick={() => { setMode("view"); setEmail(""); }} disabled={busy} className={ghost}>Volver</button>
@@ -145,7 +145,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
             <div className="flex flex-col gap-2 rounded-lg bg-red-50 p-3">
               <p className="font-body text-base leading-normal text-red-800">¿Cancelar la invitación? El enlace deja de funcionar y el equipo sigue temporal.</p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => void cancel()} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-4 py-2 font-heading text-xs font-semibold text-white disabled:opacity-50">{busy ? "Cancelando..." : "Sí, cancelar"}</button>
+                <button type="button" onClick={() => void cancel()} disabled={busy} className="min-h-10 cursor-pointer rounded-lg bg-red-700 px-4 py-2 font-body text-sm font-semibold text-white disabled:opacity-50">{busy ? "Cancelando..." : "Sí, cancelar"}</button>
                 <button type="button" onClick={() => setMode("view")} disabled={busy} className={ghost}>No</button>
               </div>
             </div>
@@ -165,7 +165,7 @@ export function InviteDelegatePanel({ club, onChanged }: { club: { id: string; n
             type="button"
             onClick={() => void create(typed)}
             disabled={busy || emailInvalid}
-            className="min-h-11 cursor-pointer self-start rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 cursor-pointer self-start rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? "Creando..." : typed ? "Enviar invitación por correo" : "Crear enlace"}
           </button>

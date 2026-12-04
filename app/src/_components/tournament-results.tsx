@@ -55,16 +55,16 @@ export function StandingsTable({
         <table className="w-full text-left font-body text-xs">
           <thead>
             <tr className="border-b border-border-primary bg-surface-alt">
-              <th className="px-2 py-2 font-heading text-xs font-semibold text-text-secondary">#</th>
-              <th className="px-2 py-2 font-heading text-xs font-semibold text-text-secondary">Equipo</th>
-              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">PJ</th>
-              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">G</th>}
-              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">E</th>}
-              {!compact && <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">P</th>}
-              {!compact && <th scope="col" title="Goles a favor" className="hidden px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
-              {!compact && <th scope="col" title="Goles en contra" className="hidden px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
-              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">DG</th>
-              <th className="px-2 py-2 text-center font-heading text-xs font-semibold text-text-secondary">Pts</th>
+              <th className="px-2 py-2 font-body text-xs font-semibold text-text-secondary">#</th>
+              <th className="px-2 py-2 font-body text-xs font-semibold text-text-secondary">Equipo</th>
+              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">PJ</th>
+              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">G</th>}
+              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">E</th>}
+              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">P</th>}
+              {!compact && <th scope="col" title="Goles a favor" className="hidden px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
+              {!compact && <th scope="col" title="Goles en contra" className="hidden px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
+              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">DG</th>
+              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">Pts</th>
             </tr>
           </thead>
           <tbody>
@@ -80,13 +80,13 @@ export function StandingsTable({
                   {clubHref ? (
                     <Link href={clubHref(row.clubId)} aria-label={`Ver a ${row.clubName}`} className="-mx-1 flex min-h-8 items-center gap-2 rounded px-1 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-text-primary">
                       <ClubCrest club={row} />
-                      <span className="truncate font-heading text-xs font-semibold text-text-primary underline-offset-2 hover:underline">{displayShortName(row.shortName)}</span>
+                      <span className="truncate font-body text-sm font-semibold text-text-primary underline-offset-2 hover:underline">{displayShortName(row.shortName)}</span>
                       {row.live && <LiveDot />}
                     </Link>
                   ) : (
                     <div className="flex items-center gap-2">
                       <ClubCrest club={row} />
-                      <span className="truncate font-heading text-xs font-semibold text-text-primary">{displayShortName(row.shortName)}</span>
+                      <span className="truncate font-body text-xs font-semibold text-text-primary">{displayShortName(row.shortName)}</span>
                       {row.live && <LiveDot />}
                     </div>
                   )}
@@ -98,7 +98,7 @@ export function StandingsTable({
                 {!compact && <td className="hidden px-2 py-2.5 text-center text-text-secondary md:table-cell">{row.goalsFor}</td>}
                 {!compact && <td className="hidden px-2 py-2.5 text-center text-text-secondary md:table-cell">{row.goalsAgainst}</td>}
                 <td className="px-2 py-2.5 text-center text-text-secondary">{row.goalDifference > 0 ? `+${row.goalDifference}` : row.goalDifference}</td>
-                <td className="px-2 py-2.5 text-center font-heading font-bold text-text-primary">{row.points}<PointsDelta delta={row.pointsDelta} /></td>
+                <td className="px-2 py-2.5 text-center font-semibold text-text-primary">{row.points}<PointsDelta delta={row.pointsDelta} /></td>
               </tr>
             ))}
           </tbody>
@@ -137,7 +137,7 @@ export function ScorersList({ scorers, clubHref }: { scorers: ScorerRow[]; clubH
           </div>
           <PlayerAvatar avatarUrl={p.avatarUrl} size="h-8 w-8" iconSize={14} iconClass="text-text-secondary" />
           <div className="min-w-0 flex-1">
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {p.firstName} {p.lastName}
             </p>
             <p className="font-body text-xs text-text-secondary">
@@ -154,7 +154,7 @@ export function ScorersList({ scorers, clubHref }: { scorers: ScorerRow[]; clubH
               <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1" />
               <path d="M7 1.75l1 2h-2l1-2zM3.5 5l2 1-1 2-2-1 1-2zM10.5 5l-2 1 1 2 2-1-1-2zM5 10.5l2-1 2 1-1 2H6l-1-2z" fill="currentColor" opacity="0.3" />
             </svg>
-            <span className="font-heading text-sm font-bold text-text-primary">{p.goals}</span>
+            <span className="font-body text-sm font-semibold text-text-primary">{p.goals}</span>
           </div>
         </div>
       ))}

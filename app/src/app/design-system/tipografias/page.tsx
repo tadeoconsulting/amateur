@@ -54,20 +54,22 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
   {
     key: "clickeable",
     label: "Clickeables",
-    que: "Todo lo que se toca: <button>, <a>, <Link>, <summary>, o con cursor-pointer / hover:.",
+    que: "Todo lo que se toca: <button>, <a>, <Link>, <summary>, o con cursor-pointer / hover:. Solo tres estilos, en DM Sans: 18 px y 16 px en negrita, 14 px en seminegrita.",
     propuesta: [
-      { nombre: "Botón", clases: tipo.textoBoton, medida: "14 px (0,875 rem) · 16 px (1 rem), como btnSolid hoy · alto mínimo 44 px" },
-      { nombre: "Enlace", clases: `font-body text-base ${tipo.enlace}`, medida: "Hereda el tamaño del texto donde está · seminegrita y subrayado" },
-      { nombre: "Tab", clases: "font-body text-sm font-bold", medida: "14 px (0,875 rem), el componente Tabs (especificación 024)" },
+      { nombre: "Clickeable 18 px · negrita", clases: tipo.clickeable18, medida: "18 px (1,125 rem) en ambos · DM Sans · llamadas grandes" },
+      { nombre: "Clickeable 16 px · negrita", clases: tipo.clickeable16, medida: "16 px (1 rem) en ambos · DM Sans · botones (btnSolid, btnOutline, btnText), el tab principal y la barra de abajo · alto mínimo 44 px" },
+      { nombre: "Clickeable 14 px · seminegrita", clases: tipo.clickeable14, medida: "14 px (0,875 rem) en ambos · DM Sans · tabs, enlaces de acción y filas de las tablas" },
+      { nombre: "Enlace en un texto", clases: `font-body text-base ${tipo.enlace}`, medida: "Hereda el tamaño del texto donde está · seminegrita y subrayado. No entra en los tres estilos" },
     ],
   },
   {
     key: "etiqueta",
     label: "Etiquetas",
-    que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, metadatos, chips, cifras. 12 px o menos, o font-heading chico.",
+    que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, chips, estados y cifras chicas. Tres estilos, en DM Sans y seminegrita: 16, 14 y 12 px.",
     propuesta: [
-      { nombre: "Etiqueta de campo", clases: tipo.etiquetaCampo, medida: "14 px (0,875 rem) en ambos, el componente Label" },
-      { nombre: "Metadato", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · es el párrafo de 12 px" },
+      { nombre: "Etiqueta 16 px · seminegrita", clases: tipo.etiqueta16, medida: "16 px (1 rem) en ambos · DM Sans · cifras de una fila (marcadores, minutos) y rótulos destacados" },
+      { nombre: "Etiqueta 14 px · seminegrita", clases: tipo.etiqueta14, medida: "14 px (0,875 rem) en ambos · DM Sans · la etiqueta de un campo (el componente Label), nombres en listas y chips" },
+      { nombre: "Metadato 12 px · seminegrita", clases: tipo.etiqueta12, medida: "12 px (0,75 rem) en ambos · DM Sans · chips de estado, encabezados de columna y contadores. El texto de 12 px en regular es un párrafo" },
     ],
   },
 ];

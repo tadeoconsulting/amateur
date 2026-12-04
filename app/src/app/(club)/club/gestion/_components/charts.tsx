@@ -22,7 +22,7 @@ function Tooltip({ tip }: { tip: Tip }) {
   if (!tip) return null;
   return (
     <div role="status" className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg bg-surface-secondary px-3 py-2 text-text-invert shadow-lg" style={{ left: `${Math.min(80, Math.max(20, tip.x))}%` }}>
-      <p className="font-heading text-xs font-semibold">{tip.title}</p>
+      <p className="font-body text-xs font-semibold">{tip.title}</p>
       {tip.lines.map((l) => (
         <p key={l} className="font-body text-xs">
           {l}
@@ -35,7 +35,7 @@ function Tooltip({ tip }: { tip: Tip }) {
 /** El botón que alterna entre el gráfico y su tabla. */
 export function ViewToggle({ table, onChange }: { table: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button onClick={() => onChange(!table)} aria-pressed={table} className="min-h-11 cursor-pointer px-1 font-body text-xs text-text-secondary underline">
+    <button onClick={() => onChange(!table)} aria-pressed={table} className="min-h-11 cursor-pointer px-1 font-body text-sm font-semibold text-text-secondary underline">
       {table ? "Ver gráfico" : "Ver como tabla"}
     </button>
   );
@@ -49,7 +49,7 @@ function DataTable({ caption, head, rows }: { caption: string; head: string[]; r
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-brand-200 py-2 pr-3 font-heading font-bold text-text-primary">
+              <th key={h} scope="col" className="border-b border-brand-200 py-2 pr-3 font-semibold text-text-primary">
                 {h}
               </th>
             ))}
@@ -252,8 +252,8 @@ export function PercentBars({ rows, caption }: { rows: { key: string; label: str
       {rows.map((r) => (
         <li key={r.key} className="border-b border-brand-200 py-3 last:border-0">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="min-w-0 truncate font-heading text-sm font-bold text-text-primary">{r.label}</span>
-            <span className="shrink-0 font-heading text-sm font-bold text-text-primary tabular-nums">{r.percent === null ? "Sin datos" : `${r.percent}%`}</span>
+            <span className="min-w-0 truncate font-body text-sm font-semibold text-text-primary">{r.label}</span>
+            <span className="shrink-0 font-body text-sm font-semibold text-text-primary tabular-nums">{r.percent === null ? "Sin datos" : `${r.percent}%`}</span>
           </div>
           <div className="mt-1.5 h-2 overflow-hidden rounded-full" style={{ background: TRACK }} role="progressbar" aria-valuenow={r.percent ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={`${r.label}: ${r.percent === null ? "sin datos" : `${r.percent}%`}`}>
             <div className="h-full rounded-full" style={{ width: `${r.percent ?? 0}%`, background: SERIES }} />

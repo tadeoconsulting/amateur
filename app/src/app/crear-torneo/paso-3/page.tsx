@@ -75,7 +75,7 @@ export default function CrearTorneoPaso3Page() {
       <header className="px-4 py-3">
         <button
           onClick={() => (editing ? router.push(exitHref) : router.back())}
-          className="flex items-center gap-1 font-heading text-base max-md:text-sm font-semibold text-text-primary cursor-pointer"
+          className="flex items-center gap-1 font-body text-base font-bold max-md:text-sm text-text-primary cursor-pointer"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -88,7 +88,7 @@ export default function CrearTorneoPaso3Page() {
         {editing ? <EditTabs current="bases" basePath={basePath} /> : <StepIndicator current={3} total={3} />}
 
         {/* Titles */}
-        {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
+        {!editing && <p className="font-body text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary mb-6">
           Establece las bases{!editing && <span className="font-body text-base font-normal text-text-secondary"> (opcional)</span>}
         </h1>
@@ -145,7 +145,7 @@ export default function CrearTorneoPaso3Page() {
                     role="radio"
                     aria-checked={clasificanPorGrupo === n}
                     onClick={() => setClasificanPorGrupo(n)}
-                    className={`h-11 w-11 cursor-pointer rounded-lg border font-heading text-sm md:text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ clasificanPorGrupo === n ? "border-border-primary bg-surface-secondary text-text-invert"
+                    className={`h-11 w-11 cursor-pointer rounded-lg border font-body text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ clasificanPorGrupo === n ? "border-border-primary bg-surface-secondary text-text-invert"
                         : "border-border-primary text-text-primary hover:bg-btn-regular"
                     }`}
                   >
@@ -177,7 +177,7 @@ export default function CrearTorneoPaso3Page() {
                     role="radio"
                     aria-checked={llaves === n}
                     onClick={() => setLlaves(n)}
-                    className={`h-11 min-w-11 cursor-pointer rounded-lg border px-2 font-heading text-sm md:text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ llaves === n ? "border-border-primary bg-surface-secondary text-text-invert"
+                    className={`h-11 min-w-11 cursor-pointer rounded-lg border px-2 font-body text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary ${ llaves === n ? "border-border-primary bg-surface-secondary text-text-invert"
                         : "border-border-primary text-text-primary hover:bg-btn-regular"
                     }`}
                   >
@@ -276,13 +276,13 @@ export default function CrearTorneoPaso3Page() {
           <button
             onClick={handleCrearTorneo}
             disabled={saving || torneoCreado}
-            className="w-full rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
+            className="w-full rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
           >
             {saving ? (editing ? "Guardando..." : "Creando...") : editing ? "Guardar cambios" : "Crear torneo"}
           </button>
           <button
             onClick={() => router.push(exitHref)}
-            className="w-full py-3 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
+            className="w-full py-3 font-body text-base font-bold text-text-primary cursor-pointer"
           >
             Cancelar
           </button>

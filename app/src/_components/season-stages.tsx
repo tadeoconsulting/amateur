@@ -15,7 +15,7 @@ const STATUS_TONE: Record<SeasonStatus, string> = {
 
 export function SeasonStatusChip({ status }: { status: SeasonStatus }) {
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-heading text-xs font-semibold ${STATUS_TONE[status]}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-body text-xs font-semibold  ${STATUS_TONE[status]}`}>
       {SEASON_STATUS_LABEL[status]}
     </span>
   );
@@ -38,14 +38,14 @@ export function SeasonStages({ season, hrefFor }: { season: SeasonSummary; hrefF
           <>
             <span
               aria-hidden="true"
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-heading text-xs font-semibold ${
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-body text-xs font-semibold  ${
                 t?.status === "finalizado" ? "bg-verification text-ink" : t ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-secondary"
               }`}
             >
               {SEASON_STAGES.indexOf(stage) + 1}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-heading text-sm font-bold text-text-primary">{STAGE_LABEL[stage]}</span>
+              <span className="block font-body text-sm font-semibold text-text-primary">{STAGE_LABEL[stage]}</span>
               <span className="block truncate font-body text-xs text-text-secondary">{t ? `${t.name} · ${detail}` : detail}</span>
             </span>
             {t?.champion && <ChampionSeal club={t.champion} className="min-w-0 shrink" />}

@@ -56,7 +56,7 @@ function Invitations({ onJoined }: { onJoined: () => void }) {
             <div className="flex items-center gap-3">
               <ClubCrest club={inv.club} size="h-10 w-10" textSize="text-xs" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-heading text-sm font-bold text-text-primary">{inv.club.name}</p>
+                <p className="truncate font-body text-sm font-semibold text-text-primary">{inv.club.name}</p>
                 <p className="truncate text-xs text-text-secondary">Te invitó {inv.invitedBy}</p>
               </div>
             </div>
@@ -64,14 +64,14 @@ function Invitations({ onJoined }: { onJoined: () => void }) {
               <button
                 onClick={() => respond(inv, "accept")}
                 disabled={busy === inv.token}
-                className="flex-1 cursor-pointer rounded bg-surface-secondary py-2 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded bg-surface-secondary py-2 font-body text-base font-bold text-text-invert disabled:opacity-50"
               >
                 Aceptar
               </button>
               <button
                 onClick={() => respond(inv, "decline")}
                 disabled={busy === inv.token}
-                className="flex-1 cursor-pointer rounded border border-border-primary py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded border border-border-primary py-2 font-body text-base font-bold text-text-primary disabled:opacity-50"
               >
                 Rechazar
               </button>
@@ -98,7 +98,7 @@ function ClubCard({ club, active, busy, onChoose }: { club: PlayerClub; active: 
         <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white/90">
           <ClubCrest club={club} size="size-11" textSize="text-[11px]" />
         </div>
-        <span className="font-heading text-sm font-bold text-surface-primary">{club.name}</span>
+        <span className="font-body text-sm font-semibold text-surface-primary">{club.name}</span>
         {active && (
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-label="Equipo actual" className="shrink-0 text-verification">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
@@ -107,12 +107,12 @@ function ClubCard({ club, active, busy, onChoose }: { club: PlayerClub; active: 
         )}
       </div>
       {active ? (
-        <span className="relative font-heading text-sm font-semibold text-text-invert/70">Seleccionado</span>
+        <span className="relative font-body text-sm font-semibold text-text-invert/70">Seleccionado</span>
       ) : (
         <button
           onClick={onChoose}
           disabled={busy}
-          className="relative cursor-pointer font-heading text-sm md:text-base font-bold text-text-invert underline disabled:opacity-50"
+          className="relative cursor-pointer font-body text-base font-bold text-text-invert underline disabled:opacity-50"
         >
           Elegir
         </button>
@@ -183,14 +183,14 @@ function MyTeams({ userId }: { userId: string }) {
       <div className="mt-6 flex flex-col gap-3 px-4">
         <Link
           href="/jugador/equipos/buscar"
-          className="flex items-center justify-center gap-2 rounded bg-surface-secondary p-3 font-heading text-sm md:text-base font-bold text-text-invert"
+          className="flex items-center justify-center gap-2 rounded bg-surface-secondary p-3 font-body text-base font-bold text-text-invert"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           {clubs.length > 0 ? "Agregar un equipo" : "Buscar equipos"}
         </Link>
-        <Link href="/jugador/ajustes/perfil/editar" className="py-2 text-center font-heading text-sm md:text-base font-bold text-text-primary underline">
+        <Link href="/jugador/ajustes/perfil/editar" className="py-2 text-center font-body text-base font-bold text-text-primary underline">
           Editar perfil
         </Link>
       </div>

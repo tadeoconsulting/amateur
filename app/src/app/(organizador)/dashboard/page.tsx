@@ -16,7 +16,7 @@ function IndicadorCard({ value, label, sub }: { value: number; label: string; su
   return (
     <div className="flex-1 rounded-lg bg-surface-secondary px-3 py-3 cancha:rounded-2xl cancha:border cancha:border-border-primary cancha:bg-surface-alt">
       <p className="font-heading text-xl font-bold text-text-invert cancha:text-surface-secondary">{value}</p>
-      <p className="font-heading text-xs font-semibold text-text-invert cancha:text-text-primary">{label}</p>
+      <p className="font-body text-xs font-semibold text-text-invert">{label}</p>
       <p className="font-body text-xs text-brand-500 cancha:text-text-secondary">{sub}</p>
     </div>
   );
@@ -139,7 +139,7 @@ function SolicitudesPendientes({ tournaments }: { tournaments: TournamentListIte
               className="flex items-center justify-between rounded-xl border border-border-primary p-3 transition-colors hover:bg-btn-regular"
             >
               <div className="min-w-0">
-                <p className="truncate font-heading text-sm font-bold text-text-primary">
+                <p className="truncate font-body text-sm font-semibold text-text-primary">
                   {s.club.name} quiere unirse a {s.tournamentName}
                 </p>
                 <p className="mt-0.5 truncate font-body text-xs text-text-secondary">
@@ -152,7 +152,7 @@ function SolicitudesPendientes({ tournaments }: { tournaments: TournamentListIte
             </Link>
           ))}
           {items.length > preview.length && (
-            <Link href="/notificaciones" className="text-center font-heading text-xs font-semibold text-text-primary underline">
+            <Link href="/notificaciones" className="text-center font-body text-sm font-semibold text-text-primary underline">
               Ver las {items.length} solicitudes
             </Link>
           )}
@@ -204,7 +204,7 @@ function Goleadores({ tournaments }: { tournaments: TournamentListItem[] }) {
         <div className="flex flex-col gap-2">
           {items.map((s, i) => (
             <div key={`${s.playerId}-${s.tournamentName}`} className="flex items-center gap-3 rounded-xl border border-border-primary p-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-300 font-heading text-xs font-semibold text-text-primary">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-300 font-body text-xs font-semibold text-text-primary">
                 {i + 1}
               </span>
               <div className="min-w-0 flex-1">
@@ -215,7 +215,7 @@ function Goleadores({ tournaments }: { tournaments: TournamentListItem[] }) {
                   {s.clubName} · {s.tournamentName}
                 </p>
               </div>
-              <p className="shrink-0 font-heading text-base font-bold tabular-nums text-text-primary">{s.goals}</p>
+              <p className="shrink-0 font-body text-base font-semibold tabular-nums text-text-primary">{s.goals}</p>
             </div>
           ))}
         </div>

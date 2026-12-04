@@ -83,12 +83,12 @@ export default function AsignarGruposPage() {
           {tournament.teams.map((team) => (
             <div key={team.id} className="flex items-center gap-3 border-b border-brand-200 py-3.5 last:border-0">
               <ClubCrest club={team.club} size="h-10 w-10" textSize="text-xs" />
-              <p className="min-w-0 flex-1 truncate font-heading text-sm font-bold text-text-primary">{team.club.name}</p>
+              <p className="min-w-0 flex-1 truncate font-body text-sm font-semibold text-text-primary">{team.club.name}</p>
               <TextField value={valueFor(team.club.id, team.groupName)} onChange={(e) => setDrafts((d) => ({ ...d, [team.club.id]: e.target.value }))} placeholder="Sin grupo" list="grupos-existentes" className="w-24 shrink-0 text-center" />
               <button
                 onClick={() => save(team.club.id)}
                 disabled={drafts[team.club.id] === undefined || savingId === team.club.id}
-                className="shrink-0 cursor-pointer font-heading text-xs font-semibold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
+                className="shrink-0 cursor-pointer font-body text-sm font-semibold text-text-primary underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline"
               >
                 {savingId === team.club.id ? "..." : "Guardar"}
               </button>

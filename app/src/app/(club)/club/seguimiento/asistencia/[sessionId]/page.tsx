@@ -123,7 +123,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
       {data && (
         <>
           <div className="sticky top-0 z-10 mt-3 border-b border-brand-200 bg-surface-primary px-4 py-3 md:top-16" aria-live="polite">
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {marked} de {players.length} marcados
               {percent !== null && <span className="font-medium text-text-secondary"> · {percent}% de asistencia</span>}
             </p>
@@ -153,7 +153,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
               return (
                 <li key={p.playerId} className="flex items-center justify-between gap-3 border-b border-brand-200 last:border-0">
                   <span className="min-w-0 py-2">
-                    <span className="block truncate font-heading text-sm font-bold text-text-primary">{p.name}</span>
+                    <span className="block truncate font-body text-sm font-semibold text-text-primary">{p.name}</span>
                     <span className="block truncate font-body text-xs text-text-secondary">
                       {[p.number !== null ? `#${p.number}` : null, p.position, p.provisional ? "Provisional" : null].filter(Boolean).join(" · ") || " "}
                     </span>
@@ -162,7 +162,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
                     onClick={() => setStatus(p.playerId, nextAttendance(p.status))}
                     disabled={!data.canMark}
                     aria-label={`${p.name}: ${PILL[key].label}. Toca para cambiar`}
-                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-heading text-sm md:text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
+                    className={`min-h-11 w-32 shrink-0 cursor-pointer rounded-lg px-2 font-body text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${PILL[key].className}`}
                   >
                     {PILL[key].label}
                   </button>

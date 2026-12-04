@@ -24,7 +24,7 @@ function ProfileRow({
       className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border-primary px-3 py-2.5 text-left transition-colors hover:bg-brand-300 disabled:opacity-50"
     >
       <span className="text-text-primary">{profile.icon}</span>
-      <span className="flex-1 font-heading text-sm font-semibold text-text-primary">{profile.label}</span>
+      <span className="flex-1 font-body text-sm font-semibold text-text-primary">{profile.label}</span>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-text-secondary">
         <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -101,7 +101,7 @@ export default function SeleccionPerfilPage() {
 
           {missing.length > 0 && (
             <div>
-              <p className="mb-3 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">
+              <p className="mb-3 font-body text-xs font-semibold uppercase tracking-wide text-text-secondary">
                 Crear un perfil nuevo
               </p>
               <div className="flex flex-col gap-4">

@@ -83,13 +83,13 @@ export default function OnboardingPage() {
       <div className="sticky bottom-0 flex gap-4 px-4 py-8">
         <Link
           href="/login"
-          className="flex flex-1 items-center justify-center rounded border border-border-primary px-3 py-3 font-heading text-sm text-text-primary transition-colors hover:bg-brand-300"
+          className="flex flex-1 items-center justify-center rounded border border-border-primary px-3 py-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-brand-300"
         >
           Inicia sesión
         </Link>
         <Link
           href="/registro"
-          className="flex flex-1 items-center justify-center rounded bg-btn-primary px-3 py-3 font-heading text-sm text-text-invert transition-colors hover:bg-btn-secondary"
+          className="flex flex-1 items-center justify-center rounded bg-btn-primary px-3 py-3 font-body text-sm font-semibold text-text-invert transition-colors hover:bg-btn-secondary"
         >
           Crear una cuenta
         </Link>

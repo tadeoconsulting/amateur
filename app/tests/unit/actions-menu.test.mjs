@@ -55,13 +55,14 @@ test("el encabezado del día en la lista de fechas es el H5: 16 px en negrita", 
   assert.match(fechas, /<h3 className="[^"]*font-heading text-base font-bold leading-snug/);
 });
 
-// Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans negrita, 14 px por
-// omisión y 16 px con size="base" (el nivel principal de «Mis torneos»). La barra de abajo (celular) va a 16 px en todos los ámbitos.
+// Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans, 14 px seminegrita por
+// omisión y 16 px negrita con size="base" (el nivel principal de «Mis torneos»); desde el 2026-12-04 son dos de los tres estilos de los
+// clickeables (18 y 16 px negrita, 14 px seminegrita). La barra de abajo (celular) va a 16 px negrita en todos los ámbitos.
 test("los tabs únicos van a 14 px (16 px con size=base) y la barra de abajo a 16 px", () => {
   const leer = (ruta) => readFileSync(new URL(`../../src/${ruta}`, import.meta.url), "utf8");
   const tabs = leer("_components/tabs.tsx");
-  assert.match(tabs, /size === "base" \? "text-base" : "text-sm"/, "14 px por omisión, 16 px con size=base");
-  assert.match(tabs, /font-body font-bold/, "DM Sans en negrita");
+  assert.match(tabs, /size === "base" \? "text-base font-bold" : "text-sm font-semibold"/, "14 px seminegrita por omisión, 16 px negrita con size=base");
+  assert.match(tabs, /rounded-lg px-4 py-2 font-body transition-colors/, "DM Sans");
   assert.match(leer("app/(organizador)/torneos/page.tsx"), /<Tabs[^>]*size="base"/, "el nivel principal de Mis torneos a 16 px");
   for (const ruta of ["_components/bottom-nav.tsx", "app/(organizador)/_components/bottom-nav.tsx", "app/(club)/_components/club-bottom-nav.tsx"]) {
     const fuente = leer(ruta);
@@ -107,11 +108,12 @@ test("los botones principales van a 14 px en celular y 16 px desde md", () => {
   assert.deepEqual(malos, [], "botones principales que no están a 14 px en celular y 16 px desde md");
 });
 
-// El título de la franja de cada partido («General» o el grupo) va a 14 px en el organizador (2026-11-16).
-test("el título de la franja del partido va a 14 px en el organizador", () => {
+// El título de la franja de cada partido («General» o el grupo) es un metadato de 12 px seminegrita en DM Sans (etiquetas, 2026-12-04; antes
+// iba a 14 px en el organizador, 2026-11-16).
+test("el título de la franja del partido es un metadato de 12 px seminegrita", () => {
   for (const ruta of ["manual/page.tsx", "en-vivo/[matchId]/page.tsx", "partido/[matchId]/page.tsx", "resultado/[matchId]/page.tsx"]) {
     const fuente = readFileSync(new URL(`../../src/app/(organizador)/torneos/[id]/${ruta}`, import.meta.url), "utf8");
-    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-heading text-xs cancha:text-sm font-semibold/, ruta);
+    assert.match(fuente, /bg-btn-regular px-4 py-2">\s*<span className="font-body text-xs font-semibold/, ruta);
   }
 });
 
@@ -145,12 +147,12 @@ test("Mis torneos usa píldoras para lo principal y un segmentado para lo secund
 
 // Dos medidas por elemento (2026-11-19): «btnSolid» (p. ej. «Crear temporada») 14 px en el celular y 16 px desde 768 px
 // (tableta y escritorio); el nombre del equipo en la lista de equipos del organizador, 16 px solo en escritorio.
-test("btnSolid va a 14 px en celular y 16 px desde md; el nombre del equipo a 16 px en escritorio", () => {
+test("los botones van a 16 px negrita en DM Sans (clickeables, 2026-12-04); el nombre del equipo, etiqueta de 14 px", () => {
   const botones = readFileSync(new URL("../../src/_components/button-styles.ts", import.meta.url), "utf8");
-  assert.match(botones, /font-heading text-sm font-bold/, "base de 14 px (celular)");
-  assert.match(botones, /btnSolid = `\$\{base\} md:text-base /, "btnSolid a 16 px desde md");
+  assert.match(botones, /font-body text-base font-bold/, "base de 16 px negrita");
+  assert.doesNotMatch(botones, /md:text-base/, "un solo tamaño, sin cambio por pantalla");
   const equipos = readFileSync(new URL("../../src/_components/teams-list.tsx", import.meta.url), "utf8");
-  assert.match(equipos, /font-heading text-sm md:cancha:text-base font-bold[^"]*">\{team\.club\.name\}/, "nombre del equipo a 16 px solo en escritorio del organizador");
+  assert.match(equipos, /font-body text-sm font-semibold[^"]*">\{team\.club\.name\}/, "nombre del equipo: etiqueta de 14 px seminegrita");
 });
 
 // Nombre del equipo en la tabla de posiciones del organizador: 12 px en el celular y 16 px en escritorio (2026-11-19).

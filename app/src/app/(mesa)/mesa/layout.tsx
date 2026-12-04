@@ -15,7 +15,7 @@ export default function MesaLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-dvh flex-col bg-surface-primary">
       {!bare && (
         <header className="mx-auto flex w-full max-w-[430px] items-center justify-between gap-3 px-4 py-3 md:max-w-2xl">
-          <Link href="/mesa" className="font-heading text-lg font-bold text-text-primary">
+          <Link href="/mesa" className="font-body text-lg font-bold text-text-primary">
             Amateur <span className="font-body text-sm font-normal text-text-secondary">· Mesa</span>
           </Link>
           <div className="flex items-center gap-3">
@@ -23,7 +23,7 @@ export default function MesaLayout({ children }: { children: React.ReactNode }) 
             <button
               type="button"
               onClick={() => void logout("/")}
-              className="min-h-11 cursor-pointer px-1 font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
+              className="min-h-11 cursor-pointer px-1 font-body text-base font-bold text-text-primary underline underline-offset-2"
             >
               Salir
             </button>

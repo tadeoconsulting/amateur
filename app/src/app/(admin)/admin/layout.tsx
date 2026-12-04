@@ -102,7 +102,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-brand-50 px-6 text-center">
         <p className="font-heading text-lg font-bold text-text-primary">Sin acceso</p>
         <p className="font-body text-sm text-text-secondary">Esta sección es solo para administradores.</p>
-        <Link href="/admin/login" className="font-heading text-sm md:text-base font-bold text-text-primary underline">
+        <Link href="/admin/login" className="font-body text-base font-bold text-text-primary underline">
           Ingresar como administrador
         </Link>
       </div>
@@ -121,7 +121,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </svg>
           </div>
           <div className="hidden xl:block">
-            <p className="font-heading text-sm font-bold text-text-primary">Amateur</p>
+            <p className="font-body text-sm font-semibold text-text-primary">Amateur</p>
             <p className="font-body text-xs text-text-secondary">Panel de admin</p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 title={item.label}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-11 items-center justify-center gap-3 rounded-lg px-3 py-2.5 font-heading text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary xl:justify-start ${
+                className={`flex min-h-11 items-center justify-center gap-3 rounded-lg px-3 py-2.5 font-body text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary xl:justify-start ${
                   isActive
                     ? "bg-surface-secondary text-text-invert"
                     : "text-text-secondary hover:bg-brand-100 hover:text-text-primary"
@@ -159,7 +159,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             type="button"
             onClick={() => logout("/admin/login")}
             title="Cerrar sesión"
-            className="flex min-h-11 cursor-pointer items-center gap-2 font-body text-xs text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+            className="flex min-h-11 cursor-pointer items-center gap-2 font-body text-sm font-semibold text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 2.5H3.5a1 1 0 00-1 1v9a1 1 0 001 1H6M10.5 5.5L13 8l-2.5 2.5M13 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

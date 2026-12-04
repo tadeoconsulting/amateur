@@ -143,7 +143,7 @@ export function AuthModal({
           <div className="flex gap-1 bg-brand-300 rounded-lg p-1 mb-8">
             <button
               onClick={() => { setView("login"); setError(""); }}
-              className={`flex-1 py-2.5 text-sm font-heading font-bold rounded-md transition-colors cursor-pointer ${
+              className={`flex-1 py-2.5 font-body text-sm font-semibold rounded-md transition-colors cursor-pointer ${
                 view === "login"
                   ? "bg-surface-primary text-text-primary shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
@@ -153,7 +153,7 @@ export function AuthModal({
             </button>
             <button
               onClick={() => { setView("register"); setError(""); }}
-              className={`flex-1 py-2.5 text-sm font-heading font-bold rounded-md transition-colors cursor-pointer ${
+              className={`flex-1 py-2.5 font-body text-sm font-semibold rounded-md transition-colors cursor-pointer ${
                 view === "register"
                   ? "bg-surface-primary text-text-primary shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
@@ -178,7 +178,7 @@ export function AuthModal({
               {/* Google button */}
               <button className="flex w-full items-center justify-center gap-2 rounded-lg border border-border-primary bg-white px-4 py-3 transition-colors hover:bg-brand-300 cursor-pointer">
                 <Image src="/google-icon.svg" alt="" width={20} height={20} />
-                <span className="font-heading text-sm font-semibold text-text-primary">
+                <span className="font-body text-sm font-semibold text-text-primary">
                   Continuar con Google
                 </span>
               </button>
@@ -186,7 +186,7 @@ export function AuthModal({
               {/* Divider */}
               <div className="flex items-center gap-3 my-5">
                 <div className="h-px flex-1 bg-brand-200" />
-                <span className="font-heading text-xs text-text-secondary">o</span>
+                <span className="font-body text-xs font-semibold text-text-secondary">o</span>
                 <div className="h-px flex-1 bg-brand-200" />
               </div>
             </>
@@ -218,7 +218,7 @@ export function AuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer disabled:opacity-50"
+              className="w-full rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer disabled:opacity-50"
             >
               {loading ? "Cargando..." : view === "login" ? "Iniciar sesión" : "Crear cuenta"}
             </button>
@@ -228,7 +228,7 @@ export function AuthModal({
           {view === "login" && (
             <button
               onClick={() => setForgot(true)}
-              className="mt-4 w-full text-center font-heading text-sm font-semibold text-text-primary underline cursor-pointer"
+              className="mt-4 w-full text-center font-body text-sm font-semibold text-text-primary underline cursor-pointer"
             >
               Olvidé mi contraseña
             </button>
@@ -236,7 +236,7 @@ export function AuthModal({
           </>
           )}
 
-          <p className="mt-4 text-center text-xs text-text-secondary font-heading leading-relaxed">
+          <p className="mt-4 text-center font-body text-xs font-semibold text-text-secondary leading-relaxed">
             Al continuar aceptas nuestros{" "}
             <Link href="/terminos" className="font-bold underline text-text-primary">
               Términos

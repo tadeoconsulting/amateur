@@ -94,11 +94,11 @@ function TimelineEvent({ event, isHome }: { event: MatchEvent; isHome: boolean }
         <div className="flex items-center gap-2">
           <span className="text-sm text-text-primary">{label(event)}</span>
           <EventIcon type={event.type} />
-          <span className="font-heading text-sm font-bold text-text-primary">{event.minute}&apos;</span>
+          <span className="font-body text-sm font-semibold text-text-primary">{event.minute}&apos;</span>
         </div>
       ) : (
         <div className="flex items-center gap-2">
-          <span className="font-heading text-sm font-bold text-text-primary">{event.minute}&apos;</span>
+          <span className="font-body text-sm font-semibold text-text-primary">{event.minute}&apos;</span>
           <EventIcon type={event.type} />
           <span className="text-sm text-text-primary">{label(event)}</span>
         </div>

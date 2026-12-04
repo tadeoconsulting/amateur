@@ -121,7 +121,7 @@ export function AvatarCropper({
           <div className="flex flex-col items-center gap-4 py-8">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-3 font-heading text-sm md:text-base font-bold text-text-invert"
+              className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-3 font-body text-base font-bold text-text-invert"
             >
               Elegir imagen
             </button>
@@ -176,13 +176,13 @@ export function AvatarCropper({
             <div className="mt-5 flex gap-3">
               <button
                 onClick={reset}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-2.5 font-heading text-sm md:text-base font-bold text-text-primary"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-2.5 font-body text-base font-bold text-text-primary"
               >
                 Elegir otra
               </button>
               <button
                 onClick={confirmCrop}
-                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-heading text-sm md:text-base font-bold text-text-invert"
+                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-2.5 font-body text-base font-bold text-text-invert"
               >
                 Usar esta foto
               </button>
@@ -192,7 +192,7 @@ export function AvatarCropper({
 
         <button
           onClick={() => { reset(); onClose(); }}
-          className="mt-4 w-full cursor-pointer text-center font-body text-sm text-text-secondary underline"
+          className="mt-4 w-full cursor-pointer text-center font-body text-sm font-semibold text-text-secondary underline"
         >
           Cancelar
         </button>

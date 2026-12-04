@@ -124,7 +124,7 @@ function EmptyState() {
 
       <Link
         href="/crear-torneo"
-        className="w-full max-w-[300px] rounded-lg border border-border-primary py-3.5 text-center font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular transition-colors"
+        className="w-full max-w-[300px] rounded-lg border border-border-primary py-3.5 text-center font-body text-base font-bold text-text-primary hover:bg-btn-regular transition-colors"
       >
         Crear torneo
       </Link>
@@ -194,7 +194,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
         <div className="flex items-center gap-3">
           <Link
             href={mainTab === "temporadas" ? "/torneos/temporadas/nueva" : "/crear-torneo"}
-            className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+            className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -244,7 +244,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                     <div className="flex items-center gap-2">
                       <p className="truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</p>
                       {canStart && (
-                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-heading text-xs font-semibold text-ink">
+                        <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-body text-xs font-semibold text-ink">
                           Activo
                         </span>
                       )}
@@ -288,7 +288,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   <button
                     disabled={!canStart}
                     onClick={() => canStart && router.push(`/torneos/${t.id}/iniciar`)}
-                    className={`w-full rounded-lg py-2.5 font-heading text-sm md:text-base font-bold transition-colors ${ canStart ? "cursor-pointer bg-surface-secondary text-text-invert hover:bg-brand-700"
+                    className={`w-full rounded-lg py-2.5 font-body text-base font-bold transition-colors ${ canStart ? "cursor-pointer bg-surface-secondary text-text-invert hover:bg-brand-700"
                         : "bg-btn-disabled text-text-secondary cursor-not-allowed"
                     }`}
                   >
@@ -296,13 +296,13 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   </button>
                   <Link
                     href={`/torneos/${t.id}/agregar-equipo`}
-                    className="flex w-full items-center justify-center rounded-lg border border-border-primary py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                    className="flex w-full items-center justify-center rounded-lg border border-border-primary py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
                   >
                     Invitar equipos
                   </Link>
                   <Link
                     href={`/torneos/${t.id}/editar`}
-                    className="flex items-center justify-center font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
+                    className="flex items-center justify-center font-body text-base font-bold text-text-primary underline underline-offset-2"
                   >
                     Editar bases de torneo
                   </Link>

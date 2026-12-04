@@ -78,7 +78,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
           <button
             onClick={() => (tab === "horarios" ? setScheduleSheet("new") : tab === "lugares" ? setPlaceSheet("new") : setSessionSheet("new"))}
             disabled={noPlaces && tab !== "lugares"}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
           >
             {tab === "horarios" ? "Nuevo horario" : tab === "lugares" ? "Nuevo lugar" : "Nuevo entrenamiento"}
           </button>
@@ -130,7 +130,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
                 <li key={s.id} className="border-b border-brand-200 last:border-0">
                   <button onClick={() => setScheduleSheet(s)} className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 py-3 text-left">
                     <span className="min-w-0">
-                      <span className="block font-heading text-sm font-bold text-text-primary">
+                      <span className="block font-body text-sm font-semibold text-text-primary">
                         {WEEKDAYS[s.weekday]} · {timeRange(s.startTime, s.durationMin).replace("–", " a ")}
                       </span>
                       <span className="block truncate font-body text-xs text-text-secondary">
@@ -151,7 +151,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
                 <li key={p.id} className="border-b border-brand-200 last:border-0">
                   <button onClick={() => setPlaceSheet(p)} className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 py-3 text-left">
                     <span className="min-w-0">
-                      <span className="block truncate font-heading text-sm font-bold text-text-primary">{p.name}</span>
+                      <span className="block truncate font-body text-sm font-semibold text-text-primary">{p.name}</span>
                       {p.address && <span className="block truncate font-body text-xs text-text-secondary">{p.address}</span>}
                     </span>
                     <span className="shrink-0 font-body text-xs text-text-secondary underline">Editar</span>
@@ -195,7 +195,7 @@ function SessionGroup({ title, sessions, today, onOpen }: { title: string; sessi
               .map((s) => (
                 <li key={s.id} className="flex items-center gap-2 border-b border-brand-200 last:border-0">
                   <button onClick={() => onOpen(s)} className="flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col justify-center py-2 text-left" aria-label={`Mover o cancelar el entrenamiento de ${s.categoryName ?? "todo el club"} a las ${s.time}`}>
-                    <span className={`block font-heading text-sm font-bold ${s.status === "cancelada" ? "text-text-secondary line-through" : "text-text-primary"}`}>
+                    <span className={`block font-body text-sm font-semibold  ${s.status === "cancelada" ? "text-text-secondary line-through" : "text-text-primary"}`}>
                       {timeRange(s.time, s.durationMin).replace("–", " a ")} · {s.categoryName ?? "Todo el club"}
                     </span>
                     <span className="block truncate font-body text-xs text-text-secondary">
@@ -204,7 +204,7 @@ function SessionGroup({ title, sessions, today, onOpen }: { title: string; sessi
                     </span>
                   </button>
                   {s.canMark && (
-                    <Link href={`/club/seguimiento/asistencia/${s.id}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular">
+                    <Link href={`/club/seguimiento/asistencia/${s.id}`} className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular">
                       Pasar lista
                     </Link>
                   )}

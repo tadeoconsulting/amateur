@@ -50,13 +50,13 @@ export function ReleaseDialog({
         <div className="mt-6 flex gap-3">
           <button
             onClick={onConfirm}
-            className="flex-1 rounded-xl border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary"
+            className="flex-1 rounded-xl border border-border-primary py-3 font-body text-base font-bold text-text-primary"
           >
             Si, Liberar
           </button>
           <button
             onClick={onCancel}
-            className="flex-1 rounded-xl bg-verification py-3 font-heading text-sm md:text-base font-bold text-white"
+            className="flex-1 rounded-xl bg-verification py-3 font-body text-base font-bold text-white"
           >
             Mantener jugador
           </button>

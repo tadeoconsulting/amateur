@@ -40,7 +40,7 @@ export function WizardShell({ current, children }: { current: WizardStep; childr
                 <>
                   <span
                     aria-hidden="true"
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-body text-sm font-semibold  ${
                       active ? "bg-surface-secondary text-text-invert" : done ? "bg-verification text-text-primary" : "border border-border-primary text-text-secondary"
                     }`}
                   >
@@ -53,7 +53,7 @@ export function WizardShell({ current, children }: { current: WizardStep; childr
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className={`block font-heading text-sm font-semibold ${active ? "text-text-primary" : reachable ? "text-text-primary" : "text-text-secondary"}`}>{step.label}</span>
+                    <span className={`block font-body text-sm font-semibold  ${active ? "text-text-primary" : reachable ? "text-text-primary" : "text-text-secondary"}`}>{step.label}</span>
                     <span className="block font-body text-xs text-text-secondary">{step.hint}</span>
                   </span>
                 </>

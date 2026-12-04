@@ -56,7 +56,7 @@ export default function ManualFixturePage() {
           </svg>
           <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Fixture</h1>
         </div>
-        <button className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer">
+        <button className="flex items-center gap-1.5 rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M2 5.5L7 2l5 3.5M7 2v10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M4 8l-2 1.5V12h4v-2.5a1 1 0 012 0V12h4V9.5L10 8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -80,7 +80,7 @@ export default function ManualFixturePage() {
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">
+            <p className="truncate font-body text-sm font-semibold text-text-primary">
               {tournament.name}
             </p>
             <p className="font-body text-xs text-text-secondary">
@@ -102,7 +102,7 @@ export default function ManualFixturePage() {
         <div className="px-4 pb-3">
           <Link
             href={`/torneos/${params.id}/editar-cruces`}
-            className="inline-flex rounded-lg border border-border-primary px-3 py-2 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+            className="inline-flex rounded-lg border border-border-primary px-3 py-2 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Editar cruces
           </Link>
@@ -115,7 +115,7 @@ export default function ManualFixturePage() {
           <button
             key={day}
             onClick={() => setActiveMatchday(day)}
-            className={`shrink-0 cursor-pointer rounded-lg px-4 py-2 font-heading text-xs font-semibold transition-colors ${
+            className={`shrink-0 cursor-pointer rounded-lg px-4 py-2 font-body text-sm font-semibold transition-colors ${
               activeMatchdayIndex === day
                 ? "bg-surface-secondary text-text-invert"
                 : "border border-border-primary text-text-primary"
@@ -146,7 +146,7 @@ export default function ManualFixturePage() {
                   >
                     {/* Group header */}
                     <div className="flex items-center justify-between bg-btn-regular px-4 py-2">
-                      <span className="font-heading text-xs cancha:text-sm font-semibold text-text-primary">{group}</span>
+                      <span className="font-body text-xs font-semibold text-text-primary">{group}</span>
                       {scheduled && match.location && (
                         <div className="flex items-center gap-1 text-text-secondary">
                           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -177,7 +177,7 @@ export default function ManualFixturePage() {
                       {/* Configured: show date/time — Unconfigured: show Configurar */}
                       {scheduled ? (
                         <div className="text-right">
-                          <p className="font-heading text-sm font-bold text-text-primary">
+                          <p className="font-body text-sm font-semibold text-text-primary">
                             {formatTime12(match.time)}
                           </p>
                           <p className="font-body text-xs text-text-secondary">
@@ -187,7 +187,7 @@ export default function ManualFixturePage() {
                       ) : (
                         <button
                           onClick={() => router.push(`/torneos/${params.id}/configurar/${match.id}`)}
-                          className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary"
+                          className="cursor-pointer font-body text-base font-bold text-text-primary"
                         >
                           Configurar
                         </button>

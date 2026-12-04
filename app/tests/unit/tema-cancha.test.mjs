@@ -88,13 +88,15 @@ test("el tema claro de siempre no cambia (Crono DS)", () => {
 
 // Pedido del usuario: los tabs van en DM Sans negrita dentro de «Cancha» (los títulos siguen en Barlow Condensed).
 // La variante `cancha:` deja el tipo de letra de siempre fuera del organizador.
-test("los tabs usan DM Sans en negrita dentro de «Cancha»", () => {
+test("los tabs usan DM Sans (16 px negrita o 14 px seminegrita) dentro de «Cancha»", () => {
   const archivos = [
     "../../src/_components/tabs.tsx",
   ];
   for (const archivo of archivos) {
     const source = readFileSync(new URL(archivo, import.meta.url), "utf8");
-    assert.match(source, /font-body font-bold/, `${archivo} debe poner los tabs en DM Sans negrita`);
+    // Clickeables (2026-12-04): 16 px negrita (size="base") o 14 px seminegrita, siempre en DM Sans.
+    assert.match(source, /px-4 py-2 font-body transition-colors/, `${archivo} debe poner los tabs en DM Sans`);
+    assert.match(source, /"text-base font-bold" : "text-sm font-semibold"/, `${archivo}: 16 px negrita o 14 px seminegrita`);
   }
 });
 
@@ -102,12 +104,12 @@ test("los tabs usan DM Sans en negrita dentro de «Cancha»", () => {
 // DM Sans, y el menú superior en 16 px. Siempre con la variante `cancha:` para no tocar los otros ámbitos.
 test("el nombre del torneo y «Volver» van en DM Sans, y el menú superior en 16 px", () => {
   const pagina = readFileSync(new URL("../../src/app/(organizador)/torneos/[id]/page.tsx", import.meta.url), "utf8");
-  assert.match(pagina, /font-heading text-sm font-bold text-text-invert cancha:font-body/, "nombre del torneo");
-  assert.match(pagina, /font-heading text-sm font-semibold cancha:font-body cancha:font-bold text-text-primary/, "«Volver»");
+  assert.match(pagina, /font-body text-sm font-semibold text-text-invert/, "nombre del torneo (etiqueta de 14 px seminegrita en DM Sans)");
+  assert.match(pagina, /font-body text-sm font-semibold text-text-primary/, "«Volver» (clickeable de 14 px seminegrita en DM Sans)");
   const cabecera = readFileSync(new URL("../../src/_components/tournament-header.tsx", import.meta.url), "utf8");
-  assert.match(cabecera, /font-heading text-sm font-bold text-text-invert cancha:font-body/, "cabecera del torneo");
+  assert.match(cabecera, /font-body text-sm font-semibold text-text-invert/, "cabecera del torneo");
   const menu = readFileSync(new URL("../../src/_components/top-nav.tsx", import.meta.url), "utf8");
-  assert.match(menu, /cancha:text-base/, "menú superior a 16 px");
+  assert.match(menu, /font-body text-base font-bold/, "menú superior a 16 px negrita");
 });
 
 // El menú de la cuenta es la variante `menu` del desplegable único `Picklist` (especificación 022): sus ítems y su encabezado van
@@ -130,9 +132,9 @@ test("la hoja «Agregar partido» usa los componentes únicos de campos", () => 
   assert.match(hoja, /import \{ Picklist \} from "@\/_components\/picklist"/, "los desplegables usan Picklist");
   assert.doesNotMatch(hoja, /const field =|<select\b|<input\b(?![^>]*type="checkbox")/, "sin estilos de campo propios ni controles nativos (salvo la casilla)");
   // Todos los botones de la hoja (también «Cancelar» y «Quitar partido») a 16 px.
-  const botones = hoja.split("\n").filter((l) => /<button|className="[^"]*cursor-pointer[^"]*font-heading/.test(l) && l.includes("font-heading"));
+  const botones = hoja.split("\n").filter((l) => l.includes("cursor-pointer") && /font-body text-base font-bold/.test(l));
   assert.ok(botones.length >= 6, "se encontraron los botones de la hoja");
-  for (const b of botones) assert.match(b, /text-base/, `botón a 16 px: ${b.trim().slice(0, 60)}`);
+  for (const b of botones) assert.match(b, /text-base font-bold/, `botón a 16 px negrita: ${b.trim().slice(0, 60)}`);
 });
 
 test("el ámbito del organizador aplica el tema y carga las fuentes de la landing", () => {

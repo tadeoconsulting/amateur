@@ -37,7 +37,7 @@ export function BasesListModal({
         <div className="flex justify-end px-4 pt-4">
           <button
             onClick={onClose}
-            className="flex items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
+            className="flex items-center gap-1 font-body text-base font-bold text-text-primary cursor-pointer"
           >
             Cerrar
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

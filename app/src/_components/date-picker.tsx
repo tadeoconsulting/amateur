@@ -147,7 +147,7 @@ export function DatePicker({
           {/* Day headers */}
           <div className="mb-2 grid grid-cols-7">
             {dayHeaders.map((h, i) => (
-              <div key={i} className="text-center font-heading text-xs font-semibold text-text-secondary">
+              <div key={i} className="text-center font-body text-xs font-semibold text-text-secondary">
                 {h}
               </div>
             ))}
@@ -164,7 +164,7 @@ export function DatePicker({
                     setOpen(false);
                   }
                 }}
-                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm transition-colors ${
+                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm font-semibold transition-colors ${
                   isSelected(d.day, d.current)
                     ? "bg-surface-secondary text-text-invert font-bold"
                     : d.current

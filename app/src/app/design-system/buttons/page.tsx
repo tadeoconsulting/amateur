@@ -37,14 +37,14 @@ export default function ButtonsPage() {
         </h1>
         <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-text-secondary">
           Componentes interactivos importados desde la librería amateur 3.0 (IA).
-          Todos los botones usan <code className="rounded bg-brand-300 px-1 text-xs">font-heading</code> (Barlow Condensed).
+          Todos los botones usan <code className="rounded bg-brand-300 px-1 text-xs">font-body</code> (DM Sans): 16 px en negrita, o 14 px en seminegrita en los tabs y enlaces de acción.
           Hacé click para probar cada variante.
         </p>
       </header>
 
       {/* Los botones reales de la plataforma: salen de `button-styles.ts`, no son copias (especificación 022). */}
       <Section title="Botones de la plataforma (reales)">
-        <Variant label="btnSolid · acción principal (14 px en celular, 16 px desde 768 px)">
+        <Variant label="btnSolid · acción principal (16 px negrita en celular y escritorio)">
           <button className={btnSolid}>Crear torneo</button>
         </Variant>
         <Variant label="btnOutline · acción secundaria">
@@ -64,27 +64,27 @@ export default function ButtonsPage() {
       <Section title="Primary / Secondary">
         <Variant label="primary / M">
           <ClickFeedback className="w-full">
-            <button className="w-full rounded bg-btn-primary px-4 py-[11px] font-heading text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
+            <button className="w-full rounded bg-btn-primary px-4 py-[11px] font-body text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
               Button regular
             </button>
           </ClickFeedback>
         </Variant>
         <Variant label="primary / S">
           <ClickFeedback>
-            <button className="rounded bg-btn-primary px-4 py-[7px] font-heading text-xs font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
+            <button className="rounded bg-btn-primary px-4 py-[7px] font-body text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
               Button
             </button>
           </ClickFeedback>
         </Variant>
         <Variant label="secondary / M">
           <ClickFeedback className="w-full">
-            <button className="w-full rounded border border-border-primary bg-transparent px-4 py-[10px] font-heading text-sm font-semibold text-text-primary transition-all hover:bg-brand-900 hover:text-text-invert active:scale-[0.98]">
+            <button className="w-full rounded border border-border-primary bg-transparent px-4 py-[10px] font-body text-sm font-semibold text-text-primary transition-all hover:bg-brand-900 hover:text-text-invert active:scale-[0.98]">
               Button secondary
             </button>
           </ClickFeedback>
         </Variant>
         <Variant label="disabled / M">
-          <button className="w-full cursor-not-allowed rounded bg-btn-disabled px-4 py-[11px] font-heading text-sm font-semibold text-text-secondary" disabled>
+          <button className="w-full cursor-not-allowed rounded bg-btn-disabled px-4 py-[11px] font-body text-sm font-semibold text-text-secondary" disabled>
             Button disabled
           </button>
         </Variant>
@@ -94,7 +94,7 @@ export default function ButtonsPage() {
       <Section title="Con ícono">
         <Variant label="iconText / M">
           <ClickFeedback className="w-full">
-            <button className="flex w-full items-center justify-center gap-2 rounded bg-btn-primary px-4 py-[11px] font-heading text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
+            <button className="flex w-full items-center justify-center gap-2 rounded bg-btn-primary px-4 py-[11px] font-body text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" />
                 <path d="M10 6v4l2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -105,7 +105,7 @@ export default function ButtonsPage() {
         </Variant>
         <Variant label="iconRight / M">
           <ClickFeedback className="w-full">
-            <button className="group flex w-full items-center justify-between rounded bg-btn-primary px-4 py-[11px] font-heading text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
+            <button className="group flex w-full items-center justify-between rounded bg-btn-primary px-4 py-[11px] font-body text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
               <span>Button</span>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-1">
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -115,7 +115,7 @@ export default function ButtonsPage() {
         </Variant>
         <Variant label="iconRight / S">
           <ClickFeedback>
-            <button className="group inline-flex items-center gap-1 rounded bg-btn-primary px-4 py-[7px] font-heading text-xs font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
+            <button className="group inline-flex items-center gap-1 rounded bg-btn-primary px-4 py-[7px] font-body text-sm font-semibold text-text-invert transition-all hover:bg-btn-secondary active:scale-[0.98]">
               <span>Button</span>
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-0.5">
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -129,14 +129,14 @@ export default function ButtonsPage() {
       <Section title="Link y navegación">
         <Variant label="link / M">
           <ClickFeedback>
-            <button className="font-heading text-sm font-bold text-text-primary underline transition-colors hover:text-btn-secondary active:text-brand-500">
+            <button className="font-body text-sm font-semibold text-text-primary underline transition-colors hover:text-btn-secondary active:text-brand-500">
               Button link
             </button>
           </ClickFeedback>
         </Variant>
         <Variant label="button_back">
           <ClickFeedback>
-            <button className="group inline-flex items-center gap-1 font-heading text-sm text-text-primary transition-colors hover:text-btn-secondary">
+            <button className="group inline-flex items-center gap-1 font-body text-sm font-semibold text-text-primary transition-colors hover:text-btn-secondary">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180 transition-transform group-hover:-translate-x-1">
                 <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -150,7 +150,7 @@ export default function ButtonsPage() {
       <Section title="Club">
         <Variant label="club / normal">
           <ClickFeedback className="w-full">
-            <button className="flex w-full items-center justify-center gap-2 rounded bg-btn-regular px-4 py-[11px] font-heading text-sm font-semibold text-text-primary transition-all hover:bg-brand-200 active:scale-[0.98]">
+            <button className="flex w-full items-center justify-center gap-2 rounded bg-btn-regular px-4 py-[11px] font-body text-sm font-semibold text-text-primary transition-all hover:bg-brand-200 active:scale-[0.98]">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M10 2L3 6v8l7 4 7-4V6l-7-4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
@@ -160,7 +160,7 @@ export default function ButtonsPage() {
         </Variant>
         <Variant label="category / normal">
           <ClickFeedback className="w-full">
-            <button className="flex w-full items-center justify-center gap-2 rounded border border-border-primary bg-transparent px-4 py-[11px] font-heading text-sm font-semibold text-text-primary transition-all hover:bg-brand-900 hover:text-text-invert active:scale-[0.98]">
+            <button className="flex w-full items-center justify-center gap-2 rounded border border-border-primary bg-transparent px-4 py-[11px] font-body text-sm font-semibold text-text-primary transition-all hover:bg-brand-900 hover:text-text-invert active:scale-[0.98]">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M10 2L3 6v8l7 4 7-4V6l-7-4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
@@ -191,7 +191,7 @@ export default function ButtonsPage() {
             </thead>
             <tbody className="divide-y divide-brand-200 text-xs">
               {[
-                ["Font", "Barlow Condensed (font-heading)"],
+                ["Font", "DM Sans (font-body), negrita; 14 px seminegrita en acciones chicas"],
                 ["Border radius", "rounded (4px)"],
                 ["Padding M", "11px 16px"],
                 ["Padding S", "7px 16px"],
@@ -228,7 +228,7 @@ function FilterButton({ label, iconPosition }: { label: string; iconPosition: "l
     <Variant label={label}>
       <button
         onClick={() => setActive(!active)}
-        className={`inline-flex items-center gap-1.5 rounded border px-3 py-[7px] font-heading text-xs transition-all active:scale-[0.97] ${
+        className={`inline-flex items-center gap-1.5 rounded border px-3 py-[7px] font-body text-sm font-semibold transition-all active:scale-[0.97] ${
           active
             ? "border-border-primary bg-brand-900 text-text-invert"
             : "border-border-primary bg-transparent text-text-primary hover:bg-brand-300"

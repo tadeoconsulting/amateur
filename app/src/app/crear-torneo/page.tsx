@@ -54,7 +54,7 @@ export default function CrearTorneoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => (editing ? router.push(exitHref) : router.back())}
-          className="flex items-center gap-1 font-heading text-base max-md:text-sm font-semibold text-text-primary cursor-pointer"
+          className="flex items-center gap-1 font-body text-base font-bold max-md:text-sm text-text-primary cursor-pointer"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -67,7 +67,7 @@ export default function CrearTorneoPage() {
         {editing ? <EditTabs current="info" basePath={basePath} /> : <StepIndicator current={1} total={3} />}
 
         {/* Titles */}
-        {!editing && <p className="font-heading text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
+        {!editing && <p className="font-body text-sm font-semibold text-text-secondary mb-1">Crea tu primer torneo</p>}
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary mb-8">
           Información del torneo
         </h1>
@@ -125,7 +125,7 @@ export default function CrearTorneoPage() {
                     onClick={() => handleSelectSede(s)}
                     className="w-full text-left px-4 py-3 border-b border-brand-200 last:border-0 hover:bg-brand-300 cursor-pointer"
                   >
-                    <p className="font-heading text-sm font-semibold text-text-primary">{s.nombre}</p>
+                    <p className="font-body text-sm font-semibold text-text-primary">{s.nombre}</p>
                     <p className="font-body text-xs text-text-secondary mt-0.5">{s.direccion}</p>
                   </button>
                 ))}
@@ -137,7 +137,7 @@ export default function CrearTorneoPage() {
                     <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
                     <path d="M9 5v8M5 9h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
-                  <span className="font-heading text-sm font-semibold text-field-dark">Crear nueva sede</span>
+                  <span className="font-body text-sm font-semibold text-field-dark">Crear nueva sede</span>
                 </button>
               </div>
             )}
@@ -156,7 +156,7 @@ export default function CrearTorneoPage() {
               <button
                 onClick={save}
                 disabled={saving}
-                className="w-full rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
+                className="w-full rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
               >
                 {saving ? "Guardando..." : "Guardar cambios"}
               </button>
@@ -165,14 +165,14 @@ export default function CrearTorneoPage() {
             <button
               onClick={handleContinuar}
               disabled={!canContinue}
-              className="w-full rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
+              className="w-full rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer disabled:opacity-40"
             >
               Continuar
             </button>
           )}
           <button
             onClick={() => router.push(exitHref)}
-            className="w-full py-3 font-heading text-sm md:text-base font-bold text-text-primary cursor-pointer"
+            className="w-full py-3 font-body text-base font-bold text-text-primary cursor-pointer"
           >
             {editing ? "Cancelar" : "Omitir este paso"}
           </button>

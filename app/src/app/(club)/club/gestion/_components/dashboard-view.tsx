@@ -133,13 +133,13 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
                   {data.morosos.list.map((m) => (
                     <li key={m.playerId} className="flex items-center justify-between gap-3 border-b border-brand-200 py-3 last:border-0">
                       <span className="min-w-0">
-                        <span className="block truncate font-heading text-sm font-bold text-text-primary">{m.name}</span>
+                        <span className="block truncate font-body text-sm font-semibold text-text-primary">{m.name}</span>
                         <span className="block truncate font-body text-xs text-text-secondary">
                           {m.categoryName ? `${m.categoryName} · ` : ""}
                           {countLabel(m.overdueMonths, "mes vencido", "meses vencidos")}
                         </span>
                       </span>
-                      <span className="shrink-0 font-heading text-sm font-bold text-text-primary tabular-nums">{formatSolesAmount(m.overdue)}</span>
+                      <span className="shrink-0 font-body text-sm font-semibold text-text-primary tabular-nums">{formatSolesAmount(m.overdue)}</span>
                     </li>
                   ))}
                 </ul>

@@ -50,7 +50,7 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
       <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
         <p className="font-heading text-lg font-bold text-text-primary">No hay entrenamientos para pasar lista</p>
         <p className="mt-1.5 font-body text-sm text-text-secondary">Aparecen aquí desde el día de cada entrenamiento. Define tus horarios en Sesiones.</p>
-        <button type="button" onClick={onOpenSesiones} className="mt-4 inline-flex cursor-pointer min-h-11 items-center rounded-lg bg-surface-secondary px-4 font-heading text-sm md:text-base font-bold text-text-invert">
+        <button type="button" onClick={onOpenSesiones} className="mt-4 inline-flex cursor-pointer min-h-11 items-center rounded-lg bg-surface-secondary px-4 font-body text-base font-bold text-text-invert">
           Ir a Sesiones
         </button>
       </div>
@@ -62,7 +62,7 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
         <li key={s.id} className="border-b border-brand-200 last:border-0">
           <Link href={`/club/seguimiento/asistencia/${s.id}`} className="flex min-h-14 items-center justify-between gap-3 py-3">
             <span className="min-w-0">
-              <span className="block font-heading text-sm font-bold text-text-primary">{relativeDayLabel(s.date, today)}</span>
+              <span className="block font-body text-sm font-semibold text-text-primary">{relativeDayLabel(s.date, today)}</span>
               <span className="block truncate font-body text-xs text-text-secondary">
                 {timeRange(s.time, s.durationMin).replace("–", " a ")} · {s.categoryName ?? "Todo el club"} · {s.placeName}
               </span>
@@ -128,8 +128,8 @@ function Averages({ clubId }: { clubId: string }) {
         {data.players.map((p) => (
           <li key={p.playerId} className="border-b border-brand-200 py-3 last:border-0">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 truncate font-heading text-sm font-bold text-text-primary">{p.name}</span>
-              <span className="shrink-0 font-heading text-sm font-bold text-text-primary">{p.percent === null ? "Sin datos" : `${p.percent}%`}</span>
+              <span className="min-w-0 truncate font-body text-sm font-semibold text-text-primary">{p.name}</span>
+              <span className="shrink-0 font-body text-sm font-semibold text-text-primary">{p.percent === null ? "Sin datos" : `${p.percent}%`}</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={p.percent ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={`Asistencia de ${p.name}`}>
               <div className={`h-full rounded-full ${p.percent !== null && p.percent < 50 ? "bg-red" : "bg-verification"}`} style={{ width: `${p.percent ?? 0}%` }} />

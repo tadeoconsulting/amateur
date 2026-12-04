@@ -55,7 +55,7 @@ export function SortTh({
   return (
     <th
       aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}
-      className={`px-4 py-3 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary ${ALIGN[align]}`}
+      className={`px-4 py-3 font-body text-xs font-semibold uppercase tracking-wider text-text-secondary ${ALIGN[align]}`}
     >
       <button
         type="button"

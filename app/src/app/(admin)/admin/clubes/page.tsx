@@ -144,7 +144,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
             <div className="mt-6 flex justify-end">
               <button
                 onClick={onCreated}
-                className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+                className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
               >
                 Listo
               </button>
@@ -159,7 +159,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
         )}
 
         <div className="flex flex-col gap-4">
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del club</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del club</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -193,7 +193,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
           </div>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Delegado</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Delegado</p>
 
           <div role="radiogroup" aria-label="Delegado del club" className="grid grid-cols-2 gap-2">
             {([
@@ -208,7 +208,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
                 onClick={() => { setDelegateMode(value); setError(null); }}
                 className={`cursor-pointer rounded-lg border px-3 py-2.5 text-left transition-colors ${delegateMode === value ? "border-brand-500 bg-brand-50" : "border-border-primary hover:bg-btn-regular"}`}
               >
-                <span className="block font-heading text-sm font-bold text-text-primary">{label}</span>
+                <span className="block font-body text-sm font-semibold text-text-primary">{label}</span>
                 <span className="block font-body text-xs text-text-secondary">{hint}</span>
               </button>
             ))}
@@ -283,14 +283,14 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Creando..." : "Crear club"}
           </button>
@@ -456,7 +456,7 @@ function EditClubModal({
         )}
 
         <div className="flex flex-col gap-4">
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Imagen de perfil</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Imagen de perfil</p>
 
           <div className="flex items-center gap-4">
             <ClubCrest club={{ shortName: form.shortName || club.shortName, logoUrl, color: form.color }} size="h-16 w-16" textSize="text-base" />
@@ -465,7 +465,7 @@ function EditClubModal({
                 type="button"
                 onClick={() => setShowCropper(true)}
                 disabled={savingLogo}
-                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
+                className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-50"
               >
                 {savingLogo ? "Guardando..." : logoUrl ? "Cambiar imagen" : "Subir imagen"}
               </button>
@@ -474,7 +474,7 @@ function EditClubModal({
                   type="button"
                   onClick={() => void saveLogo(async () => null)}
                   disabled={savingLogo}
-                  className="cursor-pointer font-body text-xs text-text-secondary underline disabled:opacity-50"
+                  className="cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-50"
                 >
                   Quitar imagen
                 </button>
@@ -484,7 +484,7 @@ function EditClubModal({
           </div>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del club</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Datos del club</p>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -518,7 +518,7 @@ function EditClubModal({
           </div>
 
           <hr className="border-border-primary" />
-          <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Delegado</p>
+          <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Delegado</p>
 
           <div>
             <Label className="mb-1 block">Nombre del delegado</Label>
@@ -540,11 +540,11 @@ function EditClubModal({
         {needsDelegate(club) ? (
           <>
           <div className="mt-6 flex flex-col gap-3 border-t border-border-primary pt-4">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Invitar al delegado</p>
+            <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Invitar al delegado</p>
             <InviteDelegatePanel club={{ id: club.id, name: club.name }} onChanged={onLogoChanged} />
           </div>
           <div className="mt-6 flex flex-col gap-3 border-t border-border-primary pt-4">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Oficializar equipo</p>
+            <p className="font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Oficializar equipo</p>
             <p className="font-body text-sm text-text-secondary">
               {club.withoutDelegate
                 ? "Este club todavía no tiene delegado: lo manejas tú como administrador. Al oficializarlo pasa a ser de su delegado, que lo maneja con su propia cuenta. Sigue inscrito en sus torneos."
@@ -601,7 +601,7 @@ function EditClubModal({
                       type="button"
                       onClick={makeOfficial}
                       disabled={makingOfficial}
-                      className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+                      className="cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
                     >
                       {makingOfficial ? "Oficializando..." : "Sí, oficializar"}
                     </button>
@@ -609,7 +609,7 @@ function EditClubModal({
                       type="button"
                       onClick={() => setConfirmOfficial(false)}
                       disabled={makingOfficial}
-                      className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-50"
+                      className="cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary disabled:opacity-50"
                     >
                       No
                     </button>
@@ -619,7 +619,7 @@ function EditClubModal({
                 <button
                   type="button"
                   onClick={() => setConfirmOfficial(true)}
-                  className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                  className="w-fit cursor-pointer rounded-lg border border-border-primary px-4 py-2 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
                 >
                   Oficializar equipo
                 </button>
@@ -651,14 +651,14 @@ function EditClubModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+            className="cursor-pointer rounded-lg border border-border-primary px-5 py-2.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+            className="cursor-pointer rounded-lg bg-surface-secondary px-5 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar"}
           </button>
@@ -740,7 +740,7 @@ function AdminClubesContent() {
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="flex cursor-pointer items-center gap-2 rounded-lg bg-surface-secondary px-4 py-2.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -760,7 +760,7 @@ function AdminClubesContent() {
         </div>
         <Picklist variant="multi" className="max-w-[260px]" allLabel="Todos los delegados" noun="delegados" options={ownerOptions} selected={ownerFilter} onChange={setOwnerFilter} searchPlaceholder="Buscar delegado u organizador..." />
         {ownerFilter.length > 0 && (
-          <button type="button" onClick={() => setOwnerFilter([])} className="cursor-pointer font-heading text-xs font-semibold text-text-primary underline">
+          <button type="button" onClick={() => setOwnerFilter([])} className="cursor-pointer font-body text-sm font-semibold text-text-primary underline">
             Quitar filtros
           </button>
         )}
@@ -792,7 +792,7 @@ function AdminClubesContent() {
                 <SortTh label="Email" sortKey="email" sort={sort} onToggle={toggle} />
                 <SortTh label="Jugadores" sortKey="players" sort={sort} onToggle={toggle} align="center" />
                 <SortTh label="Categorías" sortKey="categories" sort={sort} onToggle={toggle} align="center" />
-                <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
+                <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -812,7 +812,7 @@ function AdminClubesContent() {
                           </svg>
                         </div>
                       )}
-                      <span className="font-heading text-sm font-semibold text-text-primary">{club.name}</span>
+                      <span className="font-body text-sm font-semibold text-text-primary">{club.name}</span>
                       {club.withoutDelegate && (
                         <span
                           title="Club creado por un admin, todavía sin delegado"
@@ -832,7 +832,7 @@ function AdminClubesContent() {
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex rounded bg-brand-100 px-2 py-0.5 font-heading text-xs font-semibold text-text-primary">
+                    <span className="inline-flex rounded bg-brand-100 px-2 py-0.5 font-body text-xs font-semibold text-text-primary">
                       {displayShortName(club.shortName)}
                     </span>
                   </td>
@@ -864,23 +864,23 @@ function AdminClubesContent() {
                     <p className="font-body text-sm text-text-secondary">{club.withoutDelegate ? "—" : club.owner.email ?? "—"}</p>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className="font-heading text-sm font-bold text-text-primary">{club.playerCount}</span>
+                    <span className="font-body text-sm font-semibold text-text-primary">{club.playerCount}</span>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className="font-heading text-sm font-bold text-text-primary">{club.categoriesCount}</span>
+                    <span className="font-body text-sm font-semibold text-text-primary">{club.categoriesCount}</span>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex justify-end gap-2">
                       <button
                       onClick={() => setEditingClub(club)}
-                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular"
+                      className="cursor-pointer rounded-lg border border-border-primary px-3 py-1.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                     >
                       Editar
                     </button>
                       <button
                         onClick={() => setDeleting(club)}
                         aria-label={`Eliminar ${club.name}`}
-                        className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                        className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                       >
                         Eliminar
                       </button>

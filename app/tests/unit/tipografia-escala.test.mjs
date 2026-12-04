@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { titulo1, titulo2, titulo3, titulo4, titulo5, titularLanding } from "../../src/_components/type-styles.ts";
+import { titulo1, titulo2, titulo3, titulo4, titulo5, titularLanding, clickeable14, clickeable16, clickeable18 } from "../../src/_components/type-styles.ts";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const FUERA = ["design-system", "(landing)", "email-templates.ts", "type-styles.ts"];
@@ -52,7 +52,8 @@ test("font-body no lleva font-bold ni font-medium: solo regular o font-semibold"
     if (CONTROLES.includes(archivo)) continue;
     for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
       const c = m[1].split(/\s+/);
-      if (c.includes("font-body") && (c.includes("font-bold") || c.includes("font-medium"))) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+      // La negrita de `font-body` solo existe en los clickeables de 16 y 18 px (2026-12-04); el peso medio, en ningún lado.
+      if (c.includes("font-body") && (c.includes("font-medium") || (c.includes("font-bold") && !c.includes("text-base") && !c.includes("text-lg")))) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
     }
   }
   assert.deepEqual(malos, [], "usa font-semibold");
@@ -239,4 +240,50 @@ test("los párrafos van todos en font-body: sin font-mono ni font-body suelto en
     }
   }
   assert.deepEqual(malos, [], "usa font-body text-base (parrafo de @/_components/type-styles)");
+});
+
+// Clickeables (2026-12-04): tres estilos, siempre en DM Sans: 18 px negrita, 16 px negrita y 14 px seminegrita. Se revisa por líneas los
+// elementos que se tocan (`cursor-pointer`) con letra de títulos o de texto; las excepciones son las que heredan el tamaño o lo toman de otro
+// lugar de la misma clase (sin tamaño propio en la línea).
+test("los clickeables usan uno de los tres estilos en DM Sans (18 y 16 px negrita, 14 px seminegrita)", () => {
+  const permitidos = [clickeable18, clickeable16, clickeable14].map((e) => e.split(" "));
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    if (archivo === "_components/field-styles.ts") continue; // las opciones de los desplegables son parte de los campos (especificación 022)
+    for (const linea of texto.split("\n")) {
+      const c = linea.split(/[\s"`{}=<>]+/);
+      if (!c.includes("cursor-pointer")) continue;
+      if (!(c.includes("font-heading") || c.includes("font-body"))) continue;
+      const tamanos = c.filter((t) => /^text-(xs|sm|base|lg|xl|2xl)$/.test(t));
+      if (tamanos.length === 0) continue;
+      const esUno = permitidos.some((p) => p.every((t) => c.includes(t)));
+      if (!esUno) malos.push(`${archivo}: ${linea.trim().slice(0, 100)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa clickeable18, clickeable16 o clickeable14 de @/_components/type-styles");
+});
+
+// Etiquetas (2026-12-04): tres estilos en DM Sans y seminegrita (16, 14 y 12 px). Un rótulo de 12 o 14 px ya no va en letra de títulos: solo los
+// encabezados `<h1>`…`<h6>` (que tienen su propio nivel) llevan `font-heading` en esos tamaños.
+test("los rótulos de 12 y 14 px van en DM Sans, no en letra de títulos", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    for (const linea of texto.split("\n")) {
+      const c = linea.split(/[\s"`{}=<>]+/);
+      if (!c.includes("font-heading") || !(c.includes("text-xs") || c.includes("text-sm"))) continue;
+      if (/<h[1-6]\b/.test(linea) || c.includes("text-xl") || c.includes("text-2xl")) continue;
+      malos.push(`${archivo}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa etiqueta14 o etiqueta12 de @/_components/type-styles (font-body font-semibold)");
+});
+
+// Etiquetas, solo tres (2026-12-04): el inventario (que regenera `scripts/inventario-tipografias.mjs`) no puede traer otra combinación.
+test("el inventario de Etiquetas tiene solo tres estilos: DM Sans seminegrita de 16, 14 y 12 px", async () => {
+  const { inventario } = await import("../../src/app/design-system/tipografias/inventario.ts");
+  const malos = inventario
+    .filter((e) => e.rol === "etiqueta")
+    .filter((e) => !(e.familia === "font-body" && e.peso === "semibold" && ["base", "sm", "xs"].includes(e.tamano) && e.variantes === ""))
+    .map((e) => `${e.familia} ${e.tamano} ${e.peso} ${e.variantes} (${e.archivos[0]})`);
+  assert.deepEqual(malos, [], "una etiqueta es etiqueta16, etiqueta14 o etiqueta12 de @/_components/type-styles; vuelve a correr el inventario");
 });

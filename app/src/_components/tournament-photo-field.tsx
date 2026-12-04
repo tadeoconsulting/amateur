@@ -39,7 +39,7 @@ export function TournamentPhotoField({ value, onChange }: { value: string; onCha
             type="button"
             onClick={() => setShowCropper(true)}
             disabled={uploading}
-            className="cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-wait disabled:opacity-60"
+            className="cursor-pointer rounded-lg border border-border-primary px-3 py-2 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-wait disabled:opacity-60"
           >
             {uploading ? "Subiendo..." : value ? "Cambiar foto" : "Subir foto"}
           </button>
@@ -47,7 +47,7 @@ export function TournamentPhotoField({ value, onChange }: { value: string; onCha
             <button
               type="button"
               onClick={() => onChange("")}
-              className="cursor-pointer rounded-lg px-3 py-2 font-heading text-xs font-semibold text-text-secondary underline transition-colors hover:text-text-primary"
+              className="cursor-pointer rounded-lg px-3 py-2 font-body text-sm font-semibold text-text-secondary underline transition-colors hover:text-text-primary"
             >
               Quitar
             </button>

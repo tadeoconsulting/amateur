@@ -144,7 +144,7 @@ export default function ConfigurarPartidoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -183,7 +183,7 @@ export default function ConfigurarPartidoPage() {
           {/* Day headers */}
           <div className="mb-2 grid grid-cols-7">
             {dayHeaders.map((h, i) => (
-              <div key={i} className="text-center font-heading text-xs font-semibold text-text-secondary">
+              <div key={i} className="text-center font-body text-xs font-semibold text-text-secondary">
                 {h}
               </div>
             ))}
@@ -197,7 +197,7 @@ export default function ConfigurarPartidoPage() {
                 onClick={() => {
                   if (d.current) setSelectedDate(new Date(viewYear, viewMonth, d.day));
                 }}
-                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm transition-colors ${
+                className={`flex h-10 w-full cursor-pointer items-center justify-center rounded-full font-body text-sm font-semibold transition-colors ${
                   isSelected(d.day, d.current)
                     ? "bg-surface-secondary text-text-invert font-bold"
                     : d.current
@@ -236,7 +236,7 @@ export default function ConfigurarPartidoPage() {
                     <button
                       key={h}
                       onClick={() => { setHora(h); setOpenHora(false); }}
-                      className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm text-text-primary transition-colors hover:bg-btn-regular"
+                      className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                     >
                       {h}
                     </button>
@@ -264,7 +264,7 @@ export default function ConfigurarPartidoPage() {
                     <button
                       key={m}
                       onClick={() => { setMinuto(m); setOpenMinuto(false); }}
-                      className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm text-text-primary transition-colors hover:bg-btn-regular"
+                      className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                     >
                       {m}
                     </button>
@@ -281,7 +281,7 @@ export default function ConfigurarPartidoPage() {
             <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">
               Seleccionar sede
             </h3>
-            <button className="cursor-pointer font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2">
+            <button className="cursor-pointer font-body text-base font-bold text-text-primary underline underline-offset-2">
               Agregar sede
             </button>
           </div>
@@ -303,7 +303,7 @@ export default function ConfigurarPartidoPage() {
                   <button
                     key={s}
                     onClick={() => { setSede(s); setOpenSede(false); }}
-                    className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm text-text-primary transition-colors hover:bg-btn-regular"
+                    className="flex w-full cursor-pointer items-center px-4 py-2.5 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
                   >
                     {s}
                   </button>
@@ -320,7 +320,7 @@ export default function ConfigurarPartidoPage() {
         <button
           onClick={save}
           disabled={!selectedDate || !hora || saving}
-          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving ? "Guardando..." : "Guardar cambios"}
         </button>

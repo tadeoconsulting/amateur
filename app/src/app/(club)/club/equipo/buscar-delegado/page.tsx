@@ -137,7 +137,7 @@ export default function BuscarDelegadoPage() {
                       {person.lastName[0]}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading font-bold text-text-primary">
+                      <p className="font-semibold text-text-primary">
                         {person.firstName} {person.lastName}
                       </p>
                       <p className="text-sm text-text-secondary">
@@ -178,7 +178,7 @@ export default function BuscarDelegadoPage() {
                         <button
                           onClick={handleInvite}
                           disabled={!inviteEmail.trim() || inviting}
-                          className="w-full cursor-pointer rounded-lg border border-brand-900 py-2.5 font-heading text-sm md:text-base font-bold text-text-primary disabled:opacity-40"
+                          className="w-full cursor-pointer rounded-lg border border-brand-900 py-2.5 font-body text-base font-bold text-text-primary disabled:opacity-40"
                         >
                           {inviting ? "Enviando..." : "Invitar por correo"}
                         </button>
@@ -198,7 +198,7 @@ export default function BuscarDelegadoPage() {
         <button
           onClick={handleSave}
           disabled={!selectedId || saving}
-          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-heading text-sm md:text-base font-bold text-text-invert disabled:opacity-40"
+          className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-40"
         >
           {saving ? "Guardando..." : "Guardar Cambios"}
         </button>

@@ -141,7 +141,7 @@ export default function IniciarTorneoPage() {
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">
+            <p className="truncate font-body text-sm font-semibold text-text-primary">
               {tournament.name}
             </p>
             <p className="font-body text-xs text-text-secondary">
@@ -212,7 +212,7 @@ export default function IniciarTorneoPage() {
         {groupPlan && !groupPlan.ok && (
           <Link
             href={`/torneos/${params.id}/grupos`}
-            className="mb-6 font-heading text-sm md:text-base font-bold text-text-primary underline"
+            className="mb-6 font-body text-base font-bold text-text-primary underline"
           >
             Asignar grupos
           </Link>
@@ -228,7 +228,7 @@ export default function IniciarTorneoPage() {
           {tournament.status === "en_curso" && (
             <Link
               href={`/torneos/${params.id}/partidos`}
-              className="flex w-full items-center justify-center rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+              className="flex w-full items-center justify-center rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
             >
               Ver fixture
             </Link>
@@ -281,7 +281,7 @@ export default function IniciarTorneoPage() {
           )}
           <Link
             href="/crear-torneo"
-            className="mt-1 flex items-center justify-center font-heading text-sm md:text-base font-bold text-text-primary underline underline-offset-2"
+            className="mt-1 flex items-center justify-center font-body text-base font-bold text-text-primary underline underline-offset-2"
           >
             Editar bases de torneo
           </Link>
@@ -305,7 +305,7 @@ export default function IniciarTorneoPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setConfirmMode(null)}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
               >
                 Cancelar
               </button>
@@ -358,7 +358,7 @@ export default function IniciarTorneoPage() {
               <button
                 onClick={() => setShowDayPicker(false)}
                 disabled={starting}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>

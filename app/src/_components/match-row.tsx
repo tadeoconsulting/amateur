@@ -39,16 +39,16 @@ export function MatchRow({
   // La hora a la que se jugó (la real de inicio o, si no hay, la programada), al final: estado, grupo (si hay) y hora.
   const playedAt = match.status === "finalizado" ? playedTimeLabel(match) : null;
   const statusLabel = live ? (
-    <span className={`inline-flex items-center gap-1 font-heading text-xs font-semibold ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
+    <span className={`inline-flex items-center gap-1 font-body text-xs font-semibold  ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
       <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(match.status, match.period)].dot} motion-reduce:animate-none`} aria-hidden="true" />
       {match.period === "descanso" ? "Descanso" : "En vivo"}
     </span>
   ) : match.status === "finalizado" ? (
-    <span className={`font-heading text-xs font-semibold ${MATCH_TONE.finished.text}`}>Final</span>
+    <span className={`font-body text-xs font-semibold  ${MATCH_TONE.finished.text}`}>Final</span>
   ) : isUnscheduled(match) ? (
     <span className="font-body text-xs text-text-secondary">{UNSCHEDULED_LABEL}</span>
   ) : (
-    <span className="font-heading text-xs font-semibold tabular-nums text-text-primary">{formatTime12(match.time)}</span>
+    <span className="font-body text-xs font-semibold tabular-nums text-text-primary">{formatTime12(match.time)}</span>
   );
 
   const content = (
@@ -59,18 +59,18 @@ export function MatchRow({
           <div className="mb-1 flex items-center gap-2">
             <ClubCrest club={match.homeTeam} />
             <span className="truncate font-body text-sm text-text-primary">{match.homeTeam?.name ?? UNSCHEDULED_LABEL}</span>
-            <span className="ml-auto shrink-0 font-heading text-sm font-bold tabular-nums text-text-primary">{match.homeScore ?? "-"}</span>
+            <span className="ml-auto shrink-0 font-body text-sm font-semibold tabular-nums text-text-primary">{match.homeScore ?? "-"}</span>
           </div>
           <div className="flex items-center gap-2">
             <ClubCrest club={match.awayTeam} />
             <span className="truncate font-body text-sm text-text-primary">{match.awayTeam?.name ?? UNSCHEDULED_LABEL}</span>
-            <span className="ml-auto shrink-0 font-heading text-sm font-bold tabular-nums text-text-primary">{match.awayScore ?? "-"}</span>
+            <span className="ml-auto shrink-0 font-body text-sm font-semibold tabular-nums text-text-primary">{match.awayScore ?? "-"}</span>
           </div>
         </div>
         <div className="w-20 shrink-0 text-right">
           {statusLabel}
           {match.groupName && <p className="mt-0.5 truncate font-body text-xs text-text-secondary">{match.groupName}</p>}
-          {playedAt && <p className="mt-0.5 font-body text-xs tabular-nums text-text-secondary">{playedAt}</p>}
+          {playedAt && <p className="mt-0.5 font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</p>}
         </div>
       </div>
 
@@ -82,7 +82,7 @@ export function MatchRow({
         </div>
         <div className="flex min-w-24 flex-col items-center gap-0.5">
           <span
-            className={`rounded-md px-3 py-1 text-center font-heading text-sm font-bold tabular-nums ${
+            className={`rounded-md px-3 py-1 text-center font-body text-sm font-semibold tabular-nums ${
               played ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
             }`}
           >
@@ -90,7 +90,7 @@ export function MatchRow({
           </span>
           {(played || isUnscheduled(match)) && statusLabel}
           {match.groupName && <span className="font-body text-xs text-text-secondary">{match.groupName}</span>}
-          {playedAt && <span className="font-body text-xs tabular-nums text-text-secondary">{playedAt}</span>}
+          {playedAt && <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</span>}
         </div>
         <div className="flex min-w-0 items-center gap-3">
           <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />

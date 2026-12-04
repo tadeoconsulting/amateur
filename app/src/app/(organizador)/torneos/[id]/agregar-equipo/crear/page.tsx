@@ -129,7 +129,7 @@ export default function CrearEquipoPage() {
 
         <button
           onClick={() => router.push(`/torneos/${params.id}`)}
-          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
         >
           Volver al torneo
         </button>
@@ -143,7 +143,7 @@ export default function CrearEquipoPage() {
       <header className="px-4 py-3">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary"
+          className="flex cursor-pointer items-center gap-1 font-body text-base font-bold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -228,7 +228,7 @@ export default function CrearEquipoPage() {
           </Label>
           <button
             onClick={() => setShowColorPicker(!showColorPicker)}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-transparent bg-btn-regular px-3 py-3 font-body text-sm transition-colors hover:border-border-primary hover:bg-surface-primary"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-transparent bg-btn-regular px-3 py-3 font-body text-sm font-semibold transition-colors hover:border-border-primary hover:bg-surface-primary"
           >
             <div
               className="h-6 w-6 shrink-0 rounded"
@@ -262,7 +262,7 @@ export default function CrearEquipoPage() {
         <button
           onClick={handleSubmit}
           disabled={!canSubmit || saving}
-          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving ? "Creando..." : "Crear equipo"}
         </button>

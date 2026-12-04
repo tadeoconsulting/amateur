@@ -68,7 +68,7 @@ export function UpdateFinishedMatchSheet({
 
   const title = step === "menu" ? "Actualizar partido finalizado" : OPTIONS.find((o) => o.step === step)?.title ?? "";
   const back = (
-    <button type="button" onClick={() => setStep("menu")} disabled={saving} className="mb-3 cursor-pointer font-body text-xs text-text-secondary underline disabled:opacity-40">
+    <button type="button" onClick={() => setStep("menu")} disabled={saving} className="mb-3 cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-40">
       ← Otras opciones
     </button>
   );
@@ -140,7 +140,7 @@ export function UpdateFinishedMatchSheet({
                 onClick={() => setStep(o.step)}
                 className="flex min-h-14 w-full cursor-pointer flex-col items-start rounded-xl border border-border-primary px-4 py-3 text-left transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
               >
-                <span className="font-heading text-sm font-bold text-text-primary">{o.title}</span>
+                <span className="font-body text-sm font-semibold text-text-primary">{o.title}</span>
                 <span className="font-body text-xs text-text-secondary">{o.hint}</span>
               </button>
             ))}
@@ -175,7 +175,7 @@ export function UpdateFinishedMatchSheet({
 
             {needsWinner && (
               <div role="group" aria-label="Quién avanza" className="rounded-xl bg-btn-regular p-3">
-                <p className="font-heading text-sm font-bold text-text-primary">Empate en un cruce de eliminación</p>
+                <p className="font-body text-sm font-semibold text-text-primary">Empate en un cruce de eliminación</p>
                 <p className="mb-2 mt-0.5 font-body text-xs text-text-secondary">Este partido no puede terminar empatado: elige quién avanza.</p>
                 <div className="flex gap-2">
                   {([["home", home.name], ["away", away.name]] as const).map(([side, name]) => (
@@ -184,7 +184,7 @@ export function UpdateFinishedMatchSheet({
                       type="button"
                       onClick={() => setWinner(side)}
                       aria-pressed={winner === side}
-                      className={`min-h-11 flex-1 cursor-pointer rounded-lg px-2 font-heading text-xs font-semibold leading-tight transition-colors ${winner === side ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}
+                      className={`min-h-11 flex-1 cursor-pointer rounded-lg px-2 font-body text-sm font-semibold leading-tight transition-colors ${winner === side ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}
                     >
                       Avanza {name}
                     </button>
@@ -223,7 +223,7 @@ export function UpdateFinishedMatchSheet({
                   role="radio"
                   aria-checked={woPick === c.value}
                   onClick={() => setWoPick(c.value)}
-                  className={`min-h-12 w-full cursor-pointer rounded-xl border px-4 py-3 text-left font-heading text-sm md:text-base font-bold transition-colors ${woPick === c.value ? "border-text-primary bg-btn-regular text-text-primary ring-2 ring-text-primary" : "border-border-primary text-text-primary hover:bg-btn-regular"}`}
+                  className={`min-h-12 w-full cursor-pointer rounded-xl border px-4 py-3 text-left font-body text-base font-bold transition-colors ${woPick === c.value ? "border-text-primary bg-btn-regular text-text-primary ring-2 ring-text-primary" : "border-border-primary text-text-primary hover:bg-btn-regular"}`}
                 >
                   {c.label}
                 </button>

@@ -146,7 +146,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
       {/* La columna (430 px en el celular, más ancha en escritorio) es solo del contenido: la barra de acción de abajo ocupa todo el ancho. */}
       <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col md:max-w-4xl lg:max-w-6xl">
       <header className="flex items-center justify-between px-4 py-3">
-        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
+        <Link href="/" className="font-body text-lg font-bold text-text-primary">
           Amateur
         </Link>
         <span
@@ -174,7 +174,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
           {tournament.season && tournament.organizer.organizerSlug && (
             <Link
               href={`/${tournament.organizer.organizerSlug}/${tournament.season.slug}`}
-              className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-700 px-3 font-heading text-xs font-semibold text-text-invert transition-colors hover:bg-brand-500"
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-700 px-3 font-body text-sm font-semibold text-text-invert transition-colors hover:bg-brand-500"
             >
               {tournament.seasonStage ? `${STAGE_LABEL[tournament.seasonStage]} de ` : ""}
               {tournament.season.name}
@@ -228,7 +228,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             <button
               key={t.key}
               onClick={() => pickTab(t.key)}
-              className={`shrink-0 cursor-pointer rounded-lg px-[7px] py-2 font-heading text-sm cancha:text-sm font-medium cancha:font-body cancha:font-bold transition-colors sm:px-3 ${
+              className={`shrink-0 cursor-pointer rounded-lg px-[7px] py-2 font-body text-sm font-semibold transition-colors sm:px-3 ${
                 mainTab === t.key ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
               }`}
             >
@@ -280,7 +280,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
                       // eslint-disable-next-line @next/next/no-img-element -- logo de sponsor: URL externa arbitraria.
                       <img src={s.logoUrl} alt={s.name} className="h-12 max-w-[140px] rounded-lg border border-border-primary bg-white object-contain p-1.5" />
                     ) : (
-                      <div className="flex h-12 items-center rounded-lg border border-border-primary px-3 font-heading text-sm font-bold text-text-primary">
+                      <div className="flex h-12 items-center rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary">
                         {s.name}
                       </div>
                     );
@@ -366,7 +366,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
         <div className="hidden min-w-0 items-center gap-3 md:flex">
           {tournament.logoUrl && <TournamentLogo logoUrl={tournament.logoUrl} size="h-10 w-10" />}
           <div className="min-w-0">
-            <p className="truncate font-heading text-sm font-bold text-text-primary">{tournament.name}</p>
+            <p className="truncate font-body text-sm font-semibold text-text-primary">{tournament.name}</p>
             <p className="truncate font-body text-xs text-text-secondary">
               {teams}
               {max !== null && ` de ${max}`} equipos
@@ -527,7 +527,7 @@ function JoinPanel({
       )}
 
       {enrolledIds.has(club.id) ? (
-        <p role="status" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-verification/20 font-heading text-sm font-bold text-text-primary">
+        <p role="status" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-verification/20 font-body text-sm font-semibold text-text-primary">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

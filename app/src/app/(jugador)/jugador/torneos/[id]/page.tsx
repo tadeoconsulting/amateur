@@ -118,7 +118,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="mt-4 w-full cursor-pointer rounded-xl bg-brand-900 py-3 font-heading text-sm md:text-base font-bold text-text-invert"
+              className="mt-4 w-full cursor-pointer rounded-xl bg-brand-900 py-3 font-body text-base font-bold text-text-invert"
             >
               Cerrar
             </button>

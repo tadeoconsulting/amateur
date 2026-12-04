@@ -44,7 +44,7 @@ export function SeasonsList({ organizerId }: { organizerId: string }) {
         <li key={s.id} className="rounded-xl border border-border-primary">
           <Link href={`/torneos/temporadas/${s.id}`} className="block rounded-t-xl px-4 pt-4 pb-1 transition-colors hover:bg-btn-regular">
             <div className="flex items-start justify-between gap-2">
-              <p className="min-w-0 truncate font-heading text-sm font-bold text-text-primary">{s.name}</p>
+              <p className="min-w-0 truncate font-body text-sm font-semibold text-text-primary">{s.name}</p>
               <SeasonStatusChip status={s.status} />
             </div>
             <p className="mt-0.5 font-body text-xs text-text-secondary">

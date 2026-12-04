@@ -87,7 +87,7 @@ export function PagosView({ clubId }: { clubId: string }) {
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
 
       <div className="flex items-center justify-end gap-2 px-4 pt-4">
-                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-heading text-sm md:text-base font-bold text-text-primary hover:bg-btn-regular">
+                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular">
           <span aria-hidden="true">S/</span>
           {data?.settings.defined ? `Cuota ${formatSolesAmount(data.settings.monthlyFee).replace("S/ ", "")}` : "Definir cuota"}
         </button>
@@ -204,7 +204,7 @@ function PlayerFeeRow({ p, busy, disabled, onOpen, onPay }: { p: FeeRow; busy: b
     <li className="flex items-center gap-1 border-b border-brand-200 last:border-0">
       <button onClick={onOpen} className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 py-2 text-left" aria-label={`Ver pagos de ${p.name}`}>
         <span className="min-w-0">
-          <span className="block truncate font-heading text-sm font-bold text-text-primary">{p.name}</span>
+          <span className="block truncate font-body text-sm font-semibold text-text-primary">{p.name}</span>
           <span className="block truncate font-body text-xs text-text-secondary">
             {p.categoryName ? `${p.categoryName} · ` : ""}
             {p.status === "sin_cuota" ? "Sin cuota" : `Cuota ${formatSolesAmount(p.amount)}${p.ownAmount !== null ? " (propia)" : ""}`}

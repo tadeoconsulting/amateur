@@ -66,7 +66,7 @@ export function JugadorBottomNav({ invitesPending }: { invitesPending: number })
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex w-[60px] flex-col items-center gap-1 font-heading text-xs tracking-[0.24px] transition-colors ${
+              className={`flex w-[72px] flex-col items-center gap-1 font-body text-sm font-semibold tracking-[0.24px] transition-colors ${
                 active ? "text-[#fefefe]" : "text-[#6d6d6d]"
               }`}
             >

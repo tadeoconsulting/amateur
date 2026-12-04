@@ -52,7 +52,7 @@ export function ClubSwitcher({
         className="flex min-w-0 cursor-pointer items-center gap-1 rounded-full border border-border-primary bg-surface-alternative py-2 pl-3 pr-3"
       >
         <ClubCrest club={active} size="h-6 w-6" />
-        <span className="truncate font-heading text-xs font-semibold text-text-primary">{active.name}</span>
+        <span className="truncate font-body text-xs font-semibold text-text-primary">{active.name}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-text-primary">
           <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -88,7 +88,7 @@ export function ClubSwitcher({
                       }`}
                     >
                       <ClubCrest club={club} size="h-10 w-10" textSize="text-xs" />
-                      <span className="min-w-0 flex-1 truncate font-heading text-sm font-bold text-text-primary">{club.name}</span>
+                      <span className="min-w-0 flex-1 truncate font-body text-sm font-semibold text-text-primary">{club.name}</span>
                       {isActive && (
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-label="Equipo actual" className="shrink-0 text-verification">
                           <circle cx="10" cy="10" r="10" fill="currentColor" />
@@ -109,7 +109,7 @@ export function ClubSwitcher({
             <button
               onClick={() => setOpen(false)}
               disabled={busyId !== null}
-              className="mt-4 w-full cursor-pointer py-2 text-center font-heading text-sm md:text-base font-bold text-text-primary underline disabled:opacity-60"
+              className="mt-4 w-full cursor-pointer py-2 text-center font-body text-base font-bold text-text-primary underline disabled:opacity-60"
             >
               Cerrar
             </button>

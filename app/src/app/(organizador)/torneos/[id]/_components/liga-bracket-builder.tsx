@@ -86,11 +86,11 @@ export function LigaBracketBuilder({
 
       <div className="flex gap-2" role="radiogroup" aria-label="Cómo armar los cruces">
         <button type="button" role="radio" aria-checked={mode === "auto"} onClick={() => setMode("auto")} className={optionClass(mode === "auto")}>
-          <span className="block font-heading text-sm font-bold text-text-primary">Automático</span>
+          <span className="block font-body text-sm font-semibold text-text-primary">Automático</span>
           <span className="mt-0.5 block font-body text-xs text-text-secondary">El mejor contra el peor clasificado</span>
         </button>
         <button type="button" role="radio" aria-checked={mode === "manual"} onClick={() => setMode("manual")} className={optionClass(mode === "manual")}>
-          <span className="block font-heading text-sm font-bold text-text-primary">Elegir los cruces</span>
+          <span className="block font-body text-sm font-semibold text-text-primary">Elegir los cruces</span>
           <span className="mt-0.5 block font-body text-xs text-text-secondary">Defines quién juega contra quién</span>
         </button>
       </div>
@@ -142,7 +142,7 @@ export function LigaBracketBuilder({
 function PairLine({ row, seed }: { row: StandingsRow; seed: number }) {
   return (
     <div className="flex items-center gap-2.5 py-1">
-      <span className="w-6 shrink-0 text-center font-heading text-xs font-semibold text-text-secondary">{seed}.º</span>
+      <span className="w-6 shrink-0 text-center font-body text-xs font-semibold text-text-secondary">{seed}.º</span>
       <ClubCrest club={{ shortName: row.shortName, logoUrl: row.logoUrl, color: row.color }} size="h-6 w-6" textSize="text-[10px]" />
       <span className="flex-1 truncate font-body text-sm text-text-primary">{row.clubName}</span>
     </div>

@@ -100,7 +100,7 @@ export function TimePicker({
         >
           {/* Step header */}
           <div className="border-b border-brand-200 px-4 py-3">
-            <p className="font-heading text-sm font-bold text-text-primary">
+            <p className="font-body text-sm font-semibold text-text-primary">
               {step === "hour" ? "Selecciona la hora" : "Selecciona los minutos"}
             </p>
           </div>
@@ -111,7 +111,7 @@ export function TimePicker({
               <button
                 key={item}
                 onClick={() => step === "hour" ? handleHourSelect(item) : handleMinuteSelect(item)}
-                className="flex w-full cursor-pointer items-center px-5 py-3 font-body text-sm text-text-primary transition-colors hover:bg-btn-regular"
+                className="flex w-full cursor-pointer items-center px-5 py-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular"
               >
                 {item}
               </button>

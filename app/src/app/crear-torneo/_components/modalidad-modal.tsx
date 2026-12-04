@@ -48,7 +48,7 @@ export function ModalidadModal({
               <button
                 key={m}
                 onClick={() => setSelected(m)}
-                className={`rounded py-2.5 font-heading text-sm md:text-base font-bold cursor-pointer transition-colors ${ selected === m ? "bg-surface-secondary text-text-invert"
+                className={`rounded py-2.5 font-body text-base font-bold cursor-pointer transition-colors ${ selected === m ? "bg-surface-secondary text-text-invert"
                     : "border border-border-primary text-text-primary hover:bg-btn-regular"
                 }`}
               >
@@ -60,7 +60,7 @@ export function ModalidadModal({
           <button
             onClick={() => { if (selected) onSave(selected); }}
             disabled={!selected}
-            className="w-full rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer mt-6 disabled:opacity-40"
+            className="w-full rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert hover:bg-brand-700 transition-colors cursor-pointer mt-6 disabled:opacity-40"
           >
             Guardar
           </button>

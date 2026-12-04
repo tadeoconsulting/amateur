@@ -58,7 +58,7 @@ export function MesaTournaments({ user, initial }: { user: { id: string; firstNa
           {assigned.map((t, i) => (
             <li key={t.id} className={`flex items-center justify-between gap-3 px-3 py-2.5 ${i > 0 ? "border-t border-border-primary" : ""}`}>
               <span className="min-w-0 truncate font-body text-sm text-text-primary">{t.name}</span>
-              <button type="button" onClick={() => void remove(t)} disabled={busy} className="cursor-pointer font-heading text-xs font-semibold text-text-secondary underline disabled:opacity-50">Quitar</button>
+              <button type="button" onClick={() => void remove(t)} disabled={busy} className="cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-50">Quitar</button>
             </li>
           ))}
         </ul>
@@ -72,7 +72,7 @@ export function MesaTournaments({ user, initial }: { user: { id: string; firstNa
             <option key={t.id} value={t.id}>{t.name}</option>
           ))}
         </Picklist>
-        <button type="button" onClick={() => void add()} disabled={busy || !pick} className="min-h-10 shrink-0 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="button" onClick={() => void add()} disabled={busy || !pick} className="min-h-10 shrink-0 cursor-pointer rounded-lg bg-surface-secondary px-4 py-2 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
           Asignar
         </button>
       </div>

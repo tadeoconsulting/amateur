@@ -76,20 +76,20 @@ export function PenaltyShootout({
 
   return (
     <div className="flex-1 px-4">
-      <p className="mb-4 text-center font-heading text-sm font-bold text-text-primary">Tanda de penales</p>
+      <p className="mb-4 text-center font-body text-sm font-semibold text-text-primary">Tanda de penales</p>
 
       <div className="mb-6 flex flex-col gap-4">
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <span className="truncate font-body text-sm text-text-primary">{homeTeam?.name ?? "Por definir"}</span>
-            <span className="font-heading text-base font-bold tabular-nums text-text-primary">{homeScored}</span>
+            <span className="font-body text-base font-semibold tabular-nums text-text-primary">{homeScored}</span>
           </div>
           <AttemptRow attempts={homeAttempts} minSlots={5} />
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <span className="truncate font-body text-sm text-text-primary">{awayTeam?.name ?? "Por definir"}</span>
-            <span className="font-heading text-base font-bold tabular-nums text-text-primary">{awayScored}</span>
+            <span className="font-body text-base font-semibold tabular-nums text-text-primary">{awayScored}</span>
           </div>
           <AttemptRow attempts={awayAttempts} minSlots={5} />
         </div>
@@ -109,7 +109,7 @@ export function PenaltyShootout({
         <button
           onClick={() => onKick(false)}
           disabled={saving}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-border-primary py-3.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Spinner size={16} label="Guardando" />}
           Erró
@@ -117,7 +117,7 @@ export function PenaltyShootout({
         <button
           onClick={() => onKick(true)}
           disabled={saving}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Spinner size={16} label="Guardando" />}
           Convirtió
@@ -128,7 +128,7 @@ export function PenaltyShootout({
         <button
           onClick={onUndo}
           disabled={saving}
-          className="mx-auto mt-4 block cursor-pointer font-heading text-xs font-semibold text-text-secondary underline disabled:opacity-40"
+          className="mx-auto mt-4 block cursor-pointer font-body text-sm font-semibold text-text-secondary underline disabled:opacity-40"
         >
           Deshacer último intento
         </button>

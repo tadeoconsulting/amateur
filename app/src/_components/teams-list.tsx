@@ -30,7 +30,7 @@ export function TeamsList({
   return (
     // Columna ancha (escritorio): la lista se centra y ocupa el 70 % de la pantalla (sin pasar del contenedor).
     <div className="mt-4 px-4 @4xl:mx-auto @4xl:w-[70vw] @4xl:max-w-full @4xl:px-0">
-      <p className="mb-2 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
+      <p className="mb-2 font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">
         {rows.length} {rows.length === 1 ? "equipo" : "equipos"}
       </p>
       <ul className="flex flex-col">
@@ -51,12 +51,12 @@ export function TeamsList({
                   <>
                     <ClubCrest club={team.club} size="h-10 w-10" textSize="text-xs" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-heading text-sm md:cancha:text-base font-bold cancha:font-body text-text-primary">{team.club.name}</p>
+                      <p className="truncate font-body text-sm font-semibold text-text-primary">{team.club.name}</p>
                       {subtitle && <p className="mt-0.5 truncate font-body text-xs text-text-secondary">{subtitle}</p>}
                     </div>
                     {s && (
                       <div className="shrink-0 text-right">
-                        <p className="font-heading text-sm font-bold text-text-primary">{s.points} pts</p>
+                        <p className="font-body text-sm font-semibold text-text-primary">{s.points} pts</p>
                         <p className="font-body text-xs text-text-secondary">{s.played} PJ</p>
                       </div>
                     )}

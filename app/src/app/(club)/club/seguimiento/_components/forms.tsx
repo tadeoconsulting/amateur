@@ -32,7 +32,7 @@ function DurationField({ id, value, onChange }: { id: string; value: string; onC
       <TextField id={id} inputMode="numeric" autoComplete="off" value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))} className="mt-1.5" aria-describedby={`${id}-help`} />
       <div className="mt-2 flex flex-wrap gap-2">
         {DURATIONS.map((d) => (
-          <button key={d} type="button" onClick={() => onChange(String(d))} aria-pressed={value === String(d)} className={`min-h-11 cursor-pointer rounded-lg px-3 font-heading text-sm font-medium ${value === String(d) ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}>
+          <button key={d} type="button" onClick={() => onChange(String(d))} aria-pressed={value === String(d)} className={`min-h-11 cursor-pointer rounded-lg px-3 font-body text-sm font-semibold  ${value === String(d) ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}>
             {d} min
           </button>
         ))}

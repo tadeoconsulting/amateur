@@ -46,7 +46,7 @@ export function FinalPhaseFields({
               }`}
             >
               <span>
-                <span className="block font-heading text-sm font-bold text-text-primary">{FINAL_FORMAT_LABEL[f]}</span>
+                <span className="block font-body text-sm font-semibold text-text-primary">{FINAL_FORMAT_LABEL[f]}</span>
                 <span className="block font-body text-xs text-text-secondary">{FINAL_FORMAT_HELP[f]}</span>
               </span>
               <span

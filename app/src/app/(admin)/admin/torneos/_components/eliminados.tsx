@@ -79,7 +79,7 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
               <SortTh label="Equipos" sortKey="teams" sort={sort} onToggle={toggle} align="center" />
               <SortTh label="Partidos" sortKey="matches" sort={sort} onToggle={toggle} align="center" />
               <SortTh label="Eliminado" sortKey="deleted" sort={sort} onToggle={toggle} />
-              <th className="px-4 py-3 text-right font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
+              <th className="px-4 py-3 text-right font-body text-xs font-semibold uppercase tracking-wider text-text-secondary">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -89,7 +89,7 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
                   <div className="flex items-center gap-3">
                     <TournamentLogo logoUrl={t.logoUrl} size="h-9 w-9" />
                     <div className="min-w-0">
-                      <p className="font-heading text-sm font-semibold text-text-primary">{t.name}</p>
+                      <p className="font-body text-sm font-semibold text-text-primary">{t.name}</p>
                       <p className="font-body text-xs text-text-secondary">{formatLabel(t.format)}</p>
                     </div>
                   </div>
@@ -97,8 +97,8 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
                 <td className="px-4 py-3 font-body text-sm text-text-secondary">
                   {t.organizer.firstName} {t.organizer.lastName}
                 </td>
-                <td className="px-4 py-3 text-center font-heading text-sm font-bold text-text-primary">{t.teamsCount}</td>
-                <td className="px-4 py-3 text-center font-heading text-sm font-bold text-text-primary">{t.matchesCount}</td>
+                <td className="px-4 py-3 text-center font-body text-sm font-semibold text-text-primary">{t.teamsCount}</td>
+                <td className="px-4 py-3 text-center font-body text-sm font-semibold text-text-primary">{t.matchesCount}</td>
                 <td className="px-4 py-3 font-body text-sm text-text-secondary">{when(t.deletedAt)}</td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-2">
@@ -106,14 +106,14 @@ export function TorneosEliminados({ rows, onChanged }: { rows: DeletedTournament
                       onClick={() => restore(t)}
                       disabled={restoring === t.id}
                       aria-label={`Restaurar ${t.name}`}
-                      className="cursor-pointer rounded-lg bg-surface-secondary px-3 py-1.5 font-heading text-xs font-semibold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
+                      className="cursor-pointer rounded-lg bg-surface-secondary px-3 py-1.5 font-body text-sm font-semibold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
                     >
                       {restoring === t.id ? "Restaurando..." : "Restaurar"}
                     </button>
                     <button
                       onClick={() => setPermanent(t)}
                       aria-label={`Eliminar definitivamente ${t.name}`}
-                      className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-heading text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                      className="cursor-pointer rounded-lg border border-red-200 px-3 py-1.5 font-body text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
                     >
                       Eliminar definitivamente
                     </button>

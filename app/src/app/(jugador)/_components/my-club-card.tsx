@@ -20,7 +20,7 @@ export function MyClubCard({ progress }: { progress: ClubProgress }) {
       <div className="flex items-center gap-3">
         <ClubCrest club={progress.club} size="h-10 w-10" textSize="text-xs" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-sm font-bold text-text-primary">Mi club · {progress.club.name}</p>
+          <p className="truncate font-body text-sm font-semibold text-text-primary">Mi club · {progress.club.name}</p>
           <p className="truncate font-body text-xs text-text-secondary">
             {next ? `Entrenas ${relativeDayLabel(next.date, today).split(" · ")[0].toLowerCase()} ${next.time} · ${next.placeName}` : "Todavía no hay entrenamientos programados"}
           </p>

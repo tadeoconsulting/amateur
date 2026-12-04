@@ -288,7 +288,7 @@ export default function TournamentDetailPage() {
       <header className="px-4 py-3">
         <Link
           href="/torneos"
-          className="flex items-center gap-1 font-heading text-sm font-semibold cancha:font-body cancha:font-bold text-text-primary"
+          className="flex items-center gap-1 font-body text-sm font-semibold text-text-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180">
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -319,7 +319,7 @@ export default function TournamentDetailPage() {
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-sm font-bold text-text-invert cancha:font-body cancha:text-text-primary">
+          <p className="truncate font-body text-sm font-semibold text-text-invert">
             {tournament.name}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-brand-500 cancha:text-text-secondary">
@@ -351,9 +351,9 @@ export default function TournamentDetailPage() {
         >
           <span className="min-w-0 truncate font-body text-xs text-text-secondary">
             {tournament.seasonStage ? STAGE_LABEL[tournament.seasonStage] : "Torneo"} de{" "}
-            <span className="font-heading font-bold text-text-primary">{tournament.season.name}</span>
+            <span className="font-semibold text-text-primary">{tournament.season.name}</span>
           </span>
-          <span className="shrink-0 font-heading text-xs font-semibold text-text-primary underline">Ver temporada</span>
+          <span className="shrink-0 font-body text-xs font-semibold text-text-primary underline">Ver temporada</span>
         </Link>
       )}
 
@@ -391,7 +391,7 @@ export default function TournamentDetailPage() {
               <div key={team.id} className="flex items-center gap-3 border-b border-brand-200 py-3.5 last:border-0">
                 <ClubCrest club={team.club} size="h-10 w-10" textSize="text-xs" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-heading text-sm font-bold text-text-primary">{team.club.name}</p>
+                  <p className="truncate font-body text-sm font-semibold text-text-primary">{team.club.name}</p>
                   <p className="mt-0.5 truncate font-body text-xs text-text-secondary">
                     {team.club.isTemporary
                       ? "Equipo temporal"
@@ -404,7 +404,7 @@ export default function TournamentDetailPage() {
                   <button
                     onClick={() => removeTeam(team.club.id)}
                     disabled={removingId === team.club.id}
-                    className="shrink-0 cursor-pointer font-heading text-sm md:text-base font-bold text-text-secondary underline disabled:opacity-40"
+                    className="shrink-0 cursor-pointer font-body text-base font-bold text-text-secondary underline disabled:opacity-40"
                   >
                     Quitar
                   </button>
@@ -420,7 +420,7 @@ export default function TournamentDetailPage() {
           ) : tournament._count.teams < (tournament.maxTeams ?? Infinity) ? (
             <Link
               href={`/torneos/${params.id}/agregar-equipo`}
-              className="mt-5 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+              className="mt-5 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
             >
               Agregar equipo
             </Link>
@@ -431,7 +431,7 @@ export default function TournamentDetailPage() {
           {(tournament.format === "grupos" || tournament.format === "copa") && tournament.teams.length >= 2 && (
             <Link
               href={`/torneos/${params.id}/grupos`}
-              className="mt-3 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
+              className="mt-3 flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular"
             >
               Asignar grupos
             </Link>
@@ -440,7 +440,7 @@ export default function TournamentDetailPage() {
           {tournament.teams.length >= 2 && (
             <Link
               href={`/torneos/${params.id}/iniciar`}
-              className="mt-3 flex w-full items-center justify-center rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+              className="mt-3 flex w-full items-center justify-center rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
             >
               Iniciar torneo
             </Link>
@@ -504,14 +504,14 @@ export default function TournamentDetailPage() {
 
             <Link
               href={`/torneos/${params.id}/agregar-equipo`}
-              className="flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular mb-6"
+              className="flex w-full items-center justify-center rounded-lg border border-border-primary py-3.5 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular mb-6"
             >
               Agregar equipo
             </Link>
 
             <Link
               href={`/torneos/${params.id}/editar`}
-              className="font-heading text-sm md:text-base font-bold text-text-primary underline"
+              className="font-body text-base font-bold text-text-primary underline"
             >
               Editar torneo
             </Link>
@@ -705,7 +705,7 @@ export default function TournamentDetailPage() {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`truncate font-heading text-sm font-bold ${isSelected ? "text-text-invert" : "text-text-primary"}`}>
+                        <p className={`truncate font-body text-sm font-semibold  ${isSelected ? "text-text-invert" : "text-text-primary"}`}>
                           {t.name}
                         </p>
                         <p className={`mt-0.5 text-xs ${isSelected ? "text-brand-500" : "text-text-secondary"}`}>
@@ -731,7 +731,7 @@ export default function TournamentDetailPage() {
                     router.push(`/torneos/${selectedTournamentId}`);
                   }
                 }}
-                className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
+                className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3.5 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700"
               >
                 Cambiar
               </button>
@@ -771,14 +771,14 @@ export default function TournamentDetailPage() {
               <button
                 onClick={() => setConfirmUndoFixture(false)}
                 disabled={undoingFixture}
-                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-heading text-sm md:text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg border border-border-primary py-3 font-body text-base font-bold text-text-primary transition-colors hover:bg-btn-regular disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={undoFixture}
                 disabled={undoingFixture}
-                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-heading text-sm md:text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
+                className="flex-1 cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-40"
               >
                 {undoingFixture ? "Deshaciendo..." : "Sí, deshacer"}
               </button>

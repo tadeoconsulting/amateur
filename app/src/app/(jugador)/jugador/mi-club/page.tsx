@@ -91,7 +91,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
             {progress.sessions.map((s) => (
               <li key={s.id} className="flex items-start justify-between gap-3 border-b border-brand-200 py-3 last:border-0">
                 <span className="min-w-0">
-                  <span className={`block font-heading text-sm font-bold ${s.status === "cancelada" ? "text-text-secondary line-through" : "text-text-primary"}`}>{relativeDayLabel(s.date, today)}</span>
+                  <span className={`block font-body text-sm font-semibold  ${s.status === "cancelada" ? "text-text-secondary line-through" : "text-text-primary"}`}>{relativeDayLabel(s.date, today)}</span>
                   <span className="block font-body text-xs text-text-secondary">{timeRange(s.time, s.durationMin).replace("–", " a ")}</span>
                   <span className="block font-body text-xs text-text-secondary">
                     {s.placeName}
@@ -176,7 +176,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               {pay.months.map((m) => (
                 <li key={m.month} className="flex items-center justify-between gap-3 border-b border-brand-200 py-3 last:border-0">
                   <span className="min-w-0">
-                    <span className="block font-heading text-sm font-bold text-text-primary">{monthLabel(m.month)}</span>
+                    <span className="block font-body text-sm font-semibold text-text-primary">{monthLabel(m.month)}</span>
                     <span className="block font-body text-xs text-text-secondary">
                       {m.status === "sin_cuota" ? "Sin cuota" : `Cuota ${formatSolesAmount(m.amount)}`}
                       {m.status === "pagado" && m.lastPaidAt ? ` · pagado el ${m.lastPaidAt.slice(8)}/${m.lastPaidAt.slice(5, 7)}` : ""}

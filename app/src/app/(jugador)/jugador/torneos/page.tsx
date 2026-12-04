@@ -57,7 +57,7 @@ function TeamRow({ team, score }: { team: MatchListItem["homeTeam"]; score: numb
         <ClubCrest club={team} size="h-6 w-6" textSize="text-[8px]" />
         <span className="truncate font-body text-sm text-text-primary">{team?.name ?? "Por definir"}</span>
       </div>
-      <span className="ml-2 shrink-0 font-heading text-base font-bold tabular-nums text-text-primary">{score ?? "-"}</span>
+      <span className="ml-2 shrink-0 font-body text-base font-semibold tabular-nums text-text-primary">{score ?? "-"}</span>
     </div>
   );
 }
@@ -72,7 +72,7 @@ function MatchCard({ match, now }: { match: MatchListItem; now: number }) {
       className="block overflow-hidden rounded border border-border-primary bg-surface-primary"
     >
       <div className="border-b border-border-primary bg-btn-regular px-3 py-1.5">
-        <span className="font-heading text-xs font-semibold tracking-wide text-text-primary">{header}</span>
+        <span className="font-body text-xs font-semibold tracking-wide text-text-primary">{header}</span>
       </div>
       <div className="flex items-center gap-4 px-3 py-2">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
@@ -83,7 +83,7 @@ function MatchCard({ match, now }: { match: MatchListItem; now: number }) {
         <div className="flex w-20 shrink-0 flex-col items-center gap-1.5 text-center font-body text-xs text-text-primary">
           {live ? (
             <>
-              <span className="font-heading font-bold text-verification">
+              <span className="font-semibold text-verification">
                 {isStale(match.startedAt, now, match.tournament?.minutesPerHalf) ? "En juego" : `${liveMinute(match.startedAt, now)}”`}
               </span>
               <span>Fecha {match.matchday}</span>
@@ -170,7 +170,7 @@ function JugadorTorneosContent({
         ) : club ? (
           <div className="flex min-w-0 items-center gap-1 rounded-full border border-border-primary bg-surface-alternative py-2 pl-3 pr-4">
             <ClubCrest club={club} size="h-6 w-6" />
-            <span className="truncate font-heading text-xs font-semibold text-text-primary">{club.name}</span>
+            <span className="truncate font-body text-xs font-semibold text-text-primary">{club.name}</span>
           </div>
         ) : null}
       </div>
@@ -216,7 +216,7 @@ function JugadorTorneosContent({
                 <h3 className="min-w-0 flex-1 truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</h3>
                 <Link
                   href={`/jugador/torneos/${t.id}`}
-                  className="flex shrink-0 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary underline"
+                  className="flex shrink-0 items-center gap-1 font-body text-base font-bold text-text-primary underline"
                 >
                   Ver torneo
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
