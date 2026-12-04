@@ -17,7 +17,7 @@ export function CtaFinal({ onOpenAuth }: { onOpenAuth: (view: "login" | "registe
 
         <div className="relative">
           <p className="mb-8 text-xs font-bold uppercase tracking-[0.16em]">El próximo paso lo das tú</p>
-          <h2 className="lc-display text-[clamp(3rem,9vw,6.5rem)]">
+          <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]">
             Deja de administrar
             <br />
             en WhatsApp.

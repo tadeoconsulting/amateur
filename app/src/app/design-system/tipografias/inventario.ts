@@ -708,6 +708,20 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "titulo",
+    "familia": "lc-display",
+    "tamano": "[clamp(3.25rem,11.5vw,6.5rem)]",
+    "peso": "normal",
+    "variantes": "",
+    "usos": 5,
+    "nArchivos": 5,
+    "archivos": [
+      "app/(landing)/_components/cta-final.tsx",
+      "app/(landing)/_components/hero.tsx",
+      "app/(landing)/_components/how-it-works.tsx"
+    ]
+  },
+  {
+    "rol": "titulo",
     "familia": "font-heading",
     "tamano": "5xl",
     "peso": "bold",
@@ -718,19 +732,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/match-sheet.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
       "app/(landing)/_components/hero.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "5xl",
-    "peso": "normal",
-    "variantes": "sm:text-7xl",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(landing)/_components/how-it-works.tsx",
-      "app/(landing)/_components/public-tournaments.tsx"
     ]
   },
   {
@@ -748,18 +749,6 @@ export const inventario: EstiloEnUso[] = [
   {
     "rol": "titulo",
     "familia": "lc-display",
-    "tamano": "[clamp(3rem,9vw,6.5rem)]",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/cta-final.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
     "tamano": "[clamp(4rem,15vw,10.5rem)]",
     "peso": "normal",
     "variantes": "",
@@ -767,30 +756,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 1,
     "archivos": [
       "app/(landing)/_components/effort.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "[clamp(3.25rem,11.5vw,6.5rem)]",
-    "peso": "normal",
-    "variantes": "lg:text-[clamp(3.5rem,7.6vw,7.5rem)]",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/hero.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "[clamp(3rem,8vw,6rem)]",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/roles.tsx"
     ]
   }
 ];

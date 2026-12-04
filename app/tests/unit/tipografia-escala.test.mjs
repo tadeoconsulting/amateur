@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { titulo1, titulo2, titulo3, titulo4, titulo5 } from "../../src/_components/type-styles.ts";
+import { titulo1, titulo2, titulo3, titulo4, titulo5, titularLanding } from "../../src/_components/type-styles.ts";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const FUERA = ["design-system", "(landing)", "email-templates.ts", "type-styles.ts"];
@@ -161,3 +161,19 @@ for (const [etiqueta, estilo, nombre] of [
     assert.deepEqual(malos, [], `usa las medidas de ${nombre} (@/_components/type-styles)`);
   });
 }
+
+// Titular de la landing (2026-12-03): cinco variantes (`clamp(3rem,9vw,6.5rem)`, `clamp(3rem,8vw,6rem)`, `text-5xl sm:text-7xl`, el `lg:` del
+// hero y la elegida) quedaron en una sola, `titularLanding` de type-styles. La franja `effort` (más grande, 168 px) es aparte.
+test("los titulares grandes de la landing usan el titularLanding de type-styles", () => {
+  const dir = fileURLToPath(new URL("../../src/app/(landing)/_components/", import.meta.url));
+  const malos = [];
+  for (const n of readdirSync(dir)) {
+    if (!n.endsWith(".tsx") || n === "effort.tsx") continue;
+    for (const linea of readFileSync(join(dir, n), "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      const grande = clases.some((c) => /^(sm:|lg:)?text-\[clamp\(/.test(c)) || clases.includes("sm:text-7xl");
+      if (grande && !linea.includes(titularLanding)) malos.push(`${n}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], `usa ${titularLanding}`);
+});

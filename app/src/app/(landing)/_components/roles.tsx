@@ -84,7 +84,7 @@ export function Roles() {
         <ScrollReveal className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="lc-eyebrow mb-4 !text-[var(--lc-white)]">01 / La plataforma</p>
-            <h2 className="lc-display text-[clamp(3rem,8vw,6rem)]">
+            <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]">
               El mismo fútbol.
               <br />
               <span className="bg-gradient-to-b from-[var(--lc-muted)] to-[#7d877f] bg-clip-text text-transparent">Otra forma de vivirlo.</span>

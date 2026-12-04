@@ -2,7 +2,7 @@
 // las pantallas usan estas clases (en un elemento del papel que corresponde) y el design system las muestra desde aquí. Las medidas
 // van en px y rem (1 rem = 16 px); «celular» es hasta 767 px y «escritorio» desde 768 px (`md:`).
 //
-// La landing usa estos mismos estilos para los títulos de 20 a 60 px; conserva `lc-display` solo para sus titulares grandes (72 px y más).
+// La landing usa estos mismos estilos para los títulos de 20 a 60 px; conserva `lc-display` para su titular grande (`titularLanding`) y el resto de sus textos de marca.
 
 // Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita salvo el H4. El nivel va con el elemento
 // (`<h1>`…`<h5>`; `<h6>` usa el H5), salvo el título de una tarjeta, que es un H4 aunque vaya en otro elemento.
@@ -31,6 +31,14 @@ export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug
  * (`font-heading font-bold`), también en la landing, donde ya no se usa `lc-display` para esto.
  */
 export const display = "font-heading text-5xl md:text-6xl font-bold leading-none";
+
+/**
+ * Titular de la landing: de 52 px (3,25 rem) en un celular a 104 px (6,5 rem) en pantallas anchas, según el ancho (11,5 % de la
+ * pantalla) · mayúsculas, interlineado 0,93 y espaciado -0,015 em de `lc-display`. Desde el 2026-12-03 es el único titular
+ * grande de la landing: reemplaza a cinco variantes (`clamp(3rem,9vw,6.5rem)`, `clamp(3rem,8vw,6rem)`, `text-5xl sm:text-7xl` y
+ * el cambio `lg:` del hero). Solo la landing lo usa; la plataforma no.
+ */
+export const titularLanding = "lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]";
 
 /** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
 export const parrafo = "font-body text-base leading-normal";

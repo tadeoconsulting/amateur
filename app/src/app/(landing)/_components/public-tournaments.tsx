@@ -54,7 +54,7 @@ export function PublicTournaments() {
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-12 max-w-2xl">
           <p className="lc-eyebrow mb-4">En la cancha ahora</p>
-          <h2 className="lc-display text-5xl sm:text-7xl">Torneos en Amateur</h2>
+          <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)]">Torneos en Amateur</h2>
           <p className="mt-5 text-[var(--lc-muted)]">
             Fixture, tabla de posiciones y resultados en vivo, sin necesidad de crear una cuenta.
           </p>
