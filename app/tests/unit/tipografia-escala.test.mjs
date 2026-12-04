@@ -71,6 +71,13 @@ test("18 px en letra de títulos es el H4: font-heading text-lg font-bold", () =
       if (lgSinNegrita || baseALg) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
     }
   }
+  // Por líneas, además: un texto con comillas dentro (`"¡Gooooolll!"`) descompone el emparejamiento de arriba y se colaba (2026-12-04).
+  for (const { archivo, texto } of fuentes) {
+    for (const linea of texto.split("\n")) {
+      const c = linea.split(/[\s"`{}=<>]+/);
+      if (c.includes("font-heading") && c.includes("text-lg") && !c.includes("font-bold") && !c.some((t) => t.startsWith("cancha:"))) malos.push(`${archivo}: ${linea.trim().slice(0, 80)}`);
+    }
+  }
   assert.deepEqual(malos, [], "usa titulo4 (font-heading text-lg font-bold) de @/_components/type-styles");
 });
 

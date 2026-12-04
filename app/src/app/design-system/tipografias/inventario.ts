@@ -670,8 +670,8 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "lg",
     "peso": "bold",
     "variantes": "",
-    "usos": 28,
-    "nArchivos": 22,
+    "usos": 29,
+    "nArchivos": 23,
     "archivos": [
       "app/(club)/club/equipo/jugadores/buscar/page.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
@@ -730,18 +730,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 1,
     "archivos": [
       "app/(landing)/_components/effort.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "lg",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(organizador)/torneos/[id]/partidos/[matchId]/page.tsx"
     ]
   }
 ];
