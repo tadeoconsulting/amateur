@@ -23,13 +23,39 @@ const fuentes = archivos(src).map((p) => ({ archivo: relative(src, p), texto: re
 /** Los tokens de tamaño, peso e interlineado de un estilo (sin la familia). */
 const medidas = (estilo) => estilo.split(" ").filter((t) => /(^|:)text-|font-(bold|semibold|medium|normal)|leading-/.test(t));
 
-test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
+// Mínimo: 12 px, salvo el párrafo de 10 px (2026-12-03): `font-body text-[10px]` en regular, sin letra de títulos ni negrita. 11 y 13 px no existen.
+test("nada por debajo de 12 px ni en 11 o 13 px, salvo el párrafo de 10 px (font-body regular)", () => {
   const malos = [];
   for (const { archivo, texto } of fuentes) {
     // Las iniciales dentro de un escudo (`textSize` de ClubCrest) son parte del dibujo, no texto para leer.
-    for (const m of texto.matchAll(/(textSize="\s*)?text-\[(10|11|13)px\]/g)) if (!m[1]) malos.push(`${archivo}: ${m[0]}`);
+    for (const m of texto.matchAll(/(textSize="\s*)?text-\[(10|11|13)px\]/g)) {
+      if (m[1]) continue;
+      if (m[2] === "10") {
+        const ini = texto.lastIndexOf('"', m.index);
+        const fin = texto.indexOf('"', m.index);
+        const clases = texto.slice(ini + 1, fin).split(/\s+/);
+        const regular = clases.includes("font-body") && !clases.includes("font-heading") && !clases.some((c) => /^font-(bold|semibold|medium)$/.test(c));
+        if (regular) continue;
+      }
+      malos.push(`${archivo}: ${m[0]}`);
+    }
   }
-  assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
+  assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px); 10 px solo como font-body text-[10px] regular (parrafo10)");
+});
+
+// Los pesos de `font-body` (2026-12-03): regular o seminegrita; ni negrita ni peso medio. Los controles con su propia especificación
+// (los tabs, el menú desplegable y el menú de la cuenta, especificación 024) conservan su negrita.
+const CONTROLES = ["_components/tabs.tsx", "_components/picklist.tsx", "_components/account-menu.tsx"];
+test("font-body no lleva font-bold ni font-medium: solo regular o font-semibold", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    if (CONTROLES.includes(archivo)) continue;
+    for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
+      const c = m[1].split(/\s+/);
+      if (c.includes("font-body") && (c.includes("font-bold") || c.includes("font-medium"))) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa font-semibold");
 });
 
 // 18 px en letra de títulos: un solo estilo, el H4 `font-heading text-lg font-bold` (igual en celular y escritorio). Era sin

@@ -77,7 +77,7 @@ const isKnockout = (format: string) => format === "eliminacion" || format === "r
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Label className="block">
-      <span className="mb-1 block font-body text-xs font-medium text-text-secondary">{label}</span>
+      <span className="mb-1 block font-body text-xs font-semibold text-text-secondary">{label}</span>
       {children}
     </Label>
   );
@@ -408,7 +408,7 @@ export function TournamentModal({
             </Field>
 
             <div>
-              <span className="mb-1 block font-body text-xs font-medium text-text-secondary">Organizador{editing ? "" : " *"}</span>
+              <span className="mb-1 block font-body text-xs font-semibold text-text-secondary">Organizador{editing ? "" : " *"}</span>
               {editing && original ? (
                 <p className="rounded-lg border border-border-primary bg-brand-50 px-3 py-2.5 font-body text-base leading-normal text-text-primary">
                   {original.organizer.firstName} {original.organizer.lastName}
@@ -450,7 +450,7 @@ export function TournamentModal({
             {/* La mesa (especificación 011): quien gestiona el partido en vivo. Se crea o se asigna al momento, sin esperar a "Guardar cambios". */}
             {editing && tournamentId && (
               <div className="flex flex-col gap-2 border-t border-border-primary pt-4">
-                <span className="font-body text-xs font-medium text-text-secondary">Mesa del torneo</span>
+                <span className="font-body text-xs font-semibold text-text-secondary">Mesa del torneo</span>
                 <p className="font-body text-xs text-text-secondary">
                   Quienes gestionan el partido en vivo. Solo ven este torneo y solo pueden entrar el día de juego (de 1 hora antes del primer partido a 1 hora después del último). Los cambios se guardan al momento.
                 </p>

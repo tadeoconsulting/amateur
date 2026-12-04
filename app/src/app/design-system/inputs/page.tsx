@@ -158,7 +158,7 @@ export default function InputsPage() {
             trigger={<span className="font-body text-sm font-semibold">Ejemplo de cuenta ▾</span>}
             header={
               <>
-                <p className="font-body text-base font-bold text-text-primary">Club Ejemplo</p>
+                <p className="font-body text-base font-semibold text-text-primary">Club Ejemplo</p>
                 <p className="font-body text-base text-text-secondary">Organizador de torneo</p>
               </>
             }

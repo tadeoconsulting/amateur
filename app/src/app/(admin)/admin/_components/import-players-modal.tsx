@@ -183,7 +183,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
           {step === "input" && (
             <div className="flex flex-col gap-4">
               <fieldset>
-                <legend className="mb-1.5 block font-body text-xs font-medium text-text-secondary">Cargar a *</legend>
+                <legend className="mb-1.5 block font-body text-xs font-semibold text-text-secondary">Cargar a *</legend>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cargar a">
                   {SCOPES.map((s) => (
                     <label

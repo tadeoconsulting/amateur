@@ -406,14 +406,14 @@ export const inventario: EstiloEnUso[] = [
     "rol": "etiqueta",
     "familia": "font-body",
     "tamano": "xs",
-    "peso": "medium",
+    "peso": "semibold",
     "variantes": "",
-    "usos": 5,
-    "nArchivos": 3,
+    "usos": 9,
+    "nArchivos": 7,
     "archivos": [
       "app/(admin)/admin/torneos/_components/tournament-modal.tsx",
-      "app/(admin)/admin/_components/import-players-modal.tsx",
-      "app/(jugador)/_components/my-club-card.tsx"
+      "_components/notifications-bell.tsx",
+      "app/(admin)/admin/_components/import-players-modal.tsx"
     ]
   },
   {
@@ -441,20 +441,6 @@ export const inventario: EstiloEnUso[] = [
     "archivos": [
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
       "_components/club-page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-body",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 4,
-    "nArchivos": 4,
-    "archivos": [
-      "_components/notifications-bell.tsx",
-      "app/(club)/club/gestion/_components/pagos-view.tsx",
-      "app/(club)/club/torneos/buscar/page.tsx"
     ]
   },
   {

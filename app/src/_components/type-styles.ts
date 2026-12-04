@@ -40,11 +40,37 @@ export const display = "font-heading text-5xl md:text-6xl font-bold leading-none
  */
 export const titularLanding = "lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case";
 
-/** Párrafo: 16 px (1 rem) en ambos · interlineado 1,5. */
-export const parrafo = "font-body text-base leading-normal";
+// Párrafos: siete tamaños (2026-12-03), todos en `font-body` y iguales en celular y escritorio. De 32 a 16 px tienen dos pesos, regular y
+// seminegrita; 14, 12 y 10 px solo regular. `font-body` no lleva negrita ni peso medio. El interlineado es más cerrado cuanto más grande.
 
-/** Párrafo secundario (descripciones y ayudas, en `text-text-secondary`): 14 px (0,875 rem) en ambos · interlineado 1,5. */
+/** Párrafo 32 px (2 rem) · regular · interlineado 1,25. */
+export const parrafo32 = "font-body text-[32px] leading-tight";
+/** Párrafo 32 px (2 rem) · seminegrita. */
+export const parrafo32Semibold = "font-body text-[32px] font-semibold leading-tight";
+
+/** Párrafo 24 px (1,5 rem) · regular · interlineado 1,25. */
+export const parrafo24 = "font-body text-2xl leading-tight";
+/** Párrafo 24 px (1,5 rem) · seminegrita. */
+export const parrafo24Semibold = "font-body text-2xl font-semibold leading-tight";
+
+/** Párrafo 20 px (1,25 rem) · regular · interlineado 1,375. */
+export const parrafo20 = "font-body text-xl leading-snug";
+/** Párrafo 20 px (1,25 rem) · seminegrita. */
+export const parrafo20Semibold = "font-body text-xl font-semibold leading-snug";
+
+/** Párrafo 16 px (1 rem) · regular · interlineado 1,5 (la base para leer). */
+export const parrafo = "font-body text-base leading-normal";
+/** Párrafo 16 px (1 rem) · seminegrita. */
+export const parrafoSemibold = "font-body text-base font-semibold leading-normal";
+
+/** Párrafo secundario (descripciones y ayudas, en `text-text-secondary`): 14 px (0,875 rem) · solo regular · interlineado 1,5. */
 export const parrafoSecundario = "font-body text-sm leading-normal";
+
+/** Metadato (fechas, contadores, notas): 12 px (0,75 rem) · solo regular. */
+export const metadato = "font-body text-xs";
+
+/** Párrafo mínimo: 10 px (0,625 rem) · solo regular · interlineado 1,5. El único lugar donde se permite 10 px. */
+export const parrafo10 = "font-body text-[10px] leading-normal";
 
 /** Botón o acción con letra de títulos: 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · negrita. Igual que `button-styles.ts`. */
 export const textoBoton = "font-heading text-sm md:text-base font-bold";
@@ -54,6 +80,3 @@ export const enlace = "font-semibold underline underline-offset-2";
 
 /** Etiqueta de campo: 14 px (0,875 rem) en ambos · seminegrita. Es `labelText` de `label.tsx`. */
 export const etiquetaCampo = "font-body text-sm font-semibold";
-
-/** Metadato (fechas, contadores, notas): 12 px (0,75 rem) en ambos. Es el mínimo: nada por debajo de 12 px. */
-export const metadato = "font-body text-xs";

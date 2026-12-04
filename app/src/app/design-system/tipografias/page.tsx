@@ -36,10 +36,19 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
   {
     key: "parrafo",
     label: "Párrafos",
-    que: "Texto corrido: font-body de 14 px o más.",
+    que: "Texto corrido y notas: font-body en siete tamaños (32, 24, 20, 16, 14, 12 y 10 px). De 32 a 16 px en regular y seminegrita; 14, 12 y 10 px solo regular.",
     propuesta: [
-      { nombre: "Párrafo", clases: tipo.parrafo, medida: "16 px (1 rem) en ambos · interlineado 1,5 (la base recomendada para leer)" },
-      { nombre: "Párrafo secundario", clases: tipo.parrafoSecundario, medida: "14 px (0,875 rem) en ambos · descripciones y ayudas largas" },
+      { nombre: "Párrafo 32 px · regular", clases: tipo.parrafo32, medida: "32 px (2 rem) en ambos · interlineado 1,25" },
+      { nombre: "Párrafo 32 px · seminegrita", clases: tipo.parrafo32Semibold, medida: "32 px (2 rem) · seminegrita" },
+      { nombre: "Párrafo 24 px · regular", clases: tipo.parrafo24, medida: "24 px (1,5 rem) en ambos · interlineado 1,25" },
+      { nombre: "Párrafo 24 px · seminegrita", clases: tipo.parrafo24Semibold, medida: "24 px (1,5 rem) · seminegrita" },
+      { nombre: "Párrafo 20 px · regular", clases: tipo.parrafo20, medida: "20 px (1,25 rem) en ambos · interlineado 1,375" },
+      { nombre: "Párrafo 20 px · seminegrita", clases: tipo.parrafo20Semibold, medida: "20 px (1,25 rem) · seminegrita" },
+      { nombre: "Párrafo 16 px · regular", clases: tipo.parrafo, medida: "16 px (1 rem) en ambos · interlineado 1,5 (la base recomendada para leer)" },
+      { nombre: "Párrafo 16 px · seminegrita", clases: tipo.parrafoSemibold, medida: "16 px (1 rem) · seminegrita" },
+      { nombre: "Párrafo 14 px · regular", clases: tipo.parrafoSecundario, medida: "14 px (0,875 rem) en ambos · descripciones y ayudas largas · solo regular" },
+      { nombre: "Párrafo 12 px · regular", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · fechas, contadores y notas · solo regular" },
+      { nombre: "Párrafo 10 px · regular", clases: tipo.parrafo10, medida: "10 px (0,625 rem) en ambos · el mínimo, solo para párrafos y solo regular" },
     ],
   },
   {
@@ -58,7 +67,7 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
     que: "Lo que no es título, párrafo ni clickeable: etiquetas de campo, metadatos, chips, cifras. 12 px o menos, o font-heading chico.",
     propuesta: [
       { nombre: "Etiqueta de campo", clases: tipo.etiquetaCampo, medida: "14 px (0,875 rem) en ambos, el componente Label" },
-      { nombre: "Metadato", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · el mínimo: nada por debajo de 12 px" },
+      { nombre: "Metadato", clases: tipo.metadato, medida: "12 px (0,75 rem) en ambos · es el párrafo de 12 px" },
     ],
   },
 ];
