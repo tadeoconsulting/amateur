@@ -656,12 +656,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "4xl",
     "peso": "bold",
     "variantes": "",
-    "usos": 86,
-    "nArchivos": 68,
+    "usos": 91,
+    "nArchivos": 71,
     "archivos": [
       "app/jugador/invitacion/page.tsx",
       "app/staff/invitacion/page.tsx",
-      "app/delegado/co-delegado/[token]/page.tsx"
+      "app/(jugador)/jugador/mi-club/page.tsx"
     ]
   },
   {
@@ -718,32 +718,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/match-sheet.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
       "app/(landing)/_components/hero.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "font-heading",
-    "tamano": "3xl",
-    "peso": "bold",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(jugador)/jugador/mi-club/page.tsx",
-      "app/(club)/club/seguimiento/_components/asistencia-view.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "3xl",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "app/(landing)/_components/hero.tsx",
-      "app/(landing)/_components/public-tournaments.tsx"
     ]
   },
   {

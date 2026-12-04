@@ -67,7 +67,7 @@ export default function InputsPage() {
     <>
       <header className="mb-10">
         <p className="font-heading text-xs font-semibold uppercase tracking-[0.08em] text-verification">Components</p>
-        <h1 className="mt-2 font-heading text-3xl font-bold text-text-primary">Campos, selectores y desplegables</h1>
+        <h1 className="mt-2 font-heading text-4xl font-bold text-text-primary">Campos, selectores y desplegables</h1>
         <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-text-secondary">
           Un solo estilo para todos los campos de la plataforma y un solo desplegable, Picklist, con tres variantes: selector, selector de varios y menú de acciones. Cada control de esta página es el componente real: pruébalo con el
           ratón, el teclado y el dedo. Medidas: radio de 8 px, relleno de 12 px (alto de unos 46 px en escritorio y 50 px en el celular), letra de 16 px en el celular y 14 px desde 768 px.

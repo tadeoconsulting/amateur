@@ -109,7 +109,7 @@ export default function TipografiasPage() {
     <>
       <header className="mb-8">
         <p className="text-xs font-semibold tracking-[0.08em] text-verification uppercase">Foundations</p>
-        <h1 className="mt-2 font-heading text-3xl font-bold text-text-primary">Tipografías en uso</h1>
+        <h1 className="mt-2 font-heading text-4xl font-bold text-text-primary">Tipografías en uso</h1>
         <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-text-secondary">
           Todas las combinaciones de familia, tamaño y peso que usa hoy la plataforma ({inventario.length} estilos, {total} usos), agrupadas
           por su papel. Arriba de cada papel, la escala confirmada. El papel se deduce del elemento y las clases: revisarlo. Foto del código

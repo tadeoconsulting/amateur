@@ -72,7 +72,7 @@ export function PublicTournaments() {
                   className="lc-card group flex h-full flex-col p-6 transition-colors hover:border-[var(--lc-lime)]"
                 >
                   <div className="mb-5 flex items-start justify-between gap-3">
-                    <h3 className="lc-display text-3xl !leading-[1]">{t.name}</h3>
+                    <h3 className="font-heading font-bold text-4xl !leading-[1]">{t.name}</h3>
                     {badge && (
                       <span
                         className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold ${

@@ -111,7 +111,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
         </h2>
         <div className="mt-2 rounded-xl bg-btn-regular p-4">
           <p className="font-body text-sm text-text-secondary">Últimos {att.windowDays} días</p>
-          <p className="font-heading text-3xl font-bold text-text-primary">{att.percent === null ? "Sin datos" : `${att.percent}%`}</p>
+          <p className="font-heading text-4xl font-bold text-text-primary">{att.percent === null ? "Sin datos" : `${att.percent}%`}</p>
           {att.percent !== null && (
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={att.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Mi asistencia">
               <div className={`h-full rounded-full ${att.percent < 50 ? "bg-red" : "bg-verification"}`} style={{ width: `${att.percent}%` }} />
@@ -148,7 +148,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               {pay.owed > 0 ? (
                 <>
                   <p className="font-body text-sm text-text-secondary">Debes</p>
-                  <p className="font-heading text-3xl font-bold text-text-primary">{formatSolesAmount(pay.owed)}</p>
+                  <p className="font-heading text-4xl font-bold text-text-primary">{formatSolesAmount(pay.owed)}</p>
                   {pay.overdue > 0 && (
                     <p className="font-body text-xs text-text-secondary">
                       De eso, <strong className="text-text-primary">{formatSolesAmount(pay.overdue)}</strong> ya venció ({countLabel(pay.overdueMonths, "mes", "meses")}).

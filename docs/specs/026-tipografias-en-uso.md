@@ -45,6 +45,7 @@ Es una deducción para revisar; no se aplica sola.
 - **20 px:** `font-heading text-xl font-bold` (H3). Reemplaza a `text-lg font-bold md:text-xl` (18/20 px): 37 usos en 26 archivos.
 - **48/60 px:** `font-heading text-5xl font-bold md:text-6xl` (display). Reemplaza a `lc-display text-5xl md:text-6xl` (marcador del hero y números de «Cómo funciona») y suma la familia y el peso al marcador de la planilla.
 - **36 px:** `font-heading text-4xl font-bold` (H1). Reemplaza a `text-2xl font-bold md:text-[32px]` (24/32 px, 83 títulos de página), a `text-[32px]` (la selección de perfil) y a `lc-display text-4xl` (los títulos de pasos de la landing). El H1 es ahora un solo tamaño en celular y escritorio, y se quitaron los `@2xl:text-3xl` de la cabecera de club y de torneo.
+- **30 px:** `font-heading text-3xl font-bold` y `lc-display text-3xl` se adaptan al H1, `font-heading text-4xl font-bold` (36 px): 15 usos de letra de títulos (cifras de asistencia y pagos del jugador y de la asistencia del club, y los 12 títulos de las páginas del design system) y 2 de la landing (el nombre del torneo en «Torneos en Amateur» y la inicial de los equipos del hero). Quedan en 30 px, sin letra de títulos, el marcador de la ficha del partido y la hora de la planilla (`text-3xl` en letra de texto).
 - **24 px:** el H2 `font-heading text-xl font-bold md:text-2xl`, que ya quedó el 2026-12-03 (abajo).
 Los titulares de la landing de 72 px y más siguen con `lc-display`. Lo cuida una prueba en `tipografia-escala.test.mjs`.
 

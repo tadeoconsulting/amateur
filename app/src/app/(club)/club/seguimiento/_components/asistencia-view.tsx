@@ -106,7 +106,7 @@ function Averages({ clubId }: { clubId: string }) {
     <div className="px-4">
       <section aria-label="Asistencia del club" className="mt-2 rounded-xl bg-btn-regular p-4">
         <p className="font-body text-sm text-text-secondary">Asistencia promedio · últimos 90 días</p>
-        <p className="font-heading text-3xl font-bold text-text-primary">{data.club.percent === null ? "Sin datos" : `${data.club.percent}%`}</p>
+        <p className="font-heading text-4xl font-bold text-text-primary">{data.club.percent === null ? "Sin datos" : `${data.club.percent}%`}</p>
         <p className="font-body text-xs text-text-secondary">
           {data.club.sessions === 0 ? "Aún no hay entrenamientos con asistencia marcada." : `${data.club.sessions} ${data.club.sessions === 1 ? "entrenamiento" : "entrenamientos"} con asistencia. Las justificadas no restan.`}
         </p>

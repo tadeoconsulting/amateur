@@ -125,7 +125,9 @@ test("los estilos de título son uno por nivel: sin 24/32 px del H1 ni 18/20 px 
       const h1Viejo = clases.includes("md:text-[32px]") || clases.includes("text-[32px]") || clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-2xl"));
       const h3Viejo = clases.includes("font-heading") && clases.includes("text-lg") && clases.includes("md:text-xl");
       const lcViejo = clases.includes("lc-display") && (clases.includes("text-4xl") || (clases.includes("text-5xl") && clases.includes("md:text-6xl")));
-      if (h1Viejo || h3Viejo || lcViejo) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+      // 30 px (2026-12-03): `font-heading text-3xl font-bold` y `lc-display text-3xl` se unieron al H1 de 36 px.
+      const treinta = clases.includes("text-3xl") && (clases.includes("font-heading") || clases.includes("lc-display"));
+      if (h1Viejo || h3Viejo || lcViejo || treinta) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
     }
   }
   assert.deepEqual(malos, [], "usa titulo1 (text-4xl), titulo3 (text-xl) o display de @/_components/type-styles");

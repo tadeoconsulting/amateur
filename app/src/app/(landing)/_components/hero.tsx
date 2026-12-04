@@ -134,7 +134,7 @@ function Team({ initial, name, dark = false }: { initial: string; name: string; 
   return (
     <div className="flex flex-col items-center gap-2">
       <span
-        className={`lc-display flex h-14 w-12 items-center justify-center rounded-b-2xl rounded-t-md text-3xl ${
+        className={`font-heading font-bold flex h-14 w-12 items-center justify-center rounded-b-2xl rounded-t-md text-4xl ${
           dark ? "bg-[#1f5a39] text-white" : "bg-[var(--lc-ink)]/10 text-[var(--lc-ink)]"
         }`}
       >
