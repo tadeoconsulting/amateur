@@ -98,7 +98,7 @@ export function StandingsTable({
                 {!compact && <td className="hidden px-2 py-2.5 text-center text-text-secondary md:table-cell">{row.goalsFor}</td>}
                 {!compact && <td className="hidden px-2 py-2.5 text-center text-text-secondary md:table-cell">{row.goalsAgainst}</td>}
                 <td className="px-2 py-2.5 text-center text-text-secondary">{row.goalDifference > 0 ? `+${row.goalDifference}` : row.goalDifference}</td>
-                <td className="px-2 py-2.5 text-center font-heading font-bold text-text-primary">{row.points}<PointsDelta delta={row.pointsDelta} /></td>
+                <td className="px-2 py-2.5 text-center font-semibold text-text-primary">{row.points}<PointsDelta delta={row.pointsDelta} /></td>
               </tr>
             ))}
           </tbody>

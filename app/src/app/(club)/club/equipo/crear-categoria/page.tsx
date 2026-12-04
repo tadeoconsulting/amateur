@@ -229,7 +229,7 @@ function CrearCategoriaContent({ clubId }: { clubId: string }) {
                     {dt.firstName[0]}{dt.lastName[0]}
                   </div>
                   <div className="min-w-0 flex-1 text-left">
-                    <span className="font-heading font-bold text-text-primary">
+                    <span className="font-semibold text-text-primary">
                       {dt.firstName} {dt.lastName}
                     </span>
                     <p className="text-sm text-text-secondary">

@@ -176,7 +176,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
         <span className="font-body text-sm text-text-secondary">de {standing.total}{standing.groupName ? ` en ${standing.groupName}` : ""}</span>
       </p>
       <p className="mt-1 font-body text-base leading-normal text-text-primary">
-        <strong className="font-heading">{standing.points}</strong> {standing.points === 1 ? "punto" : "puntos"} · {standing.played} PJ
+        <strong className="font-semibold">{standing.points}</strong> {standing.points === 1 ? "punto" : "puntos"} · {standing.played} PJ
       </p>
       {qualifies !== null && (
         <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-body text-xs font-semibold  ${qualifies ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>
@@ -295,7 +295,7 @@ function ResultsTab({ matches, clubId, club, players }: { matches: MatchListItem
 
       {top && (
         <p className="font-body text-sm text-text-secondary">
-          Goleador del equipo: <strong className="font-heading text-text-primary">{top.name}</strong> con {top.goals} {top.goals === 1 ? "gol" : "goles"}.
+          Goleador del equipo: <strong className="text-text-primary">{top.name}</strong> con {top.goals} {top.goals === 1 ? "gol" : "goles"}.
         </p>
       )}
     </div>

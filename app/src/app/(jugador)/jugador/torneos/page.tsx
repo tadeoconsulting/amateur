@@ -83,7 +83,7 @@ function MatchCard({ match, now }: { match: MatchListItem; now: number }) {
         <div className="flex w-20 shrink-0 flex-col items-center gap-1.5 text-center font-body text-xs text-text-primary">
           {live ? (
             <>
-              <span className="font-heading font-bold text-verification">
+              <span className="font-semibold text-verification">
                 {isStale(match.startedAt, now, match.tournament?.minutesPerHalf) ? "En juego" : `${liveMinute(match.startedAt, now)}”`}
               </span>
               <span>Fecha {match.matchday}</span>

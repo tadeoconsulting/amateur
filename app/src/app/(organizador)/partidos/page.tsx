@@ -80,7 +80,7 @@ function FechaGrupo({ titulo, rango, matches, abierta }: { titulo: string; rango
           <span className="ml-2 font-body text-xs text-text-secondary">{rango}</span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className="font-body text-xs tabular-nums text-text-secondary">
+          <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">
             {matches.length} {matches.length === 1 ? "partido" : "partidos"}
           </span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-text-secondary transition-transform group-open:rotate-180">

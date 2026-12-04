@@ -49,7 +49,7 @@ function DataTable({ caption, head, rows }: { caption: string; head: string[]; r
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-brand-200 py-2 pr-3 font-heading font-bold text-text-primary">
+              <th key={h} scope="col" className="border-b border-brand-200 py-2 pr-3 font-semibold text-text-primary">
                 {h}
               </th>
             ))}

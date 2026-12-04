@@ -221,7 +221,7 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
             >
               <span className="font-body text-xs uppercase text-text-secondary">{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
               <span className={`flex h-7 w-full items-center justify-center rounded-md font-body text-xs font-semibold  ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
-              <span className="font-body text-xs tabular-nums text-text-secondary">
+              <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">
                 {e.goalsFor}-{e.goalsAgainst}
               </span>
             </li>

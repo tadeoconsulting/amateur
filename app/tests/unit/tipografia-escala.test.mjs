@@ -277,3 +277,13 @@ test("los rótulos de 12 y 14 px van en DM Sans, no en letra de títulos", () =>
   }
   assert.deepEqual(malos, [], "usa etiqueta14 o etiqueta12 de @/_components/type-styles (font-body font-semibold)");
 });
+
+// Etiquetas, solo tres (2026-12-04): el inventario (que regenera `scripts/inventario-tipografias.mjs`) no puede traer otra combinación.
+test("el inventario de Etiquetas tiene solo tres estilos: DM Sans seminegrita de 16, 14 y 12 px", async () => {
+  const { inventario } = await import("../../src/app/design-system/tipografias/inventario.ts");
+  const malos = inventario
+    .filter((e) => e.rol === "etiqueta")
+    .filter((e) => !(e.familia === "font-body" && e.peso === "semibold" && ["base", "sm", "xs"].includes(e.tamano) && e.variantes === ""))
+    .map((e) => `${e.familia} ${e.tamano} ${e.peso} ${e.variantes} (${e.archivos[0]})`);
+  assert.deepEqual(malos, [], "una etiqueta es etiqueta16, etiqueta14 o etiqueta12 de @/_components/type-styles; vuelve a correr el inventario");
+});

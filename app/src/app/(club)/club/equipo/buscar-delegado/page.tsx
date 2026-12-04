@@ -137,7 +137,7 @@ export default function BuscarDelegadoPage() {
                       {person.lastName[0]}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading font-bold text-text-primary">
+                      <p className="font-semibold text-text-primary">
                         {person.firstName} {person.lastName}
                       </p>
                       <p className="text-sm text-text-secondary">

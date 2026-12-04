@@ -70,7 +70,7 @@ export function MatchRow({
         <div className="w-20 shrink-0 text-right">
           {statusLabel}
           {match.groupName && <p className="mt-0.5 truncate font-body text-xs text-text-secondary">{match.groupName}</p>}
-          {playedAt && <p className="mt-0.5 font-body text-xs tabular-nums text-text-secondary">{playedAt}</p>}
+          {playedAt && <p className="mt-0.5 font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</p>}
         </div>
       </div>
 
@@ -90,7 +90,7 @@ export function MatchRow({
           </span>
           {(played || isUnscheduled(match)) && statusLabel}
           {match.groupName && <span className="font-body text-xs text-text-secondary">{match.groupName}</span>}
-          {playedAt && <span className="font-body text-xs tabular-nums text-text-secondary">{playedAt}</span>}
+          {playedAt && <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</span>}
         </div>
         <div className="flex min-w-0 items-center gap-3">
           <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />

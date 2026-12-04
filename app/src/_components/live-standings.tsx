@@ -39,7 +39,7 @@ export function LiveStandingsNotice() {
     <p role="status" className="mb-2 flex items-center gap-2 px-1 font-body text-xs text-text-secondary">
       <span className={`h-2 w-2 shrink-0 animate-pulse rounded-full ${MATCH_TONE.live.dot} motion-reduce:animate-none`} aria-hidden="true" />
       <span>
-        <strong className="font-heading text-text-primary">Tabla en vivo</strong>: cuenta los partidos que se están jugando con el marcador de ahora. Se confirma al finalizar.
+        <strong className="text-text-primary">Tabla en vivo</strong>: cuenta los partidos que se están jugando con el marcador de ahora. Se confirma al finalizar.
       </span>
     </p>
   );

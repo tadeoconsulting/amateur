@@ -332,7 +332,7 @@ function ClubEquipoContent({
                         className="flex items-center justify-between border-b border-brand-200 py-4 last:border-0"
                       >
                         <div>
-                          <p className="font-heading font-bold text-text-primary">{cat.name}</p>
+                          <p className="font-semibold text-text-primary">{cat.name}</p>
                           <p className="text-sm text-text-secondary">{cat.playerCount} integrantes</p>
                         </div>
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-text-secondary">
@@ -390,7 +390,7 @@ function ClubEquipoContent({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-heading font-bold text-text-primary">
+                    <span className="font-semibold text-text-primary">
                       {member.firstName} {member.lastName}
                     </span>
                   </div>

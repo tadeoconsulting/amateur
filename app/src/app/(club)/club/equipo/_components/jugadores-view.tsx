@@ -43,7 +43,7 @@ export function JugadoresView({ clubId }: { clubId: string }) {
             className="flex items-center justify-between border-b border-brand-200 py-4 last:border-0"
           >
             <div>
-              <p className="font-heading font-bold text-text-primary">{cat.name}</p>
+              <p className="font-semibold text-text-primary">{cat.name}</p>
               <p className="text-sm text-text-secondary">{cat.playerCount} jugadores</p>
             </div>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-text-secondary">
@@ -57,7 +57,7 @@ export function JugadoresView({ clubId }: { clubId: string }) {
             className="flex items-center justify-between border-b border-brand-200 py-4 last:border-0"
           >
             <div>
-              <p className="font-heading font-bold text-text-primary">Sin categoría</p>
+              <p className="font-semibold text-text-primary">Sin categoría</p>
               <p className="text-sm text-text-secondary">{uncategorized?.length} jugadores</p>
             </div>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-text-secondary" aria-hidden="true">
