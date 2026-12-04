@@ -62,7 +62,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
   if (error || !info) {
     return (
       <section className="px-4 py-20 text-center">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Este equipo no juega en este torneo</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este equipo no juega en este torneo</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">El enlace puede estar incompleto o el equipo ya no está inscrito.</p>
         <Link href={tournamentPath} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-heading text-sm md:text-base font-bold text-text-primary">
           Volver al torneo
@@ -102,7 +102,7 @@ export function ClubPage({ tournamentId, clubId, tournamentPath, pub = false }: 
           </span>
           <div className="min-w-0">
             <p className="font-body text-xs text-white/80">{[tournament.name, info.groupName].filter(Boolean).join(" · ")}</p>
-            <h1 className="mt-0.5 font-heading text-2xl md:text-[32px] font-bold leading-tight @2xl:text-3xl">{club.name}</h1>
+            <h1 className="mt-0.5 font-heading text-4xl font-bold leading-tight">{club.name}</h1>
             {/* Campeón del torneo (especificación 027). */}
             {info.isChampion && <ChampionSeal className="mt-2" />}
           </div>
@@ -149,7 +149,7 @@ const ordinal = (n: number) => `${n}.º`;
 function BracketStatusCard({ status, cuadroHref }: { status: NonNullable<ReturnType<typeof clubBracketStatus>>; cuadroHref: string }) {
   return (
     <section className="rounded-xl border border-border-primary p-4">
-      <h2 className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">En el cuadro</h2>
+      <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">En el cuadro</h2>
       <p className={`mt-2 ${titulo2} text-text-primary`}>{status.label}</p>
       <Link href={cuadroHref} className="mt-4 flex min-h-11 w-full items-center justify-center rounded-lg border border-border-primary px-3 font-heading text-xs font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary">
         Ver el cuadro
@@ -162,7 +162,7 @@ function PositionCard({ standing, qualifyCount, tableHref }: { standing: NonNull
   const qualifies = qualifyCount !== null ? standing.rank <= qualifyCount : null;
   return (
     <section className="rounded-xl border border-border-primary p-4">
-      <h2 className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">
+      <h2 className="flex items-center gap-2 font-heading text-base font-bold leading-snug text-text-secondary">
         Posición en la tabla
         {standing.live && (
           <span className="inline-flex items-center gap-1 rounded-full bg-red/10 px-2 py-0.5 text-xs text-red">
@@ -206,7 +206,7 @@ function MatchesTab({ matches, tournamentPath }: { matches: MatchListItem[]; tou
         <div className="flex flex-col gap-3">
           {sections.map((section) => (
             <section key={section.key} aria-label={section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL} className="@container overflow-hidden rounded-xl border border-border-primary">
-              <h3 className="bg-btn-regular px-4 py-2 font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
+              <h3 className="bg-btn-regular px-4 py-2 font-heading text-xl font-bold leading-snug text-text-primary">{section.date ? formatMatchDate(section.date) : UNSCHEDULED_LABEL}</h3>
               {section.matches.map((match, i) => (
                 <MatchRow key={match.id} match={match} first={i === 0} href={`${tournamentPath}/partido/${match.id}`} />
               ))}

@@ -100,7 +100,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!user?.roles.includes("ADMIN")) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-brand-50 px-6 text-center">
-        <p className="font-heading text-lg text-text-primary">Sin acceso</p>
+        <p className="font-heading text-lg font-bold text-text-primary">Sin acceso</p>
         <p className="font-body text-sm text-text-secondary">Esta sección es solo para administradores.</p>
         <Link href="/admin/login" className="font-heading text-sm md:text-base font-bold text-text-primary underline">
           Ingresar como administrador

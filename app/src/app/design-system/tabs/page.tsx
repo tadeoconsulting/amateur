@@ -51,7 +51,7 @@ export default function TabsPage() {
     <>
       <header className="mb-10">
         <p className="text-xs font-semibold tracking-[0.08em] text-verification uppercase">Components</p>
-        <h1 className="mt-2 font-heading text-3xl font-bold text-text-primary">Tabs</h1>
+        <h1 className="mt-2 font-heading text-4xl font-bold text-text-primary">Tabs</h1>
         <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-text-secondary">
           Un solo componente con cuatro variantes. Importado desde <code className="rounded bg-brand-300 px-1 text-xs">@/_components/tabs</code>; no se arman tabs a mano
           (una prueba lo verifica). Reemplaza a PillTabs, SubTabs y CategoryTabs.

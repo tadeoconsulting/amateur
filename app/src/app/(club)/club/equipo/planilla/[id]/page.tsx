@@ -193,7 +193,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             className="w-full max-w-[430px] rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
+            <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">
               Elige el ajustes del usuario
             </h3>
             <div className="mt-4 space-y-1">
@@ -224,7 +224,7 @@ function EditStaffContent({ clubId }: { clubId: string }) {
             className="w-full max-w-[430px] rounded-t-2xl bg-white px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
+            <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">
               ¿Quitar a {member.firstName} {member.lastName} del equipo?
             </h3>
             <p className="mt-2 text-sm text-text-secondary">

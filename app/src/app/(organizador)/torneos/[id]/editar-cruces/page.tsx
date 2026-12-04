@@ -146,7 +146,7 @@ export default function EditarCrucesPage() {
       </header>
 
       <div className="px-4">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Editar cruces</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Editar cruces</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">
           Cambia un equipo o mueve un partido a otra fecha. Cada equipo juega una sola vez por fecha; los cambios se guardan juntos.
           {groups.includes(LLAVES) && " En las llaves se cambian los equipos de los cruces que aún no se juegan."}

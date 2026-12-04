@@ -156,7 +156,7 @@ export function MatchEditor({
           <div className="mb-4 flex justify-center">
             <div className="h-1 w-10 rounded-full bg-brand-300" />
           </div>
-          <h3 className="mb-4 text-center font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">
+          <h3 className="mb-4 text-center font-heading text-xl font-bold leading-snug text-text-primary">
             {editing ? "Editar partido" : "Agregar partido"}
           </h3>
 

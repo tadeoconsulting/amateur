@@ -76,7 +76,7 @@ function NuevaTemporada({ organizerId }: { organizerId: string }) {
     <div className="w-full pb-10 md:mx-auto md:max-w-xl">
       <BackHeader onBack={() => router.push("/torneos?tab=temporadas")} label="Temporadas" />
       <div className="px-4">
-        <h1 className="mb-1 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Crear temporada</h1>
+        <h1 className="mb-1 font-heading text-4xl font-bold leading-tight text-text-primary">Crear temporada</h1>
         <p className="mb-6 font-body text-sm text-text-secondary">
           La Apertura define los equipos de toda la temporada. Cuando termine, creas el Clausura con los mismos equipos, y con los dos
           se arma la tabla General.

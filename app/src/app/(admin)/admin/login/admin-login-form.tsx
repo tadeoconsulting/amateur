@@ -67,7 +67,7 @@ export function AdminLoginForm({ next }: { next: string | null }) {
           </div>
         </div>
 
-        <h1 className="mb-1 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Ingreso de administrador</h1>
+        <h1 className="mb-1 font-heading text-4xl font-bold leading-tight text-text-primary">Ingreso de administrador</h1>
         <p className="mb-6 font-body text-sm text-text-secondary">Solo para cuentas de administración.</p>
 
         <form onSubmit={submit} className="flex flex-col gap-3">

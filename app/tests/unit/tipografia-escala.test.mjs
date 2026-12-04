@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { titulo1, titulo2, titulo3, titulo4, titulo5 } from "../../src/_components/type-styles.ts";
+import { titulo1, titulo2, titulo3, titulo4, titulo5, titularLanding } from "../../src/_components/type-styles.ts";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const FUERA = ["design-system", "(landing)", "email-templates.ts", "type-styles.ts"];
@@ -23,29 +23,55 @@ const fuentes = archivos(src).map((p) => ({ archivo: relative(src, p), texto: re
 /** Los tokens de tamaño, peso e interlineado de un estilo (sin la familia). */
 const medidas = (estilo) => estilo.split(" ").filter((t) => /(^|:)text-|font-(bold|semibold|medium|normal)|leading-/.test(t));
 
-test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
+// Mínimo: 12 px, salvo el párrafo de 10 px (2026-12-03): `font-body text-[10px]` en regular, sin letra de títulos ni negrita. 11 y 13 px no existen.
+test("nada por debajo de 12 px ni en 11 o 13 px, salvo el párrafo de 10 px (font-body regular)", () => {
   const malos = [];
   for (const { archivo, texto } of fuentes) {
     // Las iniciales dentro de un escudo (`textSize` de ClubCrest) son parte del dibujo, no texto para leer.
-    for (const m of texto.matchAll(/(textSize="\s*)?text-\[(10|11|13)px\]/g)) if (!m[1]) malos.push(`${archivo}: ${m[0]}`);
+    for (const m of texto.matchAll(/(textSize="\s*)?text-\[(10|11|13)px\]/g)) {
+      if (m[1]) continue;
+      if (m[2] === "10") {
+        const ini = texto.lastIndexOf('"', m.index);
+        const fin = texto.indexOf('"', m.index);
+        const clases = texto.slice(ini + 1, fin).split(/\s+/);
+        const regular = clases.includes("font-body") && !clases.includes("font-heading") && !clases.some((c) => /^font-(bold|semibold|medium)$/.test(c));
+        if (regular) continue;
+      }
+      malos.push(`${archivo}: ${m[0]}`);
+    }
   }
-  assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
+  assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px); 10 px solo como font-body text-[10px] regular (parrafo10)");
 });
 
-// 18 px en letra de títulos (2026-11-29): un solo estilo, el H4 `font-heading text-lg` (sin negrita, igual en celular y
-// escritorio). `text-lg font-bold` solo existe como celular del H3 (`text-lg md:text-xl`). Los ajustes `cancha:` quedan.
-test("18 px en letra de títulos es el H4: font-heading text-lg, sin negrita", () => {
+// Los pesos de `font-body` (2026-12-03): regular o seminegrita; ni negrita ni peso medio. Los controles con su propia especificación
+// (los tabs, el menú desplegable y el menú de la cuenta, especificación 024) conservan su negrita.
+const CONTROLES = ["_components/tabs.tsx", "_components/picklist.tsx", "_components/account-menu.tsx"];
+test("font-body no lleva font-bold ni font-medium: solo regular o font-semibold", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    if (CONTROLES.includes(archivo)) continue;
+    for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
+      const c = m[1].split(/\s+/);
+      if (c.includes("font-body") && (c.includes("font-bold") || c.includes("font-medium"))) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa font-semibold");
+});
+
+// 18 px en letra de títulos: un solo estilo, el H4 `font-heading text-lg font-bold` (igual en celular y escritorio). Era sin
+// negrita hasta el 2026-12-03, cuando el usuario pidió que fuera negrita. Los ajustes `cancha:` quedan.
+test("18 px en letra de títulos es el H4: font-heading text-lg font-bold", () => {
   const malos = [];
   for (const { archivo, texto } of fuentes) {
     for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
       const c = m[1].split(/\s+/);
       if (!c.includes("font-heading") || c.some((t) => t.startsWith("cancha:"))) continue;
-      const lgNegrita = c.includes("text-lg") && c.includes("font-bold") && !c.includes("md:text-xl");
+      const lgSinNegrita = c.includes("text-lg") && !c.includes("font-bold");
       const baseALg = c.includes("text-base") && c.includes("md:text-lg");
-      if (lgNegrita || baseALg) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+      if (lgSinNegrita || baseALg) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa titulo4 (font-heading text-lg) de @/_components/type-styles");
+  assert.deepEqual(malos, [], "usa titulo4 (font-heading text-lg font-bold) de @/_components/type-styles");
 });
 
 // Etiqueta en letra de títulos (2026-11-29): «font-heading text-xs» va siempre en seminegrita, nunca en negrita. Los ajustes
@@ -82,12 +108,34 @@ test("las cifras grandes usan el display único (48 px celular, 60 px escritorio
       if (sueltoSeis || (cinco && !conPar)) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: text-5xl md:text-6xl leading-none");
+  assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: font-heading text-5xl md:text-6xl font-bold leading-none");
 });
 
-// H2 (2026-11-29): «text-xl md:text-2xl», «text-2xl» y el «text-xl sm:text-2xl» de la landing eran tres estilos para lo mismo;
-// ahora 24 px solo existe como escritorio del H2 (`md:text-2xl`) o celular del H1 (`text-2xl md:text-[32px]`).
-test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto", () => {
+// H2 único (2026-12-03): `lc-display text-xl md:text-2xl` (la franja de la landing) era un segundo estilo para lo mismo que
+// `font-heading text-xl font-bold md:text-2xl`; el estilo de sección es uno solo, en la plataforma y en la landing.
+test("no hay un segundo estilo de sección: `lc-display` no lleva text-xl ni md:text-2xl", () => {
+  const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
+  const todos = (dir) =>
+    readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      if (p.includes("design-system")) return [];
+      if (statSync(p).isDirectory()) return todos(p);
+      return /\.tsx?$/.test(n) ? [p] : [];
+    });
+  const malos = [];
+  for (const p of todos(raiz)) {
+    for (const linea of readFileSync(p, "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      if (clases.includes("lc-display") && (clases.includes("text-xl") || clases.includes("md:text-2xl"))) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "el H2 es font-heading text-xl font-bold md:text-2xl");
+});
+
+// Escala de títulos (2026-12-03): el H1 es `font-heading text-4xl font-bold` (36 px fijo), el H3 `font-heading text-xl font-bold` (20 px
+// fijo), el display `font-heading text-5xl md:text-6xl font-bold` y el H2 sigue en `text-xl md:text-2xl`. Ya no existen los
+// tamaños 24/32 px del H1 ni 18/20 px del H3, ni una versión `lc-display` de estos estilos.
+test("los estilos de título son uno por nivel: sin 24/32 px del H1 ni 18/20 px del H3, y sin `lc-display` de 36 a 60 px", () => {
   const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
   const todos = (dir) =>
     readdirSync(dir).flatMap((n) => {
@@ -100,11 +148,15 @@ test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto",
   for (const p of todos(raiz)) {
     for (const linea of readFileSync(p, "utf8").split("\n")) {
       const clases = linea.split(/[\s"`{}]+/);
-      const suelto = clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-[32px]"));
-      if (suelto) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+      const h1Viejo = clases.includes("md:text-[32px]") || clases.includes("text-[32px]") || clases.includes("sm:text-2xl") || (clases.includes("text-2xl") && !clases.includes("md:text-2xl"));
+      const h3Viejo = clases.includes("font-heading") && clases.includes("text-lg") && clases.includes("md:text-xl");
+      const lcViejo = clases.includes("lc-display") && (clases.includes("text-4xl") || (clases.includes("text-5xl") && clases.includes("md:text-6xl")));
+      // 30 px (2026-12-03): `font-heading text-3xl font-bold` y `lc-display text-3xl` se unieron al H1 de 36 px.
+      const treinta = clases.includes("text-3xl") && (clases.includes("font-heading") || clases.includes("lc-display"));
+      if (h1Viejo || h3Viejo || lcViejo || treinta) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa titulo2 (text-xl md:text-2xl) o titulo1 (text-2xl md:text-[32px]) de @/_components/type-styles");
+  assert.deepEqual(malos, [], "usa titulo1 (text-4xl), titulo3 (text-xl) o display de @/_components/type-styles");
 });
 
 // El nivel va con el elemento; el título de una tarjeta es un H4 en cualquier elemento salvo <h1>.
@@ -117,8 +169,9 @@ for (const [etiqueta, estilo, nombre] of [
   ["h6", titulo5, "titulo5"],
 ]) {
   test(`los <${etiqueta}> con letra de títulos usan ${nombre}`, () => {
+    // El H4 (título de tarjeta) y el H5 (encabezado chico, 16 px desde el 2026-12-03) valen en cualquier elemento salvo <h1>.
     const esTarjeta = (clases) =>
-      etiqueta !== "h1" && medidas(titulo4).every((t) => clases.includes(t)) && !clases.includes("font-bold") && !clases.some((c) => c.startsWith("md:text-"));
+      etiqueta !== "h1" && [titulo4, titulo5].some((e) => medidas(e).every((t) => clases.includes(t))) && !clases.some((c) => c.startsWith("md:text-"));
     const malos = [];
     const re = new RegExp(`<${etiqueta}\\b[^>]*?className=\\{?["\`]([^"\`]*font-heading[^"\`]*)["\`]`, "g");
     for (const { archivo, texto } of fuentes) {
@@ -135,3 +188,33 @@ for (const [etiqueta, estilo, nombre] of [
     assert.deepEqual(malos, [], `usa las medidas de ${nombre} (@/_components/type-styles)`);
   });
 }
+
+// Titular de la landing (2026-12-03): cinco variantes (`clamp(3rem,9vw,6.5rem)`, `clamp(3rem,8vw,6rem)`, `text-5xl sm:text-7xl`, el `lg:` del
+// hero y la elegida) quedaron en una sola, `titularLanding` de type-styles. La franja `effort` (más grande, 168 px) es aparte.
+test("los titulares grandes de la landing usan el titularLanding de type-styles", () => {
+  const dir = fileURLToPath(new URL("../../src/app/(landing)/_components/", import.meta.url));
+  const malos = [];
+  for (const n of readdirSync(dir)) {
+    if (!n.endsWith(".tsx") || n === "effort.tsx") continue;
+    for (const linea of readFileSync(join(dir, n), "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      const grande = clases.some((c) => /^(sm:|lg:)?text-\[clamp\(/.test(c)) || clases.includes("sm:text-7xl");
+      if (grande && !linea.includes(titularLanding)) malos.push(`${n}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], `usa ${titularLanding}`);
+});
+
+// Los titulares grandes de la landing van en altas y bajas (2026-12-03): `lc-display` pone mayúsculas, así que llevan `normal-case`.
+test("los titulares grandes de la landing van en altas y bajas (normal-case)", () => {
+  const dir = fileURLToPath(new URL("../../src/app/(landing)/_components/", import.meta.url));
+  const malos = [];
+  for (const n of readdirSync(dir)) {
+    if (!n.endsWith(".tsx")) continue;
+    for (const linea of readFileSync(join(dir, n), "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      if (clases.includes("lc-display") && clases.some((c) => /^text-\[clamp\(/.test(c)) && !clases.includes("normal-case")) malos.push(`${n}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "agrega normal-case al titular");
+});

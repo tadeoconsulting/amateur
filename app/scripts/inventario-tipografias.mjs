@@ -46,7 +46,7 @@ function papel({ familia, tamano, clasesTexto, tag, archivo }) {
   if ((tag && CLICK.has(tag)) || /\b(cursor-pointer|hover:)/.test(clasesTexto) || archivo.endsWith("button-styles.ts")) return "clickeable";
   // Una cifra (marcador, dorsal, goles: `tabular-nums`) no es un título aunque sea grande: es un dato (salvo el display).
   if (/\btabular-nums\b/.test(clasesTexto) && !(n !== null && n >= 48)) return "etiqueta";
-  if (/^h[1-6]$/.test(tag ?? "") || familia === "lc-display" || (n !== null && n >= 20) || (familia === "font-heading" && n !== null && n >= 16)) return "titulo";
+  if (/^h[1-6]$/.test(tag ?? "") || familia === "lc-display" || (familia !== "font-body" && n !== null && n >= 20) || (familia === "font-heading" && n !== null && n >= 16)) return "titulo";
   if ((familia === "font-body" || familia === "font-mono") && (n === null || n >= 14) && !["label", "input", "textarea", "select"].includes(tag ?? "")) return "parrafo";
   return "etiqueta";
 }
@@ -72,7 +72,7 @@ for (const archivo of archivos(SRC)) {
       if (f && !f[1]) familia = f[2];
       else if (s && !s[1]) tamano = s[2];
       else if (w && !w[1]) peso = w[2];
-      else if (s || w) variantes.push(t);
+      else if (s || w || t === "normal-case") variantes.push(t); // `normal-case`: los titulares de la landing en altas y bajas (2026-12-03)
     }
     if (!familia) continue;
     const rol = papel({ familia, tamano, clasesTexto: m[1], tag: etiqueta(texto, m.index), archivo: rel });

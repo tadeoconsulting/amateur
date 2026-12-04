@@ -29,7 +29,7 @@ export default function JugadorMiClubPage() {
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mi club</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Mi club</h1>
       </div>
 
       {loading && <PageSpinner />}
@@ -75,7 +75,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
       <div className="mt-3 flex items-center gap-3 px-4">
         <ClubCrest club={progress.club} size="h-12 w-12" textSize="text-sm" />
         <div className="min-w-0">
-          <p className="truncate font-heading text-lg text-text-primary">{progress.club.name}</p>
+          <p className="truncate font-heading text-lg font-bold text-text-primary">{progress.club.name}</p>
           <p className="font-body text-xs text-text-secondary">{progress.categoryName ? `Categoría ${progress.categoryName}` : "Todo el club"}</p>
         </div>
       </div>
@@ -111,7 +111,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
         </h2>
         <div className="mt-2 rounded-xl bg-btn-regular p-4">
           <p className="font-body text-sm text-text-secondary">Últimos {att.windowDays} días</p>
-          <p className="font-heading text-3xl font-bold text-text-primary">{att.percent === null ? "Sin datos" : `${att.percent}%`}</p>
+          <p className="font-heading text-4xl font-bold text-text-primary">{att.percent === null ? "Sin datos" : `${att.percent}%`}</p>
           {att.percent !== null && (
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={att.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Mi asistencia">
               <div className={`h-full rounded-full ${att.percent < 50 ? "bg-red" : "bg-verification"}`} style={{ width: `${att.percent}%` }} />
@@ -148,7 +148,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               {pay.owed > 0 ? (
                 <>
                   <p className="font-body text-sm text-text-secondary">Debes</p>
-                  <p className="font-heading text-3xl font-bold text-text-primary">{formatSolesAmount(pay.owed)}</p>
+                  <p className="font-heading text-4xl font-bold text-text-primary">{formatSolesAmount(pay.owed)}</p>
                   {pay.overdue > 0 && (
                     <p className="font-body text-xs text-text-secondary">
                       De eso, <strong className="text-text-primary">{formatSolesAmount(pay.overdue)}</strong> ya venció ({countLabel(pay.overdueMonths, "mes", "meses")}).

@@ -9,7 +9,7 @@ export function Hero({ onOpenAuth }: { onOpenAuth: (view: "login" | "register") 
             <span className="lc-live-dot" aria-hidden="true" />
             El fútbol es tuyo
           </p>
-          <h1 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] lg:text-[clamp(3.5rem,7.6vw,7.5rem)]">
+          <h1 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case">
             Tu torneo.
             <br />
             Tu <span className="text-transparent [-webkit-text-stroke:2px_var(--lc-lime)]">comunidad</span>
@@ -71,7 +71,7 @@ function ProductPreview() {
           <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
             <Team initial="B" name="Barrio FC" dark />
             <div>
-              <p className="lc-display text-5xl md:text-6xl leading-none">
+              <p className="font-heading font-bold text-5xl md:text-6xl leading-none">
                 2<span className="text-[var(--lc-ink)]/30"> : </span>1
               </p>
               <p className="mt-1 text-[10px] font-bold uppercase tracking-widest opacity-60">68′ · Segundo tiempo</p>
@@ -134,7 +134,7 @@ function Team({ initial, name, dark = false }: { initial: string; name: string; 
   return (
     <div className="flex flex-col items-center gap-2">
       <span
-        className={`lc-display flex h-14 w-12 items-center justify-center rounded-b-2xl rounded-t-md text-3xl ${
+        className={`font-heading font-bold flex h-14 w-12 items-center justify-center rounded-b-2xl rounded-t-md text-4xl ${
           dark ? "bg-[#1f5a39] text-white" : "bg-[var(--lc-ink)]/10 text-[var(--lc-ink)]"
         }`}
       >

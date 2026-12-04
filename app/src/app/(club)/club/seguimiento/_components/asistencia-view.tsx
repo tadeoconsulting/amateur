@@ -48,7 +48,7 @@ function SessionsToMark({ clubId, onOpenSesiones }: { clubId: string; onOpenSesi
   if (sessions.length === 0) {
     return (
       <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
-        <p className="font-heading text-lg text-text-primary">No hay entrenamientos para pasar lista</p>
+        <p className="font-heading text-lg font-bold text-text-primary">No hay entrenamientos para pasar lista</p>
         <p className="mt-1.5 font-body text-sm text-text-secondary">Aparecen aquí desde el día de cada entrenamiento. Define tus horarios en Sesiones.</p>
         <button type="button" onClick={onOpenSesiones} className="mt-4 inline-flex cursor-pointer min-h-11 items-center rounded-lg bg-surface-secondary px-4 font-heading text-sm md:text-base font-bold text-text-invert">
           Ir a Sesiones
@@ -106,7 +106,7 @@ function Averages({ clubId }: { clubId: string }) {
     <div className="px-4">
       <section aria-label="Asistencia del club" className="mt-2 rounded-xl bg-btn-regular p-4">
         <p className="font-body text-sm text-text-secondary">Asistencia promedio · últimos 90 días</p>
-        <p className="font-heading text-3xl font-bold text-text-primary">{data.club.percent === null ? "Sin datos" : `${data.club.percent}%`}</p>
+        <p className="font-heading text-4xl font-bold text-text-primary">{data.club.percent === null ? "Sin datos" : `${data.club.percent}%`}</p>
         <p className="font-body text-xs text-text-secondary">
           {data.club.sessions === 0 ? "Aún no hay entrenamientos con asistencia marcada." : `${data.club.sessions} ${data.club.sessions === 1 ? "entrenamiento" : "entrenamientos"} con asistencia. Las justificadas no restan.`}
         </p>
@@ -123,7 +123,7 @@ function Averages({ clubId }: { clubId: string }) {
         />
       )}
 
-      <h2 className="mt-5 font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">Por jugador · menor asistencia primero</h2>
+      <h2 className="mt-5 font-heading text-base font-bold leading-snug text-text-secondary">Por jugador · menor asistencia primero</h2>
       <ul className="mt-1">
         {data.players.map((p) => (
           <li key={p.playerId} className="border-b border-brand-200 py-3 last:border-0">

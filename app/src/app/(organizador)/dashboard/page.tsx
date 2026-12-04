@@ -65,7 +65,7 @@ function DashboardContent({ organizerId }: { organizerId: string }) {
 
   return (
     <div className="flex min-h-full flex-col px-4 pt-4 pb-6">
-      <h1 className="mb-4 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Dashboard</h1>
+      <h1 className="mb-4 font-heading text-4xl font-bold leading-tight text-text-primary">Dashboard</h1>
 
       {/* Indicadores */}
       <div className="mb-3 flex items-center gap-2">

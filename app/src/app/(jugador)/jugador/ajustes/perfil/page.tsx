@@ -89,7 +89,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
 
       {/* Header */}
       <div className="flex items-center justify-between px-4">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Mi Perfil</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Mi Perfil</h1>
         <Link href="/jugador/ajustes/perfil/editar" className="p-1 text-text-primary" aria-label="Editar perfil">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path
@@ -147,7 +147,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
 
       {/* Estadísticas: totales de carrera, sumando todos los torneos jugados */}
       <div className="mt-8 px-4">
-        <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">Estadísticas</h3>
+        <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">Estadísticas</h3>
 
         {hasStats ? (
           <>
@@ -162,7 +162,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
 
             {/* Desglose por torneo — un jugador puede haber jugado en varios */}
             <div className="mt-6">
-              <h4 className="font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">Por torneo</h4>
+              <h4 className="font-heading text-base font-bold leading-snug text-text-secondary">Por torneo</h4>
               <div className="mt-2 overflow-hidden rounded-xl border border-border-primary">
                 <table className="w-full text-left font-body text-xs">
                   <thead>

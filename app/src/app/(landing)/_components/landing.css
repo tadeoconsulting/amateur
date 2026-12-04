@@ -23,6 +23,12 @@
   letter-spacing: -0.015em;
 }
 
+/* Altas y bajas (especificación 026, 2026-12-03): este CSS está fuera de las capas de Tailwind y le gana a `normal-case`, así que se
+   anula acá, con más especificidad. Lo llevan los titulares grandes de la landing (`titularLanding` y la franja de `effort`). */
+.lc-display.normal-case {
+  text-transform: none;
+}
+
 .lc-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;

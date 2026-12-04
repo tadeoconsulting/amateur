@@ -100,7 +100,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
 
           {noPlaces && tab !== "lugares" && (
             <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
-              <p className="font-heading text-lg text-text-primary">Primero, dónde entrenan</p>
+              <p className="font-heading text-lg font-bold text-text-primary">Primero, dónde entrenan</p>
               <p className="mt-1.5 font-body text-sm text-text-secondary">Agrega al menos un lugar (por ejemplo, Colegio Perú Suizo) para crear horarios y entrenamientos.</p>
               <button onClick={() => setPlaceSheet("new")} className={`${btnSolid} mt-4`}>
                 Agregar lugar
@@ -112,7 +112,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
             <div className="px-4">
               {data.schedules.length === 0 && data.sessions.length === 0 && (
                 <div className="mt-4 rounded-xl border border-brand-200 p-5 text-center">
-                  <p className="font-heading text-lg text-text-primary">Todavía no hay entrenamientos</p>
+                  <p className="font-heading text-lg font-bold text-text-primary">Todavía no hay entrenamientos</p>
                   <p className="mt-1.5 font-body text-sm text-text-secondary">Define tu horario semanal (por ejemplo, martes y jueves a las 19:00) y los entrenamientos se crean solos.</p>
                   <button onClick={() => { setTab("horarios"); setScheduleSheet("new"); }} className={`${btnSolid} mt-4`}>
                     Definir horario
@@ -185,10 +185,10 @@ function SessionGroup({ title, sessions, today, onOpen }: { title: string; sessi
   const days = [...new Set(sessions.map((s) => s.date))];
   return (
     <section className="mt-4" aria-label={title}>
-      <h2 className="font-heading text-xs font-semibold uppercase tracking-wide text-text-secondary">{title}</h2>
+      <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">{title}</h2>
       {days.map((day) => (
         <div key={day} className="mt-3">
-          <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{relativeDayLabel(day, today)}</h3>
+          <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">{relativeDayLabel(day, today)}</h3>
           <ul className="mt-1">
             {sessions
               .filter((s) => s.date === day)

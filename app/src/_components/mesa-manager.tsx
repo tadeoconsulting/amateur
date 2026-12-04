@@ -122,7 +122,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
     )}
 
     <section aria-labelledby="mesas-h" className="flex flex-col gap-2">
-      <h2 id="mesas-h" className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Mesas asignadas</h2>
+      <h2 id="mesas-h" className="font-heading text-base font-bold leading-snug text-text-secondary">Mesas asignadas</h2>
       {loading || !mesas ? (
         <PageSpinner />
       ) : mesas.length === 0 ? (
@@ -150,7 +150,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
     </section>
 
     <form onSubmit={add} className="flex flex-col gap-3" noValidate>
-      <h2 className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">Agregar una mesa</h2>
+      <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">Agregar una mesa</h2>
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
           <Label htmlFor="mesa-nombre">Nombre</Label>
@@ -175,7 +175,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
 
       {admin && options.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-xs font-semibold uppercase tracking-wider text-text-secondary">O asignar una cuenta de mesa que ya existe</h2>
+          <h2 className="font-heading text-base font-bold leading-snug text-text-secondary">O asignar una cuenta de mesa que ya existe</h2>
           <div className="flex gap-2">
             <label htmlFor="mesa-existente" className="sr-only">Cuenta de mesa</label>
             <Picklist id="mesa-existente" value={pick} onChange={(v) => setPick(v)} className="min-w-0 flex-1">

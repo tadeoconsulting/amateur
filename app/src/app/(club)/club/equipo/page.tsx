@@ -269,7 +269,7 @@ function ClubEquipoContent({
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 2C12 2 8 6 8 12s4 10 4 10M12 2c0 0 4 4 4 10s-4 10-4 10M2 12h20" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Equipo</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Equipo</h1>
         </div>
         <div className="flex items-center gap-3">
           {activeTab === "jugadores" && (

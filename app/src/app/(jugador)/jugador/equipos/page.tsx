@@ -157,7 +157,7 @@ function MyTeams({ userId }: { userId: string }) {
       <BackHeader onBack={() => router.push("/jugador/ajustes")} />
 
       <div className="px-4">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">
           {clubs.length > 0 ? "¿Con qué equipo sales a la cancha hoy?" : "Mis equipos"}
         </h1>
       </div>

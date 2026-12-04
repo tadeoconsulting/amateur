@@ -32,7 +32,7 @@ export function MyClubCard({ progress }: { progress: ClubProgress }) {
       <div className="mt-3 flex flex-wrap gap-2">
         <span className="rounded-full bg-btn-regular px-2.5 py-1 font-body text-xs text-text-primary">Asistencia {progress.attendance.percent === null ? "sin datos" : `${progress.attendance.percent}%`}</span>
         {progress.payments.defined && (
-          <span className={`rounded-full px-2.5 py-1 font-body text-xs font-medium ${owes ? (progress.payments.overdue > 0 ? "bg-red/20" : "bg-yellow/50") : "bg-verification/20"} text-brand-900`}>
+          <span className={`rounded-full px-2.5 py-1 font-body text-xs font-semibold ${owes ? (progress.payments.overdue > 0 ? "bg-red/20" : "bg-yellow/50") : "bg-verification/20"} text-brand-900`}>
             {owes ? `Debes ${formatSolesAmount(progress.payments.owed)}` : "Pagos al día"}
           </span>
         )}

@@ -127,7 +127,7 @@ export function DatePicker({
         >
           {/* Month nav */}
           <div className="mb-3 flex items-center justify-between">
-            <span className="font-heading text-lg text-text-primary">
+            <span className="font-heading text-lg font-bold text-text-primary">
               {monthNames[viewMonth]}
             </span>
             <div className="flex items-center gap-3">

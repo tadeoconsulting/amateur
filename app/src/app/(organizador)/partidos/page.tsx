@@ -156,7 +156,7 @@ function PartidosContent({ organizerId }: { organizerId: string }) {
   return (
     <div className="flex min-h-dvh flex-col pb-4">
       <div className="px-4 pb-2 pt-4">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Partidos</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Partidos</h1>
         <p className="mt-1 font-body text-sm text-text-secondary">Gestiona los partidos de tus torneos</p>
       </div>
 

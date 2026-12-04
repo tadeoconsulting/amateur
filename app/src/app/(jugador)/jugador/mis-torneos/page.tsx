@@ -29,7 +29,7 @@ function JugadorMisTorneosContent({ userId }: { userId: string }) {
 
   return (
     <div className="w-full pb-8">
-      <h1 className="px-4 pt-4 font-heading text-2xl md:text-[32px] font-bold leading-tight tracking-wide text-text-primary">Torneos</h1>
+      <h1 className="px-4 pt-4 font-heading text-4xl font-bold leading-tight tracking-wide text-text-primary">Torneos</h1>
 
       {tournaments.length === 0 ? (
         <div className="flex flex-col items-center px-6 pt-32 text-center">
@@ -56,7 +56,7 @@ function JugadorMisTorneosContent({ userId }: { userId: string }) {
                   </svg>
                 </div>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-heading text-lg leading-snug text-text-primary">{t.name}</span>
+                  <span className="block truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</span>
                   {championOf.get(t.id) && <ChampionSeal club={championOf.get(t.id)} className="mt-1" />}
                 </span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-text-primary">

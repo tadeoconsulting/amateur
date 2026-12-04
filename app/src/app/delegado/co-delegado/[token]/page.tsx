@@ -69,7 +69,7 @@ export default function InvitacionCoDelegadoPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-4 pb-10">
       <header className="py-3">
-        <Link href="/" className="font-heading text-lg text-text-primary">
+        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
           Amateur
         </Link>
       </header>
@@ -78,7 +78,7 @@ export default function InvitacionCoDelegadoPage() {
         <PageSpinner />
       ) : !loaded.ok ? (
         <section className="mt-10 text-center" aria-live="polite">
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">
             {loaded.code === "expired" ? "La invitación venció" : loaded.code === "temporary" ? "Este equipo no admite co-delegados" : loaded.code === "used" ? "La invitación ya no está disponible" : "Esta invitación no existe"}
           </h1>
           <p className="mt-2 font-body text-sm text-text-secondary">{loaded.error}</p>
@@ -88,7 +88,7 @@ export default function InvitacionCoDelegadoPage() {
         </section>
       ) : done ? (
         <section className="mt-10 text-center" aria-live="polite">
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">¡Listo! Ya eres co-delegado</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">¡Listo! Ya eres co-delegado</h1>
           <p className="mt-2 font-body text-sm text-text-secondary">
             Desde ahora manejas {loaded.data.clubName} junto con su delegado: la plantilla, los jugadores y los torneos, con tu cuenta.
           </p>
@@ -103,7 +103,7 @@ export default function InvitacionCoDelegadoPage() {
             <div className="h-2" style={{ backgroundColor: loaded.data.clubColor ?? "#1B1B1B" }} aria-hidden="true" />
             <div className="p-5">
               <p className="font-body text-xs text-text-secondary">{loaded.data.inviterName ? `${loaded.data.inviterName} te invitó a ser co-delegado de` : "Te invitaron a ser co-delegado de"}</p>
-              <h1 className="mt-1 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">{loaded.data.clubName}</h1>
+              <h1 className="mt-1 font-heading text-4xl font-bold leading-tight text-text-primary">{loaded.data.clubName}</h1>
               <p className="mt-4 font-body text-base leading-normal text-text-primary">
                 Al aceptar, manejas el equipo junto con su delegado: la plantilla, los jugadores y los torneos. El contacto público del equipo lo sigue cambiando el delegado principal.
               </p>

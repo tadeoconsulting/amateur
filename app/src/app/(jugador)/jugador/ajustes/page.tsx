@@ -51,7 +51,7 @@ export default function JugadorAjustesPage() {
           />
           <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Ajustes</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Ajustes</h1>
       </div>
 
       {/* Menu */}

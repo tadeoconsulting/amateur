@@ -664,7 +664,7 @@ function AdminUsuariosContent() {
     <div className="px-8 py-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Usuarios</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Usuarios</h1>
           <p className="mt-1 font-body text-sm text-text-secondary">
             Gestiona todos los usuarios de la plataforma
           </p>

@@ -49,10 +49,10 @@ test("el botón «Acciones» en el celular muestra solo el ícono", () => {
 
 // El encabezado del día («Por definir», «Dom 15 Nov») va a 14 px solo en el organizador (2026-11-16): la lista de fechas
 // la comparten el club, el jugador y el fan, que siguen igual.
-// Peso: seminegrita desde 2026-11-29 (font-heading text-xs siempre en seminegrita, especificación 026).
-test("el encabezado del día en la lista de fechas va a 14 px solo con el tema del organizador", () => {
+// Desde el 2026-12-03 es el H5 (especificación 026): 16 px en negrita en todos los perfiles; ya no hay 12 px ni 14 px de organizador.
+test("el encabezado del día en la lista de fechas es el H5: 16 px en negrita", () => {
   const fechas = readFileSync(new URL("../../src/_components/fixture-tabs.tsx", import.meta.url), "utf8");
-  assert.match(fechas, /<h3 className="[^"]*font-heading text-xs cancha:text-sm font-semibold/);
+  assert.match(fechas, /<h3 className="[^"]*font-heading text-base font-bold leading-snug/);
 });
 
 // Los tabs (fechas, secciones, filtros) son un solo componente desde la especificación 024: píldoras en DM Sans negrita, 14 px por
@@ -82,8 +82,8 @@ test("la campana va junto a la cuenta con 16 px y los títulos de las tarjetas a
   assert.doesNotMatch(leer("app/(organizador)/torneos/page.tsx"), /\/notificaciones/, "ya no hay campana en «Mis torneos»");
   for (const ruta of ["app/(organizador)/torneos/page.tsx", "app/(jugador)/jugador/mis-torneos/page.tsx", "app/(jugador)/jugador/torneos/page.tsx"]) {
     // Desde la escala tipográfica (especificación 026, 2026-11-29) el título de una tarjeta es un subtítulo: 16 px en celular, 18 px desde md.
-    // Y desde el mismo día el H4 es el único estilo de 18 px: `font-heading text-lg`, en celular y escritorio.
-    assert.match(leer(ruta), /font-heading text-lg leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título de tarjeta (H4): ${ruta}`);
+    // Y desde el mismo día el H4 es el único estilo de 18 px: `font-heading text-lg font-bold` (negrita desde el 2026-12-03), en celular y escritorio.
+    assert.match(leer(ruta), /font-heading text-lg font-bold leading-snug text-text-primary">\{t(ournament)?\.name\}/, `título de tarjeta (H4): ${ruta}`);
   }
 });
 

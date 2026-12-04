@@ -100,7 +100,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
   if (error) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col items-center justify-center px-6 text-center">
-        <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Esta convocatoria no existe</h1>
+        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Esta convocatoria no existe</h1>
         <p className="mt-2 font-body text-sm text-text-secondary">
           El link puede estar incompleto o el torneo se eliminó. Pídele al organizador que te lo envíe de nuevo.
         </p>
@@ -146,7 +146,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
       {/* La columna (430 px en el celular, más ancha en escritorio) es solo del contenido: la barra de acción de abajo ocupa todo el ancho. */}
       <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col md:max-w-4xl lg:max-w-6xl">
       <header className="flex items-center justify-between px-4 py-3">
-        <Link href="/" className="font-heading text-lg text-text-primary">
+        <Link href="/" className="font-heading text-lg font-bold text-text-primary">
           Amateur
         </Link>
         <span
@@ -164,7 +164,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
             {tournament.logoUrl && <TournamentLogo logoUrl={tournament.logoUrl} size="h-14 w-14" />}
             <div className="min-w-0">
               <p className="font-body text-xs text-brand-200">Convocatoria</p>
-              <h1 className="mt-1 font-heading text-2xl md:text-[32px] font-bold leading-tight @2xl:text-3xl">{tournament.name}</h1>
+              <h1 className="mt-1 font-heading text-4xl font-bold leading-tight">{tournament.name}</h1>
             </div>
           </div>
           <p className="mt-2 font-body text-base leading-normal text-brand-200">
@@ -186,7 +186,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
           <div className="mt-5 @2xl:mt-0 @2xl:w-80 @2xl:shrink-0">
             <div className="flex items-baseline justify-between font-body text-sm">
               <span>
-                <strong className="font-heading text-lg">{teams}</strong>
+                <strong className="font-heading text-lg font-bold">{teams}</strong>
                 {max !== null && <span className="text-brand-200"> de {max} equipos</span>}
               </span>
               {free !== null && (

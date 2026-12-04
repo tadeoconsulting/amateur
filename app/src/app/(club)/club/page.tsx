@@ -84,7 +84,7 @@ function CreateClubForm({ next }: { next: string }) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-4 pb-8 pt-8">
-      <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Crea tu equipo</h1>
+      <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Crea tu equipo</h1>
       <p className="mt-2 font-body text-sm text-text-secondary">
         Con tu equipo puedes pedir unirte a torneos, sumar jugadores y recibir invitaciones de organizadores.
       </p>
@@ -92,7 +92,7 @@ function CreateClubForm({ next }: { next: string }) {
       <div className="mt-6 flex items-center gap-4 rounded-xl bg-btn-regular p-4">
         <ClubAvatar shortName={shownShort || "EQ"} color={color} size={56} />
         <div className="min-w-0">
-          <p className="truncate font-heading text-lg text-text-primary">{name.trim() || "Nombre del equipo"}</p>
+          <p className="truncate font-heading text-lg font-bold text-text-primary">{name.trim() || "Nombre del equipo"}</p>
           <p className="font-body text-xs text-text-secondary">Así se verá tu equipo</p>
         </div>
       </div>

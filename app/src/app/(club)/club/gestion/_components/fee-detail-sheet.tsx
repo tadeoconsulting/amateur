@@ -183,7 +183,7 @@ function MonthBlock({ base, m, busy, run }: { base: string; m: PlayerFeeHistory[
   return (
     <section className="rounded-xl border border-brand-200 p-3" aria-label={monthLabel(m.month)}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-heading text-lg md:text-xl font-bold leading-snug text-text-primary">{monthLabel(m.month)}</h3>
+        <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">{monthLabel(m.month)}</h3>
         <FeeStatusChip status={m.status} overdue={m.overdue} />
       </div>
       <p className="mt-1 font-body text-xs text-text-secondary">

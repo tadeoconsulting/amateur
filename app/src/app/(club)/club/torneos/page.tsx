@@ -80,7 +80,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Torneos</h1>
+          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Torneos</h1>
         </div>
         <div className="flex items-center gap-2">
           <Link href="/club/torneos/buscar" aria-label="Buscar torneo" className="p-1 text-text-primary">
@@ -161,7 +161,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-heading text-lg leading-snug text-text-primary">{t.name}</h3>
+                  <h3 className="font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</h3>
                   <p className="mt-0.5 font-body text-xs text-text-secondary">
                     {categoryOf(t)} | {new Date(t.startDate).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
                   </p>
@@ -233,7 +233,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-heading text-lg leading-snug text-text-primary">{t.name}</h3>
+                      <h3 className="font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</h3>
                       {/* "Pendiente" solo mientras todavía se puede responder: una solicitud de un
                           torneo que ya empezó no está pendiente de nada, queda como historial. */}
                       {isOpen && <RequestStatusChip status="pending" />}

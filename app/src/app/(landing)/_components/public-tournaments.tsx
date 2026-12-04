@@ -54,7 +54,7 @@ export function PublicTournaments() {
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-12 max-w-2xl">
           <p className="lc-eyebrow mb-4">En la cancha ahora</p>
-          <h2 className="lc-display text-5xl sm:text-7xl">Torneos en Amateur</h2>
+          <h2 className="lc-display text-[clamp(3.25rem,11.5vw,6.5rem)] normal-case">Torneos en Amateur</h2>
           <p className="mt-5 text-[var(--lc-muted)]">
             Fixture, tabla de posiciones y resultados en vivo, sin necesidad de crear una cuenta.
           </p>
@@ -72,7 +72,7 @@ export function PublicTournaments() {
                   className="lc-card group flex h-full flex-col p-6 transition-colors hover:border-[var(--lc-lime)]"
                 >
                   <div className="mb-5 flex items-start justify-between gap-3">
-                    <h3 className="lc-display text-3xl !leading-[1]">{t.name}</h3>
+                    <h3 className="font-heading font-bold text-4xl !leading-[1]">{t.name}</h3>
                     {badge && (
                       <span
                         className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold ${

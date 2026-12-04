@@ -5,7 +5,7 @@ export default function TypographyPage() {
         <p className="text-xs font-semibold tracking-[0.08em] text-verification uppercase">
           Foundations
         </p>
-        <h1 className="mt-2 font-heading text-3xl font-bold text-text-primary">
+        <h1 className="mt-2 font-heading text-4xl font-bold text-text-primary">
           Typography
         </h1>
         <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-text-secondary">
@@ -80,7 +80,7 @@ export default function TypographyPage() {
               </div>
               <div>
                 <p className="text-[10px] text-text-secondary uppercase tracking-wide">Bold — Emphasis</p>
-                <p className="mt-1 font-body text-base font-bold text-text-primary">
+                <p className="mt-1 font-body text-base font-semibold text-text-primary">
                   Inicia sesión o crea tu cuenta.
                 </p>
               </div>

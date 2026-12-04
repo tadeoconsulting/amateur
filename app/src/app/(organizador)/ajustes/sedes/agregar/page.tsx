@@ -55,7 +55,7 @@ export default function AgregarSedePage() {
       </header>
 
       <div className="px-4">
-        <h1 className="mb-6 font-heading text-2xl md:text-[32px] font-bold leading-tight text-text-primary">Agregar sede</h1>
+        <h1 className="mb-6 font-heading text-4xl font-bold leading-tight text-text-primary">Agregar sede</h1>
 
         <div className="flex flex-col gap-5">
           <div>
