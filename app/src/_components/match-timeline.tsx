@@ -62,7 +62,7 @@ export function MatchTimeline({
         <>
           <div className="relative my-6 flex justify-center">
             <div className="z-10 rounded bg-surface-primary px-4 py-1">
-              <span className="font-heading text-lg text-text-primary">Segundo tiempo</span>
+              <span className="font-heading text-lg font-bold text-text-primary">Segundo tiempo</span>
             </div>
           </div>
           {secondHalf.map((event) => (

@@ -92,7 +92,7 @@ function CreateClubForm({ next }: { next: string }) {
       <div className="mt-6 flex items-center gap-4 rounded-xl bg-btn-regular p-4">
         <ClubAvatar shortName={shownShort || "EQ"} color={color} size={56} />
         <div className="min-w-0">
-          <p className="truncate font-heading text-lg text-text-primary">{name.trim() || "Nombre del equipo"}</p>
+          <p className="truncate font-heading text-lg font-bold text-text-primary">{name.trim() || "Nombre del equipo"}</p>
           <p className="font-body text-xs text-text-secondary">Así se verá tu equipo</p>
         </div>
       </div>

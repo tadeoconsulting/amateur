@@ -46,7 +46,7 @@ function PendingInvitations({ clubId }: { clubId: string }) {
 
   return (
     <div className="mt-6">
-      <p className="px-4 font-heading text-lg text-text-primary">
+      <p className="px-4 font-heading text-lg font-bold text-text-primary">
         Invitaciones pendientes
       </p>
       {error && <p className="px-4 pt-2 font-body text-base leading-normal text-red-600">{error}</p>}
@@ -160,7 +160,7 @@ export default function ClubBuscarJugadorPage() {
       {/* Results */}
       {showResults && (
         <div className="mt-6">
-          <p className="px-4 font-heading text-lg text-text-primary">
+          <p className="px-4 font-heading text-lg font-bold text-text-primary">
             Resultados de busqueda
           </p>
           {loading ? (

@@ -75,7 +75,7 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
       <div className="mt-3 flex items-center gap-3 px-4">
         <ClubCrest club={progress.club} size="h-12 w-12" textSize="text-sm" />
         <div className="min-w-0">
-          <p className="truncate font-heading text-lg text-text-primary">{progress.club.name}</p>
+          <p className="truncate font-heading text-lg font-bold text-text-primary">{progress.club.name}</p>
           <p className="font-body text-xs text-text-secondary">{progress.categoryName ? `Categoría ${progress.categoryName}` : "Todo el club"}</p>
         </div>
       </div>

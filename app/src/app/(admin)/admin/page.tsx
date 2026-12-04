@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
                   className="flex h-10 w-10 items-center justify-center rounded-lg"
                   style={{ backgroundColor: card.color + "15" }}
                 >
-                  <span className="font-heading text-lg" style={{ color: card.color }}>
+                  <span className="font-heading text-lg font-bold" style={{ color: card.color }}>
                     {value}
                   </span>
                 </div>

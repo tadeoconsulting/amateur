@@ -4,7 +4,7 @@
 //
 // La landing usa estos mismos estilos para los títulos de 20 a 60 px; conserva `lc-display` para su titular grande (`titularLanding`) y el resto de sus textos de marca.
 
-// Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita salvo el H4. El nivel va con el elemento
+// Títulos: cinco niveles (confirmados el 2026-11-29), todos en letra de títulos y negrita. El nivel va con el elemento
 // (`<h1>`…`<h5>`; `<h6>` usa el H5), salvo el título de una tarjeta, que es un H4 aunque vaya en otro elemento.
 
 /** H1 · título de página: 36 px (2,25 rem) en celular y escritorio · interlineado 1,25. Desde el 2026-12-03 es un solo tamaño (antes 24/32 px). */
@@ -17,10 +17,10 @@ export const titulo2 = "font-heading text-xl md:text-2xl font-bold leading-tight
 export const titulo3 = "font-heading text-xl font-bold leading-snug";
 
 /**
- * H4 · subtítulo y título de tarjeta: 18 px (1,125 rem) en celular y escritorio · peso normal · interlineado 1,375. Desde el
- * 2026-11-29 es el único estilo de 18 px en letra de títulos (une a `text-lg font-bold` y `text-base md:text-lg font-bold`).
+ * H4 · subtítulo y título de tarjeta: 18 px (1,125 rem) en celular y escritorio · negrita · interlineado 1,375. Desde el
+ * 2026-11-29 es el único estilo de 18 px en letra de títulos; era de peso normal y el 2026-12-03 pasó a negrita.
  */
-export const titulo4 = "font-heading text-lg leading-snug";
+export const titulo4 = "font-heading text-lg font-bold leading-snug";
 
 /** H5 · encabezado chico (dentro de una tarjeta o de una lista): 14 px (0,875 rem) celular · 16 px (1 rem) escritorio · interlineado 1,375. */
 export const titulo5 = "font-heading text-sm md:text-base font-bold leading-snug";

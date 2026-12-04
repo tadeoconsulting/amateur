@@ -27,7 +27,7 @@ export function BrandLogo({ tono = "auto" }: { tono?: "auto" | "blanco" }) {
   return (
     <>
       {logo}
-      <span className="font-heading text-lg text-text-primary cancha:hidden">Amateur</span>
+      <span className="font-heading text-lg font-bold text-text-primary cancha:hidden">Amateur</span>
     </>
   );
 }

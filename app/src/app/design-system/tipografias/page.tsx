@@ -27,7 +27,7 @@ const PAPELES: { key: Papel; label: string; que: string; propuesta: Propuesta[] 
       { nombre: "H1 · Título de página", clases: tipo.titulo1, medida: "36 px (2,25 rem) en celular y escritorio · interlineado 1,25" },
       { nombre: "H2 · Título de sección", clases: tipo.titulo2, medida: "20 px (1,25 rem) · 24 px (1,5 rem) · interlineado 1,25. El único estilo de sección, también en la franja de la landing" },
       { nombre: "H3 · Título de bloque", clases: tipo.titulo3, medida: "20 px (1,25 rem) en celular y escritorio · interlineado 1,375" },
-      { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "18 px (1,125 rem) en ambos · peso normal · interlineado 1,375. El único estilo de 18 px" },
+      { nombre: "H4 · Subtítulo y título de tarjeta", clases: tipo.titulo4, medida: "18 px (1,125 rem) en ambos · negrita · interlineado 1,375. El único estilo de 18 px" },
       { nombre: "H5 · Encabezado chico", clases: tipo.titulo5, medida: "14 px (0,875 rem) · 16 px (1 rem) · interlineado 1,375" },
       { nombre: "86%", clases: `tabular-nums ${tipo.display}`, medida: "Display · cifra grande: 48 px (3 rem) celular · 60 px (3,75 rem) escritorio · interlineado 1. Une a text-5xl y text-6xl; también en la landing" },
       { nombre: "Fixture", clases: tipo.titularLanding, medida: "Titular de la landing (lc-display): 52 px (3,25 rem) en celular, hasta 104 px (6,5 rem) en pantallas anchas · 11,5 % del ancho · mayúsculas. El único titular grande de la landing; solo ella lo usa" },

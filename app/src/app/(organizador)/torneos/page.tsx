@@ -60,7 +60,7 @@ function TournamentCard({ tournament, colorIndex }: { tournament: TournamentList
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-heading text-lg leading-snug text-text-primary">{tournament.name}</p>
+          <p className="truncate font-heading text-lg font-bold leading-snug text-text-primary">{tournament.name}</p>
           <p className="mt-0.5 font-body text-xs text-text-secondary">
             {tournament.category || "Libre"} |{" "}
             {new Date(tournament.startDate).toLocaleDateString("es-PE", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
@@ -242,7 +242,7 @@ function TorneosContent({ organizerId }: { organizerId: string }) {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="truncate font-heading text-lg leading-snug text-text-primary">{t.name}</p>
+                      <p className="truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</p>
                       {canStart && (
                         <span className="shrink-0 rounded-full bg-verification px-2 py-0.5 font-heading text-xs font-semibold text-ink">
                           Activo

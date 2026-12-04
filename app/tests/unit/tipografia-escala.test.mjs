@@ -32,20 +32,20 @@ test("nada por debajo de 12 px ni en 13 px: el mínimo es text-xs", () => {
   assert.deepEqual(malos, [], "usa text-xs (12 px, metadato) o text-sm (14 px)");
 });
 
-// 18 px en letra de títulos (2026-11-29): un solo estilo, el H4 `font-heading text-lg` (sin negrita, igual en celular y
-// escritorio). `text-lg font-bold` solo existe como celular del H3 (`text-lg md:text-xl`). Los ajustes `cancha:` quedan.
-test("18 px en letra de títulos es el H4: font-heading text-lg, sin negrita", () => {
+// 18 px en letra de títulos: un solo estilo, el H4 `font-heading text-lg font-bold` (igual en celular y escritorio). Era sin
+// negrita hasta el 2026-12-03, cuando el usuario pidió que fuera negrita. Los ajustes `cancha:` quedan.
+test("18 px en letra de títulos es el H4: font-heading text-lg font-bold", () => {
   const malos = [];
   for (const { archivo, texto } of fuentes) {
     for (const m of texto.matchAll(/["`]([^"`]*)["`]/g)) {
       const c = m[1].split(/\s+/);
       if (!c.includes("font-heading") || c.some((t) => t.startsWith("cancha:"))) continue;
-      const lgNegrita = c.includes("text-lg") && c.includes("font-bold") && !c.includes("md:text-xl");
+      const lgSinNegrita = c.includes("text-lg") && !c.includes("font-bold");
       const baseALg = c.includes("text-base") && c.includes("md:text-lg");
-      if (lgNegrita || baseALg) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
+      if (lgSinNegrita || baseALg) malos.push(`${archivo}: ${m[1].slice(0, 80)}`);
     }
   }
-  assert.deepEqual(malos, [], "usa titulo4 (font-heading text-lg) de @/_components/type-styles");
+  assert.deepEqual(malos, [], "usa titulo4 (font-heading text-lg font-bold) de @/_components/type-styles");
 });
 
 // Etiqueta en letra de títulos (2026-11-29): «font-heading text-xs» va siempre en seminegrita, nunca en negrita. Los ajustes
@@ -144,7 +144,7 @@ for (const [etiqueta, estilo, nombre] of [
 ]) {
   test(`los <${etiqueta}> con letra de títulos usan ${nombre}`, () => {
     const esTarjeta = (clases) =>
-      etiqueta !== "h1" && medidas(titulo4).every((t) => clases.includes(t)) && !clases.includes("font-bold") && !clases.some((c) => c.startsWith("md:text-"));
+      etiqueta !== "h1" && medidas(titulo4).every((t) => clases.includes(t)) && !clases.some((c) => c.startsWith("md:text-"));
     const malos = [];
     const re = new RegExp(`<${etiqueta}\\b[^>]*?className=\\{?["\`]([^"\`]*font-heading[^"\`]*)["\`]`, "g");
     for (const { archivo, texto } of fuentes) {

@@ -44,7 +44,7 @@ export function SeasonPublicView({ seasonId, organizerSlug }: { seasonId: string
     <div className="flex min-h-dvh w-full flex-col bg-surface-primary">
       <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col md:max-w-4xl">
         <header className="flex items-center justify-between px-4 py-3">
-          <Link href="/" className="font-heading text-lg text-text-primary">
+          <Link href="/" className="font-heading text-lg font-bold text-text-primary">
             Amateur
           </Link>
           <SeasonStatusChip status={season.status} />

@@ -213,7 +213,7 @@ function JugadorTorneosContent({
                     </svg>
                   </div>
                 )}
-                <h3 className="min-w-0 flex-1 truncate font-heading text-lg leading-snug text-text-primary">{t.name}</h3>
+                <h3 className="min-w-0 flex-1 truncate font-heading text-lg font-bold leading-snug text-text-primary">{t.name}</h3>
                 <Link
                   href={`/jugador/torneos/${t.id}`}
                   className="flex shrink-0 items-center gap-1 font-heading text-sm md:text-base font-bold text-text-primary underline"
