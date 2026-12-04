@@ -225,3 +225,18 @@ test("los titulares grandes de la landing van en altas y bajas (normal-case)", (
   }
   assert.deepEqual(malos, [], "agrega normal-case al titular");
 });
+
+// Párrafo base (2026-12-04): `font-body text-base`, `font-body` sin tamaño y `font-mono text-base` se unieron en `font-body text-base`.
+test("los párrafos van todos en font-body: sin font-mono ni font-body suelto en «(tú)»", () => {
+  const malos = [];
+  for (const { archivo, texto } of fuentes) {
+    for (const linea of texto.split("\n")) {
+      const c = linea.split(/[\s"`{}=<>]+/);
+      // Ni `font-mono`: los párrafos, incluidos los códigos y contraseñas que se muestran, van en la misma letra (2026-12-04).
+      if (c.includes("font-mono")) malos.push(`${archivo}: ${linea.trim().slice(0, 80)}`);
+      // Un `font-body font-normal` sin ningún tamaño heredaba el del texto de al lado: lleva text-base.
+      if (c.includes("font-body") && c.includes("font-normal") && !c.some((t) => /^text-(xs|sm|base|lg|xl|[2-9]xl|\[)/.test(t))) malos.push(`${archivo}: ${linea.trim().slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "usa font-body text-base (parrafo de @/_components/type-styles)");
+});

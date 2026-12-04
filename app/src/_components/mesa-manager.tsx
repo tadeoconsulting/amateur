@@ -109,7 +109,7 @@ export function MesaManager({ tournamentId, admin = false }: { tournamentId: str
             </p>
             <p className="font-body text-base leading-normal text-text-primary">Correo: <strong>{created.email}</strong></p>
             <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 select-all rounded-lg border border-border-primary bg-surface-primary px-3 py-2 font-mono text-sm text-text-primary">{created.temporaryPassword}</code>
+              <code className="min-w-0 flex-1 select-all rounded-lg border border-border-primary bg-surface-primary px-3 py-2 font-body text-sm text-text-primary">{created.temporaryPassword}</code>
               <button type="button" onClick={() => void copy(`${created.email} / ${created.temporaryPassword}`)} className={`${btnOutline} !min-h-10 shrink-0 !px-3 !text-xs`}>
                 {copied ? "Copiado" : "Copiar"}
               </button>

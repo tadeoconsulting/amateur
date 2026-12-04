@@ -203,7 +203,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           <p className="mt-2 font-body text-sm text-text-secondary">
             Esta contraseña temporal se muestra una sola vez. Compártela con {form.firstName} para que pueda iniciar sesión.
           </p>
-          <code className="mt-4 block select-all rounded-lg bg-brand-100 px-4 py-3 font-mono text-sm text-text-primary">
+          <code className="mt-4 block select-all rounded-lg bg-brand-100 px-4 py-3 font-body text-sm text-text-primary">
             {temporaryPassword}
           </code>
           <button

@@ -525,7 +525,7 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "sm",
     "peso": "normal",
     "variantes": "",
-    "usos": 304,
+    "usos": 306,
     "nArchivos": 107,
     "archivos": [
       "app/(admin)/admin/clubes/page.tsx",
@@ -539,12 +539,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "base",
     "peso": "normal",
     "variantes": "",
-    "usos": 107,
+    "usos": 110,
     "nArchivos": 71,
     "archivos": [
       "_components/delegates-panel.tsx",
-      "app/delegado/co-delegado/[token]/page.tsx",
-      "app/delegado/invitacion/[token]/page.tsx"
+      "app/(admin)/admin/_components/reset-password.tsx",
+      "app/delegado/co-delegado/[token]/page.tsx"
     ]
   },
   {
@@ -559,31 +559,6 @@ export const inventario: EstiloEnUso[] = [
       "_components/convocatoria-view.tsx",
       "app/crear-torneo/paso-3/page.tsx",
       "_components/label.tsx"
-    ]
-  },
-  {
-    "rol": "parrafo",
-    "familia": "font-body",
-    "tamano": null,
-    "peso": "normal",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 1,
-    "archivos": [
-      "_components/delegates-panel.tsx"
-    ]
-  },
-  {
-    "rol": "parrafo",
-    "familia": "font-mono",
-    "tamano": "sm",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 2,
-    "nArchivos": 2,
-    "archivos": [
-      "_components/mesa-manager.tsx",
-      "app/(admin)/admin/usuarios/page.tsx"
     ]
   },
   {
@@ -608,18 +583,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 1,
     "archivos": [
       "_components/field-styles.ts"
-    ]
-  },
-  {
-    "rol": "parrafo",
-    "familia": "font-mono",
-    "tamano": "base",
-    "peso": "normal",
-    "variantes": "",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(admin)/admin/_components/reset-password.tsx"
     ]
   },
   {
