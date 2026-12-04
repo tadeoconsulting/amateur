@@ -1,4 +1,4 @@
-// Generado por `node scripts/inventario-tipografias.mjs` el 2026-11-29. No editar a mano: volver a correr el script.
+// Generado por `node scripts/inventario-tipografias.mjs` el 2026-12-03. No editar a mano: volver a correr el script.
 // Cada combinación de papel + familia + tamaño + peso que usa la plataforma (sin contar el design system).
 
 export type Papel = "titulo" | "parrafo" | "clickeable" | "etiqueta";
@@ -17,7 +17,7 @@ export type EstiloEnUso = {
   archivos: string[];
 };
 
-export const fecha = "2026-11-29";
+export const fecha = "2026-12-03";
 
 export const inventario: EstiloEnUso[] = [
   {
@@ -40,12 +40,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xs",
     "peso": "semibold",
     "variantes": "",
-    "usos": 56,
+    "usos": 58,
     "nArchivos": 31,
     "archivos": [
       "app/(admin)/admin/usuarios/page.tsx",
       "app/(admin)/admin/jugadores/page.tsx",
-      "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx"
+      "app/(admin)/admin/torneos/page.tsx"
     ]
   },
   {
@@ -324,7 +324,7 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xs",
     "peso": "normal",
     "variantes": "",
-    "usos": 291,
+    "usos": 289,
     "nArchivos": 92,
     "archivos": [
       "app/(admin)/admin/_components/import-players-modal.tsx",
@@ -338,8 +338,8 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "sm",
     "peso": "bold",
     "variantes": "",
-    "usos": 105,
-    "nArchivos": 61,
+    "usos": 104,
+    "nArchivos": 60,
     "archivos": [
       "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
       "_components/convocatoria-view.tsx",
@@ -353,7 +353,7 @@ export const inventario: EstiloEnUso[] = [
     "peso": "semibold",
     "variantes": "",
     "usos": 98,
-    "nArchivos": 40,
+    "nArchivos": 41,
     "archivos": [
       "_components/tournament-results.tsx",
       "app/(admin)/admin/clubes/page.tsx",
@@ -380,12 +380,12 @@ export const inventario: EstiloEnUso[] = [
     "tamano": null,
     "peso": "bold",
     "variantes": "",
-    "usos": 13,
-    "nArchivos": 11,
+    "usos": 14,
+    "nArchivos": 12,
     "archivos": [
       "app/(club)/club/equipo/_components/jugadores-view.tsx",
       "app/(club)/club/equipo/page.tsx",
-      "_components/club-crest.tsx"
+      "_components/champion-banner.tsx"
     ]
   },
   {
@@ -445,6 +445,20 @@ export const inventario: EstiloEnUso[] = [
   },
   {
     "rol": "etiqueta",
+    "familia": "font-body",
+    "tamano": "xs",
+    "peso": "semibold",
+    "variantes": "",
+    "usos": 4,
+    "nArchivos": 4,
+    "archivos": [
+      "_components/notifications-bell.tsx",
+      "app/(club)/club/gestion/_components/pagos-view.tsx",
+      "app/(club)/club/torneos/buscar/page.tsx"
+    ]
+  },
+  {
+    "rol": "etiqueta",
     "familia": "font-heading",
     "tamano": "xs",
     "peso": "semibold",
@@ -455,20 +469,6 @@ export const inventario: EstiloEnUso[] = [
       "app/(organizador)/torneos/[id]/en-vivo/[matchId]/page.tsx",
       "app/(organizador)/torneos/[id]/manual/page.tsx",
       "app/(organizador)/torneos/[id]/partido/[matchId]/page.tsx"
-    ]
-  },
-  {
-    "rol": "etiqueta",
-    "familia": "font-body",
-    "tamano": "xs",
-    "peso": "semibold",
-    "variantes": "",
-    "usos": 3,
-    "nArchivos": 3,
-    "archivos": [
-      "app/(club)/club/gestion/_components/pagos-view.tsx",
-      "app/(club)/club/torneos/buscar/page.tsx",
-      "app/(club)/club/torneos/page.tsx"
     ]
   },
   {
@@ -493,8 +493,8 @@ export const inventario: EstiloEnUso[] = [
     "usos": 2,
     "nArchivos": 2,
     "archivos": [
-      "_components/club-page.tsx",
-      "app/(organizador)/torneos/[id]/_components/bracket-view.tsx"
+      "_components/bracket-rounds.tsx",
+      "_components/club-page.tsx"
     ]
   },
   {
@@ -539,8 +539,8 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "sm",
     "peso": "normal",
     "variantes": "",
-    "usos": 303,
-    "nArchivos": 106,
+    "usos": 304,
+    "nArchivos": 107,
     "archivos": [
       "app/(admin)/admin/clubes/page.tsx",
       "app/(admin)/admin/jugadores/page.tsx",
@@ -643,7 +643,7 @@ export const inventario: EstiloEnUso[] = [
     "peso": "bold",
     "variantes": "md:text-2xl",
     "usos": 104,
-    "nArchivos": 61,
+    "nArchivos": 62,
     "archivos": [
       "app/(admin)/admin/_components/import-players-modal.tsx",
       "app/(admin)/admin/page.tsx",
@@ -684,8 +684,8 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "lg",
     "peso": "normal",
     "variantes": "",
-    "usos": 30,
-    "nArchivos": 24,
+    "usos": 29,
+    "nArchivos": 23,
     "archivos": [
       "app/(club)/club/equipo/jugadores/buscar/page.tsx",
       "app/(club)/club/gestion/_components/dashboard-view.tsx",
@@ -698,7 +698,7 @@ export const inventario: EstiloEnUso[] = [
     "tamano": "xs",
     "peso": "semibold",
     "variantes": "",
-    "usos": 7,
+    "usos": 8,
     "nArchivos": 5,
     "archivos": [
       "_components/mesa-manager.tsx",
@@ -842,18 +842,6 @@ export const inventario: EstiloEnUso[] = [
     "nArchivos": 1,
     "archivos": [
       "app/(landing)/_components/how-it-works.tsx"
-    ]
-  },
-  {
-    "rol": "titulo",
-    "familia": "lc-display",
-    "tamano": "xl",
-    "peso": "normal",
-    "variantes": "md:text-2xl",
-    "usos": 1,
-    "nArchivos": 1,
-    "archivos": [
-      "app/(landing)/_components/marquee.tsx"
     ]
   },
   {

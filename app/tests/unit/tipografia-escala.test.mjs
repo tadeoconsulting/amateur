@@ -85,6 +85,27 @@ test("las cifras grandes usan el display único (48 px celular, 60 px escritorio
   assert.deepEqual(malos, [], "usa `display` de @/_components/type-styles: text-5xl md:text-6xl leading-none");
 });
 
+// H2 único (2026-12-03): `lc-display text-xl md:text-2xl` (la franja de la landing) era un segundo estilo para lo mismo que
+// `font-heading text-xl font-bold md:text-2xl`; el estilo de sección es uno solo, en la plataforma y en la landing.
+test("no hay un segundo estilo de sección: `lc-display` no lleva text-xl ni md:text-2xl", () => {
+  const raiz = fileURLToPath(new URL("../../src/", import.meta.url));
+  const todos = (dir) =>
+    readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      if (p.includes("design-system")) return [];
+      if (statSync(p).isDirectory()) return todos(p);
+      return /\.tsx?$/.test(n) ? [p] : [];
+    });
+  const malos = [];
+  for (const p of todos(raiz)) {
+    for (const linea of readFileSync(p, "utf8").split("\n")) {
+      const clases = linea.split(/[\s"`{}]+/);
+      if (clases.includes("lc-display") && (clases.includes("text-xl") || clases.includes("md:text-2xl"))) malos.push(`${relative(raiz, p)}: ${linea.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(malos, [], "el H2 es font-heading text-xl font-bold md:text-2xl");
+});
+
 // H2 (2026-11-29): «text-xl md:text-2xl», «text-2xl» y el «text-xl sm:text-2xl» de la landing eran tres estilos para lo mismo;
 // ahora 24 px solo existe como escritorio del H2 (`md:text-2xl`) o celular del H1 (`text-2xl md:text-[32px]`).
 test("24 px es el H2 en escritorio o el H1 en celular, nunca un tamaño suelto", () => {
