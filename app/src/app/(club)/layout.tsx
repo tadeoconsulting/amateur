@@ -20,7 +20,8 @@ export default function ClubLayout({
   const { user } = useAuth();
   const { club } = useMyClub();
   const badges = useClubNavBadges();
-  // La campana (especificación 028): avisos sin ver (un administrador inscribió al club) más invitaciones por responder.
+  // La campana (especificación 028): avisos sin ver (un administrador inscribió al club) más invitaciones por responder,
+  // a torneos y al staff de un club.
   const { unseen } = useClubAvisos();
   const isDetailView = pathname === "/club" || /^\/club\/torneos\/.+/.test(pathname) || /^\/club\/jugadores\/.+/.test(pathname) || /^\/club\/equipo\/.+/.test(pathname) || /^\/club\/ajustes\/.+/.test(pathname) || /^\/club\/gestion\/.+/.test(pathname);
   // Escritorio: la pantalla de un torneo es ancha (fixture con la tabla al lado); el resto, una columna
@@ -38,7 +39,7 @@ export default function ClubLayout({
   // La campana va a la izquierda de la cuenta, separada por 16 px (`gap-4`), como en el organizador.
   const account = user ? (
     <div className="flex items-center gap-4">
-      <NotificationsBell href="/club/notificaciones" count={unseen + (badges["/club/torneos"] ?? 0)} />
+      <NotificationsBell href="/club/notificaciones" count={unseen + (badges["/club/torneos"] ?? 0) + (badges["/club/equipo"] ?? 0)} />
       <AccountMenu name={navName("club", user, club)} roleLabel="Delegado" role="CLUB_OWNER" settingsHref="/club/ajustes" />
     </div>
   ) : null;

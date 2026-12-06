@@ -18,7 +18,6 @@ import { Toast } from "@/_components/toast";
 import { notifyChanged } from "@/_lib/notifications-changed";
 import { Tabs } from "@/_components/tabs";
 import { ALL_CATEGORIES, categoriesOf, categoryOf, filterByCategory } from "@/_lib/tournament-category";
-import { ClubSettingsLink } from "../../_components/club-settings-link";
 
 type MainTab = "mis_torneos" | "solicitudes";
 
@@ -89,7 +88,6 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
               <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </Link>
-          <ClubSettingsLink />
         </div>
       </div>
 

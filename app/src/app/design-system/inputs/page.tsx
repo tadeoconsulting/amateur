@@ -145,12 +145,17 @@ export default function InputsPage() {
           La misma pieza como menú: acciones con ícono, enlaces, lo destructivo separado y en rojo. En el celular el botón es solo el ícono
           de tres puntos. Teclado: Enter, Espacio o ↓ abren; ↑ ↓ recorren; Inicio y Fin saltan; Escape cierra.
         </p>
+        <p className="mt-1 max-w-xl font-body text-sm text-text-secondary">
+          El menú de la cuenta (<code>fullWidthOnMobile</code>) ocupa todo el ancho de la pantalla en el celular, pegado bajo la barra
+          superior, sin esquinas redondeadas; en escritorio es el panel de 256 px alineado a la derecha. Vale para todos los perfiles.
+        </p>
         <div className="mt-5 flex flex-wrap items-start gap-4">
           <Picklist variant="menu" label="Acciones" items={ACCIONES} />
           <Picklist
             variant="menu"
             triggerStyle="ghost"
             label="Cuenta de ejemplo"
+            fullWidthOnMobile
             items={[
               { key: "perfil", label: "Mi perfil y ajustes", href: "#" },
               { key: "salir", label: "Cerrar sesión", onSelect: () => {} },

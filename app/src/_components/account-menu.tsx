@@ -38,6 +38,7 @@ export function AccountMenu({ name, roleLabel, role, settingsHref }: { name: str
       variant="menu"
       triggerStyle="ghost"
       label={`Cuenta de ${name}`}
+      fullWidthOnMobile
       items={items}
       trigger={
         <>

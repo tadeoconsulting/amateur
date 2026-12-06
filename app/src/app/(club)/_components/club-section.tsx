@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import type { MyClub } from "@/_lib/use-my-club";
 import { Tabs } from "@/_components/tabs";
 import { MyClubCard } from "./my-club-card";
-import { ClubSettingsLink } from "./club-settings-link";
 
 /**
  * El marco de una sección del delegado con tabs (Seguimiento y Gestión; especificación 023): un solo encabezado (ícono, título y
@@ -37,7 +36,6 @@ export function ClubSection<K extends string>({
           </span>
           <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">{title}</h1>
         </div>
-        <ClubSettingsLink />
       </div>
 
       <div className="mt-3 px-4">

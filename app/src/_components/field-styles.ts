@@ -39,6 +39,13 @@ export const picklistInlinePanelClass =
   "animate-menu-in mt-1 max-h-[min(20rem,70vh)] overflow-auto rounded-lg border border-border-primary bg-surface-alt p-1.5";
 /** Variante menú: a la derecha del botón, de 256 px. */
 export const picklistMenuPanelClass = `${picklistPanelBase} right-0 top-full w-64 max-w-[calc(100vw-2rem)] origin-top-right`;
+/**
+ * Menú a todo el ancho en el celular (hasta 767 px): se agrega a `picklistMenuPanelClass`. Se ubica respecto de la barra
+ * superior que lo contiene (el contenedor del menú pasa a `static`), de borde a borde, sin esquinas redondeadas ni bordes a
+ * los lados. Desde 768 px no cambia nada. Lo usa el menú de la cuenta en todos los perfiles.
+ */
+export const picklistMenuFullWidthMobileClass =
+  "max-md:left-0 max-md:right-0 max-md:mt-0 max-md:w-auto max-md:max-w-none max-md:rounded-none max-md:border-x-0";
 /** Una opción del selector (14 px desde 768 px, 16 px en el celular, como los campos). */
 export const picklistOptionClass =
   "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-md px-3 font-body text-base md:text-sm text-text-primary";
