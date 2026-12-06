@@ -52,17 +52,14 @@ export function FixtureTabs({
   const activeKey = tabs.some((t) => t.key === pickedKey) ? pickedKey : currentTabKey(tabs, matches);
   const active = tabs.find((t) => t.key === activeKey) ?? tabs[0];
 
+  // Texto «Nuevo partido», sin ícono, igual en celular y escritorio (pedido del usuario, 2026-12-06).
   const addButton = onAdd && (
     <button
       type="button"
       onClick={onAdd}
-      aria-label="Agregar partido"
-      className="mb-3 inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border-primary px-0 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary sm:px-4"
+      className="mb-3 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border-primary px-4 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
     >
-      <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-      <span className="hidden sm:inline">Agregar partido</span>
+      Nuevo partido
     </button>
   );
 

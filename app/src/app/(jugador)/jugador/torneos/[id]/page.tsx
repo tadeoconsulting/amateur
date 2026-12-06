@@ -14,6 +14,7 @@ import { TournamentLogo } from "@/_components/tournament-logo";
 import { ClubCrest } from "@/_components/club-crest";
 import { TournamentMatches } from "@/_components/tournament-matches";
 import { isKnockoutOnly } from "@/_lib/knockout";
+import { MatchesViewToggle } from "@/_components/matches-view-switch";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
 import { SeasonScorersTabs, SeasonTables } from "@/_components/season-results";
 import { useTournamentRealtime } from "@/_lib/use-tournament-realtime";
@@ -233,6 +234,8 @@ export default function JugadorTorneoDetailPage() {
             </button>
           ))}
         </div>
+        {/* Eliminación, pestaña Partidos: el par Cuadro / Lista va junto a «Compartir», fuera de la fila que se desplaza. */}
+        {knockoutOnly && shownTab === "Partidos" && <MatchesViewToggle className="ml-1.5" />}
         {tournamentDetail && (
           <ShareViewButton
             title={tournamentDetail.name}
@@ -251,6 +254,7 @@ export default function JugadorTorneoDetailPage() {
             format={tournamentDetail?.format ?? ""}
             bleed
             syncUrl
+            viewToggle="external"
             hrefFor={(m) => `/jugador/torneos/${id}/partido/${m.id}`}
             clubHref={clubHref}
             matches={allMatches}

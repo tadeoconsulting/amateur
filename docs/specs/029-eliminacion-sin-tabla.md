@@ -28,7 +28,8 @@ El organizador sigue armando y editando desde la misma pestaña: la vista Cuadro
 
 ## Componentes
 - `TournamentMatches` (`_components/tournament-matches.tsx`): la pestaña de partidos de las cuatro pantallas. Con liga, copa y los demás formatos es el fixture con su tabla de al lado (como antes); con eliminación es el selector Cuadro / Lista.
-- `MatchesViewSwitch`: el selector de vista y su URL.
+- `MatchesViewSwitch`: la vista (Cuadro o Lista) según el estado compartido `_lib/matches-view.ts` (`?modo=` en la dirección).
+- `MatchesViewToggle` / `ViewToggle` (`_components/view-toggle.tsx`, documentado en el design system → Tabs): el selector, **desde 2026-12-06** un par de botones con íconos (cuadrícula = Cuadro, dos franjas = Lista), de 44 × 44 px unidos en una pieza con borde, **iguales en celular y escritorio**. Va en la **fila de pestañas**, a la derecha: junto a «Acciones» en el organizador (`trailing` de `Tabs`), junto a «Compartir» en jugador y en la página pública, y a la derecha de las pestañas «Torneo» (y del título «Todos los partidos») en el club. Solo en eliminación y relámpago, y solo en la pestaña Partidos. Reemplaza al tab `segmented` «Cuadro / Lista» que iba debajo. Estados: default, hover, active (presionado), selected (lima, `aria-pressed`), focus y disabled. Una pantalla sin esa fila puede usar `TournamentMatches` con `viewToggle="inline"` (por omisión), que lo dibuja arriba del contenido a la derecha.
 - `BracketRounds`: el cuadro de solo lectura, ronda por ronda, que antes vivía solo en el organizador. Ahora lo usan los cuatro perfiles; un cruce sin rival no es un enlace.
 - `clubBracketStatus` (`_lib/knockout.ts`): dónde está un club en el cuadro.
 - Los tres están documentados en el design system (Tournament) con un cuadro de ejemplo inventado, y clasificados en `registro.ts`.

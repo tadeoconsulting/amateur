@@ -33,6 +33,7 @@ import { MatchEditor } from "./_components/match-editor";
 import { TeamsList } from "@/_components/teams-list";
 import { BracketView } from "./_components/bracket-view";
 import { TournamentMatches } from "@/_components/tournament-matches";
+import { MatchesViewToggle } from "@/_components/matches-view-switch";
 import { isKnockoutOnly } from "@/_lib/knockout";
 import { formatLabel } from "@/_lib/tournament-labels";
 import { STAGE_LABEL } from "@/_lib/season";
@@ -319,7 +320,7 @@ export default function TournamentDetailPage() {
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-body text-sm font-semibold text-text-invert">
+          <p className="truncate font-body text-sm font-semibold text-text-invert cancha:text-text-primary">
             {tournament.name}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-brand-500 cancha:text-text-secondary">
@@ -379,7 +380,24 @@ export default function TournamentDetailPage() {
             trailing={accionesDelTorneo}
           />
         ) : (
-          <Tabs label="Secciones del torneo" value={shownTab} onChange={setActiveTab} tabs={visibleTabs} className="px-4" trailing={accionesDelTorneo} />
+          <Tabs
+            label="Secciones del torneo"
+            value={shownTab}
+            onChange={setActiveTab}
+            tabs={visibleTabs}
+            className="px-4"
+            trailing={
+              // Eliminación, pestaña Partidos: el par Cuadro / Lista va junto a «Acciones».
+              knockoutOnly && shownTab === "partidos" ? (
+                <div className="flex items-center gap-2">
+                  <MatchesViewToggle />
+                  {accionesDelTorneo}
+                </div>
+              ) : (
+                accionesDelTorneo
+              )
+            }
+          />
         )}
       </div>
 
@@ -531,6 +549,7 @@ export default function TournamentDetailPage() {
 <TournamentMatches
             format={tournament.format}
             syncUrl
+            viewToggle="external"
             clubHref={clubHref}
             matches={matches}
             standings={(standings ?? []).some((r) => r.groupName) ? [] : (standings ?? [])}
