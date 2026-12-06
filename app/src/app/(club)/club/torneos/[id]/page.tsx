@@ -16,6 +16,7 @@ import { ShareViewButton } from "@/_components/share-view-button";
 import { clubView } from "@/_lib/share-view";
 import { TournamentMatches } from "@/_components/tournament-matches";
 import { isKnockoutOnly } from "@/_lib/knockout";
+import { MatchesViewToggle } from "@/_components/matches-view-switch";
 import { Tabs } from "@/_components/tabs";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
 import { SeasonScorersTabs, SeasonTables } from "@/_components/season-results";
@@ -174,6 +175,8 @@ export default function ClubTorneoDetallePage() {
             className="mt-4 px-4 pb-1"
             value={torneoSubTab}
             onChange={setTorneoSubTab}
+            // Eliminación, pestaña Partidos: el par Cuadro / Lista va a la derecha de las pestañas.
+            trailing={knockoutOnly && torneoSubTab === "partidos" ? <MatchesViewToggle /> : undefined}
             tabs={[
               { key: "partidos", label: "Partidos" },
               { key: "amonestados", label: "Amonestados" },
@@ -186,6 +189,7 @@ export default function ClubTorneoDetallePage() {
               <TournamentMatches
                 format={tournament.format}
                 syncUrl
+                viewToggle="external"
                 matches={tournamentMatches}
                 standings={standings}
                 qualifyCount={llaves}
@@ -256,11 +260,15 @@ export default function ClubTorneoDetallePage() {
 
           {/* Todos los partidos del torneo, con los del club destacados */}
           <div className="mt-4">
-            <h3 className="px-4 font-heading text-xl font-bold leading-snug text-text-primary">Todos los partidos</h3>
+            <div className="flex items-center justify-between gap-3 px-4">
+              <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">Todos los partidos</h3>
+              {knockoutOnly && <MatchesViewToggle />}
+            </div>
             <div className="mt-2">
               <TournamentMatches
                 format={tournament.format}
                 syncUrl
+                viewToggle="external"
                 matches={tournamentMatches}
                 standings={standings}
                 qualifyCount={llaves}

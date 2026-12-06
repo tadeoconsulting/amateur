@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Tabs } from "@/_components/tabs";
+import { GridIcon, ListIcon, ViewToggle } from "@/_components/view-toggle";
 import "../../(landing)/_components/landing.css";
 
 // Especificación 024. Todo lo que se ve aquí es el componente real `Tabs` (nunca una copia): si cambia en el sistema, cambia aquí.
@@ -41,6 +42,7 @@ const variantes: [string, string, string, string][] = [
 
 export default function TabsPage() {
   const [seccion, setSeccion] = useState("partidos");
+  const [vista, setVista] = useState<"cuadro" | "lista">("cuadro");
   const [seccionBase, setSeccionBase] = useState("torneos");
   const [estado, setEstado] = useState("proximos");
   const [filtro, setFiltro] = useState("todos");
@@ -125,6 +127,67 @@ export default function TabsPage() {
           <Tabs variant="filters" label="Torneo" value={filtro} onChange={setFiltro} tabs={filtros} />
         </Demo>
         <p className="font-body text-xs text-text-secondary">Misma píldora, pero como botones de activar y desactivar (aria-pressed); <code className="rounded bg-brand-300 px-1">leading</code> pone un indicador antes del nombre.</p>
+      </Section>
+
+      <Section title="Selector de vista (ViewToggle)">
+        <Demo>
+          <div className="flex flex-wrap items-center gap-6">
+            <ViewToggle
+              label="Vista de los partidos"
+              value={vista}
+              onChange={setVista}
+              options={[
+                { key: "cuadro", label: "Cuadro", icon: <GridIcon /> },
+                { key: "lista", label: "Lista", icon: <ListIcon /> },
+              ]}
+            />
+            <span className="font-body text-xs text-text-secondary">Prueba: pasa el cursor, presiona, elige con el teclado (Tab y Enter).</span>
+          </div>
+        </Demo>
+        <Demo>
+          <div className="flex flex-wrap items-center gap-6">
+            <ViewToggle
+              label="Desactivado"
+              value="cuadro"
+              onChange={() => {}}
+              options={[
+                { key: "cuadro", label: "Cuadro", icon: <GridIcon />, disabled: true },
+                { key: "lista", label: "Lista", icon: <ListIcon />, disabled: true },
+              ]}
+            />
+            <span className="font-body text-xs text-text-secondary">Desactivado (disabled).</span>
+          </div>
+        </Demo>
+        <p className="font-body text-xs text-text-secondary">
+          Cambia <em>cómo se ve</em> el mismo contenido (cuadrícula o lista), no qué sección se ve: por eso no es un tab. Va en la fila de pestañas,
+          junto a «Acciones» o «Compartir». Mismo tamaño en celular y escritorio: botones de 44 × 44 px, ícono de 20 px, unidos en una pieza con
+          borde. Es el selector Cuadro / Lista de los partidos de eliminación (<code className="rounded bg-brand-300 px-1">MatchesViewToggle</code>).
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-border-primary">
+          <table className="w-full text-left font-body text-xs">
+            <thead className="bg-btn-regular text-text-secondary">
+              <tr>
+                <th className="px-4 py-2.5 font-semibold">Estado</th>
+                <th className="px-4 py-2.5 font-semibold">Aspecto</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-primary">
+              {([
+                ["default", "Ícono en tinta (text-primary), fondo transparente"],
+                ["hover", "Fondo btn-regular"],
+                ["active (presionado)", "Fondo brand-200"],
+                ["selected (aria-pressed)", "Fondo lima (surface-secondary) e ícono text-invert; en hover, brand-700"],
+                ["focus (teclado)", "Contorno de 2 px text-primary dentro del botón"],
+                ["disabled", "40 % de opacidad, cursor not-allowed"],
+              ] as [string, string][]).map(([estado, aspecto]) => (
+                <tr key={estado}>
+                  <td className="px-4 py-2.5 font-medium text-text-primary">{estado}</td>
+                  <td className="px-4 py-2.5 text-text-secondary">{aspecto}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section title="Landing (landing)">

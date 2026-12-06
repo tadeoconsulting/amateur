@@ -29,6 +29,7 @@ export function TournamentMatches({
   syncUrl,
   clubHref,
   cuadro,
+  viewToggle = "inline",
 }: {
   format: string;
   matches: MatchListItem[];
@@ -47,6 +48,8 @@ export function TournamentMatches({
   clubHref?: (clubId: string) => string;
   /** Solo en eliminación: otro contenido para la vista Cuadro. */
   cuadro?: ReactNode;
+  /** Solo en eliminación: `external` si la pantalla pone el `MatchesViewToggle` en su fila de pestañas; `inline` lo dibuja arriba del contenido. */
+  viewToggle?: "inline" | "external";
 }) {
   if (!isKnockoutOnly(format)) {
     return (
@@ -69,6 +72,7 @@ export function TournamentMatches({
   return (
     <MatchesViewSwitch
       syncUrl={syncUrl}
+      toggle={viewToggle}
       className={bleed ? "-mx-4" : ""}
       cuadro={cuadro ?? <BracketRounds matches={matches} hrefFor={hrefFor} highlightClubId={highlightClubId} />}
       lista={

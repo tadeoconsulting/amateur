@@ -27,6 +27,7 @@ import { Toast } from "@/_components/toast";
 import { StandingsTable, ScorersList } from "@/_components/tournament-results";
 import { TournamentMatches } from "@/_components/tournament-matches";
 import { isKnockoutOnly } from "@/_lib/knockout";
+import { MatchesViewToggle } from "@/_components/matches-view-switch";
 import { Tabs } from "@/_components/tabs";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import { TeamsList } from "@/_components/teams-list";
@@ -237,6 +238,8 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
           ))}
         </div>
           {/* Fuera de la fila que se desplaza: en el celular queda siempre a la vista (solo el ícono); donde hay espacio, con texto y pegado a "Detalles". */}
+          {/* Eliminación, pestaña Partidos: el par Cuadro / Lista va junto a «Compartir». */}
+          {knockoutOnly && mainTab === "fixture" && <MatchesViewToggle />}
           <ShareViewButton title={tournament.name} publicPath={publicPath} view={{ vista: mainTab, sub: resultadosTab }} />
         </div>
 
@@ -310,6 +313,7 @@ export function ConvocatoriaView({ tournamentId, publicPath }: { tournamentId: s
               format={tournament.format}
               bleed
               syncUrl
+              viewToggle="external"
               matches={matches}
               standings={standings}
               qualifyCount={llaves}

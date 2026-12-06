@@ -102,7 +102,7 @@ export default function TournamentComponentsPage() {
         </div>
         <p className="font-body text-sm text-text-secondary">
           Con liga, copa y los demás formatos, <code className="rounded bg-brand-300 px-1 text-xs">TournamentMatches</code> muestra el fixture por fechas con la
-          tabla al lado. El selector de vista es el tab <code className="rounded bg-brand-300 px-1 text-xs">segmented</code> de segundo nivel.
+          tabla al lado. El selector de vista es el par de íconos <code className="rounded bg-brand-300 px-1 text-xs">ViewToggle</code> (cuadrícula y lista), que en las pantallas va en la fila de pestañas; aquí se dibuja arriba del contenido.
         </p>
         <div className="rounded-xl border border-brand-200 bg-surface-primary p-6">
           <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
@@ -120,7 +120,7 @@ export default function TournamentComponentsPage() {
           path="@/_components/tournament-matches.tsx"
           props={[
             "TournamentMatches: format: string, matches, standings, qualifyCount, hrefFor?, highlightClubId?, onEdit?, onAdd?, onViewFullTable, bleed?, syncUrl?, cuadro?",
-            "MatchesViewSwitch: cuadro: ReactNode, lista: ReactNode, syncUrl?: boolean  // ?modo=cuadro|lista",
+            "MatchesViewSwitch: cuadro: ReactNode, lista: ReactNode, syncUrl?: boolean, toggle?: \"inline\" | \"external\"  // ?modo=cuadro|lista",
             "BracketRounds: matches, hrefFor?, highlightClubId?",
           ]}
         />
