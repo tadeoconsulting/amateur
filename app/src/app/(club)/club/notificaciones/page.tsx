@@ -10,10 +10,11 @@ import { PageSpinner } from "@/_components/spinner";
 import { btnOutline } from "@/_components/button-styles";
 import { metadato, parrafo, parrafoSecundario, titulo1, titulo2 } from "@/_components/type-styles";
 import { useClubAvisos } from "../../_components/club-avisos";
+import { StaffInvitations } from "../../_components/staff-invitations";
 
 /**
- * Notificaciones del club (especificación 028), lo que abre la campana: las invitaciones por responder (se responden en
- * Torneos → Solicitudes) y los avisos de los últimos 30 días, como «Amateur inscribió a tu equipo en un torneo». Al
+ * Notificaciones del club (especificación 028), lo que abre la campana: las invitaciones a torneos por responder (se
+ * responden en Torneos → Solicitudes), las invitaciones a sumarse al staff de un club (se responden acá) y los avisos de los últimos 30 días, como «Amateur inscribió a tu equipo en un torneo». Al
  * abrirla, los avisos quedan vistos y la campana deja de contarlos.
  */
 export default function ClubNotificacionesPage() {
@@ -52,6 +53,9 @@ export default function ClubNotificacionesPage() {
           </div>
         </section>
       )}
+
+      {/* Invitaciones para sumarse al staff de un club (delegado, DT, asistente): se aceptan o rechazan acá mismo. */}
+      <StaffInvitations title="Invitaciones a un club" className="mt-6" />
 
       <section className="mt-6" aria-labelledby="avisos">
         <h2 id="avisos" className={`${titulo2} text-text-primary`}>

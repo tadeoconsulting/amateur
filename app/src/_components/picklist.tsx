@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Children, Fragment, isValidElement, useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { TextField } from "@/_components/text-field";
-import { fieldClass, picklistInlinePanelClass, picklistMenuItemClass, picklistMenuPanelClass, picklistOptionClass, picklistPanelClass } from "@/_components/field-styles";
+import { fieldClass, picklistInlinePanelClass, picklistMenuFullWidthMobileClass, picklistMenuItemClass, picklistMenuPanelClass, picklistOptionClass, picklistPanelClass } from "@/_components/field-styles";
 import { firstEnabled, indexOfValue, lastEnabled, picklistLabel, stepEnabled, typeaheadIndex, type PicklistOption } from "@/_lib/picklist";
 
 export type { PicklistOption };
@@ -53,6 +53,11 @@ type MenuProps = {
   triggerStyle?: "outline" | "ghost";
   /** Un bloque encima de las acciones (por ejemplo, el nombre y el rol de la cuenta). */
   header?: ReactNode;
+  /**
+   * En el celular (hasta 767 px) el menú ocupa todo el ancho de la pantalla, pegado bajo la barra superior que lo contiene
+   * (el menú de la cuenta). En escritorio sigue siendo el panel de 256 px alineado a la derecha.
+   */
+  fullWidthOnMobile?: boolean;
   className?: string;
 };
 
@@ -426,7 +431,7 @@ function MultiPicklist({
 
 // ———— Variante «menu»: las acciones ————
 
-function MenuPicklist({ items, label, trigger, triggerStyle = "outline", header, className = "" }: MenuProps) {
+function MenuPicklist({ items, label, trigger, triggerStyle = "outline", header, fullWidthOnMobile = false, className = "" }: MenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -482,7 +487,7 @@ function MenuPicklist({ items, label, trigger, triggerStyle = "outline", header,
       : "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border-primary px-0 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary sm:px-4";
 
   return (
-    <div ref={rootRef} className={`relative ${triggerStyle === "ghost" ? "min-w-0" : "shrink-0"} ${className}`.trim()}>
+    <div ref={rootRef} className={`${fullWidthOnMobile ? "max-md:static md:relative" : "relative"} ${triggerStyle === "ghost" ? "min-w-0" : "shrink-0"} ${className}`.trim()}>
       <button
         ref={triggerRef}
         type="button"
@@ -512,7 +517,7 @@ function MenuPicklist({ items, label, trigger, triggerStyle = "outline", header,
       </button>
 
       {open && (
-        <div id={menuId} role="menu" aria-label={label} onKeyDown={onMenuKeyDown} className={picklistMenuPanelClass}>
+        <div id={menuId} role="menu" aria-label={label} onKeyDown={onMenuKeyDown} className={fullWidthOnMobile ? `${picklistMenuPanelClass} ${picklistMenuFullWidthMobileClass}` : picklistMenuPanelClass}>
           {header && <div className="border-b border-border-primary px-3 pb-2.5 pt-2">{header}</div>}
           <div className={header ? "pt-1.5" : ""}>
             {items.map((item, i) => {

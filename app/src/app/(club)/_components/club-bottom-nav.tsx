@@ -10,7 +10,7 @@ interface StaffInvitationRow {
   token: string;
 }
 
-export const clubNavItems: { href: string; label: string; mobile?: boolean; icon: (active: boolean) => React.ReactNode }[] = [
+export const clubNavItems: { href: string; label: string; icon: (active: boolean) => React.ReactNode }[] = [
   {
     href: "/club/torneos",
     label: "Torneos",
@@ -69,23 +69,6 @@ export const clubNavItems: { href: string; label: string; mobile?: boolean; icon
       </svg>
     ),
   },
-  {
-    href: "/club/ajustes",
-    label: "Ajustes",
-    // En el celular Ajustes pasó a un ícono en el encabezado (ClubSettingsLink) para dejarle lugar a las demás secciones.
-    mobile: false,
-    icon: (active: boolean) => (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" fill={active ? "currentColor" : "none"} />
-        <path
-          d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
-  },
 ];
 
 function NavBadge({ count }: { count: number }) {
@@ -131,7 +114,7 @@ export function ClubBottomNav({ badges }: { badges: Record<string, number> }) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-brand-200 bg-surface-primary md:hidden">
       <div className="mx-auto flex max-w-[430px] items-center justify-around py-2">
-        {clubNavItems.filter((item) => item.mobile !== false).map((item) => {
+        {clubNavItems.map((item) => {
           const active = isClubNavActive(item.href, pathname);
           return (
             <Link
