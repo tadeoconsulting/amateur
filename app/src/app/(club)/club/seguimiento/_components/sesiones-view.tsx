@@ -7,7 +7,7 @@ import { GestionError, gestionRequest, type CategoryOption, type PlaceItem, type
 import { PageSpinner } from "@/_components/spinner";
 import { Tabs } from "@/_components/tabs";
 import { Toast } from "@/_components/toast";
-import { btnOutline, btnSolid } from "@/_components/button-styles";
+import { btnSolid } from "@/_components/button-styles";
 import { PlaceSheet, ScheduleSheet, SessionSheet } from "./forms";
 
 type Tab = "calendario" | "horarios" | "lugares";
@@ -68,22 +68,13 @@ export function SesionesView({ clubId }: { clubId: string }) {
   const upcoming = (data?.sessions ?? []).filter((s) => s.date >= today);
   const recent = (data?.sessions ?? []).filter((s) => s.date < today).reverse();
   const noPlaces = !!data && data.places.length === 0;
+  // El botón «Nuevo …» de cada pestaña aparece recién cuando ya tiene su primer elemento; antes, el estado vacío trae
+  // su propio botón para crearlo.
+  const tabHasItems = !!data && (tab === "lugares" ? data.places.length > 0 : tab === "horarios" ? data.schedules.length > 0 : data.sessions.length > 0);
 
   return (
     <div className="w-full pb-8">
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
-
-      <div className="flex items-center justify-end gap-2 px-4 pt-4">
-                {data && (
-          <button
-            onClick={() => (tab === "horarios" ? setScheduleSheet("new") : tab === "lugares" ? setPlaceSheet("new") : setSessionSheet("new"))}
-            disabled={noPlaces && tab !== "lugares"}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {tab === "horarios" ? "Nuevo horario" : tab === "lugares" ? "Nuevo lugar" : "Nuevo entrenamiento"}
-          </button>
-        )}
-      </div>
 
       {error && (
         <div role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
@@ -96,35 +87,66 @@ export function SesionesView({ clubId }: { clubId: string }) {
 
       {data && (
         <>
-          <Tabs variant="segmented" label="Sesiones" value={tab} onChange={setTab} tabs={TABS} className="mx-4 mt-3" />
+          <Tabs variant="segmented" label="Sesiones" value={tab} onChange={setTab} tabs={TABS} className="mx-4 mt-4" />
 
-          {noPlaces && tab !== "lugares" && (
-            <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
-              <p className="font-heading text-lg font-bold text-text-primary">Primero, dónde entrenan</p>
-              <p className="mt-1.5 font-body text-sm text-text-secondary">Agrega al menos un lugar (por ejemplo, Colegio Perú Suizo) para crear horarios y entrenamientos.</p>
-              <button onClick={() => setPlaceSheet("new")} className={`${btnSolid} mt-4`}>
-                Agregar lugar
+          {/* «Nuevo …» va dentro de la sección, bajo las pestañas, y solo cuando ya tiene su primer elemento. */}
+          {tabHasItems && (
+            <div className="mx-4 mt-4 flex justify-end">
+              <button
+                onClick={() => (tab === "horarios" ? setScheduleSheet("new") : tab === "lugares" ? setPlaceSheet("new") : setSessionSheet("new"))}
+                disabled={noPlaces && tab !== "lugares"}
+                className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {tab === "horarios" ? "Nuevo horario" : tab === "lugares" ? "Nuevo lugar" : "Nuevo entrenamiento"}
               </button>
             </div>
+          )}
+
+          {noPlaces && tab !== "lugares" && (
+            <EmptyCard
+              className="mx-4"
+              title="Primero, dónde entrenan"
+              text="Agrega al menos un lugar (por ejemplo, Colegio Perú Suizo) para crear horarios y entrenamientos."
+              action="Agregar lugar"
+              onAction={() => setPlaceSheet("new")}
+            />
           )}
 
           {tab === "calendario" && !noPlaces && (
             <div className="px-4">
               {data.schedules.length === 0 && data.sessions.length === 0 && (
-                <div className="mt-4 rounded-xl border border-brand-200 p-5 text-center">
-                  <p className="font-heading text-lg font-bold text-text-primary">Todavía no hay entrenamientos</p>
-                  <p className="mt-1.5 font-body text-sm text-text-secondary">Define tu horario semanal (por ejemplo, martes y jueves a las 19:00) y los entrenamientos se crean solos.</p>
-                  <button onClick={() => { setTab("horarios"); setScheduleSheet("new"); }} className={`${btnSolid} mt-4`}>
-                    Definir horario
-                  </button>
-                </div>
+                <EmptyCard
+                  title="Todavía no hay entrenamientos"
+                  text="Define tu horario semanal (por ejemplo, martes y jueves a las 19:00) y los entrenamientos se crean solos."
+                  action="Definir horario"
+                  onAction={() => { setTab("horarios"); setScheduleSheet("new"); }}
+                />
+              )}
+              {/* Con horarios pero sin entrenamientos en estos días: el botón de arriba no está, así que el vacío lo ofrece. */}
+              {data.schedules.length > 0 && data.sessions.length === 0 && (
+                <EmptyCard
+                  title="Todavía no hay entrenamientos"
+                  text="Tus horarios crean los próximos entrenamientos solos. Si necesitas uno suelto, agrégalo."
+                  action="Nuevo entrenamiento"
+                  onAction={() => setSessionSheet("new")}
+                />
               )}
               <SessionGroup title="Próximos" sessions={upcoming} today={today} onOpen={setSessionSheet} />
               <SessionGroup title="Últimos 7 días" sessions={recent} today={today} onOpen={setSessionSheet} />
             </div>
           )}
 
-          {tab === "horarios" && !noPlaces && (
+          {tab === "horarios" && !noPlaces && data.schedules.length === 0 && (
+            <EmptyCard
+              className="mx-4"
+              title="Todavía no hay horarios"
+              text="Define tu horario semanal (por ejemplo, martes y jueves a las 19:00) y los entrenamientos se crean solos."
+              action="Definir horario"
+              onAction={() => setScheduleSheet("new")}
+            />
+          )}
+
+          {tab === "horarios" && !noPlaces && data.schedules.length > 0 && (
             <ul className="mt-2 px-4">
               {data.schedules.map((s) => (
                 <li key={s.id} className="border-b border-brand-200 last:border-0">
@@ -141,11 +163,20 @@ export function SesionesView({ clubId }: { clubId: string }) {
                   </button>
                 </li>
               ))}
-              {data.schedules.length === 0 && <p className="px-0 py-10 text-center font-body text-sm text-text-secondary">Todavía no definiste ningún horario semanal.</p>}
             </ul>
           )}
 
-          {tab === "lugares" && (
+          {tab === "lugares" && noPlaces && (
+            <EmptyCard
+              className="mx-4"
+              title="Todavía no hay lugares"
+              text="Agrega dónde entrena el club (por ejemplo, Colegio Perú Suizo, con su dirección) para usarlo en los horarios y entrenamientos."
+              action="Agregar lugar"
+              onAction={() => setPlaceSheet("new")}
+            />
+          )}
+
+          {tab === "lugares" && !noPlaces && (
             <ul className="mt-2 px-4">
               {data.places.map((p) => (
                 <li key={p.id} className="border-b border-brand-200 last:border-0">
@@ -158,12 +189,6 @@ export function SesionesView({ clubId }: { clubId: string }) {
                   </button>
                 </li>
               ))}
-              {data.places.length === 0 && <p className="py-10 text-center font-body text-sm text-text-secondary">Todavía no agregaste ningún lugar.</p>}
-              <li className="pt-4">
-                <button onClick={() => setPlaceSheet("new")} className={btnOutline}>
-                  Agregar lugar
-                </button>
-              </li>
             </ul>
           )}
         </>
@@ -176,6 +201,19 @@ export function SesionesView({ clubId }: { clubId: string }) {
         <ScheduleSheet base={base} schedule={scheduleSheet === "new" ? null : scheduleSheet} places={data.places} categories={data.categories} onSaved={saved} onClose={() => setScheduleSheet(null)} />
       )}
       {data && placeSheet && <PlaceSheet base={base} place={placeSheet === "new" ? null : placeSheet} onSaved={saved} onClose={() => setPlaceSheet(null)} />}
+    </div>
+  );
+}
+
+/** Estado vacío de las pestañas de Sesiones: título, explicación y la acción para empezar. Igual en Calendario, Horarios y Lugares. */
+function EmptyCard({ title, text, action, onAction, className = "" }: { title: string; text: string; action: string; onAction: () => void; className?: string }) {
+  return (
+    <div className={`mt-4 rounded-xl border border-brand-200 p-5 text-center ${className}`.trim()}>
+      <p className="font-heading text-lg font-bold text-text-primary">{title}</p>
+      <p className="mt-1.5 font-body text-sm text-text-secondary">{text}</p>
+      <button onClick={onAction} className={`${btnSolid} mt-4`}>
+        {action}
+      </button>
     </div>
   );
 }
