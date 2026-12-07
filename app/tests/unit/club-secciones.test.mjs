@@ -30,8 +30,10 @@ describe("tab en la dirección", () => {
 describe("la barra del delegado", () => {
   const nav = leer("app/(club)/_components/club-bottom-nav.tsx");
   const hrefs = [...nav.slice(nav.indexOf("clubNavItems"), nav.indexOf("function NavBadge")).matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-  test("Torneos · Equipo · Seguimiento · Gestión, sin «Jugadores» ni «Ajustes» (Ajustes está en el menú de la cuenta)", () => {
-    assert.deepEqual(hrefs, ["/club/torneos", "/club/equipo", "/club/seguimiento", "/club/gestion"]);
+  test("Inicio (la ruta /club/gestion) · Seguimiento · Equipo · Torneos, sin «Jugadores» ni «Ajustes» (Ajustes está en el menú de la cuenta)", () => {
+    assert.deepEqual(hrefs, ["/club/gestion", "/club/seguimiento", "/club/equipo", "/club/torneos"]);
+    const etiquetas = [...nav.slice(nav.indexOf("clubNavItems"), nav.indexOf("function NavBadge")).matchAll(/label: "([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(etiquetas, ["Inicio", "Seguimiento", "Equipo", "Torneos"]);
   });
   test("la insignia de invitaciones de staff se queda en Equipo", () => {
     assert.match(nav, /"\/club\/equipo": staffInvitesPending/);
@@ -76,5 +78,24 @@ describe("las direcciones viejas ya no existen", () => {
     };
     recorrer(src);
     assert.deepEqual(malos, [], "enlaces a direcciones que ya no existen");
+  });
+});
+
+describe("Inicio y el tema del delegado (2026-12-06)", () => {
+  const layout = leer("app/(club)/layout.tsx");
+  test("el delegado usa el tema «Cancha», como el organizador", () => {
+    assert.match(layout, /tema-cancha \$\{display\.variable\} \$\{body\.variable\}/);
+    assert.match(layout, /Barlow_Condensed/);
+    assert.match(layout, /DM_Sans/);
+  });
+  test("el logo y el ingreso llevan a Inicio (/club/gestion)", () => {
+    assert.match(layout, /const HOME = "\/club\/gestion"/);
+    assert.match(layout, /<MobileTopBar homeHref=\{HOME\}/);
+    assert.match(layout, /<TopNav items=\{items\} homeHref=\{HOME\}/);
+    assert.match(leer("app/(club)/club/page.tsx"), /safeInternalPath\(params\.get\("next"\), "\/club\/gestion"\)/);
+  });
+  test("la pantalla se llama Inicio y las secciones no dibujan la tarjeta del club", () => {
+    assert.match(leer("app/(club)/club/gestion/page.tsx"), /title="Inicio"/);
+    assert.doesNotMatch(leer("app/(club)/_components/club-section.tsx"), /MyClubCard/);
   });
 });

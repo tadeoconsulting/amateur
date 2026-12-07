@@ -165,7 +165,7 @@ function CreateClubForm({ next }: { next: string }) {
 function ClubGate() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeInternalPath(params.get("next"), "/club/torneos");
+  const next = safeInternalPath(params.get("next"), "/club/gestion");
   const { club, loading } = useMyClub();
 
   // Quien ya tiene un equipo no ve el formulario: va directo a su destino.
