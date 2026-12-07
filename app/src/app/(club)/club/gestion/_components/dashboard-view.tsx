@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { formatSolesAmount, monthLabel, monthName } from "@/_lib/club-fees";
+import { formatSolesAmount, monthName } from "@/_lib/club-fees";
 import { countLabel } from "@/_lib/club-training";
 import { FeesError, feesRequest } from "@/_lib/club-fees-client";
 import { PageSpinner } from "@/_components/spinner";
 import { btnSolid } from "@/_components/button-styles";
 import { CollectionChart, PercentBars, SERIES, TrendChart, type CollectionPoint, type TrendPoint } from "./charts";
 import { Tabs } from "@/_components/tabs";
+import { InTabsRow } from "../../../_components/club-section";
+import { MonthPicker } from "@/_components/month-picker";
 
 // El dashboard del delegado (especificación 015, entrega 4). Los datos salen de GET /api/clubs/:id/gestion/dashboard.
 type Dashboard = {
@@ -63,12 +65,18 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
     fn();
   };
 
-  const idx = data ? data.months.indexOf(data.month) : -1;
-  const older = data && idx >= 0 ? data.months[idx + 1] : undefined;
-  const newer = data && idx > 0 ? data.months[idx - 1] : undefined;
-
   return (
     <div className="w-full pb-10">
+      {/* El mes va en la fila de las pestañas, a la izquierda; mientras carga se ve desactivado («Mes»). */}
+      <InTabsRow>
+        <MonthPicker
+          value={data?.month ?? ""}
+          months={data?.months ?? []}
+          currentMonth={data?.currentMonth}
+          disabled={!data}
+          onChange={(m) => change(() => setMonth(m === data?.currentMonth ? null : m))}
+        />
+      </InTabsRow>
       {error && (
         <div role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
           {error}
@@ -78,23 +86,6 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
 
       {data && (
         <div className={`transition-opacity ${reloading ? "opacity-60" : ""}`} aria-busy={reloading}>
-          {/* Filtros: el mes y la categoría, en una sola fila arriba de todo. */}
-          <div className="mt-2 flex items-center justify-between px-2">
-            <button onClick={() => older && change(() => setMonth(older))} disabled={!older} aria-label="Mes anterior" className="flex h-11 w-11 cursor-pointer items-center justify-center text-text-primary disabled:cursor-default disabled:opacity-30">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180" aria-hidden="true">
-                <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <p className="font-heading text-lg font-bold text-text-primary" aria-live="polite">
-              {monthLabel(data.month)}
-              {data.month === data.currentMonth && <span className="ml-2 text-xs font-medium text-text-secondary">mes en curso</span>}
-            </p>
-            <button onClick={() => newer && change(() => setMonth(newer === data.currentMonth ? null : newer))} disabled={!newer} aria-label="Mes siguiente" className="flex h-11 w-11 cursor-pointer items-center justify-center text-text-primary disabled:cursor-default disabled:opacity-30">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
           {data.categories.length > 0 && (
             <Tabs
               variant="filters"

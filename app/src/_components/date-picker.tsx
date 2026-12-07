@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fieldClass } from "@/_components/field-styles";
+import { CalendarIcon } from "./picklist-icons";
 
 const monthNames = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -113,10 +114,7 @@ export function DatePicker({
         <span className={`flex-1 truncate text-left ${value ? "" : "text-text-primary/60"}`}>
           {value ? formatDate(value) : placeholder}
         </span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-text-secondary">
-          <path d="M2.5 2h11a.5.5 0 01.5.5V5H2V2.5A.5.5 0 012.5 2zM2 5h12v8.5a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5V5z" stroke="currentColor" strokeWidth="1" />
-          <path d="M5 1v2M11 1v2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-        </svg>
+        <CalendarIcon className="text-text-secondary" />
       </button>
 
       {open && (

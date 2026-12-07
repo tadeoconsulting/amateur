@@ -1,7 +1,19 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Tabs } from "@/_components/tabs";
+
+const SlotContext = createContext<HTMLElement | null>(null);
+
+/**
+ * Lo que va **a la izquierda de las pestañas**, en la misma fila (el selector de mes de Inicio). El contenido de un tab lo pone
+ * ahí con este componente aunque se dibuje más abajo en el árbol; fuera de una `ClubSection`, no dibuja nada.
+ */
+export function InTabsRow({ children }: { children: ReactNode }) {
+  const slot = useContext(SlotContext);
+  return slot ? createPortal(children, slot) : null;
+}
 
 /**
  * El marco de una sección del delegado con tabs (Seguimiento e Inicio; especificación 023): un solo encabezado (ícono y título) y
@@ -24,6 +36,7 @@ export function ClubSection<K extends string>({
   onTab: (tab: K) => void;
   children: ReactNode;
 }) {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   return (
     <div className="w-full pb-4">
       <div className="flex items-center justify-between px-4 pt-4">
@@ -35,9 +48,15 @@ export function ClubSection<K extends string>({
         </div>
       </div>
 
-      <Tabs label={title} value={tab} onChange={onTab} tabs={[...tabs]} className="mt-4 px-4 pb-1" />
+      {/* Fila de las pestañas: a la izquierda, lo propio del tab (si lo hay: el mes de Inicio) y, al lado, las pestañas, que se desplazan si no caben. */}
+      <div className="mt-4 flex items-start gap-2 px-4">
+        <div ref={setSlot} className="flex shrink-0 items-center empty:hidden" />
+        <div className="min-w-0 flex-1">
+          <Tabs label={title} value={tab} onChange={onTab} tabs={[...tabs]} className="pb-1" />
+        </div>
+      </div>
 
-      {children}
+      <SlotContext.Provider value={slot}>{children}</SlotContext.Provider>
     </div>
   );
 }
