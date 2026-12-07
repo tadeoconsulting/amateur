@@ -12,12 +12,22 @@ interface StaffInvitationRow {
 
 export const clubNavItems: { href: string; label: string; icon: (active: boolean) => React.ReactNode }[] = [
   {
-    href: "/club/torneos",
-    label: "Torneos",
+    href: "/club/gestion",
+    label: "Inicio",
+    icon: (active: boolean) => (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        {active && <path d="M4 20V10M10 20V4M16 20v-7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+      </svg>
+    ),
+  },
+  {
+    href: "/club/seguimiento",
+    label: "Seguimiento",
     icon: (active: boolean) => (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path
-          d="M6 3h12v5a6 6 0 01-12 0V3zM5 4H3a1 1 0 00-1 1v1.5a3 3 0 003 3h.5M19 4h2a1 1 0 011 1v1.5a3 3 0 01-3 3h-.5M8 14v3M16 14v3M7 17h10a1 1 0 011 1v2H6v-2a1 1 0 011-1z"
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2h-2a2 2 0 01-2-2zM9 14l2 2 4-4"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
@@ -44,28 +54,18 @@ export const clubNavItems: { href: string; label: string; icon: (active: boolean
     ),
   },
   {
-    href: "/club/seguimiento",
-    label: "Seguimiento",
+    href: "/club/torneos",
+    label: "Torneos",
     icon: (active: boolean) => (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path
-          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2h-2a2 2 0 01-2-2zM9 14l2 2 4-4"
+          d="M6 3h12v5a6 6 0 01-12 0V3zM5 4H3a1 1 0 00-1 1v1.5a3 3 0 003 3h.5M19 4h2a1 1 0 011 1v1.5a3 3 0 01-3 3h-.5M8 14v3M16 14v3M7 17h10a1 1 0 011 1v2H6v-2a1 1 0 011-1z"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
           fill={active ? "currentColor" : "none"}
         />
-      </svg>
-    ),
-  },
-  {
-    href: "/club/gestion",
-    label: "Gestión",
-    icon: (active: boolean) => (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        {active && <path d="M4 20V10M10 20V4M16 20v-7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
       </svg>
     ),
   },

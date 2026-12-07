@@ -36,3 +36,11 @@ Resumen de asistencia por jugador, pantalla de inicio de Seguimiento con número
 ## Pruebas
 - Unitarias: la barra del delegado (orden, direcciones, qué ítem queda activo en cada ruta) y que no queden enlaces a las direcciones eliminadas.
 - Revisión visual en el navegador, en celular y escritorio, con un delegado de prueba.
+
+## Actualización 2026-12-06: orden del menú del delegado
+La barra del delegado (abajo en el celular, arriba en escritorio; es la misma lista, `clubNavItems`) queda en este orden: **Inicio · Seguimiento · Equipo · Torneos**. «Inicio» es la antigua sección **Gestión** con otro nombre en el menú: la dirección sigue siendo `/club/gestion` y sus pestañas (Dashboard y Pagos) no cambian. Aplica igual en celular y escritorio.
+
+## Actualización 2026-12-06: Inicio, tema Cancha y tarjeta del club
+- **Inicio** (la antigua Gestión): el título de la pantalla también pasa a «Inicio». Es la **pantalla de entrada del delegado**: el logo (barra de arriba, celular y escritorio) y el ingreso (`/club` sin `next`) llevan a `/club/gestion`, ya no a Torneos.
+- **La tarjeta del club se oculta en Inicio y Seguimiento** (`ClubSection` ya no la dibuja ni recibe `club`). El club se ve y se edita desde **Ajustes** («Mi perfil y ajustes»); la tarjeta sigue en Equipo y en Ajustes.
+- **El delegado adopta el sistema visual «Cancha»** (especificación 020), el mismo del organizador: `ClubLayout` aplica `tema-cancha` y carga Barlow Condensed y DM Sans; por eso la barra muestra el logo blanco de Amateur y toda el área del club se ve en el tema oscuro con lima. Aplica en celular y escritorio. Las pantallas se heredan por tokens; lo que tenga colores propios se revisa pantalla por pantalla.

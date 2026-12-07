@@ -1,6 +1,6 @@
 # 020 · Sistema visual «Cancha»: alinear la plataforma con la landing (empezando por el organizador)
 
-**Estado:** 🟡 **Entrega 1 implementada** (sistema + ámbito del organizador); faltan los demás ámbitos. Las decisiones las tomó el usuario el 2026-11-14.
+**Estado:** 🟡 **Entregas 1 y 2 implementadas** (sistema, ámbito del organizador y ámbito del delegado); faltan los demás ámbitos. Las decisiones las tomó el usuario el 2026-11-14.
 **Origen:** pedido del usuario: «alinear el diseño de la plataforma en UI y colores, tomando de referencia la landing», empezando por el organizador.
 **Código:** `src/app/globals.css` (variables `--c-*`, clase `.tema-cancha`, variante `cancha:`), `src/app/(organizador)/layout.tsx` (ámbito y fuentes), los componentes compartidos que se ven dentro del ámbito, `src/app/design-system/color/page.tsx` (referencia viva) y `tests/unit/tema-cancha.test.mjs`. Antecede: [013](013-landing-cancha.md), que dejó el lineamiento solo en la landing.
 **No toca:** la API, la base de datos ni los correos.
@@ -91,3 +91,6 @@ Unitaria que vigila que los valores del tema sean los de la tabla y que cada par
 - La vista en vivo de `/design-system` usa las fuentes por omisión (Barlow y DM Sans solo se cargan en el layout del organizador).
 - Mientras duren las entregas, un mismo usuario con más de un rol (por ejemplo organizador y delegado) ve estilos distintos según el ámbito en que esté.
 - Los correos y Figma quedan con el estilo claro hasta decidir lo contrario.
+
+## Entrega 2 (2026-12-06): el delegado
+El ámbito del **delegado** (`src/app/(club)/layout.tsx`) adopta «Cancha» igual que el organizador: la clase `tema-cancha` y las fuentes Barlow Condensed y DM Sans en su layout. Pedido del usuario: «ya debemos migrar el estilo del design system que tiene el perfil de organizador». Celular y escritorio. Quedan los demás ámbitos (jugador, mesa, admin y las vistas públicas). Pendiente de revisar: los escudos de club con color de marca (`ClubCrest`) se leen poco sobre fondo oscuro cuando el color es oscuro; es un componente compartido por todos los perfiles.

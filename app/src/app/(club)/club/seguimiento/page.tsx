@@ -1,6 +1,6 @@
 "use client";
 
-import { useMyClub, type MyClub } from "@/_lib/use-my-club";
+import { useMyClub } from "@/_lib/use-my-club";
 import { useUrlTab } from "@/_lib/use-url-tab";
 import { PageSpinner } from "@/_components/spinner";
 import { ClubSection } from "../../_components/club-section";
@@ -20,10 +20,10 @@ export default function ClubSeguimientoPage() {
   const { club, loading } = useMyClub();
   if (loading) return <PageSpinner />;
   if (!club) return <div className="px-4 py-20 text-center font-body text-sm text-text-secondary">Todavía no tienes un club.</div>;
-  return <SeguimientoContent key={club.id} club={club} />;
+  return <SeguimientoContent key={club.id} clubId={club.id} />;
 }
 
-function SeguimientoContent({ club }: { club: MyClub }) {
+function SeguimientoContent({ clubId }: { clubId: string }) {
   const [tab, setTab] = useUrlTab<Tab>(KEYS, "sesiones");
   return (
     <ClubSection
@@ -39,12 +39,11 @@ function SeguimientoContent({ club }: { club: MyClub }) {
           />
         </svg>
       }
-      club={club}
       tabs={TABS}
       tab={tab}
       onTab={setTab}
     >
-      {tab === "sesiones" ? <SesionesView clubId={club.id} /> : <AsistenciaView clubId={club.id} onOpenSesiones={() => setTab("sesiones")} />}
+      {tab === "sesiones" ? <SesionesView clubId={clubId} /> : <AsistenciaView clubId={clubId} onOpenSesiones={() => setTab("sesiones")} />}
     </ClubSection>
   );
 }

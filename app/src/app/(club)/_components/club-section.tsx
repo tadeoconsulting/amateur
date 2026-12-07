@@ -1,19 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { MyClub } from "@/_lib/use-my-club";
 import { Tabs } from "@/_components/tabs";
-import { MyClubCard } from "./my-club-card";
 
 /**
- * El marco de una sección del delegado con tabs (Seguimiento y Gestión; especificación 023): un solo encabezado (ícono, título y
- * ajustes), la tarjeta del club y los tabs de la sección, con el contenido del tab elegido debajo. Las pantallas que antes eran
+ * El marco de una sección del delegado con tabs (Seguimiento e Inicio; especificación 023): un solo encabezado (ícono y título) y
+ * los tabs de la sección, con el contenido del tab elegido debajo. Sin la tarjeta del club (2026-12-06): el club se ve y se edita
+ * desde Ajustes. Las pantallas que antes eran
  * páginas sueltas son ahora el contenido de un tab, sin encabezado propio.
  */
 export function ClubSection<K extends string>({
   title,
   icon,
-  club,
   tabs,
   tab,
   onTab,
@@ -21,7 +19,6 @@ export function ClubSection<K extends string>({
 }: {
   title: string;
   icon: ReactNode;
-  club: MyClub;
   tabs: readonly { key: K; label: string }[];
   tab: K;
   onTab: (tab: K) => void;
@@ -36,10 +33,6 @@ export function ClubSection<K extends string>({
           </span>
           <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">{title}</h1>
         </div>
-      </div>
-
-      <div className="mt-3 px-4">
-        <MyClubCard club={club} />
       </div>
 
       <Tabs label={title} value={tab} onChange={onTab} tabs={[...tabs]} className="mt-4 px-4 pb-1" />
