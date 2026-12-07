@@ -2,12 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 import { DatePicker } from "@/_components/date-picker";
+import { MonthPicker } from "@/_components/month-picker";
 import { Field } from "@/_components/field";
 import { fieldBox, fieldInvalidStates, fieldStates, picklistMenuItemClass, picklistMenuPanelClass, picklistOptionClass, picklistPanelClass } from "@/_components/field-styles";
 import { Label, labelText } from "@/_components/label";
 import { PasswordInput } from "@/_components/password-input";
 import { Picklist, type PicklistItem } from "@/_components/picklist";
-import { actionIcons } from "@/_components/picklist-icons";
+import { actionIcons, CalendarIcon } from "@/_components/picklist-icons";
 import { TextArea, TextField } from "@/_components/text-field";
 import { TimePicker } from "@/_components/time-picker";
 
@@ -59,6 +60,7 @@ export default function InputsPage() {
   const [equipos, setEquipos] = useState<string[]>([]);
   const [fecha, setFecha] = useState<Date | null>(null);
   const [hora, setHora] = useState<string | null>(null);
+  const [mes, setMes] = useState("2026-12");
   const [clave, setClave] = useState("");
   const [notas, setNotas] = useState("");
 
@@ -179,6 +181,33 @@ export default function InputsPage() {
           <TimePicker value={hora} onChange={setHora} placeholder="--:--" />
         </Field>
       </Seccion>
+
+      <section className="mt-14">
+        <h2 className="font-heading text-xl font-bold text-text-primary">Selector de mes (MonthPicker)</h2>
+        <p className="mt-1 max-w-xl font-body text-sm text-text-secondary">
+          Un botón con el ícono de calendario (<code>CalendarIcon</code>, el mismo del selector de fecha) y el mes, siempre con las tres primeras letras
+          del mes y el año («Dic. 2026»). Al tocarlo abre un panel con el año (‹ 2026 ›) y los doce meses. Solo se pueden elegir los meses que tienen
+          datos; los demás se ven desactivados, y las flechas del año se desactivan si no hay meses en ese año. El mes de hoy lleva un borde. Cierra con
+          Escape, al elegir o al tocar fuera. Mismo tamaño en celular y escritorio. Es el filtro de mes de Inicio del delegado.
+        </p>
+        <div className="mt-5 flex flex-wrap items-start gap-6">
+          <div className="min-h-[24rem]">
+            <MonthPicker
+              value={mes}
+              onChange={setMes}
+              currentMonth="2026-12"
+              months={["2026-12", "2026-11", "2026-10", "2026-08", "2026-07", "2026-06", "2025-12", "2025-11", "2025-10"]}
+            />
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="font-body text-xs text-text-secondary">Desactivado (mientras carga):</p>
+            <MonthPicker value="" months={[]} disabled onChange={() => {}} />
+            <p className="mt-2 flex items-center gap-2 font-body text-xs text-text-secondary">
+              <CalendarIcon /> Ícono de calendario compartido
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="mt-14">
         <h2 className="font-heading text-xl font-bold text-text-primary">Tokens (salen del código)</h2>

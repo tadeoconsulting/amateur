@@ -8,6 +8,19 @@ const svg = (children: ReactNode) => (
   </svg>
 );
 
+/**
+ * El ícono de calendario de la plataforma, de 16 px (el del selector de fecha, `DatePicker`). Hereda el color del texto
+ * (`currentColor`); el color y el espacio los pone quien lo usa con `className`.
+ */
+export function CalendarIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={`shrink-0 ${className}`.trim()}>
+      <path d="M2.5 2h11a.5.5 0 01.5.5V5H2V2.5A.5.5 0 012.5 2zM2 5h12v8.5a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5V5z" stroke="currentColor" strokeWidth="1" />
+      <path d="M5 1v2M11 1v2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Íconos de 18 px para los ítems del menú. */
 export const actionIcons = {
   share: svg(<path d="M10 12.5V3m0 0L6.5 6.5M10 3l3.5 3.5M4.5 10.5v5A1.5 1.5 0 006 17h8a1.5 1.5 0 001.5-1.5v-5" {...stroke} />),

@@ -99,3 +99,44 @@ describe("Inicio y el tema del delegado (2026-12-06)", () => {
     assert.doesNotMatch(leer("app/(club)/_components/club-section.tsx"), /MyClubCard/);
   });
 });
+
+describe("la fila de pestañas de Inicio (2026-12-06)", () => {
+  test("la sección deja un espacio a la izquierda de las pestañas, antes de ellas", () => {
+    const s = leer("app/(club)/_components/club-section.tsx");
+    assert.match(s, /export function InTabsRow/);
+    assert.match(s, /<div ref=\{setSlot\}[^>]*\/>\s*<div className="min-w-0 flex-1">\s*<Tabs/);
+  });
+  test("Dashboard y Pagos ponen ahí el MonthPicker, y Pagos ya no tiene el botón de cuota en esa fila ni su fila de mes", () => {
+    const dash = leer("app/(club)/club/gestion/_components/dashboard-view.tsx");
+    assert.match(dash, /<InTabsRow>\s*<MonthPicker/);
+    assert.doesNotMatch(dash, /aria-label="Mes anterior"/, "ya no hay flechas de mes sueltas");
+    const pagos = leer("app/(club)/club/gestion/_components/pagos-view.tsx");
+    assert.match(pagos, /<InTabsRow>\s*<MonthPicker/);
+    assert.doesNotMatch(pagos, /aria-label="Mes anterior"/, "Pagos usa el mismo selector de mes");
+    assert.doesNotMatch(pagos, /<InTabsRow>[^]*?Definir cuota[^]*?<\/InTabsRow>/, "«Definir cuota» ya no va en la fila de pestañas");
+  });
+  test("en Pagos, el card «Recaudado» lleva un lápiz que edita la cuota", () => {
+    const pagos = leer("app/(club)/club/gestion/_components/pagos-view.tsx");
+    assert.match(pagos, /aria-label="Editar la cuota"[^]*?actionIcons\.edit/);
+    assert.match(pagos, /onClick=\{\(\) => setSettingsOpen\(true\)\}\s*aria-label="Editar la cuota"/);
+  });
+});
+
+describe("MonthPicker (2026-12-06)", () => {
+  const mp = leer("_components/month-picker.tsx");
+  test("el botón lleva el ícono de calendario del design system y el mes con tres letras", () => {
+    assert.match(mp, /import \{ CalendarIcon \} from "\.\/picklist-icons"/);
+    assert.match(mp, /<CalendarIcon \/>/);
+    assert.match(mp, /const MESES = \["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"\]/);
+    assert.match(mp, /\$\{name\}\. \$\{month\.slice\(0, 4\)\}/, "«Dic. 2026»");
+  });
+  test("el ícono de calendario es uno solo, compartido con el selector de fecha", () => {
+    assert.match(leer("_components/picklist-icons.tsx"), /export function CalendarIcon/);
+    assert.match(leer("_components/date-picker.tsx"), /<CalendarIcon/);
+    assert.doesNotMatch(leer("_components/date-picker.tsx"), /M2\.5 2h11a\.5\.5/, "el DatePicker ya no trae su propio dibujo");
+  });
+  test("solo se pueden elegir los meses con datos", () => {
+    assert.match(mp, /const enabled = available\.has\(month\)/);
+    assert.match(mp, /disabled=\{!enabled\}/);
+  });
+});

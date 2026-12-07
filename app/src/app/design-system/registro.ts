@@ -21,6 +21,7 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/picklist-icons.tsx", pagina: "inputs" },
   { archivo: "_components/password-input.tsx", pagina: "inputs" },
   { archivo: "_components/date-picker.tsx", pagina: "inputs" },
+  { archivo: "_components/month-picker.tsx", pagina: "inputs" },
   { archivo: "_components/time-picker.tsx", pagina: "inputs" },
   { archivo: "_components/button-styles.ts", pagina: "buttons" },
   { archivo: "_components/tabs.tsx", pagina: "tabs" },

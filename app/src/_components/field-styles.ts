@@ -37,6 +37,8 @@ export const picklistPanelClass = `${picklistPanelBase} left-0 right-0 top-full`
 /** Panel «en el flujo» de la página (sin flotar), para usar el desplegable dentro de un modal con scroll. */
 export const picklistInlinePanelClass =
   "animate-menu-in mt-1 max-h-[min(20rem,70vh)] overflow-auto rounded-lg border border-border-primary bg-surface-alt p-1.5";
+/** Panel del selector de mes (`MonthPicker`): a la izquierda del botón, de 288 px. */
+export const picklistLeftPanelClass = `${picklistPanelBase} left-0 top-full w-72 max-w-[calc(100vw-2rem)] origin-top-left`;
 /** Variante menú: a la derecha del botón, de 256 px. */
 export const picklistMenuPanelClass = `${picklistPanelBase} right-0 top-full w-64 max-w-[calc(100vw-2rem)] origin-top-right`;
 /**

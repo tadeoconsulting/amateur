@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { formatSolesAmount, monthLabel } from "@/_lib/club-fees";
+import { formatSolesAmount } from "@/_lib/club-fees";
 import { FeesError, feesRequest, type FeeRow, type FeesMonthData } from "@/_lib/club-fees-client";
 import { PageSpinner, Spinner } from "@/_components/spinner";
 import { Toast } from "@/_components/toast";
 import { btnSolid } from "@/_components/button-styles";
 import { FeeDetailSheet } from "./fee-detail-sheet";
 import { FeeSettingsSheet } from "./fee-settings-sheet";
+import { InTabsRow } from "../../../_components/club-section";
+import { MonthPicker } from "@/_components/month-picker";
+import { actionIcons } from "@/_components/picklist-icons";
 import { FeeStatusChip } from "@/_components/fee-status";
 import { Tabs } from "@/_components/tabs";
 
@@ -73,11 +76,15 @@ export function PagosView({ clubId }: { clubId: string }) {
     }
   }
 
-  if (!data && !error) return <PageSpinner />;
-
-  const idx = data ? data.months.indexOf(data.month) : -1;
-  const older = data && idx >= 0 ? data.months[idx + 1] : undefined;
-  const newer = data && idx > 0 ? data.months[idx - 1] : undefined;
+  if (!data && !error)
+    return (
+      <>
+        <InTabsRow>
+          <MonthPicker value="" months={[]} disabled onChange={() => {}} />
+        </InTabsRow>
+        <PageSpinner />
+      </>
+    );
 
   const players = (data?.players ?? []).filter((p) => (filter === "todos" ? true : filter === "pagados" ? p.status === "pagado" || p.status === "sin_cuota" : p.status === "pendiente" || p.status === "parcial"));
   const toCollect = data ? data.summary.pending + data.summary.partial : 0;
@@ -86,12 +93,10 @@ export function PagosView({ clubId }: { clubId: string }) {
     <div className="w-full pb-8">
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
 
-      <div className="flex items-center justify-end gap-2 px-4 pt-4">
-                <button onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border-primary px-3 font-body text-base font-bold text-text-primary hover:bg-btn-regular">
-          <span aria-hidden="true">S/</span>
-          {data?.settings.defined ? `Cuota ${formatSolesAmount(data.settings.monthlyFee).replace("S/ ", "")}` : "Definir cuota"}
-        </button>
-      </div>
+      {/* El mes va en la fila de las pestañas, a la izquierda (el mismo botón del Dashboard); mientras carga se ve desactivado («Mes»). */}
+      <InTabsRow>
+        <MonthPicker value={data?.month ?? ""} months={data?.months ?? []} currentMonth={data?.currentMonth} disabled={!data} onChange={(m) => goToMonth(m === data?.currentMonth ? null : m)} />
+      </InTabsRow>
 
       {error && (
         <div role="alert" className="mx-4 mt-4 rounded-lg bg-error/15 px-3 py-2.5 font-body text-sm text-brand-900">
@@ -104,23 +109,6 @@ export function PagosView({ clubId }: { clubId: string }) {
 
       {data && (
         <>
-          <div className="mt-3 flex items-center justify-between px-2">
-            <button onClick={() => older && goToMonth(older)} disabled={!older} aria-label="Mes anterior" className="flex h-11 w-11 cursor-pointer items-center justify-center text-text-primary disabled:cursor-default disabled:opacity-30">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180" aria-hidden="true">
-                <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <p className="font-heading text-lg font-bold text-text-primary" aria-live="polite">
-              {monthLabel(data.month)}
-              {data.month === data.currentMonth && <span className="ml-2 text-xs font-medium text-text-secondary">mes en curso</span>}
-            </p>
-            <button onClick={() => newer && goToMonth(newer === data.currentMonth ? null : newer)} disabled={!newer} aria-label="Mes siguiente" className="flex h-11 w-11 cursor-pointer items-center justify-center text-text-primary disabled:cursor-default disabled:opacity-30">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
-
           {!data.settings.defined && data.players.length === 0 ? (
             <div className="mx-4 mt-4 rounded-xl border border-brand-200 p-5 text-center">
               <p className="font-heading text-lg font-bold text-text-primary">Define la cuota mensual para empezar</p>
@@ -131,7 +119,17 @@ export function PagosView({ clubId }: { clubId: string }) {
             </div>
           ) : (
             <>
-              <section aria-label="Resumen del mes" className="mx-4 mt-2 rounded-xl bg-btn-regular p-4">
+              <section aria-label="Resumen del mes" className="relative mx-4 mt-4 rounded-xl bg-btn-regular p-4">
+                {/* Editar la cuota del club (y la de cada jugador): el mismo formulario de «Definir cuota». */}
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(true)}
+                  aria-label="Editar la cuota"
+                  title="Editar la cuota"
+                  className="absolute right-2 top-2 flex size-11 cursor-pointer items-center justify-center rounded-lg text-text-primary transition-colors hover:bg-brand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+                >
+                  {actionIcons.edit}
+                </button>
                 <p className="font-body text-sm text-text-secondary">Recaudado</p>
                 <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                   {formatSolesAmount(data.summary.collected)} <span className="text-base font-medium text-text-secondary">de {formatSolesAmount(data.summary.expected)}</span>
