@@ -1,6 +1,6 @@
 "use client";
 
-import { tituloSeccionMenu } from "@/_components/type-styles";
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import { ChampionSeal } from "@/_components/champion-banner";
 import { TournamentLogo } from "@/_components/tournament-logo";
 import Link from "next/link";
@@ -80,7 +80,7 @@ function ClubTorneosContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className={`${tituloSeccionMenu} text-text-primary`}>Torneos</h1>
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Torneos</h1>
         </div>
         <div className="flex items-center gap-2">
           <Link href="/club/torneos/buscar" aria-label="Buscar torneo" className="p-1 text-text-primary">

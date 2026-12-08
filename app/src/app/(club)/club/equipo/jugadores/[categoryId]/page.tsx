@@ -1,5 +1,6 @@
 "use client";
 
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import { useParams } from "next/navigation";
 import { useState, useCallback } from "react";
 import Link from "next/link";
@@ -173,7 +174,7 @@ function ClubCategoryDetailContent({ clubId }: { clubId: string }) {
               strokeLinejoin="round"
             />
           </svg>
-          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>
             {isSinCategoria || !category ? "Sin categoria" : `${category.name} Masculino`}
           </h1>
         </div>

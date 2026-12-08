@@ -90,3 +90,5 @@ La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por deba
 - Los estilos que quedan fuera de la escala en el inventario (sobre todo etiquetas y clickeables de letra de títulos chicos, y los de `cancha:`) se revisan con el usuario pantalla por pantalla.
 
 **Títulos de las secciones del menú del delegado (2026-12-08):** Inicio, Seguimiento, Equipo y Torneos usan `tituloSeccionMenu`: **20 px en el celular** (como el H2) y 36 px desde 768 px (como el H1, sin cambio en escritorio).
+
+**Ampliación (2026-12-08):** el mismo estilo, ahora `tituloPaginaDelegado`, va en **todos los títulos de página del delegado** (Pasar lista, Ajustes, Notificaciones, Buscar torneo, categoría de jugadores y demás): 20 px en celular, 36 px en escritorio. En Seguimiento → Asistencia, el filtro por categoría muestra el porcentaje entre paréntesis («Sub 13 (86%)»).

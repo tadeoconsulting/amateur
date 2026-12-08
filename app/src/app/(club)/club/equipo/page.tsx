@@ -1,6 +1,6 @@
 "use client";
 
-import { tituloSeccionMenu } from "@/_components/type-styles";
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import { useState } from "react";
 import Link from "next/link";
 import { getClubCategories, getClubStaff } from "@/_lib/api";
@@ -189,7 +189,7 @@ function ClubEquipoContent({
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 2C12 2 8 6 8 12s4 10 4 10M12 2c0 0 4 4 4 10s-4 10-4 10M2 12h20" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          <h1 className={`${tituloSeccionMenu} text-text-primary`}>Equipo</h1>
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Equipo</h1>
         </div>
         <div className="flex items-center gap-3">
           {activeTab === "jugadores" && (

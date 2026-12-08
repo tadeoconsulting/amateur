@@ -11,10 +11,10 @@
 export const titulo1 = "font-heading text-4xl font-bold leading-tight";
 
 /**
- * Título de una sección del menú del delegado (Inicio, Seguimiento, Equipo y Torneos): en el celular mide como el H2
- * (20 px) y desde 768 px como el H1 (36 px). Confirmado por el usuario el 2026-12-08. El elemento sigue siendo `<h1>`.
+ * Título de página del delegado (las secciones del menú y sus pantallas internas): en el celular mide como el H2 (20 px)
+ * y desde 768 px como el H1 (36 px). Confirmado por el usuario el 2026-12-08. El elemento sigue siendo `<h1>`.
  */
-export const tituloSeccionMenu = "font-heading text-xl md:text-4xl font-bold leading-tight";
+export const tituloPaginaDelegado = "font-heading text-xl md:text-4xl font-bold leading-tight";
 
 /** H2 · título de sección: 20 px (1,25 rem) celular · 24 px (1,5 rem) escritorio · interlineado 1,25. */
 export const titulo2 = "font-heading text-xl md:text-2xl font-bold leading-tight";
