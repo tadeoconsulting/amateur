@@ -1,5 +1,6 @@
 "use client";
 
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -102,7 +103,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
           </svg>
         </Link>
         <div className="min-w-0">
-          <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Pasar lista</h1>
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Pasar lista</h1>
           {data && (
             <p className="truncate font-body text-xs text-text-secondary">
               {dayLabel(data.session.date)} · {timeRange(data.session.time, data.session.durationMin).replace("–", " a ")} · {data.session.categoryName ?? "Todo el club"} · {data.session.placeName}
@@ -142,7 +143,7 @@ function RosterContent({ clubId, sessionId }: { clubId: string; sessionId: strin
             <div className="mt-3 px-4">
               <button onClick={markAllPresent} disabled={bulkBusy} className={btnOutline}>
                 {bulkBusy && <Spinner size={16} label="Marcando" />}
-                Marcar los {unmarked} restantes como presentes
+                {unmarked === 1 ? "Marcar el restante como presente" : `Marcar los ${unmarked} restantes como presentes`}
               </button>
             </div>
           )}

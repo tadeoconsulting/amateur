@@ -118,7 +118,7 @@ function Averages({ clubId }: { clubId: string }) {
           label="Filtrar por categoría"
           value={categoryId}
           onChange={setCategoryId}
-          tabs={[{ key: "", label: "Todo el club" }, ...data.categories.map((c) => ({ key: c.id, label: c.percent !== null ? `${c.name} ${c.percent}%` : c.name }))]}
+          tabs={[{ key: "", label: "Todo el club" }, ...data.categories.map((c) => ({ key: c.id, label: c.percent !== null ? `${c.name} (${c.percent}%)` : c.name }))]}
           className="mt-4"
         />
       )}

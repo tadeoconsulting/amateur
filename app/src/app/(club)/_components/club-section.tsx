@@ -1,6 +1,6 @@
 "use client";
 
-import { tituloSeccionMenu } from "@/_components/type-styles";
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Tabs } from "@/_components/tabs";
@@ -45,7 +45,7 @@ export function ClubSection<K extends string>({
           <span className="text-text-primary" aria-hidden="true">
             {icon}
           </span>
-          <h1 className={`${tituloSeccionMenu} text-text-primary`}>{title}</h1>
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>{title}</h1>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { tituloPaginaDelegado } from "@/_components/type-styles";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { otherProfiles } from "@/lib/profiles";
@@ -45,7 +46,7 @@ export default function ClubAjustesPage() {
           />
           <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Ajustes</h1>
+        <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Ajustes</h1>
       </div>
 
       {club && (

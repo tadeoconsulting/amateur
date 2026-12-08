@@ -1,5 +1,6 @@
 "use client";
 
+import { metadato, parrafo, parrafoSecundario, titulo2, tituloPaginaDelegado } from "@/_components/type-styles";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { getMyRequests } from "@/_lib/api";
@@ -8,7 +9,6 @@ import { useRefetchOnChange } from "@/_lib/notifications-changed";
 import { timeAgo } from "@/_lib/time-ago";
 import { PageSpinner } from "@/_components/spinner";
 import { btnOutline } from "@/_components/button-styles";
-import { metadato, parrafo, parrafoSecundario, titulo1, titulo2 } from "@/_components/type-styles";
 import { useClubAvisos } from "../../_components/club-avisos";
 import { StaffInvitations } from "../../_components/staff-invitations";
 
@@ -36,7 +36,7 @@ export default function ClubNotificacionesPage() {
 
   return (
     <div className="w-full px-4 pt-4 pb-8">
-      <h1 className={`${titulo1} text-text-primary`}>Notificaciones</h1>
+      <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Notificaciones</h1>
 
       {invites.length > 0 && (
         <section className="mt-6" aria-labelledby="por-responder">
