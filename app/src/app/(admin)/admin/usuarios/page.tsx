@@ -304,7 +304,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           </div>
 
           <div>
-            <Label className="mb-1.5 block">Sexo</Label>
+            <Label className="mb-2 block">Sexo</Label>
             <div className="flex gap-2">
               {(["masculino", "femenino"] as const).map((s) => (
                 <button
@@ -542,7 +542,7 @@ function EditUserModal({
               </Picklist>
             </div>
             <div>
-              <Label className="mb-1.5 block">Sexo</Label>
+              <Label className="mb-2 block">Sexo</Label>
               <div className="flex gap-2">
                 {(["masculino", "femenino"] as const).map((s) => (
                   <button

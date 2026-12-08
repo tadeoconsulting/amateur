@@ -10,7 +10,7 @@ import { Picklist } from "@/_components/picklist";
 type TeamOption = { id: string; name: string; groupName: string | null };
 
 // Los campos, desplegables y etiquetas son los componentes únicos de la plataforma (especificación 022).
-const label = "mb-1.5 block";
+const label = "mb-2 block";
 
 const todayYmd = () => {
   const d = new Date();

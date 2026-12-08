@@ -183,7 +183,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
           {step === "input" && (
             <div className="flex flex-col gap-4">
               <fieldset>
-                <legend className="mb-1.5 block font-body text-xs font-semibold text-text-secondary">Cargar a *</legend>
+                <legend className="mb-2 block font-body text-xs font-semibold text-text-secondary">Cargar a *</legend>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cargar a">
                   {SCOPES.map((s) => (
                     <label
@@ -197,7 +197,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                     </label>
                   ))}
                 </div>
-                <p className="mt-1.5 font-body text-xs text-text-secondary">{SCOPES.find((s) => s.value === scope)?.hint}</p>
+                <p className="mt-2 font-body text-xs text-text-secondary">{SCOPES.find((s) => s.value === scope)?.hint}</p>
               </fieldset>
 
               {scope === "club" && (
@@ -211,7 +211,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                       <option key={c.id} value={c.id}>{c.name}{c.shortName && c.shortName !== c.name ? ` (${c.shortName})` : ""}{c.isTemporary ? " · temporal" : ""}</option>
                     ))}
                   </Picklist>
-                  <p className="mt-1.5 font-body text-xs text-text-secondary">
+                  <p className="mt-2 font-body text-xs text-text-secondary">
                     La columna <strong>Club</strong> del archivo puede ir vacía o no estar. Si la llenas, tiene que ser este club.
                   </p>
                 </div>
@@ -229,7 +229,7 @@ export function ImportPlayersModal({ onClose, onImported }: { onClose: () => voi
                   {teams && teams.length > 0 && (
                     <div className="mt-2" aria-live="polite">
                       <p className="font-body text-xs text-text-secondary">En la columna <strong>Club</strong> escribe el equipo tal como se llama aquí:</p>
-                      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      <ul className="mt-2 flex flex-wrap gap-1.5">
                         {teams.map((name) => <li key={name} className="rounded-full bg-brand-100 px-2.5 py-1 font-body text-xs text-text-primary">{name}</li>)}
                       </ul>
                     </div>

@@ -99,27 +99,27 @@ function CreateClubForm({ next }: { next: string }) {
 
       <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-5">
         <div>
-          <Label htmlFor="club-name" className="mb-1.5 block">
+          <Label htmlFor="club-name" className="mb-2 block">
             Nombre del equipo
           </Label>
           <TextField id="club-name" value={name} maxLength={NAME_MAX} autoComplete="off" aria-invalid={touched.name && !!nameError} aria-describedby="club-name-help" onChange={(e) => setName(e.target.value)} onBlur={() => setTouched((t) => ({ ...t, name: true }))} invalid={Boolean(touched.name && nameError)} />
-          <p id="club-name-help" className={`mt-1.5 font-body text-xs ${touched.name && nameError ? "text-brand-900" : "text-text-secondary"}`}>
+          <p id="club-name-help" className={`mt-2 font-body text-xs ${touched.name && nameError ? "text-brand-900" : "text-text-secondary"}`}>
             {touched.name && nameError ? nameError : "Así lo verán los organizadores y los otros equipos."}
           </p>
         </div>
 
         <div>
-          <Label htmlFor="club-short" className="mb-1.5 block">
+          <Label htmlFor="club-short" className="mb-2 block">
             Nombre corto
           </Label>
           <TextField id="club-short" value={shownShort} maxLength={SHORT_MAX} autoComplete="off" aria-invalid={touched.shortName && !!shortError} aria-describedby="club-short-help" onChange={(e) => { setShortEdited(true); setShortName(e.target.value.toUpperCase()); }} onBlur={() => setTouched((t) => ({ ...t, shortName: true }))} className="uppercase" invalid={Boolean(touched.shortName && shortError)} />
-          <p id="club-short-help" className={`mt-1.5 font-body text-xs ${touched.shortName && shortError ? "text-brand-900" : "text-text-secondary"}`}>
+          <p id="club-short-help" className={`mt-2 font-body text-xs ${touched.shortName && shortError ? "text-brand-900" : "text-text-secondary"}`}>
             {touched.shortName && shortError ? shortError : `Hasta ${SHORT_MAX} caracteres. Aparece en marcadores y tablas.`}
           </p>
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 font-body text-sm font-semibold text-text-primary">Color del equipo</legend>
+          <legend className="mb-2 font-body text-sm font-semibold text-text-primary">Color del equipo</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color del equipo">
             {COLORS.map((c) => {
               const selected = color === c.value;

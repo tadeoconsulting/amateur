@@ -3,6 +3,7 @@
 import { useMyClub } from "@/_lib/use-my-club";
 import { useUrlTab } from "@/_lib/use-url-tab";
 import { PageSpinner } from "@/_components/spinner";
+import { BrandIsotype } from "@/_components/brand-logo";
 import { ClubSection } from "../../_components/club-section";
 import { DashboardView } from "./_components/dashboard-view";
 import { PagosView } from "./_components/pagos-view";
@@ -28,11 +29,7 @@ function GestionContent({ clubId }: { clubId: string }) {
   return (
     <ClubSection
       title="Inicio"
-      icon={
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      }
+      icon={<BrandIsotype />}
       tabs={TABS}
       tab={tab}
       onTab={setTab}

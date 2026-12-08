@@ -273,7 +273,7 @@ function CreateClubModal({ onClose, onCreated }: { onClose: () => void; onCreate
           <div>
             <Label htmlFor="club-invite-email" className="mb-1 block">Correo para invitar al delegado (opcional)</Label>
             <TextField id="club-invite-email" type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)} placeholder="delegado@club.com" aria-invalid={inviteInvalid} />
-            <p className="mt-1.5 font-body text-xs text-text-secondary">
+            <p className="mt-2 font-body text-xs text-text-secondary">
               Si lo escribes, se le envía la invitación para ser el delegado; puede ser un correo provisional y se cambia después desde Editar. Si lo dejas vacío, el club se crea sin delegado y lo invitas cuando quieras. Mientras tanto no se puede pedir unirse a este club.
             </p>
           </div>

@@ -24,7 +24,7 @@ export function PasswordRules({ value, className = "", showHint = true }: { valu
     <div className={`mt-2 font-body text-xs ${className}`}>
       {showHint && <p className="opacity-80">{PASSWORD_HINT}</p>}
       {value !== "" && (
-        <ul className="mt-1.5 flex flex-col gap-1" aria-label="Requisitos de la contraseña">
+        <ul className="mt-2 flex flex-col gap-1" aria-label="Requisitos de la contraseña">
           {items.map((item) => (
             <li key={item.text} className={`flex items-center gap-1.5 ${item.ok ? "font-semibold" : "opacity-70"}`}>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">

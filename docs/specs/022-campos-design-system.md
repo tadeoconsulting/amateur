@@ -75,3 +75,5 @@ Antes había **cinco** implementaciones (el `<select>` nativo, el menú «Accion
 - El design system muestra esos mismos componentes y no tiene copias.
 - Agregar un componente de interfaz sin clasificarlo en el registro hace fallar las pruebas.
 - Pruebas unitarias: lógica del `Picklist`, registro del design system y, con la entrega 3, ausencia de campos con estilo propio.
+
+- **Separaciones (2026-12-08):** **8 px** entre la etiqueta y el campo y entre el campo y su texto de ayuda o de error, en celular y escritorio (antes 6 px). Todas las medidas van en múltiplos de 4 px.
