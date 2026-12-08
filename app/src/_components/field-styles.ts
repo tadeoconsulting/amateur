@@ -26,8 +26,8 @@ export function fieldClass(invalid = false): string {
 }
 
 /** Los textos de ayuda y de error debajo de un campo. */
-export const fieldHelpClass = "mt-1.5 font-body text-xs text-text-secondary";
-export const fieldErrorClass = "mt-1.5 font-body text-xs text-error";
+export const fieldHelpClass = "mt-2 font-body text-xs text-text-secondary";
+export const fieldErrorClass = "mt-2 font-body text-xs text-error";
 
 /** El panel y las opciones del desplegable único (`Picklist`), iguales en sus dos variantes. */
 const picklistPanelBase =

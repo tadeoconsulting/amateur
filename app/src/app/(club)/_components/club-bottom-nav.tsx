@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useApi } from "@/_lib/use-api";
 import { getMyRequests } from "@/_lib/api";
 import { useRefetchOnChange } from "@/_lib/notifications-changed";
+import { BrandIsotype } from "@/_components/brand-logo";
 
 interface StaffInvitationRow {
   token: string;
@@ -14,12 +15,8 @@ export const clubNavItems: { href: string; label: string; icon: (active: boolean
   {
     href: "/club/gestion",
     label: "Inicio",
-    icon: (active: boolean) => (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        {active && <path d="M4 20V10M10 20V4M16 20v-7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
-      </svg>
-    ),
+    // El isotipo de la marca; activo o no se distingue por el color del texto, como los demás.
+    icon: () => <BrandIsotype />,
   },
   {
     href: "/club/seguimiento",

@@ -89,6 +89,9 @@ export function PagosView({ clubId }: { clubId: string }) {
   const players = (data?.players ?? []).filter((p) => (filter === "todos" ? true : filter === "pagados" ? p.status === "pagado" || p.status === "sin_cuota" : p.status === "pendiente" || p.status === "parcial"));
   const toCollect = data ? data.summary.pending + data.summary.partial : 0;
 
+  // La cuota que se cobra en el mes elegido: la del cargo de quien no tiene monto propio (un cambio puede regir recién desde el mes siguiente).
+  const monthFee = data?.players.find((p) => p.ownAmount === null && p.status !== "sin_cuota")?.amount ?? data?.settings.monthlyFee ?? 0;
+
   return (
     <div className="w-full pb-8">
       {toast && <Toast message={toast.message} tone={toast.tone} onDismiss={dismissToast} />}
@@ -134,12 +137,20 @@ export function PagosView({ clubId }: { clubId: string }) {
                 <p className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
                   {formatSolesAmount(data.summary.collected)} <span className="text-base font-medium text-text-secondary">de {formatSolesAmount(data.summary.expected)}</span>
                 </p>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={data.summary.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Porcentaje recaudado">
-                  <div className="h-full rounded-full bg-verification" style={{ width: `${data.summary.percent}%` }} />
+                <p className="font-body text-sm text-text-secondary">
+                  Cuota del mes: <strong className="text-text-primary">{formatSolesAmount(monthFee)}</strong> por jugador
+                </p>
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={data.summary.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Porcentaje recaudado">
+                    <div className="h-full rounded-full bg-verification" style={{ width: `${data.summary.percent}%` }} />
+                  </div>
+                  <span className="shrink-0 font-body text-xs font-semibold tabular-nums text-text-primary" aria-hidden="true">
+                    {data.summary.percent}%
+                  </span>
                 </div>
                 <p className="mt-2 font-body text-xs text-text-secondary">
-                  {data.summary.percent}% · {data.summary.paid} pagaron · {toCollect} por cobrar
-                  {data.summary.overdue > 0 && <> · <strong className="text-text-primary">{data.summary.overdue} vencidos</strong></>}
+                  {data.summary.paid} pagaron | {toCollect} por cobrar
+                  {data.summary.overdue > 0 && <> | <strong className="text-text-primary">{data.summary.overdue} vencidos</strong></>}
                 </p>
               </section>
 

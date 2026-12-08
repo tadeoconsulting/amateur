@@ -98,28 +98,28 @@ export default function PerfilPage() {
 
         <div className="flex flex-col gap-5">
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Nombre del organizador
             </Label>
             <TextField type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ingresar nombre completo" />
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Nombre de la organización
             </Label>
             <TextField type="text" value={organizacion} onChange={(e) => setOrganizacion(e.target.value)} placeholder="Ingresar nombre" />
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Teléfono del organizador
             </Label>
             <TextField type="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} placeholder="Ingresar teléfono" />
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Correo del organizador
             </Label>
             <TextField type="email" value={correo} readOnly disabled />

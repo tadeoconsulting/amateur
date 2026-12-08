@@ -104,14 +104,14 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
 
         <div className="flex flex-col gap-5">
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Nombre de la sede
             </Label>
             <TextField type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ingresar nombre" />
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Elige tu departamento
             </Label>
             <Picklist value={ciudad} onChange={(v) => setCiudad(v)}>
@@ -123,14 +123,14 @@ function EditarSedeForm({ sede, onDeleted }: { sede: SedeDetail; onDeleted: () =
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Ingresa la ubicación
             </Label>
             <TextField type="text" value={ubicacion} onChange={(e) => setUbicacion(e.target.value)} placeholder="Escribe la dirección" />
           </div>
 
           <div>
-            <Label className="mb-1.5 block">
+            <Label className="mb-2 block">
               Referencia
             </Label>
             <TextField type="text" value={referencia} onChange={(e) => setReferencia(e.target.value)} placeholder="Ejemplo: frente al parque principal" />

@@ -88,3 +88,5 @@ La prueba `tests/unit/tipografia-escala.test.mjs` cuida la escala: nada por deba
 
 ## Pendiente
 - Los estilos que quedan fuera de la escala en el inventario (sobre todo etiquetas y clickeables de letra de títulos chicos, y los de `cancha:`) se revisan con el usuario pantalla por pantalla.
+
+**Títulos de las secciones del menú del delegado (2026-12-08):** Inicio, Seguimiento, Equipo y Torneos usan `tituloSeccionMenu`: **20 px en el celular** (como el H2) y 36 px desde 768 px (como el H1, sin cambio en escritorio).

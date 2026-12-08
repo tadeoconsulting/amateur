@@ -6,7 +6,7 @@ import { Label } from "@/_components/label";
 import { TextField } from "@/_components/text-field";
 import { Picklist } from "@/_components/picklist";
 
-const label = "mb-1.5 block";
+const label = "mb-2 block";
 
 export type EventToEdit = {
   id: string;

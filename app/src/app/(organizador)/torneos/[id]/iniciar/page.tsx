@@ -329,20 +329,20 @@ export default function IniciarTorneoPage() {
             </p>
             <div className="flex flex-col gap-4 mb-6">
               <div>
-                <Label htmlFor="rel-date" className="mb-1.5 block">
+                <Label htmlFor="rel-date" className="mb-2 block">
                   Fecha
                 </Label>
                 <TextField id="rel-date" type="date" value={day.date} onChange={(e) => setDay((d) => ({ ...d, date: e.target.value }))} />
               </div>
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <Label htmlFor="rel-start" className="mb-1.5 block">
+                  <Label htmlFor="rel-start" className="mb-2 block">
                     Desde
                   </Label>
                   <TextField id="rel-start" type="time" value={day.startTime} onChange={(e) => setDay((d) => ({ ...d, startTime: e.target.value }))} />
                 </div>
                 <div className="flex-1">
-                  <Label htmlFor="rel-end" className="mb-1.5 block">
+                  <Label htmlFor="rel-end" className="mb-2 block">
                     Hasta
                   </Label>
                   <TextField id="rel-end" type="time" value={day.endTime} onChange={(e) => setDay((d) => ({ ...d, endTime: e.target.value }))} />

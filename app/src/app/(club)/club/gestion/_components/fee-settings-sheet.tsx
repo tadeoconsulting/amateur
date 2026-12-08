@@ -53,8 +53,8 @@ export function FeeSettingsSheet({
           <Label htmlFor="club-fee">
             Cuota mensual estándar (S/)
           </Label>
-          <TextField id="club-fee" inputMode="decimal" autoComplete="off" value={fee} onChange={(e) => setFee(e.target.value)} placeholder="80" className="mt-1.5" aria-describedby="club-fee-help" />
-          <p id="club-fee-help" className="mt-1.5 font-body text-xs text-text-secondary">
+          <TextField id="club-fee" inputMode="decimal" autoComplete="off" value={fee} onChange={(e) => setFee(e.target.value)} placeholder="80" className="mt-2" aria-describedby="club-fee-help" />
+          <p id="club-fee-help" className="mt-2 font-body text-xs text-text-secondary">
             La pagan todos los jugadores, salvo quien tenga un monto propio (por ejemplo S/ 60, o S/ 0 si no paga).
           </p>
         </div>
@@ -62,14 +62,14 @@ export function FeeSettingsSheet({
           <Label htmlFor="club-due-day">
             Día de vencimiento
           </Label>
-          <Picklist id="club-due-day" value={dueDay} onChange={(v) => setDueDay(v)} className="mt-1.5">
+          <Picklist id="club-due-day" value={dueDay} onChange={(v) => setDueDay(v)} className="mt-2">
             {Array.from({ length: 28 }, (_, i) => i + 1).map((d) => (
               <option key={d} value={d}>
                 Día {d} de cada mes
               </option>
             ))}
           </Picklist>
-          <p className="mt-1.5 font-body text-xs text-text-secondary">Un mes con saldo pasa a “Vencido” después de este día.</p>
+          <p className="mt-2 font-body text-xs text-text-secondary">Un mes con saldo pasa a “Vencido” después de este día.</p>
         </div>
         {current.defined && (
           <p className="rounded-lg bg-btn-regular px-3 py-2.5 font-body text-xs text-text-secondary">

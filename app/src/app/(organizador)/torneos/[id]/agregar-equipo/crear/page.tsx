@@ -207,7 +207,7 @@ export default function CrearEquipoPage() {
       <div className="mt-8 flex flex-col gap-5 px-4">
         {/* Nombre de equipo */}
         <div>
-          <Label className="mb-1.5 block">
+          <Label className="mb-2 block">
             Nombre de equipo
           </Label>
           <TextField type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Deportivo Ciudad" />
@@ -215,7 +215,7 @@ export default function CrearEquipoPage() {
 
         {/* Nombre corto */}
         <div>
-          <Label className="mb-1.5 block">
+          <Label className="mb-2 block">
             Nombre corto
           </Label>
           <TextField type="text" value={nombreCorto} onChange={(e) => setNombreCorto(e.target.value)} maxLength={SHORT_NAME_MAX} placeholder="Ciudad" />
@@ -223,7 +223,7 @@ export default function CrearEquipoPage() {
 
         {/* Color representativo */}
         <div>
-          <Label className="mb-1.5 block">
+          <Label className="mb-2 block">
             Color representativo
           </Label>
           <button

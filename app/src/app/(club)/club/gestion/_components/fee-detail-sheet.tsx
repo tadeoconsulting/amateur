@@ -143,14 +143,14 @@ function OwnFeeForm({ base, playerId, data, clubFee, busy, run }: { base: string
         <Label htmlFor="own-fee">
           Cuota de este jugador (S/)
         </Label>
-        <TextField id="own-fee" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={String(clubFee)} className="mt-1.5" />
+        <TextField id="own-fee" inputMode="decimal" autoComplete="off" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={String(clubFee)} className="mt-2" />
         <p className="mt-1 font-body text-xs text-text-secondary">Escribe 0 si no paga.</p>
       </div>
       <div>
         <Label htmlFor="own-start">
           Se cobra desde
         </Label>
-        <TextField id="own-start" type="month" value={start} onChange={(e) => setStart(e.target.value)} className="mt-1.5" />
+        <TextField id="own-start" type="month" value={start} onChange={(e) => setStart(e.target.value)} className="mt-2" />
       </div>
       <div className="flex flex-wrap gap-2">
         <button

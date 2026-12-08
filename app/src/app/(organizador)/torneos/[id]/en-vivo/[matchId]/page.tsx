@@ -638,7 +638,7 @@ export default function EnVivoPage() {
           <div className="flex flex-col">
             {manual && (
               <div className="mb-2 px-1 py-2">
-                <Label htmlFor="manual-minute" className="mb-1.5 block">Minuto de la jugada</Label>
+                <Label htmlFor="manual-minute" className="mb-2 block">Minuto de la jugada</Label>
                 <TextField id="manual-minute" inputMode="numeric" autoComplete="off" maxLength={3} value={manualMinute} onChange={(e) => setManualMinute(e.target.value)} placeholder="Por ejemplo 35" />
               </div>
             )}
@@ -660,7 +660,7 @@ export default function EnVivoPage() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 font-body text-xs text-text-secondary">Solo el penal convertido suma al marcador y a los goles del jugador.</p>
+                <p className="mt-2 font-body text-xs text-text-secondary">Solo el penal convertido suma al marcador y a los goles del jugador.</p>
               </div>
             )}
             {isCambio && (

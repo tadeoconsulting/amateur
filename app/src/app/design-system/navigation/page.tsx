@@ -1,7 +1,7 @@
 "use client";
 
 import { BackHeader } from "@/_components/back-header";
-import { BrandLogo } from "@/_components/brand-logo";
+import { BrandIsotype, BrandLogo } from "@/_components/brand-logo";
 import { NotificationsBell } from "@/_components/notifications-bell";
 import { MobileShell } from "@/_components/mobile-shell";
 
@@ -33,6 +33,10 @@ export default function NavigationPage() {
             <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#a3a3a3]">tono=&quot;blanco&quot; (landing)</p>
             <BrandLogo tono="blanco" />
           </div>
+          <div className="text-text-primary">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">BrandIsotype (ícono de «Inicio»)</p>
+            <BrandIsotype />
+          </div>
         </div>
         <p className="font-body text-sm text-text-secondary">
           Con el tema «Cancha» (oscuro) muestra el logo blanco; con el tema claro, el texto «Amateur» hasta que haya un logo oscuro.
@@ -41,7 +45,7 @@ export default function NavigationPage() {
         <CodeRef
           component="BrandLogo"
           path="@/_components/brand-logo.tsx"
-          props={['tono?: "auto" | "blanco"  // default: "auto"']}
+          props={['tono?: "auto" | "blanco"  // default: "auto"', "BrandIsotype size?: number  // default: 24"]}
         />
       </Section>
 

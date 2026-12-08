@@ -7,7 +7,7 @@ import { directResultProblem, walkoverScore, type Walkover } from "@/_lib/walkov
 import { Label } from "@/_components/label";
 import { TextField } from "@/_components/text-field";
 
-const label = "mb-1.5 block";
+const label = "mb-2 block";
 
 export type DirectResult = {
   homeScore: number;
@@ -190,7 +190,7 @@ export function UpdateFinishedMatchSheet({
                     </button>
                   ))}
                 </div>
-                <Label as="span" optional className="mb-1.5 mt-3 block">Penales</Label>
+                <Label as="span" optional className="mb-2 mt-3 block">Penales</Label>
                 <div className="grid grid-cols-2 gap-3">
                   <TextField aria-label={`Penales de ${home.name}`} inputMode="numeric" autoComplete="off" maxLength={3} value={penHome} onChange={(e) => setPenHome(e.target.value)} placeholder="—" />
                   <TextField aria-label={`Penales de ${away.name}`} inputMode="numeric" autoComplete="off" maxLength={3} value={penAway} onChange={(e) => setPenAway(e.target.value)} placeholder="—" />

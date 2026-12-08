@@ -31,12 +31,21 @@ type Dashboard = {
   sesiones: { realizadas: number; canceladas: number; sinMarcar: number; proximas: number };
 };
 
+/** Lo que va debajo de las cifras del mes, repartido en tres tabs. */
+type Detail = "entrenamientos" | "pagos" | "asistencias";
+const DETAILS: { key: Detail; label: string }[] = [
+  { key: "entrenamientos", label: "Entrenamientos" },
+  { key: "pagos", label: "Pagos" },
+  { key: "asistencias", label: "Asistencias" },
+];
+
 export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abre el tab Pagos de Gestión. */ onOpenPagos: () => void }) {
   const [month, setMonth] = useState<string | null>(null); // null = el mes en curso
   const [categoryId, setCategoryId] = useState("");
   const [data, setData] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
   const [reloading, setReloading] = useState(false);
+  const [detail, setDetail] = useState<Detail>("entrenamientos");
 
   useEffect(() => {
     let cancelled = false;
@@ -99,96 +108,109 @@ export function DashboardView({ clubId, onOpenPagos }: { clubId: string; /** Abr
 
           <Summary data={data} />
 
-          <Section title="Cobro por mes" subtitle="Lo recaudado sobre lo esperado de las cuotas de cada mes">
-            {!data.cobro.defined ? (
-              <Empty title="Todavía no defines la cuota mensual" text="Con la cuota del club verás aquí cuánto se recauda cada mes.">
-                <button type="button" onClick={onOpenPagos} className={btnSolid}>
-                  Ir a Pagos
-                </button>
-              </Empty>
-            ) : (
-              <CollectionChart data={data.cobro.series} selected={data.month} />
-            )}
-          </Section>
+          <Tabs variant="segmented" label="Detalle del dashboard" value={detail} onChange={setDetail} tabs={DETAILS} className="mx-4 mt-6" />
 
-          <Section title="Morosos" subtitle="Quién tiene cuotas vencidas, a hoy">
-            {data.morosos.count === 0 ? (
-              <p className="font-body text-sm text-text-secondary">{data.cobro.defined ? "Nadie tiene cuotas vencidas." : "Aparecerán cuando definas la cuota y pase un vencimiento."}</p>
-            ) : (
-              <>
-                <p className="font-body text-sm text-text-secondary">
-                  <strong className="text-text-primary">{countLabel(data.morosos.count, "jugador", "jugadores")}</strong> con {formatSolesAmount(data.morosos.overdue)} vencido
-                  {data.morosos.owed > data.morosos.overdue && <> y {formatSolesAmount(data.morosos.owed)} por cobrar en total</>}.
-                </p>
-                <ul className="mt-1">
-                  {data.morosos.list.map((m) => (
-                    <li key={m.playerId} className="flex items-center justify-between gap-3 border-b border-brand-200 py-3 last:border-0">
-                      <span className="min-w-0">
-                        <span className="block truncate font-body text-sm font-semibold text-text-primary">{m.name}</span>
-                        <span className="block truncate font-body text-xs text-text-secondary">
-                          {m.categoryName ? `${m.categoryName} · ` : ""}
-                          {countLabel(m.overdueMonths, "mes vencido", "meses vencidos")}
-                        </span>
-                      </span>
-                      <span className="shrink-0 font-body text-sm font-semibold text-text-primary tabular-nums">{formatSolesAmount(m.overdue)}</span>
-                    </li>
-                  ))}
-                </ul>
-                {data.morosos.count > data.morosos.list.length && <p className="mt-2 font-body text-xs text-text-secondary">Se muestran los {data.morosos.list.length} con mayor deuda.</p>}
-                <button type="button" onClick={onOpenPagos} className="cursor-pointer mt-2 inline-flex min-h-11 items-center font-body text-sm font-semibold text-text-primary underline">
-                  Ver pagos
-                </button>
-              </>
-            )}
-          </Section>
-
-          <Section title="Asistencia por semana" subtitle="Promedio de los entrenamientos de cada semana, últimas 12">
-            {data.asistencia.trend.every((w) => w.percent === null) ? (
-              <Empty title="Todavía no hay asistencia marcada" text="Cuando pases lista en un entrenamiento verás aquí cómo evoluciona.">
-                <Link href="/club/seguimiento?tab=asistencia" className={btnSolid}>
-                  Pasar lista
-                </Link>
-              </Empty>
-            ) : (
-              <TrendChart data={data.asistencia.trend} />
-            )}
-          </Section>
-
-          {data.asistencia.sessions > 0 && (
+          {detail === "entrenamientos" && (
             <>
-              <Section title="Asistencia por categoría" subtitle={`Promedio en ${monthName(data.month)}`}>
-                <PercentBars caption="Asistencia por categoría" rows={data.asistencia.categories.map((c) => ({ key: c.id, label: c.name, percent: c.percent, detail: c.sessions > 0 ? countLabel(c.sessions, "entrenamiento", "entrenamientos") : "sin entrenamientos con asistencia" }))} />
-              </Section>
-              <Section title="Menor asistencia" subtitle={`Jugadores por debajo del 100% en ${monthName(data.month)}`}>
-                {data.asistencia.lowest.filter((p) => p.percent !== null && p.percent < 100).length === 0 ? (
-                  <p className="font-body text-sm text-text-secondary">Todos los que fueron marcados tienen 100% de asistencia.</p>
-                ) : (
-                  <PercentBars caption="Jugadores con menor asistencia" rows={data.asistencia.lowest.filter((p) => p.percent !== null && p.percent < 100).map((p) => ({ key: p.playerId, label: p.name, sub: p.categoryName ?? undefined, percent: p.percent, detail: `${countLabel(p.presente, "presente", "presentes")} · ${countLabel(p.ausente, "ausente", "ausentes")}` }))} />
+              <Section title="Entrenamientos" subtitle={`En ${monthName(data.month)}`}>
+                <dl className="grid grid-cols-2 gap-2">
+                  {[
+                    ["Realizados", data.sesiones.realizadas],
+                    ["Cancelados", data.sesiones.canceladas],
+                    ["Sin marcar", data.sesiones.sinMarcar],
+                    ["Próximos", data.sesiones.proximas],
+                  ].map(([label, value]) => (
+                    <div key={label as string} className="rounded-xl bg-btn-regular px-4 py-3">
+                      <dt className="font-body text-xs text-text-secondary">{label}</dt>
+                      <dd className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {data.sesiones.sinMarcar > 0 && (
+                  <Link href="/club/seguimiento?tab=asistencia" className="mt-2 inline-flex min-h-11 items-center font-body text-sm font-semibold text-text-primary underline">
+                    Pasar lista de los pendientes
+                  </Link>
                 )}
               </Section>
             </>
           )}
+          {detail === "pagos" && (
+            <>
+              <Section title="Cobro por mes" subtitle="Lo recaudado sobre lo esperado de las cuotas de cada mes">
+                {!data.cobro.defined ? (
+                  <Empty title="Todavía no defines la cuota mensual" text="Con la cuota del club verás aquí cuánto se recauda cada mes.">
+                    <button type="button" onClick={onOpenPagos} className={btnSolid}>
+                      Ir a Pagos
+                    </button>
+                  </Empty>
+                ) : (
+                  <CollectionChart data={data.cobro.series} selected={data.month} />
+                )}
+              </Section>
 
-          <Section title="Entrenamientos" subtitle={`En ${monthName(data.month)}`}>
-            <dl className="grid grid-cols-2 gap-2">
-              {[
-                ["Realizados", data.sesiones.realizadas],
-                ["Cancelados", data.sesiones.canceladas],
-                ["Sin marcar", data.sesiones.sinMarcar],
-                ["Próximos", data.sesiones.proximas],
-              ].map(([label, value]) => (
-                <div key={label as string} className="rounded-xl bg-btn-regular px-4 py-3">
-                  <dt className="font-body text-xs text-text-secondary">{label}</dt>
-                  <dd className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary tabular-nums">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            {data.sesiones.sinMarcar > 0 && (
-              <Link href="/club/seguimiento?tab=asistencia" className="mt-2 inline-flex min-h-11 items-center font-body text-sm font-semibold text-text-primary underline">
-                Pasar lista de los pendientes
-              </Link>
-            )}
-          </Section>
+              <Section title="Morosos" subtitle="Quién tiene cuotas vencidas, a hoy">
+                {data.morosos.count === 0 ? (
+                  <p className="font-body text-sm text-text-secondary">{data.cobro.defined ? "Nadie tiene cuotas vencidas." : "Aparecerán cuando definas la cuota y pase un vencimiento."}</p>
+                ) : (
+                  <>
+                    <p className="font-body text-sm text-text-secondary">
+                      <strong className="text-text-primary">{countLabel(data.morosos.count, "jugador", "jugadores")}</strong> con {formatSolesAmount(data.morosos.overdue)} vencido
+                      {data.morosos.owed > data.morosos.overdue && <> y {formatSolesAmount(data.morosos.owed)} por cobrar en total</>}.
+                    </p>
+                    <ul className="mt-1">
+                      {data.morosos.list.map((m) => (
+                        <li key={m.playerId} className="flex items-center justify-between gap-3 border-b border-brand-200 py-3 last:border-0">
+                          <span className="min-w-0">
+                            <span className="block truncate font-body text-sm font-semibold text-text-primary">{m.name}</span>
+                            <span className="block truncate font-body text-xs text-text-secondary">
+                              {m.categoryName ? `${m.categoryName} · ` : ""}
+                              {countLabel(m.overdueMonths, "mes vencido", "meses vencidos")}
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-body text-sm font-semibold text-text-primary tabular-nums">{formatSolesAmount(m.overdue)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {data.morosos.count > data.morosos.list.length && <p className="mt-2 font-body text-xs text-text-secondary">Se muestran los {data.morosos.list.length} con mayor deuda.</p>}
+                    <button type="button" onClick={onOpenPagos} className="cursor-pointer mt-2 inline-flex min-h-11 items-center font-body text-sm font-semibold text-text-primary underline">
+                      Ver pagos
+                    </button>
+                  </>
+                )}
+              </Section>
+            </>
+          )}
+          {detail === "asistencias" && (
+            <>
+              <Section title="Asistencia por semana" subtitle="Promedio de los entrenamientos de cada semana, últimas 12">
+                {data.asistencia.trend.every((w) => w.percent === null) ? (
+                  <Empty title="Todavía no hay asistencia marcada" text="Cuando pases lista en un entrenamiento verás aquí cómo evoluciona.">
+                    <Link href="/club/seguimiento?tab=asistencia" className={btnSolid}>
+                      Pasar lista
+                    </Link>
+                  </Empty>
+                ) : (
+                  <TrendChart data={data.asistencia.trend} />
+                )}
+              </Section>
+
+
+              {data.asistencia.sessions > 0 && (
+                <>
+                  <Section title="Menor asistencia" subtitle={`Jugadores por debajo del 100% en ${monthName(data.month)}`}>
+                    {data.asistencia.lowest.filter((p) => p.percent !== null && p.percent < 100).length === 0 ? (
+                      <p className="font-body text-sm text-text-secondary">Todos los que fueron marcados tienen 100% de asistencia.</p>
+                    ) : (
+                      <PercentBars caption="Jugadores con menor asistencia" rows={data.asistencia.lowest.filter((p) => p.percent !== null && p.percent < 100).map((p) => ({ key: p.playerId, label: p.name, sub: p.categoryName ?? undefined, percent: p.percent, detail: `${countLabel(p.presente, "presente", "presentes")} · ${countLabel(p.ausente, "ausente", "ausentes")}` }))} />
+                    )}
+                  </Section>
+                  <Section title="Asistencia por categoría" subtitle={`Promedio en ${monthName(data.month)}`}>
+                    <PercentBars caption="Asistencia por categoría" rows={data.asistencia.categories.map((c) => ({ key: c.id, label: c.name, percent: c.percent, detail: c.sessions > 0 ? countLabel(c.sessions, "entrenamiento", "entrenamientos") : "sin entrenamientos con asistencia" }))} />
+                  </Section>
+                </>
+              )}
+            </>
+          )}
         </div>
       )}
     </div>
@@ -240,7 +262,7 @@ function Summary({ data }: { data: Dashboard }) {
 
 function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8 px-4" aria-label={title}>
+    <section className="mt-6 px-4" aria-label={title}>
       <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">{title}</h2>
       {subtitle && <p className="mb-2 font-body text-xs text-text-secondary">{subtitle}</p>}
       {children}

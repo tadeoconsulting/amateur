@@ -29,7 +29,7 @@ function DurationField({ id, value, onChange }: { id: string; value: string; onC
       <Label htmlFor={id} className={labelClass}>
         Duración (minutos)
       </Label>
-      <TextField id={id} inputMode="numeric" autoComplete="off" value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))} className="mt-1.5" aria-describedby={`${id}-help`} />
+      <TextField id={id} inputMode="numeric" autoComplete="off" value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))} className="mt-2" aria-describedby={`${id}-help`} />
       <div className="mt-2 flex flex-wrap gap-2">
         {DURATIONS.map((d) => (
           <button key={d} type="button" onClick={() => onChange(String(d))} aria-pressed={value === String(d)} className={`min-h-11 cursor-pointer rounded-lg px-3 font-body text-sm font-semibold  ${value === String(d) ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"}`}>
@@ -37,7 +37,7 @@ function DurationField({ id, value, onChange }: { id: string; value: string; onC
           </button>
         ))}
       </div>
-      <p id={`${id}-help`} className="mt-1.5 font-body text-xs text-text-secondary">
+      <p id={`${id}-help`} className="mt-2 font-body text-xs text-text-secondary">
         De {MIN_DURATION_MIN} a {MAX_DURATION_MIN} minutos.
       </p>
     </div>
@@ -50,7 +50,7 @@ function PlaceSelect({ id, places, value, onChange }: { id: string; places: Plac
       <Label htmlFor={id} className={labelClass}>
         Lugar
       </Label>
-      <Picklist id={id} value={value} onChange={(v) => onChange(v)} className="mt-1.5">
+      <Picklist id={id} value={value} onChange={(v) => onChange(v)} className="mt-2">
         {places.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
@@ -67,7 +67,7 @@ function CategorySelect({ id, categories, value, onChange }: { id: string; categ
       <Label htmlFor={id} className={labelClass}>
         Categoría
       </Label>
-      <Picklist id={id} value={value} onChange={(v) => onChange(v)} className="mt-1.5">
+      <Picklist id={id} value={value} onChange={(v) => onChange(v)} className="mt-2">
         <option value="">Todo el club</option>
         {categories.map((c) => (
           <option key={c.id} value={c.id}>
@@ -114,7 +114,7 @@ export function ScheduleSheet({ base, schedule, places, categories, onSaved, onC
           <Label htmlFor="sch-weekday" className={labelClass}>
             Día de la semana
           </Label>
-          <Picklist id="sch-weekday" value={weekday} onChange={(v) => setWeekday(v)} className="mt-1.5">
+          <Picklist id="sch-weekday" value={weekday} onChange={(v) => setWeekday(v)} className="mt-2">
             {[1, 2, 3, 4, 5, 6, 0].map((d) => (
               <option key={d} value={d}>
                 {WEEKDAYS[d]}
@@ -126,8 +126,8 @@ export function ScheduleSheet({ base, schedule, places, categories, onSaved, onC
           <Label htmlFor="sch-time" className={labelClass}>
             Hora de inicio
           </Label>
-          <TextField id="sch-time" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="mt-1.5" />
-          {isTime(startTime) && isDuration(Number(duration)) && <p className="mt-1.5 font-body text-xs text-text-secondary">Entrenan de {timeRange(startTime, Number(duration)).replace("–", " a ")}, hora de Lima.</p>}
+          <TextField id="sch-time" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="mt-2" />
+          {isTime(startTime) && isDuration(Number(duration)) && <p className="mt-2 font-body text-xs text-text-secondary">Entrenan de {timeRange(startTime, Number(duration)).replace("–", " a ")}, hora de Lima.</p>}
         </div>
         <DurationField id="sch-duration" value={duration} onChange={setDuration} />
         <CategorySelect id="sch-category" categories={categories} value={categoryId} onChange={setCategoryId} />
@@ -190,13 +190,13 @@ export function SessionSheet({ base, session, today, places, categories, onSaved
           <Label htmlFor="ses-date" className={labelClass}>
             Fecha
           </Label>
-          <TextField id="ses-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1.5" />
+          <TextField id="ses-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-2" />
         </div>
         <div>
           <Label htmlFor="ses-time" className={labelClass}>
             Hora de inicio
           </Label>
-          <TextField id="ses-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-1.5" />
+          <TextField id="ses-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} className="mt-2" />
         </div>
         <DurationField id="ses-duration" value={duration} onChange={setDuration} />
         {!session && <CategorySelect id="ses-category" categories={categories} value={categoryId} onChange={setCategoryId} />}
@@ -277,13 +277,13 @@ export function PlaceSheet({ base, place, onSaved, onClose }: { base: string; pl
           <Label htmlFor="place-name" className={labelClass}>
             Nombre del lugar
           </Label>
-          <TextField id="place-name" autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} placeholder="Colegio Perú Suizo" className="mt-1.5" />
+          <TextField id="place-name" autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} placeholder="Colegio Perú Suizo" className="mt-2" />
         </div>
         <div>
           <Label htmlFor="place-address" className={labelClass}>
             Dirección o referencia (opcional)
           </Label>
-          <TextField id="place-address" autoComplete="off" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Av. Brasil, puerta 3" className="mt-1.5" />
+          <TextField id="place-address" autoComplete="off" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Av. Brasil, puerta 3" className="mt-2" />
         </div>
         <ErrorLine message={error} />
         <button type="submit" disabled={invalid || busy} className={`${btnSolid} w-full`}>

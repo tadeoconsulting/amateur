@@ -116,7 +116,7 @@ export default function CrearTorneoPaso2Page() {
               </svg>
             </button>
             {formatLocked && (
-              <p className="mt-1.5 font-body text-xs text-text-secondary">
+              <p className="mt-2 font-body text-xs text-text-secondary">
                 El torneo ya tiene partidos: el tipo de competencia no se puede cambiar.
               </p>
             )}

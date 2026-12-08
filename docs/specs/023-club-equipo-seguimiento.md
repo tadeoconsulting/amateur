@@ -52,3 +52,21 @@ El **mes** de Inicio es un botón, el `MonthPicker` (`_components/month-picker.t
 - **Pagos:** se quita el botón «Definir cuota» de la fila y la fila «‹ mes ›» de más abajo (usa el mismo botón de mes). La cuota se edita con un **lápiz a la derecha del card «Recaudado»**, que abre el mismo formulario de «Definir cuota». Sin cuota definida sigue el botón «Definir cuota» del estado vacío.
 - **Medidas:** en celular el botón (113 px) y las dos pestañas caben en la fila de 343 px; si no cupieran, las pestañas se desplazan.
 Se quita el selector «‹ mes ›» con flechas y el texto «mes en curso».
+
+## Actualización 2026-12-08: el detalle del Dashboard en tabs
+Debajo de los tres cuadros de cifras del mes, el Dashboard reparte el detalle en tres tabs (`Tabs`, variante `segmented`), en celular y escritorio (decisión del usuario):
+
+| Tab | Contenido, de arriba abajo |
+|---|---|
+| Entrenamientos (el que abre) | Realizados, cancelados, sin marcar y próximos del mes |
+| Pagos | Cobro por mes y, debajo, Morosos |
+| Asistencias | Asistencia por semana, Menor asistencia y Asistencia por categoría (las dos últimas solo si hay asistencia marcada en el mes) |
+
+En **Pagos**, el cuadro «Recaudado» muestra además la **cuota del mes elegido** («Cuota del mes: S/ 80 por jugador»), en celular y escritorio. Quien tiene un monto propio lo sigue mostrando en su fila.
+En ese cuadro, el **porcentaje va a la derecha de la barra** de progreso y los valores de abajo se separan con «|» (pagaron | por cobrar | vencidos).
+
+El ícono de **Inicio** en el menú del delegado es el **isotipo de la marca** (`BrandIsotype`, 24 px), que toma el color del menú (activo o no).
+
+La hoja compartida (`Sheet`: detalle de pagos del jugador, cuota del club, formularios de Seguimiento y «Actualizar partido finalizado») ocupa el **100% del ancho en celular** (menos de 768 px), con su X para cerrar; en escritorio sigue centrada con tope de 512 px.
+Márgenes interiores de la hoja: **24 px** a los lados, arriba y abajo, en celular y escritorio (múltiplos de 4); el ícono de la X queda alineado a esos 24 px.
+El mismo isotipo va junto al título «Inicio» de la página (celular y escritorio).
