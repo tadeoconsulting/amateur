@@ -16,7 +16,9 @@ import {
   isTime,
   nextAttendance,
   playerAttendance,
+  scheduleDatesError,
   scheduleError,
+  scheduleRangeLabel,
   scheduleStarts,
   sessionCounts,
   sessionPercent,
@@ -93,6 +95,33 @@ describe("generar sesiones", () => {
   test("scheduleStarts devuelve los instantes reales a la hora de Lima", () => {
     const starts = scheduleStarts({ weekday: 2, startTime: "19:00" }, "2026-10-18", 14);
     assert.deepEqual(starts.map((d) => d.toISOString()), ["2026-10-21T00:00:00.000Z", "2026-10-28T00:00:00.000Z"]);
+  });
+
+  test("la fecha de fin corta las sesiones (el último día cuenta)", () => {
+    const dates = (s) => scheduleStarts(s, "2026-10-18", 28).map((d) => d.toISOString());
+    assert.equal(dates({ weekday: 2, startTime: "19:00", endDate: "2026-10-27" }).length, 2); // 20 y 27
+    assert.equal(dates({ weekday: 2, startTime: "19:00", endDate: "2026-10-26" }).length, 1);
+    assert.deepEqual(dates({ weekday: 2, startTime: "19:00", endDate: "2026-10-10" }), []);
+  });
+
+  test("la fecha de inicio retrasa las sesiones, y sin fechas todo sigue igual", () => {
+    const starts = scheduleStarts({ weekday: 2, startTime: "19:00", startDate: "2026-11-01", endDate: "2026-11-30" }, "2026-10-18", 28);
+    assert.deepEqual(starts.map((d) => d.toISOString()), ["2026-11-04T00:00:00.000Z", "2026-11-11T00:00:00.000Z"]); // 3 y 10 de nov (hasta el 14)
+    assert.equal(scheduleStarts({ weekday: 2, startTime: "19:00", startDate: null, endDate: null }, "2026-10-18", 28).length, 4);
+  });
+
+  test("scheduleDatesError exige inicio y fin, y que el fin no sea anterior", () => {
+    assert.equal(scheduleDatesError({ startDate: "2026-10-18", endDate: "2026-12-20" }), null);
+    assert.equal(scheduleDatesError({ startDate: "2026-10-18", endDate: "2026-10-18" }), null);
+    assert.match(scheduleDatesError({ startDate: "2026-10-18" }), /fin/);
+    assert.match(scheduleDatesError({ endDate: "2026-12-20" }), /inicio/);
+    assert.match(scheduleDatesError({ startDate: "2026-10-18", endDate: "2026-10-17" }), /anterior/);
+    assert.match(scheduleDatesError({ startDate: "2026-02-31", endDate: "2026-12-20" }), /inicio/);
+  });
+
+  test("scheduleRangeLabel", () => {
+    assert.equal(scheduleRangeLabel("2026-10-18", "2026-12-20"), "18/10/2026 al 20/12/2026");
+    assert.match(scheduleRangeLabel(null, null), /Sin fecha de fin/);
   });
 
   test("timeRange suma la duración", () => {

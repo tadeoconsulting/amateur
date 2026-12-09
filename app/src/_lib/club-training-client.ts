@@ -7,7 +7,7 @@ export { feesRequest as gestionRequest, FeesError as GestionError } from "./club
 
 export type PlaceItem = { id: string; name: string; address: string | null; archived: boolean };
 
-export type ScheduleItem = { id: string; categoryId: string | null; categoryName: string | null; weekday: number; startTime: string; durationMin: number; placeId: string; placeName: string | null };
+export type ScheduleItem = { id: string; categoryId: string | null; categoryName: string | null; weekday: number; startTime: string; durationMin: number; placeId: string; placeName: string | null; startDate: string | null; endDate: string | null };
 
 export type SessionItem = {
   id: string;

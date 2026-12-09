@@ -41,6 +41,7 @@
 | `Picklist` | **El único desplegable**, con tres variantes (ver abajo). Lógica pura en `_lib/picklist.ts`; íconos en `picklist-icons.tsx`. |
 | `PasswordInput` | Contraseña con ojo; usa el mismo campo. |
 | `DatePicker` / `TimePicker` | Calendario y hora, con la misma caja. |
+| `WeekdayPicker` | Días de la semana de selección múltiple (lunes a domingo): siete botones de 44 px de alto con 8 px entre ellos, la inicial de tres letras y el nombre completo como `aria-label`. Vale para celular y escritorio. Lo usa el formulario de horarios del club. |
 
 `className` en estos componentes es solo para disposición (ancho, márgenes); el aspecto nunca se cambia desde afuera.
 

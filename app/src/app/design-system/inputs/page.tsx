@@ -11,6 +11,7 @@ import { Picklist, type PicklistItem } from "@/_components/picklist";
 import { actionIcons, CalendarIcon } from "@/_components/picklist-icons";
 import { TextArea, TextField } from "@/_components/text-field";
 import { TimePicker } from "@/_components/time-picker";
+import { WeekdayPicker } from "@/_components/weekday-picker";
 
 // Esta página usa los componentes REALES de la plataforma, no copias: lo que se ve aquí es lo que se ve en el organizador, el
 // administrador, el club, el jugador y el acceso. Si se cambia un campo, se cambia en `src/_components/` y esta página lo refleja;
@@ -60,6 +61,7 @@ export default function InputsPage() {
   const [equipos, setEquipos] = useState<string[]>([]);
   const [fecha, setFecha] = useState<Date | null>(null);
   const [hora, setHora] = useState<string | null>(null);
+  const [dias, setDias] = useState<number[]>([2, 4]);
   const [mes, setMes] = useState("2026-12");
   const [clave, setClave] = useState("");
   const [notas, setNotas] = useState("");
@@ -181,6 +183,17 @@ export default function InputsPage() {
           <TimePicker value={hora} onChange={setHora} placeholder="--:--" />
         </Field>
       </Seccion>
+
+      <section className="mt-14">
+        <h2 className="font-heading text-xl font-bold text-text-primary">Días de la semana (WeekdayPicker)</h2>
+        <p className="mt-1 max-w-xl font-body text-sm text-text-secondary">
+          Siete botones de selección múltiple, de lunes a domingo, con las tres primeras letras del día (cada uno lleva el nombre completo para
+          lectores de pantalla). Alto de 44 px y 8 px entre botones; el elegido va relleno. Se usa para elegir en qué días entrena un club.
+        </p>
+        <div className="mt-5 max-w-md">
+          <WeekdayPicker value={dias} onChange={setDias} label="Días de entrenamiento" />
+        </div>
+      </section>
 
       <section className="mt-14">
         <h2 className="font-heading text-xl font-bold text-text-primary">Selector de mes (MonthPicker)</h2>

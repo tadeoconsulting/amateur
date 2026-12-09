@@ -65,9 +65,22 @@ export function datesOnWeekday(weekday: number, from: string, days: number): str
   return dates;
 }
 
-/** Los instantes en que ocurre un horario semanal desde `from` y durante `days` días. */
-export function scheduleStarts(schedule: { weekday: number; startTime: string }, from: string, days = GENERATION_DAYS): Date[] {
-  return datesOnWeekday(schedule.weekday, from, days).map((d) => fromPeru(d, schedule.startTime));
+/**
+ * Los instantes en que ocurre un horario semanal desde `from` y durante `days` días. Si el horario tiene vigencia
+ * (`startDate`, `endDate`, ambas inclusive), no da sesiones antes del inicio ni después del fin.
+ */
+export function scheduleStarts(
+  schedule: { weekday: number; startTime: string; startDate?: string | null; endDate?: string | null },
+  from: string,
+  days = GENERATION_DAYS
+): Date[] {
+  const first = schedule.startDate && schedule.startDate > from ? schedule.startDate : from;
+  const lastExclusive = addDays(from, days);
+  const end = schedule.endDate ? addDays(schedule.endDate, 1) : lastExclusive;
+  const stop = end < lastExclusive ? end : lastExclusive;
+  const span = Math.round((new Date(`${stop}T00:00:00Z`).getTime() - new Date(`${first}T00:00:00Z`).getTime()) / 86_400_000);
+  if (span <= 0) return [];
+  return datesOnWeekday(schedule.weekday, first, span).map((d) => fromPeru(d, schedule.startTime));
 }
 
 /** "19:00–20:30" a partir de la hora de inicio y la duración. */
@@ -154,6 +167,23 @@ export function scheduleError(input: { weekday?: unknown; startTime?: unknown; d
   if (!isTime(input.startTime)) return "La hora de inicio debe tener la forma HH:MM, por ejemplo 19:00";
   if (!isDuration(input.durationMin)) return `La duración va de ${MIN_DURATION_MIN} a ${MAX_DURATION_MIN} minutos`;
   return null;
+}
+
+/** Valida la vigencia de un horario: inicio y fin son obligatorios, fechas que existen, y el fin no es anterior al inicio. */
+export function scheduleDatesError(input: { startDate?: unknown; endDate?: unknown }): string | null {
+  if (!isDate(input.startDate)) return "Elige la fecha de inicio";
+  if (!isDate(input.endDate)) return "Elige la fecha de fin";
+  if (input.endDate < input.startDate) return "La fecha de fin no puede ser anterior a la de inicio";
+  return null;
+}
+
+/** "AAAA-MM-DD" → "DD/MM/AAAA". */
+const shortDate = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}/${date.slice(0, 4)}`;
+
+/** La vigencia de un horario para la lista: "20/10/2026 al 20/12/2026". Los horarios viejos no tienen fechas. */
+export function scheduleRangeLabel(startDate: string | null, endDate: string | null): string {
+  if (!endDate) return "Sin fecha de fin: edítalo para ponerla";
+  return startDate ? `${shortDate(startDate)} al ${shortDate(endDate)}` : `Hasta el ${shortDate(endDate)}`;
 }
 
 export const PLACE_NAME_MAX = 80;

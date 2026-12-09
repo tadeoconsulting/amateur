@@ -77,7 +77,7 @@ export async function trainingRefsError(clubId: string, categoryId: string | nul
 }
 
 /** Un horario tal como lo devuelve la API. */
-export const scheduleView = (s: { id: string; categoryId: string | null; weekday: number; startTime: string; durationMin: number; placeId: string; category?: { name: string } | null; place?: { name: string } | null }) => ({
+export const scheduleView = (s: { id: string; categoryId: string | null; weekday: number; startTime: string; durationMin: number; placeId: string; startDate?: string | null; endDate?: string | null; category?: { name: string } | null; place?: { name: string } | null }) => ({
   id: s.id,
   categoryId: s.categoryId,
   categoryName: s.category?.name ?? null,
@@ -86,6 +86,8 @@ export const scheduleView = (s: { id: string; categoryId: string | null; weekday
   durationMin: s.durationMin,
   placeId: s.placeId,
   placeName: s.place?.name ?? null,
+  startDate: s.startDate ?? null,
+  endDate: s.endDate ?? null,
 });
 
 export type SessionRow = {

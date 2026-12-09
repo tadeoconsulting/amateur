@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { WEEKDAYS, addDays, peruToday, relativeDayLabel, timeRange } from "@/_lib/club-training";
+import { WEEKDAYS, addDays, peruToday, relativeDayLabel, scheduleRangeLabel, timeRange } from "@/_lib/club-training";
 import { GestionError, gestionRequest, type CategoryOption, type PlaceItem, type ScheduleItem, type SessionItem } from "@/_lib/club-training-client";
 import { PageSpinner } from "@/_components/spinner";
 import { Tabs } from "@/_components/tabs";
@@ -158,6 +158,7 @@ export function SesionesView({ clubId }: { clubId: string }) {
                       <span className="block truncate font-body text-xs text-text-secondary">
                         {s.categoryName ?? "Todo el club"} · {s.placeName}
                       </span>
+                      <span className="block font-body text-xs text-text-secondary">{scheduleRangeLabel(s.startDate, s.endDate)}</span>
                     </span>
                     <span className="shrink-0 font-body text-xs text-text-secondary underline">Editar</span>
                   </button>

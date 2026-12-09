@@ -11,6 +11,9 @@ import { Client, RUN, newUser } from "./helpers.mjs";
 // La fecha de hoy en Perú (UTC-5), como la calcula el servidor.
 const peruDate = (offsetDays = 0) => new Date(Date.now() - 5 * 3600_000 + offsetDays * 86_400_000).toISOString().slice(0, 10);
 
+// La vigencia que ahora exige todo horario: de hoy a 90 días.
+const vig = () => ({ startDate: peruDate(0), endDate: peruDate(90) });
+
 /** Un delegado con su equipo, dos categorías y jugadores repartidos en ellas. */
 async function setup(label, { sub15 = 2, libre = 1 } = {}) {
   const owner = await newUser(`${label}own`, ["CLUB_OWNER"]);
@@ -80,7 +83,7 @@ describe("lugares del club", () => {
 
   test("un lugar con horarios se archiva, desactiva sus horarios y deja de aparecer", async () => {
     const s = await setup("arc", { sub15: 0, libre: 0 });
-    const sch = await s.owner.client.post(`${base(s)}/horarios`, { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
+    const sch = await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
     assert.equal(sch.status, 201);
     const del = await s.owner.client.del(`${base(s)}/lugares/${s.placeId}`);
     assert.deepEqual(del.data, { archived: true });
@@ -88,7 +91,7 @@ describe("lugares del club", () => {
     assert.equal((await s.owner.client.get(`${base(s)}/lugares?archivados=1`)).data[0].archived, true);
     assert.deepEqual((await s.owner.client.get(`${base(s)}/horarios`)).data, []);
     // Y no se le puede crear un horario nuevo.
-    const again = await s.owner.client.post(`${base(s)}/horarios`, { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
+    const again = await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
     assert.equal(again.status, 400);
   });
 
@@ -108,7 +111,7 @@ describe("lugares del club", () => {
 describe("horarios y sesiones generadas", () => {
   test("un horario semanal genera 4 sesiones en 28 días y no se duplican al leer otra vez", async () => {
     const s = await setup("gen");
-    const sch = await s.owner.client.post(`${base(s)}/horarios`, { categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
+    const sch = await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
     assert.equal(sch.status, 201, JSON.stringify(sch.data));
     assert.equal(sch.data.placeName, "Colegio Perú Suizo");
     assert.equal(sch.data.categoryName, "Sub 15");
@@ -129,7 +132,7 @@ describe("horarios y sesiones generadas", () => {
 
   test("valida día, hora, duración, categoría y lugar", async () => {
     const s = await setup("hv", { sub15: 0, libre: 0 });
-    const ok = { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId };
+    const ok = { ...vig(), weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId };
     for (const bad of [{ weekday: 7 }, { weekday: "martes" }, { startTime: "7pm" }, { startTime: "25:00" }, { durationMin: 5 }, { durationMin: 400 }, { placeId: "" }, { placeId: "no-existe" }, { categoryId: "no-existe" }]) {
       assert.equal((await s.owner.client.post(`${base(s)}/horarios`, { ...ok, ...bad })).status, 400, JSON.stringify(bad));
     }
@@ -139,9 +142,41 @@ describe("horarios y sesiones generadas", () => {
     assert.equal((await s.owner.client.post(`${base(s)}/horarios`, { ...ok, placeId: other.placeId })).status, 400);
   });
 
+  test("la vigencia es obligatoria: sin fechas o con el fin antes del inicio es 400", async () => {
+    const s = await setup("vg", { sub15: 0, libre: 0 });
+    const ok = { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId };
+    assert.equal((await s.owner.client.post(`${base(s)}/horarios`, ok)).status, 400);
+    assert.equal((await s.owner.client.post(`${base(s)}/horarios`, { ...ok, startDate: peruDate(0) })).status, 400);
+    assert.equal((await s.owner.client.post(`${base(s)}/horarios`, { ...ok, startDate: peruDate(10), endDate: peruDate(5) })).status, 400);
+  });
+
+  test("varios días a la vez, cada uno con su hora, y la fecha de fin corta las sesiones", async () => {
+    const s = await setup("multi", { sub15: 1, libre: 0 });
+    const res = await s.owner.client.post(`${base(s)}/horarios`, {
+      categoryId: s.sub15Id,
+      startDate: peruDate(0),
+      endDate: peruDate(13),
+      entries: [
+        { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId },
+        { weekday: 4, startTime: "20:00", durationMin: 60, placeId: s.placeId },
+      ],
+    });
+    assert.equal(res.status, 201, JSON.stringify(res.data));
+    assert.equal(res.data.length, 2);
+    assert.deepEqual(res.data.map((x) => x.endDate), [peruDate(13), peruDate(13)]);
+    const sessions = await sessionsOf(s);
+    // Dos semanas: dos martes y dos jueves.
+    assert.equal(sessions.length, 4);
+    assert.deepEqual([...new Set(sessions.map((x) => `${x.weekday}-${x.time}`))].sort(), ["2-19:00", "4-20:00"]);
+    assert.ok(sessions.every((x) => x.date <= peruDate(13)), "ninguna después de la fecha de fin");
+    // Un día repetido en la misma petición es un error.
+    const dup = await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), entries: [{ weekday: 1, startTime: "10:00", durationMin: 60, placeId: s.placeId }, { weekday: 1, startTime: "11:00", durationMin: 60, placeId: s.placeId }] });
+    assert.equal(dup.status, 400);
+  });
+
   test("un horario igual (mismo día, hora y categoría) se rechaza", async () => {
     const s = await setup("dup", { sub15: 0, libre: 0 });
-    const body = { categoryId: s.sub15Id, weekday: 4, startTime: "18:30", durationMin: 60, placeId: s.placeId };
+    const body = { ...vig(), categoryId: s.sub15Id, weekday: 4, startTime: "18:30", durationMin: 60, placeId: s.placeId };
     assert.equal((await s.owner.client.post(`${base(s)}/horarios`, body)).status, 201);
     assert.equal((await s.owner.client.post(`${base(s)}/horarios`, body)).status, 409);
     // Otra categoría a la misma hora sí se puede.
@@ -150,7 +185,7 @@ describe("horarios y sesiones generadas", () => {
 
   test("editar un horario rehace las sesiones futuras, pero respeta las que se movieron a mano", async () => {
     const s = await setup("edi", { sub15: 1, libre: 0 });
-    const sch = (await s.owner.client.post(`${base(s)}/horarios`, { categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId })).data;
+    const sch = (await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId })).data;
     const before = await sessionsOf(s);
     assert.equal(before.length, 4);
 
@@ -176,7 +211,7 @@ describe("horarios y sesiones generadas", () => {
 
   test("quitar un horario borra las sesiones futuras sin tocar y conserva las pasadas", async () => {
     const s = await setup("qui", { sub15: 1, libre: 0 });
-    const sch = (await s.owner.client.post(`${base(s)}/horarios`, { categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId })).data;
+    const sch = (await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), categoryId: s.sub15Id, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId })).data;
     await sessionsOf(s);
     const del = await s.owner.client.del(`${base(s)}/horarios/${sch.id}`);
     assert.equal(del.status, 200);
@@ -229,7 +264,7 @@ describe("sesiones sueltas, cancelar y mover", () => {
 
   test("una sesión de un horario se cancela, no se borra", async () => {
     const s = await setup("hor", { sub15: 0, libre: 0 });
-    await s.owner.client.post(`${base(s)}/horarios`, { weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
+    await s.owner.client.post(`${base(s)}/horarios`, { ...vig(), weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
     const [first] = await sessionsOf(s);
     assert.equal((await s.owner.client.del(`${base(s)}/sesiones/${first.id}`)).status, 409);
   });
@@ -408,7 +443,7 @@ describe("permisos y privacidad", () => {
       assert.equal((await other.owner.client.request(method, url)).status, 403, `${url} otro club`);
     }
     assert.equal((await player.client.request("PUT", `${base(s)}/sesiones/${a.id}/asistencia/${player.playerId}`, { status: "presente" })).status, 403, "un jugador no se marca a sí mismo");
-    assert.equal((await other.owner.client.post(`${base(s)}/horarios`, { weekday: 1, startTime: "10:00", durationMin: 60, placeId: s.placeId })).status, 403);
+    assert.equal((await other.owner.client.post(`${base(s)}/horarios`, { ...vig(), weekday: 1, startTime: "10:00", durationMin: 60, placeId: s.placeId })).status, 403);
   });
 
   test("una sesión de otro club no existe para el delegado, aun con su propio club en la ruta", async () => {
