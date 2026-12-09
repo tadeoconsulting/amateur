@@ -101,7 +101,7 @@ describe("próximos entrenamientos", () => {
 
   test("los horarios semanales también le llegan", async () => {
     const s = await setup("hor");
-    await s.owner.client.post(`${base(s)}/horarios`, { categoryId: s.sub15, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
+    await s.owner.client.post(`${base(s)}/horarios`, { startDate: peruDate(0), endDate: peruDate(90), categoryId: s.sub15, weekday: 2, startTime: "19:00", durationMin: 90, placeId: s.placeId });
     const [club] = await progress(s.players[0]);
     assert.ok(club.sessions.length >= 3, "4 martes en 28 días, menos alguno ya terminado hoy");
     assert.ok(club.sessions.every((x) => x.time === "19:00"));

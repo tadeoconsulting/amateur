@@ -70,5 +70,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       })
     )
   );
-  return Response.json(created.map(scheduleView), { status: 201 });
+  // Un horario suelto (sin `entries`) devuelve ese horario; con `entries`, la lista de los creados.
+  return Response.json(Array.isArray(body.entries) ? created.map(scheduleView) : scheduleView(created[0]), { status: 201 });
 }
