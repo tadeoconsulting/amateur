@@ -786,6 +786,10 @@ model TrainingSchedule {
   startTime   String
   durationMin Int
   placeId     String
+  // Vigencia del horario, "AAAA-MM-DD" en hora de Perú: no genera sesiones antes del inicio ni después del fin. Los horarios
+  // anteriores a esta columna quedan sin fechas (null = sin límite) hasta que el delegado los edita.
+  startDate   String?
+  endDate     String?
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
 

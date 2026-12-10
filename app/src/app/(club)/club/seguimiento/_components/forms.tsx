@@ -4,11 +4,14 @@ import { useState } from "react";
 import { Sheet } from "@/_components/sheet";
 import { Spinner } from "@/_components/spinner";
 import { btnOutline, btnSolid, btnText } from "@/_components/button-styles";
-import { MAX_DURATION_MIN, MIN_DURATION_MIN, WEEKDAYS, isDuration, isTime, placeError, timeRange } from "@/_lib/club-training";
+import { MAX_DURATION_MIN, MIN_DURATION_MIN, WEEKDAYS, isDate, isDuration, isTime, peruToday, placeError, scheduleDatesError, timeRange } from "@/_lib/club-training";
 import { GestionError, gestionRequest, type CategoryOption, type PlaceItem, type ScheduleItem, type SessionItem } from "@/_lib/club-training-client";
 import { Label } from "@/_components/label";
 import { TextField } from "@/_components/text-field";
 import { Picklist } from "@/_components/picklist";
+import { DatePicker } from "@/_components/date-picker";
+import { Tabs } from "@/_components/tabs";
+import { WeekdayPicker } from "@/_components/weekday-picker";
 
 
 const labelClass = "";
@@ -79,66 +82,153 @@ function CategorySelect({ id, categories, value, onChange }: { id: string; categ
   );
 }
 
-/** Crear o editar un horario semanal. */
-export function ScheduleSheet({ base, schedule, places, categories, onSaved, onClose }: { base: string; schedule: ScheduleItem | null; places: PlaceItem[]; categories: CategoryOption[]; onSaved: (message: string) => void; onClose: () => void }) {
-  const [weekday, setWeekday] = useState(String(schedule?.weekday ?? 2));
+const toDate = (s: string) => (isDate(s) ? new Date(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10))) : null);
+const fromDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+type DayConfig = { startTime: string; duration: string; placeId: string };
+
+/** Crear (uno o varios días a la vez) o editar (un día) un horario semanal. Es el formulario solo: lo envuelve una hoja. */
+function ScheduleForm({ base, schedule, places, categories, onSaved }: { base: string; schedule: ScheduleItem | null; places: PlaceItem[]; categories: CategoryOption[]; onSaved: (message: string) => void }) {
+  const [days, setDays] = useState<number[]>(schedule ? [schedule.weekday] : [2]);
+  const [custom, setCustom] = useState(false);
   const [startTime, setStartTime] = useState(schedule?.startTime ?? "19:00");
   const [duration, setDuration] = useState(String(schedule?.durationMin ?? 90));
-  const [categoryId, setCategoryId] = useState(schedule?.categoryId ?? categories[0]?.id ?? "");
   const [placeId, setPlaceId] = useState(schedule?.placeId ?? places[0]?.id ?? "");
+  // El horario de cada día cuando se personaliza; un día sin entrada usa el horario común.
+  const [perDay, setPerDay] = useState<Record<number, DayConfig>>({});
+  const [categoryId, setCategoryId] = useState(schedule?.categoryId ?? categories[0]?.id ?? "");
+  const [startDate, setStartDate] = useState(schedule?.startDate ?? peruToday(new Date()));
+  const [endDate, setEndDate] = useState(schedule?.endDate ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const invalid = !isTime(startTime) || !isDuration(Number(duration)) || !placeId;
+  const sorted = [1, 2, 3, 4, 5, 6, 0].filter((d) => days.includes(d));
+  const showCustom = !schedule && custom && sorted.length > 1;
+  const configOf = (d: number): DayConfig => (showCustom ? (perDay[d] ?? { startTime, duration, placeId }) : { startTime, duration, placeId });
+  const setDay = (d: number, patch: Partial<DayConfig>) => setPerDay((cur) => ({ ...cur, [d]: { ...configOf(d), ...patch } }));
+
+  const dayInvalid = (d: number) => {
+    const c = configOf(d);
+    return !isTime(c.startTime) || !isDuration(Number(c.duration)) || !c.placeId;
+  };
+  const datesMessage = scheduleDatesError({ startDate, endDate });
+  const invalid = sorted.length === 0 || sorted.some(dayInvalid) || datesMessage !== null;
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (invalid || busy) return;
     setBusy(true);
     setError("");
-    const body = { categoryId: categoryId || null, weekday: Number(weekday), startTime, durationMin: Number(duration), placeId };
     try {
-      if (schedule) await gestionRequest("PATCH", `${base}/horarios/${schedule.id}`, body);
-      else await gestionRequest("POST", `${base}/horarios`, body);
-      onSaved(schedule ? "Horario actualizado" : "Horario creado");
+      if (schedule) {
+        const c = configOf(sorted[0]);
+        await gestionRequest("PATCH", `${base}/horarios/${schedule.id}`, { categoryId: categoryId || null, weekday: sorted[0], startTime: c.startTime, durationMin: Number(c.duration), placeId: c.placeId, startDate, endDate });
+      } else {
+        const entries = sorted.map((d) => ({ weekday: d, startTime: configOf(d).startTime, durationMin: Number(configOf(d).duration), placeId: configOf(d).placeId }));
+        await gestionRequest("POST", `${base}/horarios`, { categoryId: categoryId || null, startDate, endDate, entries });
+      }
+      onSaved(schedule ? "Horario actualizado" : sorted.length > 1 ? `${sorted.length} horarios creados` : "Horario creado");
     } catch (err) {
       setError(err instanceof GestionError ? err.message : "No se pudo guardar");
       setBusy(false);
     }
   }
 
+  const timeFields = (idPrefix: string, c: DayConfig, set: (patch: Partial<DayConfig>) => void) => (
+    <>
+      <div>
+        <Label htmlFor={`${idPrefix}-time`} className={labelClass}>
+          Hora de inicio
+        </Label>
+        <TextField id={`${idPrefix}-time`} type="time" value={c.startTime} onChange={(e) => set({ startTime: e.target.value })} className="mt-2" />
+        {isTime(c.startTime) && isDuration(Number(c.duration)) && <p className="mt-2 font-body text-xs text-text-secondary">Entrenan de {timeRange(c.startTime, Number(c.duration)).replace("–", " a ")}, hora de Lima.</p>}
+      </div>
+      <DurationField id={`${idPrefix}-duration`} value={c.duration} onChange={(v) => set({ duration: v })} />
+      <PlaceSelect id={`${idPrefix}-place`} places={places} value={c.placeId} onChange={(v) => set({ placeId: v })} />
+    </>
+  );
+
+  return (
+    <form onSubmit={save} className="flex flex-col gap-4">
+      <div>
+        <Label className={labelClass}>{schedule ? "Día de la semana" : "Días de la semana"}</Label>
+        <div className="mt-2">
+          {schedule ? (
+            <Picklist id="sch-weekday" value={String(days[0])} onChange={(v) => setDays([Number(v)])}>
+              {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+                <option key={d} value={d}>
+                  {WEEKDAYS[d]}
+                </option>
+              ))}
+            </Picklist>
+          ) : (
+            <WeekdayPicker value={days} onChange={setDays} label="Días de la semana" />
+          )}
+        </div>
+        {!schedule && sorted.length === 0 && <p className="mt-2 font-body text-xs text-text-secondary">Elige al menos un día.</p>}
+      </div>
+
+      {!schedule && sorted.length > 1 && (
+        <Tabs
+          variant="segmented"
+          label="Horario de los días"
+          value={custom ? "custom" : "same"}
+          onChange={(k) => setCustom(k === "custom")}
+          tabs={[
+            { key: "same", label: "Mismo horario" },
+            { key: "custom", label: "Cada día distinto" },
+          ]}
+        />
+      )}
+
+      {showCustom
+        ? sorted.map((d) => (
+            <fieldset key={d} className="flex flex-col gap-4 rounded-lg border border-border-primary p-4">
+              <legend className="px-2 font-body text-sm font-semibold text-text-primary">{WEEKDAYS[d]}</legend>
+              {timeFields(`sch-${d}`, configOf(d), (patch) => setDay(d, patch))}
+            </fieldset>
+          ))
+        : timeFields("sch", { startTime, duration, placeId }, (patch) => {
+            if (patch.startTime !== undefined) setStartTime(patch.startTime);
+            if (patch.duration !== undefined) setDuration(patch.duration);
+            if (patch.placeId !== undefined) setPlaceId(patch.placeId);
+          })}
+
+      <CategorySelect id="sch-category" categories={categories} value={categoryId} onChange={setCategoryId} />
+
+      <div>
+        <Label htmlFor="sch-start" className={labelClass}>
+          Fecha de inicio
+        </Label>
+        <div className="mt-2">
+          <DatePicker value={toDate(startDate)} onChange={(d) => setStartDate(fromDate(d))} placeholder="dd/mm/aaaa" />
+        </div>
+      </div>
+      <div>
+        <Label htmlFor="sch-end" className={labelClass}>
+          Fecha de fin
+        </Label>
+        <div className="mt-2">
+          <DatePicker value={toDate(endDate)} onChange={(d) => setEndDate(fromDate(d))} placeholder="dd/mm/aaaa" />
+        </div>
+        <p className="mt-2 font-body text-xs text-text-secondary">{endDate && datesMessage ? datesMessage : "Después de esta fecha el horario ya no genera entrenamientos."}</p>
+      </div>
+
+      {schedule && <p className="rounded-lg bg-btn-regular px-3 py-2.5 font-body text-xs text-text-secondary">Al guardar se rehacen las sesiones que todavía no empiezan. Las que ya moviste a mano o tienen asistencia se quedan como están.</p>}
+      <ErrorLine message={error} />
+      <button type="submit" disabled={invalid || busy} className={`${btnSolid} w-full`}>
+        {busy && <Spinner size={16} label="Guardando" />}
+        {schedule || sorted.length <= 1 ? "Guardar horario" : `Guardar ${sorted.length} horarios`}
+      </button>
+    </form>
+  );
+}
+
+/** La hoja de «Nuevo horario» / «Editar horario» (pestaña Horarios). */
+export function ScheduleSheet({ base, schedule, places, categories, onSaved, onClose }: { base: string; schedule: ScheduleItem | null; places: PlaceItem[]; categories: CategoryOption[]; onSaved: (message: string) => void; onClose: () => void }) {
   return (
     <Sheet title={schedule ? "Editar horario" : "Nuevo horario"} onClose={onClose}>
-      <form onSubmit={save} className="flex flex-col gap-4">
-        <div>
-          <Label htmlFor="sch-weekday" className={labelClass}>
-            Día de la semana
-          </Label>
-          <Picklist id="sch-weekday" value={weekday} onChange={(v) => setWeekday(v)} className="mt-2">
-            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-              <option key={d} value={d}>
-                {WEEKDAYS[d]}
-              </option>
-            ))}
-          </Picklist>
-        </div>
-        <div>
-          <Label htmlFor="sch-time" className={labelClass}>
-            Hora de inicio
-          </Label>
-          <TextField id="sch-time" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="mt-2" />
-          {isTime(startTime) && isDuration(Number(duration)) && <p className="mt-2 font-body text-xs text-text-secondary">Entrenan de {timeRange(startTime, Number(duration)).replace("–", " a ")}, hora de Lima.</p>}
-        </div>
-        <DurationField id="sch-duration" value={duration} onChange={setDuration} />
-        <CategorySelect id="sch-category" categories={categories} value={categoryId} onChange={setCategoryId} />
-        <PlaceSelect id="sch-place" places={places} value={placeId} onChange={setPlaceId} />
-        {schedule && <p className="rounded-lg bg-btn-regular px-3 py-2.5 font-body text-xs text-text-secondary">Al guardar se rehacen las sesiones que todavía no empiezan. Las que ya moviste a mano o tienen asistencia se quedan como están.</p>}
-        <ErrorLine message={error} />
-        <button type="submit" disabled={invalid || busy} className={`${btnSolid} w-full`}>
-          {busy && <Spinner size={16} label="Guardando" />}
-          Guardar horario
-        </button>
-      </form>
+      <ScheduleForm base={base} schedule={schedule} places={places} categories={categories} onSaved={onSaved} />
     </Sheet>
   );
 }
@@ -153,6 +243,8 @@ export function SessionSheet({ base, session, today, places, categories, onSaved
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // Un entrenamiento nuevo puede ser de un solo día o repetirse cada semana (eso crea horarios, con días y fecha de fin).
+  const [repeat, setRepeat] = useState(false);
 
   const invalid = !date || !isTime(time) || !isDuration(Number(duration)) || !placeId;
   // El lugar de una sesión existente puede ser uno ya archivado: se muestra aparte para no perderlo.
@@ -180,6 +272,22 @@ export function SessionSheet({ base, session, today, places, categories, onSaved
 
   return (
     <Sheet title={session ? "Mover o cancelar" : "Nuevo entrenamiento"} onClose={onClose}>
+      {!session && (
+        <Tabs
+          variant="segmented"
+          label="Frecuencia del entrenamiento"
+          value={repeat ? "repeat" : "once"}
+          onChange={(k) => setRepeat(k === "repeat")}
+          tabs={[
+            { key: "once", label: "Un día" },
+            { key: "repeat", label: "Se repite" },
+          ]}
+          className="mb-4"
+        />
+      )}
+      {!session && repeat ? (
+        <ScheduleForm base={base} schedule={null} places={places} categories={categories} onSaved={onSaved} />
+      ) : (
       <form onSubmit={save} className="flex flex-col gap-4">
         {session && (
           <p className="font-body text-sm text-text-secondary">
@@ -235,6 +343,7 @@ export function SessionSheet({ base, session, today, places, categories, onSaved
           </div>
         )}
       </form>
+      )}
     </Sheet>
   );
 }

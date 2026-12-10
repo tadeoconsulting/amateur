@@ -8,6 +8,8 @@ const monthNames = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
   "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre",
 ];
+// Alto aproximado del calendario abierto: debajo de ese espacio libre se abre hacia arriba.
+const CALENDAR_HEIGHT = 380;
 const dayHeaders = ["D", "L", "M", "M", "J", "V", "S"];
 
 function getCalendarDays(year: number, month: number) {
@@ -52,7 +54,7 @@ export function DatePicker({
   const now = new Date();
   const [viewYear, setViewYear] = useState(value?.getFullYear() ?? now.getFullYear());
   const [viewMonth, setViewMonth] = useState(value?.getMonth() ?? now.getMonth());
-  const [pos, setPos] = useState({ top: 0, left: 0, width: 0 });
+  const [pos, setPos] = useState<{ top?: number; bottom?: number; left: number; width: number }>({ top: 0, left: 0, width: 0 });
 
   const days = getCalendarDays(viewYear, viewMonth);
 
@@ -62,8 +64,10 @@ export function DatePicker({
     const shell = btn.closest("main") || btn.closest("[class*='max-w']") || document.body;
     const shellRect = shell.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
+    const below = window.innerHeight - btnRect.bottom;
+    const flip = below < CALENDAR_HEIGHT && btnRect.top > below;
     setPos({
-      top: btnRect.bottom + 4,
+      ...(flip ? { bottom: window.innerHeight - btnRect.top + 4 } : { top: btnRect.bottom + 4 }),
       left: shellRect.left + 16,
       width: shellRect.width - 32,
     });
@@ -101,6 +105,7 @@ export function DatePicker({
   return (
     <div className="flex-1">
       <button
+        type="button"
         ref={buttonRef}
         onClick={() => {
           if (!open && value) {
@@ -121,7 +126,7 @@ export function DatePicker({
         <div
           ref={dropdownRef}
           className="fixed z-50 rounded-xl border border-border-primary bg-surface-primary p-5 shadow-lg"
-          style={{ top: pos.top, left: pos.left, width: pos.width }}
+          style={{ top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width }}
         >
           {/* Month nav */}
           <div className="mb-3 flex items-center justify-between">
@@ -129,12 +134,12 @@ export function DatePicker({
               {monthNames[viewMonth]}
             </span>
             <div className="flex items-center gap-3">
-              <button onClick={prevMonth} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
+              <button type="button" aria-label="Mes anterior" onClick={prevMonth} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M10 4L6 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              <button onClick={nextMonth} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
+              <button type="button" aria-label="Mes siguiente" onClick={nextMonth} className="cursor-pointer p-1 text-text-secondary hover:text-text-primary">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -156,6 +161,7 @@ export function DatePicker({
             {days.map((d, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => {
                   if (d.current) {
                     onChange(new Date(viewYear, viewMonth, d.day));

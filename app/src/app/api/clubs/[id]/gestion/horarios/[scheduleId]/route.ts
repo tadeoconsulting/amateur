@@ -2,7 +2,7 @@ import { prisma } from "@/_lib/prisma";
 import { type NextRequest } from "next/server";
 import { badRequest, readJson } from "@/_lib/auth";
 import { requireClubManager } from "@/_lib/club-gestion-guard";
-import { scheduleError } from "@/_lib/club-training";
+import { scheduleDatesError, scheduleError } from "@/_lib/club-training";
 import { resetFutureSessions, scheduleView, trainingRefsError } from "@/_lib/club-training-server";
 
 // Editar un horario cambia las sesiones FUTURAS que nadie movió a mano y que aún no tienen asistencia: se rehacen con los
@@ -24,8 +24,10 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     startTime: "startTime" in body ? body.startTime : current.startTime,
     durationMin: "durationMin" in body ? body.durationMin : current.durationMin,
     placeId: "placeId" in body ? body.placeId : current.placeId,
+    startDate: "startDate" in body ? body.startDate : current.startDate,
+    endDate: "endDate" in body ? body.endDate : current.endDate,
   };
-  const error = scheduleError(next);
+  const error = scheduleError(next) ?? scheduleDatesError(next);
   if (error) return badRequest(error);
   if (typeof next.placeId !== "string" || !next.placeId) return badRequest("Elige el lugar de entrenamiento");
   const refs = await trainingRefsError(id, next.categoryId, next.placeId);
@@ -37,7 +39,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   await resetFutureSessions(scheduleId);
   const updated = await prisma.trainingSchedule.update({
     where: { id: scheduleId },
-    data: { categoryId: next.categoryId, weekday: next.weekday as number, startTime: next.startTime as string, durationMin: next.durationMin as number, placeId: next.placeId },
+    data: { categoryId: next.categoryId, weekday: next.weekday as number, startTime: next.startTime as string, durationMin: next.durationMin as number, placeId: next.placeId, startDate: next.startDate as string, endDate: next.endDate as string },
     include: { category: { select: { name: true } }, place: { select: { name: true } } },
   });
   return Response.json(scheduleView(updated));
