@@ -3,13 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatSolesAmount, monthLabel } from "@/_lib/club-fees";
-import { countLabel, dayLabel, peruToday, timeRange, type AttendanceStatus } from "@/_lib/club-training";
+import { dayLabel, peruToday, timeRange, type AttendanceStatus } from "@/_lib/club-training";
 import { useClubProgress, type ClubProgress } from "@/_lib/club-progress-client";
 import { ClubCrest } from "@/_components/club-crest";
 import { FeeStatusChip } from "@/_components/fee-status";
 import { PageSpinner } from "@/_components/spinner";
 import { Tabs } from "@/_components/tabs";
 import { Chip, type ChipTone } from "@/_components/chip";
+import { StatTile } from "@/_components/stat-tile";
 import { etiqueta14, metadato, parrafoSecundario, titulo2, titulo3, titulo4, tituloPaginaDelegado } from "@/_components/type-styles";
 
 const ATTENDANCE: Record<AttendanceStatus | "none", { label: string; tone: ChipTone }> = {
@@ -166,17 +167,22 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
           Mi asistencia
         </h2>
         <div className="mt-2 rounded-xl border border-border-primary bg-surface-alt p-4">
-          <p className={`${parrafoSecundario} text-text-secondary`}>Últimos {att.windowDays} días</p>
-          <p className={`${titulo3} text-brand-700`}>{att.percent === null ? "Sin datos" : `${att.percent}%`}</p>
+          <p className="flex flex-wrap items-baseline gap-2">
+            <span className={`${titulo3} text-brand-700`}>{att.percent === null ? "Sin datos" : `${att.percent}%`}</span>
+            <span className={`${parrafoSecundario} text-text-secondary`}>(Últimos {att.windowDays} días)</span>
+          </p>
           {att.percent !== null && (
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={att.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Mi asistencia">
               <div className={`h-full rounded-full ${att.percent < 50 ? "bg-red" : "bg-verification"}`} style={{ width: `${att.percent}%` }} />
             </div>
           )}
-          <p className={`mt-2 ${metadato} text-text-secondary`}>
-            {countLabel(att.presente, "presente", "presentes")} · {countLabel(att.ausente, "ausente", "ausentes")} · {countLabel(att.justificado, "justificado", "justificados")}. Las faltas justificadas no restan.
-          </p>
         </div>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          <StatTile size="compacto" label="Presentes" value={att.presente} highlight />
+          <StatTile size="compacto" label="Ausentes" value={att.ausente} />
+          <StatTile size="compacto" label="Justificados" value={att.justificado} />
+        </div>
+        <p className={`mt-2 ${metadato} text-text-secondary`}>Las faltas justificadas no restan.</p>
         {att.recent.length > 0 && (
           <ul className="mt-2">
             {att.recent.map((r) => {
@@ -206,13 +212,10 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
             <div className="mt-2 rounded-xl border border-border-primary bg-surface-alt p-4">
               {pay.owed > 0 ? (
                 <>
-                  <p className={`${parrafoSecundario} text-text-secondary`}>Debes</p>
-                  <p className={`${titulo3} text-text-primary`}>{formatSolesAmount(pay.owed)}</p>
-                  {pay.overdue > 0 && (
-                    <p className={`${metadato} text-text-secondary`}>
-                      De eso, <strong className="text-text-primary">{formatSolesAmount(pay.overdue)}</strong> ya venció ({countLabel(pay.overdueMonths, "mes", "meses")}).
-                    </p>
-                  )}
+                  <p className="flex flex-wrap items-baseline gap-2">
+                    <span className={`${titulo3} text-text-primary`}>{formatSolesAmount(pay.owed)}</span>
+                    <span className={`${parrafoSecundario} text-text-secondary`}>(Deuda actual)</span>
+                  </p>
                 </>
               ) : (
                 <>
@@ -221,14 +224,14 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
                 </>
               )}
               {pay.dueMonths > 0 && (
-                <>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={pay.paidMonths} aria-valuemin={0} aria-valuemax={pay.dueMonths} aria-label="Meses pagados">
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-brand-200" role="progressbar" aria-valuenow={pay.paidMonths} aria-valuemin={0} aria-valuemax={pay.dueMonths} aria-label="Meses pagados">
                     <div className="h-full rounded-full bg-verification" style={{ width: `${Math.round((pay.paidMonths / pay.dueMonths) * 100)}%` }} />
                   </div>
-                  <p className={`mt-2 ${metadato} text-text-secondary`}>
-                    {pay.paidMonths} de {pay.dueMonths} {pay.dueMonths === 1 ? "mes pagado" : "meses pagados"}
+                  <p className={`shrink-0 ${metadato} text-text-secondary`}>
+                    Pagado: {pay.paidMonths} de {pay.dueMonths}
                   </p>
-                </>
+                </div>
               )}
             </div>
             <ul className="mt-2">

@@ -112,11 +112,19 @@ export default function PlayersComponentsPage() {
             <StatTile label="Goles" value={9} highlight />
             <StatTile label="Asistencias" value={4} />
           </div>
+          <p className="mb-3 mt-6 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Compacta (size=&quot;compacto&quot;): la cifra en H3 de 20 px y relleno vertical de 8 px en celular (16 px desde md), para tarjetas dentro de una sección
+          </p>
+          <div className="mx-auto grid max-w-[430px] grid-cols-3 gap-2">
+            <StatTile size="compacto" label="Presentes" value={2} highlight />
+            <StatTile size="compacto" label="Ausentes" value={1} />
+            <StatTile size="compacto" label="Justificados" value={0} />
+          </div>
         </div>
         <CodeRef
           component="StatTile"
           path="@/_components/stat-tile.tsx"
-          props={["label: string", "value: number | string", "highlight?: boolean"]}
+          props={["label: string", "value: number | string", "highlight?: boolean", 'size?: "grande" | "compacto"']}
         />
       </Section>
 
