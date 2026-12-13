@@ -7,6 +7,10 @@ import { useApi } from "@/_lib/use-api";
 import { useAuth } from "@/lib/auth-context";
 import { ClubCrest } from "@/_components/club-crest";
 import { TextField } from "@/_components/text-field";
+import { etiqueta14, metadato, parrafoSecundario, tituloPaginaDelegado } from "@/_components/type-styles";
+import { PageSpinner } from "@/_components/spinner";
+import { btnOutline, btnSolid } from "@/_components/button-styles";
+import { Chip } from "@/_components/chip";
 
 interface MyJoinRequest {
   id: string;
@@ -78,7 +82,7 @@ function BuscarEquiposContent({ myClubIds }: { myClubIds: string[] }) {
             <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Buscar equipos</h1>
+        <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Buscar equipos</h1>
       </div>
 
       <>
@@ -86,14 +90,12 @@ function BuscarEquiposContent({ myClubIds }: { myClubIds: string[] }) {
             <TextField type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre" />
           </div>
 
-          {error && <p className="mt-3 px-4 text-sm text-red-600">{error}</p>}
+          {error && <p className={`mt-3 px-4 ${parrafoSecundario} text-red`}>{error}</p>}
 
           {loading ? (
-            <div className="flex items-center justify-center pt-20">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-            </div>
+            <PageSpinner />
           ) : filtered.length === 0 ? (
-            <p className="px-6 pt-16 text-center text-sm text-text-secondary">
+            <p className={`px-6 pt-16 text-center ${parrafoSecundario} text-text-secondary`}>
               No encontramos equipos con ese nombre.
             </p>
           ) : (
@@ -102,21 +104,19 @@ function BuscarEquiposContent({ myClubIds }: { myClubIds: string[] }) {
                 const pending = pendingClubIds.has(club.id);
                 const pendingRequest = (myRequests ?? []).find((r) => r.club.id === club.id);
                 return (
-                  <div key={club.id} className="flex items-center gap-3 rounded-lg border border-border-primary px-4 py-3">
+                  <div key={club.id} className="flex items-center gap-3 rounded-xl border border-border-primary bg-surface-alt px-4 py-3">
                     <ClubBadge club={club} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-text-primary">{club.name}</p>
-                      <p className="text-xs text-text-secondary">{club.playerCount} jugadores</p>
+                      <p className={`truncate ${etiqueta14} text-text-primary`}>{club.name}</p>
+                      <p className={`${metadato} text-text-secondary`}>{club.playerCount} jugadores</p>
                     </div>
                     {memberClubIds.has(club.id) ? (
-                      <span className="shrink-0 rounded-lg border border-border-primary px-3 py-2 text-xs font-semibold text-text-secondary">
-                        Ya eres parte
-                      </span>
+                      <Chip>Ya eres parte</Chip>
                     ) : pending && pendingRequest ? (
                       <button
                         onClick={() => cancelar(pendingRequest.id)}
                         disabled={busyId === pendingRequest.id}
-                        className="shrink-0 cursor-pointer rounded-lg border border-border-primary px-3 py-2 text-xs font-semibold text-text-primary disabled:opacity-50"
+                        className={`${btnOutline} shrink-0 px-3`}
                       >
                         Pendiente · Cancelar
                       </button>
@@ -124,7 +124,7 @@ function BuscarEquiposContent({ myClubIds }: { myClubIds: string[] }) {
                       <button
                         onClick={() => solicitar(club.id)}
                         disabled={busyId === club.id}
-                        className="shrink-0 cursor-pointer rounded-lg bg-surface-secondary px-3 py-2 text-xs font-semibold text-text-invert disabled:opacity-50"
+                        className={`${btnSolid} shrink-0 px-3`}
                       >
                         Solicitar unirme
                       </button>
@@ -148,9 +148,7 @@ function BuscarEquiposForUser({ userId }: { userId: string }) {
 
   if (loading && !me) {
     return (
-      <div className="flex w-full items-center justify-center pt-32">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-      </div>
+      <PageSpinner />
     );
   }
 
@@ -162,9 +160,7 @@ export default function BuscarEquiposPage() {
 
   if (loadingAuth || !user) {
     return (
-      <div className="flex w-full items-center justify-center pt-32">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-      </div>
+      <PageSpinner />
     );
   }
 

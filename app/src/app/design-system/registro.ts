@@ -24,6 +24,8 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/month-picker.tsx", pagina: "inputs" },
   { archivo: "_components/time-picker.tsx", pagina: "inputs" },
   { archivo: "_components/weekday-picker.tsx", pagina: "inputs" },
+  { archivo: "_components/stat-tile.tsx", pagina: "players" },
+  { archivo: "_components/chip.tsx", pagina: "players" },
   { archivo: "_components/button-styles.ts", pagina: "buttons" },
   { archivo: "_components/tabs.tsx", pagina: "tabs" },
   { archivo: "_components/view-toggle.tsx", pagina: "tabs" },
