@@ -7,8 +7,14 @@ import { useAuth } from "@/lib/auth-context";
 import { getUser } from "@/_lib/api";
 import { AvatarCropper } from "@/_components/avatar-cropper";
 import { uploadAvatarBlob } from "@/_lib/upload-avatar";
+import { Field } from "@/_components/field";
 import { Label } from "@/_components/label";
+import { Picklist } from "@/_components/picklist";
+import { PageSpinner, Spinner } from "@/_components/spinner";
+import { Tabs } from "@/_components/tabs";
 import { TextField } from "@/_components/text-field";
+import { btnSolid } from "@/_components/button-styles";
+import { parrafoSecundario, titulo2 } from "@/_components/type-styles";
 
 const positions = [
   "Portero",
@@ -30,7 +36,11 @@ const departamentos = [
   "Piura", "Puno", "San Martín", "Tacna", "Tumbes", "Ucayali",
 ];
 
-type BottomSheetType = "posicion" | "departamento" | null;
+const toOptions = (items: string[]) => items.map((v) => ({ value: v, label: v }));
+const SEXOS = [
+  { key: "masculino", label: "Masculino" },
+  { key: "femenino", label: "Femenino" },
+] as const;
 
 export default function JugadorPerfilPage() {
   const { user, refresh } = useAuth();
@@ -47,7 +57,6 @@ export default function JugadorPerfilPage() {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [showCropper, setShowCropper] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
-  const [sheet, setSheet] = useState<BottomSheetType>(null);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -137,13 +146,7 @@ export default function JugadorPerfilPage() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-      </div>
-    );
-  }
+  if (loading) return <PageSpinner />;
 
   return (
     <div className="w-full pb-8">
@@ -152,14 +155,14 @@ export default function JugadorPerfilPage() {
       <BackHeader />
 
       <div className="px-4">
-        <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Editar perfil</h2>
+        <h2 className={`${titulo2} text-text-primary`}>Editar perfil</h2>
 
         {/* Avatar */}
         <div className="mt-4 flex justify-center">
           <div className="relative">
             <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-brand-200">
               {uploadingPhoto ? (
-                <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+                <Spinner />
               ) : avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- URL externa (Vercel Blob), no un asset local
                 <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
@@ -173,9 +176,9 @@ export default function JugadorPerfilPage() {
             <button
               onClick={() => setShowCropper(true)}
               aria-label="Cambiar foto"
-              className="absolute -bottom-1 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-brand-900"
+              className="absolute -bottom-1 -right-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-surface-primary bg-surface-secondary text-text-invert"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2zM12 17a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
@@ -186,129 +189,51 @@ export default function JugadorPerfilPage() {
 
         {/* Form */}
         <div className="mt-6 space-y-5">
-          {error && <p className="font-body text-base leading-normal text-red-600">{error}</p>}
+          {error && (
+            <p role="alert" className={`${parrafoSecundario} text-red`}>
+              {error}
+            </p>
+          )}
 
-          <div>
-            <Label>Nombre completo</Label>
-            <TextField type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} className="mt-1" />
-          </div>
+          <Field label="Nombre completo" htmlFor="jp-nombre">
+            <TextField id="jp-nombre" type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+          </Field>
 
-          <div>
-            <Label>Apellidos</Label>
-            <TextField type="text" value={apellidos} onChange={(e) => setApellidos(e.target.value)} className="mt-1" />
-          </div>
+          <Field label="Apellidos" htmlFor="jp-apellidos">
+            <TextField id="jp-apellidos" type="text" value={apellidos} onChange={(e) => setApellidos(e.target.value)} />
+          </Field>
 
-          <div>
-            <Label>Posición</Label>
-            <button
-              onClick={() => setSheet("posicion")}
-              className="mt-1 flex w-full cursor-pointer items-center justify-between border-b border-brand-200 py-2 text-sm"
-            >
-              <span className={posicion ? "text-text-primary" : "text-text-secondary"}>
-                {posicion || "Elige una opción"}
-              </span>
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-text-secondary">
-                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
+          <Field label="Posición" htmlFor="jp-posicion">
+            <Picklist id="jp-posicion" value={posicion} onChange={setPosicion} options={toOptions(!posicion || positions.includes(posicion) ? positions : [posicion, ...positions])} placeholder="Elige una opción" />
+          </Field>
 
-          <div>
-            <Label>Fecha de nacimiento</Label>
-            <div className="mt-1 flex gap-3">
-              <TextField type="text" value={dia} onChange={(e) => setDia(e.target.value)} maxLength={2} placeholder="DD" className="text-center" />
-              <TextField type="text" value={mes} onChange={(e) => setMes(e.target.value)} maxLength={2} placeholder="MM" className="text-center" />
-              <TextField type="text" value={anio} onChange={(e) => setAnio(e.target.value)} maxLength={4} placeholder="AAAA" className="text-center" />
+          <fieldset>
+            <Label className="mb-2 block">Fecha de nacimiento</Label>
+            <div className="flex gap-3">
+              <TextField aria-label="Día" type="text" inputMode="numeric" value={dia} onChange={(e) => setDia(e.target.value)} maxLength={2} placeholder="DD" className="text-center" />
+              <TextField aria-label="Mes" type="text" inputMode="numeric" value={mes} onChange={(e) => setMes(e.target.value)} maxLength={2} placeholder="MM" className="text-center" />
+              <TextField aria-label="Año" type="text" inputMode="numeric" value={anio} onChange={(e) => setAnio(e.target.value)} maxLength={4} placeholder="AAAA" className="text-center" />
             </div>
-          </div>
+          </fieldset>
 
           <div>
-            <Label>Sexo</Label>
-            <div className="mt-1 flex gap-2">
-              {(["masculino", "femenino"] as const).map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSexo(s)}
-                  className={`flex-1 cursor-pointer rounded-lg py-2.5 text-center text-sm font-semibold transition-colors ${
-                    sexo === s
-                      ? "bg-surface-secondary text-text-invert"
-                      : "border border-border-primary text-text-primary"
-                  }`}
-                >
-                  {s === "masculino" ? "Masculino" : "Femenino"}
-                </button>
-              ))}
-            </div>
+            <Label className="mb-2 block">Sexo</Label>
+            <Tabs variant="segmented" label="Sexo" tabs={[...SEXOS]} value={sexo || ""} onChange={(k) => setSexo(k as "masculino" | "femenino")} />
           </div>
 
-          <div>
-            <Label>Teléfono</Label>
-            <TextField type="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} className="mt-1" />
-          </div>
+          <Field label="Teléfono" htmlFor="jp-telefono" optional>
+            <TextField id="jp-telefono" type="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+          </Field>
 
-          <div>
-            <Label>Departamento</Label>
-            <button
-              onClick={() => setSheet("departamento")}
-              className="mt-1 flex w-full cursor-pointer items-center justify-between border-b border-brand-200 py-2 text-sm"
-            >
-              <span className={departamento ? "text-text-primary" : "text-text-secondary"}>
-                {departamento || "Elegir una ciudad"}
-              </span>
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-text-secondary">
-                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
+          <Field label="Departamento" htmlFor="jp-departamento" optional>
+            <Picklist id="jp-departamento" value={departamento} onChange={setDepartamento} options={toOptions(departamentos)} placeholder="Elegir una ciudad" />
+          </Field>
 
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="w-full cursor-pointer rounded-xl bg-brand-900 py-3.5 font-body text-base font-bold text-text-invert disabled:opacity-50"
-          >
+          <button onClick={handleSave} disabled={saving} className={`${btnSolid} w-full`}>
             {saving ? "Guardando..." : "Guardar cambios"}
           </button>
         </div>
       </div>
-
-      {/* Bottom Sheets */}
-      {sheet && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
-          onClick={() => setSheet(null)}
-        >
-          <div
-            className="w-full max-w-[430px] rounded-t-2xl bg-white px-4 pb-8 pt-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">
-                {sheet === "posicion" ? "Elige una posición" : "Elige un departamento"}
-              </h3>
-              <button onClick={() => setSheet(null)} className="cursor-pointer p-1 text-text-primary">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-            <div className="max-h-[50vh] overflow-y-auto">
-              {(sheet === "posicion" ? positions : departamentos).map((item) => (
-                <button
-                  key={item}
-                  onClick={() => {
-                    if (sheet === "posicion") setPosicion(item);
-                    else setDepartamento(item);
-                    setSheet(null);
-                  }}
-                  className="w-full cursor-pointer border-b border-brand-100 py-3 text-left text-sm text-text-primary last:border-0 hover:bg-brand-50"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

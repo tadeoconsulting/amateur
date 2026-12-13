@@ -23,20 +23,25 @@ import { TeamsList } from "@/_components/teams-list";
 import { ShareViewButton } from "@/_components/share-view-button";
 import { clubPublicPath, tournamentPublicPath } from "@/_lib/slug";
 import { competitionView } from "@/_lib/share-view";
+import { etiqueta14, etiqueta16, metadato, parrafoSecundario, titulo3 } from "@/_components/type-styles";
+import { btnSolid } from "@/_components/button-styles";
+import { Chip, type ChipTone } from "@/_components/chip";
+import { Tabs } from "@/_components/tabs";
+import { PageSpinner } from "@/_components/spinner";
 
 const tabs = ["Partidos", "Llaves", "Tabla", "Goleadores", "Equipos"] as const;
 type Tab = (typeof tabs)[number];
 
-function statusBadge(status: string) {
+function statusBadge(status: string): { text: string; tone: ChipTone } {
   switch (status) {
     case "en_curso":
-      return { text: "Activo", color: "bg-field-green text-white" };
+      return { text: "Activo", tone: "marca" };
     case "inscripcion":
-      return { text: "Convocatoria", color: "bg-amber-500 text-white" };
+      return { text: "Convocatoria", tone: "aviso" };
     case "finalizado":
-      return { text: "Finalizado", color: "bg-brand-500 text-white" };
+      return { text: "Finalizado", tone: "neutral" };
     default:
-      return { text: status, color: "bg-brand-500 text-white" };
+      return { text: status, tone: "neutral" };
   }
 }
 
@@ -62,7 +67,7 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
 
   return (
     <>
-      <div className="mx-4 mt-4 rounded-xl border border-brand-200 px-4 py-3">
+      <div className="mx-4 mt-4 rounded-xl border border-border-primary bg-surface-alt px-4 py-3">
         <button
           onClick={() => canSwitch && setOpen(true)}
           className={`flex w-full items-center justify-between ${canSwitch ? "cursor-pointer" : "cursor-default"}`}
@@ -70,11 +75,11 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
           <div className="flex min-w-0 items-center gap-3">
             <TournamentLogo logoUrl={tournament?.logoUrl} />
             <div className="min-w-0 text-left">
-              <p className="truncate text-sm font-bold text-text-primary">{tournament?.name ?? "Torneo"}</p>
+              <p className={`truncate ${etiqueta16} text-text-primary`}>{tournament?.name ?? "Torneo"}</p>
               {tournament && (
-                <p className="text-xs text-text-secondary">
+                <p className={`${metadato} text-text-secondary`}>
                   {detail({ teamsCount: tournament._count.teams, format: tournament.format, category: tournament.category })} |{" "}
-                  <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${badge.color}`}>{badge.text}</span>
+                  <Chip tone={badge.tone}>{badge.text}</Chip>
                 </p>
               )}
             </div>
@@ -93,10 +98,10 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
             role="dialog"
             aria-modal="true"
             aria-label="Elige un torneo"
-            className="max-h-[80dvh] w-full max-w-[430px] overflow-y-auto rounded-t-2xl bg-white px-4 pb-8 pt-6"
+            className="max-h-[80dvh] w-full max-w-[430px] overflow-y-auto rounded-t-2xl bg-surface-primary px-4 pb-8 pt-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-heading text-xl font-bold leading-snug text-text-primary">Elige un torneo</h3>
+            <h3 className={`${titulo3} text-text-primary`}>Elige un torneo</h3>
             <div className="mt-4 space-y-3">
               {options.map((t) => (
                 <button
@@ -105,21 +110,21 @@ function TournamentSwitcher({ userId, currentId, tournament }: { userId: string 
                     setOpen(false);
                     if (t.id !== currentId) router.push(`/jugador/torneos/${t.id}`);
                   }}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-left transition-colors ${
-                    t.id === currentId ? "border-field-green bg-field-green/5" : "border-brand-100"
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                    t.id === currentId ? "border-brand-700 bg-btn-regular" : "border-border-primary"
                   }`}
                 >
                   <TournamentLogo logoUrl={t.logoUrl} />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-text-primary">{t.name}</p>
-                    <p className="text-xs text-text-secondary">{detail(t)}</p>
+                    <p className={`truncate ${etiqueta14} text-text-primary`}>{t.name}</p>
+                    <p className={`${metadato} text-text-secondary`}>{detail(t)}</p>
                   </div>
                 </button>
               ))}
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="mt-4 w-full cursor-pointer rounded-xl bg-brand-900 py-3 font-body text-base font-bold text-text-invert"
+              className={`${btnSolid} mt-4 w-full`}
             >
               Cerrar
             </button>
@@ -156,9 +161,7 @@ export default function JugadorTorneoDetailPage() {
 
   if (loadingMatches || loadingStandings) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-      </div>
+      <PageSpinner />
     );
   }
 
@@ -191,7 +194,7 @@ export default function JugadorTorneoDetailPage() {
       <div className="px-4 pt-4">
         <button
           onClick={() => router.back()}
-          className="flex cursor-pointer items-center gap-1 text-sm font-semibold text-text-primary"
+          className={`flex cursor-pointer items-center gap-1 ${etiqueta14} text-text-primary`}
         >
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
             <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -215,25 +218,13 @@ export default function JugadorTorneoDetailPage() {
 
       {/* Tabs. "Compartir" va fuera de la fila que se desplaza, para que siempre se vea. */}
       <div className="mt-6 flex items-center gap-1.5 px-4">
-        <div className="flex min-w-0 gap-2 overflow-x-auto scrollbar-none">
-          {visibleTabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={(e) => {
-                setActiveTab(tab);
-                // La barra se desplaza: la pestaña elegida queda a la vista.
-                e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-              }}
-              className={`shrink-0 cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                shownTab === tab
-                  ? "bg-surface-secondary text-text-invert"
-                  : "border border-border-primary text-text-primary"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          label="Secciones del torneo"
+          className="min-w-0 flex-1"
+          tabs={visibleTabs.map((t) => ({ key: t, label: t }))}
+          value={shownTab}
+          onChange={(k) => setActiveTab(k as Tab)}
+        />
         {/* Eliminación, pestaña Partidos: el par Cuadro / Lista va junto a «Compartir», fuera de la fila que se desplaza. */}
         {knockoutOnly && shownTab === "Partidos" && <MatchesViewToggle className="ml-1.5" />}
         {tournamentDetail && (
@@ -267,21 +258,12 @@ export default function JugadorTorneoDetailPage() {
 
         {shownTab === "Llaves" && (
           <div className="@4xl:mx-auto @4xl:max-w-3xl">
-            <div className="flex gap-2 overflow-x-auto scrollbar-none">
-              {bracketRounds.map((round) => (
-                <button
-                  key={round}
-                  onClick={() => setLlavesRound(round)}
-                  className={`shrink-0 cursor-pointer border-b-2 px-3 pb-2 text-sm font-medium transition-colors ${
-                    currentRound === round
-                      ? "border-brand-900 text-text-primary"
-                      : "border-transparent text-text-secondary"
-                  }`}
-                >
-                  {roundLabel(round, totalRounds)}
-                </button>
-              ))}
-            </div>
+            <Tabs
+              label="Rondas del cuadro"
+              tabs={bracketRounds.map((round) => ({ key: String(round), label: roundLabel(round, totalRounds) }))}
+              value={String(currentRound)}
+              onChange={(k) => setLlavesRound(Number(k))}
+            />
             <div className="mt-4 space-y-3">
               {bracketMatches
                 .filter((m) => m.matchday === currentRound)
@@ -289,10 +271,10 @@ export default function JugadorTorneoDetailPage() {
                   <Link
                     key={match.id}
                     href={`/jugador/torneos/${id}/partido/${match.id}`}
-                    className="block rounded-lg border border-brand-100 px-3 py-3 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+                    className="block rounded-xl border border-border-primary bg-surface-alt px-4 py-3 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
                   >
-                    <div className="border-b border-brand-100 pb-2">
-                      <span className="text-xs text-text-secondary">
+                    <div className="border-b border-border-primary pb-2">
+                      <span className={`${metadato} text-text-secondary`}>
                         {roundLabel(match.matchday, totalRounds)}
                         {match.status === "en_curso" ? " | En vivo" : match.status === "finalizado" ? " | Finalizado" : ""}
                       </span>
@@ -305,26 +287,26 @@ export default function JugadorTorneoDetailPage() {
                         ].map((row, i) => (
                           <div key={i} className="flex items-center gap-2">
                             <ClubCrest club={row.team} />
-                            <span className={`truncate text-sm ${row.team ? "text-text-primary" : "italic text-text-secondary"} ${row.winner ? "font-bold" : ""}`}>
+                            <span className={`truncate ${row.winner ? etiqueta14 : parrafoSecundario} ${row.team ? "text-text-primary" : "italic text-text-secondary"}`}>
                               {row.team?.name ?? "Por definir"}
                             </span>
                             {(match.status === "en_curso" || match.status === "finalizado") && (
-                              <span className={`ml-auto text-sm text-text-primary ${row.winner ? "font-bold" : ""}`}>{row.score ?? "-"}</span>
+                              <span className={`ml-auto ${row.winner ? etiqueta14 : parrafoSecundario} tabular-nums text-text-primary`}>{row.score ?? "-"}</span>
                             )}
                           </div>
                         ))}
                       </div>
                       <div className="ml-4 shrink-0 text-right">
-                        <p className="text-xs text-text-secondary">
+                        <p className={`${metadato} text-text-secondary`}>
                           {match.time === ""
                             ? UNSCHEDULED_LABEL
                             : new Date(match.date).toLocaleDateString("es-PE", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" })}
                         </p>
-                        {match.time !== "" && <p className="text-xs text-text-secondary">{match.time}</p>}
+                        {match.time !== "" && <p className={`${metadato} text-text-secondary`}>{match.time}</p>}
                       </div>
                     </div>
                     {match.status === "finalizado" && match.winnerTeamId !== null && match.homeScore === match.awayScore && (
-                      <p className="mt-2 text-xs text-text-secondary">
+                      <p className={`mt-2 ${metadato} text-text-secondary`}>
                         Penales {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
                       </p>
                     )}

@@ -22,7 +22,7 @@ export function ClubCrest({
       style={{ backgroundColor: (club?.color || "#E5E7EB") + "20" }}
       aria-hidden="true"
     >
-      <span className={`font-heading ${textSize} font-bold`} style={{ color: club?.color || "#6B7280" }}>
+      <span className={`font-heading ${textSize} font-bold`} style={{ color: `color-mix(in srgb, ${club?.color || "#6B7280"} 55%, var(--c-text-primary))` }}>
         {club?.shortName?.slice(0, 3) ?? "?"}
       </span>
     </div>

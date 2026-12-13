@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { usePendingInvitations } from "@/_lib/use-pending-invitations";
+import { clickeable14, etiqueta12, tituloPaginaDelegado } from "@/_components/type-styles";
 
 const menuItems = [
   { label: "Mi Perfil", href: "/jugador/ajustes/perfil" },
@@ -19,10 +20,10 @@ function MenuRow({ label, href, badge = 0 }: { label: string; href: string; badg
       href={href}
       className="flex items-center justify-between border-b border-brand-200 py-4"
     >
-      <span className="flex items-center gap-2 text-sm text-text-primary">
+      <span className={`flex items-center gap-2 ${clickeable14} text-text-primary`}>
         {label}
         {badge > 0 && (
-          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-verification px-1.5 text-xs font-bold leading-5 text-surface-secondary">
+          <span className={`inline-flex min-w-5 items-center justify-center rounded-full bg-surface-secondary px-1.5 ${etiqueta12} leading-5 text-text-invert`}>
             {badge}
           </span>
         )}
@@ -51,7 +52,7 @@ export default function JugadorAjustesPage() {
           />
           <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Ajustes</h1>
+        <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Ajustes</h1>
       </div>
 
       {/* Menu */}
@@ -63,7 +64,7 @@ export default function JugadorAjustesPage() {
 
       {/* Cerrar sesión */}
       <div className="mt-12 text-center">
-        <button onClick={() => logout()} className="cursor-pointer text-sm font-medium text-text-primary underline">
+        <button onClick={() => logout()} className={`${clickeable14} cursor-pointer text-text-primary underline`}>
           Cerrar sesión
         </button>
       </div>

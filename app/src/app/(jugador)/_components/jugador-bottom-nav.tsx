@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { clickeable16, parrafo10 } from "@/_components/type-styles";
 
 function NavBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return (
     <span
       aria-hidden="true"
-      className="absolute -right-1 top-0 inline-flex min-w-4 items-center justify-center rounded-full bg-verification px-1 text-[9px] font-bold leading-4 text-surface-secondary"
+      className={`absolute -right-1 top-0 inline-flex min-w-4 items-center justify-center rounded-full bg-surface-secondary px-1 ${parrafo10} font-bold leading-4 text-text-invert`}
     >
       {count > 9 ? "9+" : count}
     </span>
@@ -57,8 +58,8 @@ export function JugadorBottomNav({ invitesPending }: { invitesPending: number })
   const badgeByHref: Record<string, number> = { "/jugador/ajustes": invitesPending };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-surface-secondary md:hidden">
-      <div className="mx-auto flex max-w-[430px] items-center justify-between px-4 pb-4 pt-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-brand-200 bg-surface-primary md:hidden">
+      <div className="mx-auto flex max-w-[430px] items-center justify-around py-2">
         {jugadorNavItems.map((item) => {
           const active = isJugadorNavActive(item, pathname);
           return (
@@ -66,15 +67,15 @@ export function JugadorBottomNav({ invitesPending }: { invitesPending: number })
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex w-[72px] flex-col items-center gap-1 font-body text-sm font-semibold tracking-[0.24px] transition-colors ${
-                active ? "text-[#fefefe]" : "text-[#6d6d6d]"
+              className={`flex min-h-11 w-[72px] flex-col items-center gap-0.5 ${clickeable16} transition-colors ${
+                active ? "text-text-primary" : "text-text-secondary"
               }`}
             >
               <span className="relative">
                 <NavIcon src={item.icon} />
                 <NavBadge count={badgeByHref[item.href] ?? 0} />
               </span>
-              <span className="leading-[18px]">{item.label}</span>
+              <span>{item.label}</span>
             </Link>
           );
         })}

@@ -5,6 +5,8 @@ import { PlayerRosterRow } from "@/_components/player-roster-row";
 import { ReleaseDialog } from "@/_components/release-dialog";
 import { AssignDialog } from "@/_components/assign-dialog";
 import { Toast } from "@/_components/toast";
+import { StatTile } from "@/_components/stat-tile";
+import { Chip } from "@/_components/chip";
 import { BottomNav } from "@/_components/bottom-nav";
 import { rosterPlayers, playerCategories, communityPlayers } from "@/_lib/mock-data";
 import type { RosterPlayer } from "@/_lib/types";
@@ -96,6 +98,46 @@ export default function PlayersComponentsPage() {
             "onToggle?: () => void",
             "action?: React.ReactNode",
           ]}
+        />
+      </Section>
+
+      {/* StatTile */}
+      <Section title="StatTile">
+        <div className="rounded-xl border border-brand-200 bg-white p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Cifra grande con su rótulo (display 48/60 px + etiqueta de 12 px)
+          </p>
+          <div className="mx-auto grid max-w-[430px] grid-cols-3 gap-2">
+            <StatTile label="Partidos" value={14} />
+            <StatTile label="Goles" value={9} highlight />
+            <StatTile label="Asistencias" value={4} />
+          </div>
+        </div>
+        <CodeRef
+          component="StatTile"
+          path="@/_components/stat-tile.tsx"
+          props={["label: string", "value: number | string", "highlight?: boolean"]}
+        />
+      </Section>
+
+      {/* Chip */}
+      <Section title="Chip">
+        <div className="rounded-xl border border-brand-200 bg-white p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Etiqueta corta con fondo, en cinco tonos
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Chip>Neutro</Chip>
+            <Chip tone="exito">Al día</Chip>
+            <Chip tone="aviso">Parcial</Chip>
+            <Chip tone="error">Vencido</Chip>
+            <Chip tone="marca">Doblete</Chip>
+          </div>
+        </div>
+        <CodeRef
+          component="Chip"
+          path="@/_components/chip.tsx"
+          props={["tone?: 'neutral' | 'exito' | 'aviso' | 'error' | 'marca'", "children: React.ReactNode", "className?: string"]}
         />
       </Section>
 
