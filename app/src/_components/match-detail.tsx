@@ -14,6 +14,8 @@ import { walkoverNote } from "@/_lib/walkover";
 import { useApi } from "@/_lib/use-api";
 import { useMatchRealtime } from "@/_lib/use-match-realtime";
 import { ClubCrest } from "@/_components/club-crest";
+import { Spinner } from "@/_components/spinner";
+import { clickeable16, etiqueta12, metadato, parrafoSecundario, titulo1, titulo2 } from "@/_components/type-styles";
 import { MatchSheet, useWideSheet } from "@/_components/match-sheet";
 
 /** Lo que trae `GET /api/matches/:id`: el partido y, de su torneo, lo justo para mostrarlo. */
@@ -78,7 +80,7 @@ export function MatchDetail({
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" role="status" aria-label="Cargando el partido" />
+        <span className="text-brand-500"><Spinner label="Cargando el partido" /></span>
       </div>
     );
   }
@@ -87,10 +89,10 @@ export function MatchDetail({
     const href = typeof backHref === "string" ? backHref : null;
     return (
       <div className="flex flex-col items-center px-6 py-20 text-center">
-        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">Este partido no existe</h1>
-        <p className="mt-2 font-body text-sm text-text-secondary">El link puede estar incompleto o el partido ya no está en el torneo.</p>
+        <h1 className={`${titulo1} text-text-primary`}>Este partido no existe</h1>
+        <p className={`mt-2 ${parrafoSecundario} text-text-secondary`}>El link puede estar incompleto o el partido ya no está en el torneo.</p>
         {href && (
-          <Link href={href} className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 font-body text-base font-bold text-text-primary">
+          <Link href={href} className={`mt-6 inline-flex min-h-11 items-center rounded-lg border border-border-primary px-4 ${clickeable16} text-text-primary`}>
             {backLabel}
           </Link>
         )}
@@ -119,7 +121,7 @@ export function MatchDetail({
       {plays.length > 0 && <Timeline plays={plays} match={match} />}
 
       {!scheduled && plays.length === 0 && (
-        <p className="mt-8 px-4 text-center font-body text-sm text-text-secondary">{live ? "Todavía no hay jugadas." : "No se registraron jugadas en este partido."}</p>
+        <p className={`mt-8 px-4 text-center ${parrafoSecundario} text-text-secondary`}>{live ? "Todavía no hay jugadas." : "No se registraron jugadas en este partido."}</p>
       )}
 
       {scheduled && (
@@ -128,8 +130,8 @@ export function MatchDetail({
             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
-          <p className="text-center font-body text-sm text-text-secondary">El partido aún no ha comenzado</p>
-          <p className="text-center font-body text-xs text-text-secondary">
+          <p className={`text-center ${parrafoSecundario} text-text-secondary`}>El partido aún no ha comenzado</p>
+          <p className={`text-center ${metadato} text-text-secondary`}>
             {formatWhenSentence(match)}
             {match.location ? ` en ${match.location}` : ""}
           </p>
@@ -155,18 +157,18 @@ export function MatchDetail({
             <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">{live ? "En vivo" : finished ? "Resultado" : "Partido"}</h1>
+        <h1 className={`${titulo1} text-text-primary`}>{live ? "En vivo" : finished ? "Resultado" : "Partido"}</h1>
       </div>
 
       <div className="mx-4 mt-2 rounded-xl border border-border-primary p-4">
         <div className="flex justify-center">
           {live && (
-            <span className={`rounded-full px-3 py-1 font-body text-xs font-semibold  ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
+            <span className={`rounded-full px-3 py-1 ${etiqueta12} ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
               {onBreak ? "Descanso" : stale ? "En juego" : `${clock.minute}' En vivo`}
             </span>
           )}
-          {finished && <span className={`rounded-full px-3 py-1 font-body text-xs font-semibold  ${MATCH_TONE.finished.chip}`}>{match.walkover ? "FT · W.O." : "FT · Finalizado"}</span>}
-          {scheduled && <span className="rounded-full bg-surface-alt px-3 py-1 font-body text-xs font-semibold text-text-secondary">{formatWhen(match)}</span>}
+          {finished && <span className={`rounded-full px-3 py-1 ${etiqueta12} ${MATCH_TONE.finished.chip}`}>{match.walkover ? "FT · W.O." : "FT · Finalizado"}</span>}
+          {scheduled && <span className={`rounded-full bg-surface-alt px-3 py-1 ${etiqueta12} text-text-secondary`}>{formatWhen(match)}</span>}
         </div>
 
         <div className="mt-4 flex items-center justify-between">
@@ -188,14 +190,14 @@ export function MatchDetail({
         </div>
 
         {finished && match.walkover && match.homeTeam && match.awayTeam && (
-          <p className="mt-3 text-center font-body text-xs text-text-secondary">{walkoverNote(match.walkover, match.homeTeam.name, match.awayTeam.name)}</p>
+          <p className={`mt-3 text-center ${metadato} text-text-secondary`}>{walkoverNote(match.walkover, match.homeTeam.name, match.awayTeam.name)}</p>
         )}
         {byPenalties && (
-          <p className="mt-3 text-center font-body text-xs text-text-secondary">
+          <p className={`mt-3 text-center ${metadato} text-text-secondary`}>
             Se definió por penales: {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
           </p>
         )}
-        <p className="mt-3 text-center font-body text-xs text-text-secondary">
+        <p className={`mt-3 text-center ${metadato} text-text-secondary`}>
           <PhaseName match={match} pub={pub} />
           {[match.groupName, match.location].filter(Boolean).map((part) => ` · ${part}`)}
         </p>
@@ -244,7 +246,7 @@ function Timeline({ plays, match }: { plays: MatchEventItem[]; match: MatchListI
   const minutes = [...new Set(list.map((e) => e.minute))].sort((a, b) => a - b);
   return (
     <div className="mt-6 px-4">
-      <h2 className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Cronología</h2>
+      <h2 className={`${titulo2} text-text-primary`}>Cronología</h2>
       <ol className="relative mt-3">
         <div aria-hidden="true" className="absolute bottom-0 left-1/2 top-0 w-px bg-border-primary" />
         {minutes.map((minute) => {
@@ -260,14 +262,14 @@ function Timeline({ plays, match }: { plays: MatchEventItem[]; match: MatchListI
                 >
                   {align === "away" && <PlayIcon type={e.type} scored={e.scored} />}
                   {e.type === "sustitucion" && !e.playerName && !e.playerInName ? (
-                    <span className="font-body text-xs text-text-primary">Cambio</span>
+                    <span className={`${metadato} text-text-primary`}>Cambio</span>
                   ) : e.type === "sustitucion" ? (
-                    <span className={`flex flex-col font-body text-xs text-text-primary ${align === "home" ? "items-end" : "items-start"}`}>
+                    <span className={`flex flex-col ${metadato} text-text-primary ${align === "home" ? "items-end" : "items-start"}`}>
                       <span>Entra {e.playerInName ?? "Jugador"}</span>
                       <span className="text-text-secondary">Sale {e.playerName ?? "Jugador"}</span>
                     </span>
                   ) : (
-                    <span className="font-body text-xs text-text-primary">{e.playerName ?? "Jugador"}</span>
+                    <span className={`${metadato} text-text-primary`}>{e.playerName ?? "Jugador"}</span>
                   )}
                   {align === "home" && <PlayIcon type={e.type} scored={e.scored} />}
                 </div>
@@ -276,7 +278,7 @@ function Timeline({ plays, match }: { plays: MatchEventItem[]; match: MatchListI
             <li key={minute} className="relative mb-4 flex items-center">
               <div className="flex w-[calc(50%-16px)] flex-col items-end gap-1 pr-3">{side(match.homeTeam?.id, "home")}</div>
               <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border-primary bg-surface-primary">
-                <span className="font-body text-xs font-semibold text-text-primary">{minute}&apos;</span>
+                <span className={`${etiqueta12} text-text-primary`}>{minute}&apos;</span>
               </div>
               <div className="flex w-[calc(50%-16px)] flex-col items-start gap-1 pl-3">{side(match.awayTeam?.id, "away")}</div>
             </li>
@@ -307,7 +309,7 @@ function TeamCard({ team, href }: { team: MatchListItem["homeTeam"]; href?: stri
   const inner = (
     <>
       <ClubCrest club={team} size="h-12 w-12" textSize="text-xs" />
-      <span className="max-w-[80px] text-center font-body text-xs text-text-primary">{team?.name ?? "Por definir"}</span>
+      <span className={`max-w-[80px] text-center ${metadato} text-text-primary`}>{team?.name ?? "Por definir"}</span>
     </>
   );
   return href ? (
