@@ -104,7 +104,7 @@ export function MatchRow({
 
   if (href && onEdit && match.status === "programado") {
     return (
-      <div className={`flex items-stretch ${mine ? "bg-field-light" : ""} ${border}`}>
+      <div className={`flex items-stretch ${mine ? "bg-tint-green/50" : ""} ${border}`}>
         <Link href={href} className="block min-w-0 flex-1 px-4 py-3 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-primary">
           {content}
         </Link>
@@ -122,7 +122,7 @@ export function MatchRow({
     );
   }
 
-  const rowClass = `block px-4 py-3 ${href ? "transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-primary" : ""} ${mine ? "bg-field-light" : ""} ${border}`;
+  const rowClass = `block px-4 py-3 ${href ? "transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-primary" : ""} ${mine ? "bg-tint-green/50" : ""} ${border}`;
   return href ? (
     <Link href={href} className={rowClass}>
       {content}
