@@ -1,6 +1,7 @@
 import type { MatchListItem, StandingsRow } from "@/_lib/api";
 import { FixtureTabs } from "@/_components/fixture-tabs";
 import { StandingsTable } from "@/_components/tournament-results";
+import { etiqueta14, titulo2 } from "@/_components/type-styles";
 
 /**
  * El fixture de un torneo y, cuando la columna es ancha (escritorio), la tabla de posiciones fija
@@ -50,12 +51,12 @@ export function FixtureWithStandings({
       </div>
       {standings.length > 0 && (
         <aside aria-label="Posiciones" className={`hidden @4xl:sticky @4xl:block ${stickyTop} ${bleed ? "" : "@4xl:mr-4"}`}>
-          <h2 className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">Posiciones</h2>
+          <h2 className={`mb-3 ${titulo2} text-text-primary`}>Posiciones</h2>
           <StandingsTable standings={standings} qualifyCount={qualifyCount} compact clubHref={clubHref} />
           <button
             type="button"
             onClick={onViewFullTable}
-            className="mt-3 min-h-11 w-full cursor-pointer rounded-lg border border-border-primary px-3 font-body text-sm font-semibold text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+            className={`mt-3 min-h-11 w-full cursor-pointer rounded-lg border border-border-primary px-3 ${etiqueta14} text-text-primary transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary`}
           >
             Ver tabla completa y goleadores
           </button>

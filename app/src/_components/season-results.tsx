@@ -8,6 +8,7 @@ import { parseSeasonView, withSeasonView, type SeasonScorers, type SeasonTable }
 import { Tabs } from "@/_components/tabs";
 import { ScorersList, StandingsTable } from "@/_components/tournament-results";
 import { Spinner } from "@/_components/spinner";
+import { metadato, parrafoSecundario } from "@/_components/type-styles";
 
 // En un torneo de temporada (especificación 012), la Tabla y los Goleadores tienen pestañas propias:
 // Apertura · Clausura · General temporada, y Del torneo · General temporada. La pestaña del propio torneo
@@ -87,7 +88,7 @@ function SeasonTablesInner({
   let content: ReactNode;
   // Una fase final por llaves no tiene tabla: se juega en el cuadro, que está en el fixture.
   if (value === "final" && season?.finalFormat === "llaves") {
-    content = <p className="py-8 text-center font-body text-sm text-text-secondary">La fase final se juega por llaves: los cruces están en el fixture.</p>;
+    content = <p className={`py-8 text-center ${parrafoSecundario} text-text-secondary`}>La fase final se juega por llaves: los cruces están en el fixture.</p>;
   } else if (value === stage) content = children;
   else if (!season) content = <Spinner />;
   else if (value === "general") content = <GeneralTable season={season} clubHref={href} version={version} pub={pub} />;
@@ -96,7 +97,7 @@ function SeasonTablesInner({
     content = t ? (
       <StageTable tournamentId={t.id} qualifyCount={t.format === "liga" ? t.playoffTeams : null} clubHref={href} version={version} pub={pub} />
     ) : (
-      <p className="py-8 text-center font-body text-sm text-text-secondary">El Clausura empieza cuando termine la Apertura.</p>
+      <p className={`py-8 text-center ${parrafoSecundario} text-text-secondary`}>El Clausura empieza cuando termine la Apertura.</p>
     );
   }
 
@@ -123,7 +124,7 @@ function GeneralTable({ season, clubHref, version, pub }: { season: SeasonSummar
   const qualifyCount = season.finalFormat === "ninguna" ? null : season.finalTeams;
   return (
     <>
-      <p className="mb-3 font-body text-xs text-text-secondary">Suma la Apertura y el Clausura. No cuentan las llaves de cada torneo ni la fase final.</p>
+      <p className={`mb-3 ${metadato} text-text-secondary`}>Suma la Apertura y el Clausura. No cuentan las llaves de cada torneo ni la fase final.</p>
       <StandingsTable standings={data} qualifyCount={qualifyCount} qualifyLabel="la fase final" clubHref={clubHref} />
     </>
   );
@@ -196,6 +197,6 @@ function GeneralScorers({ seasonId, clubHref, version, pub }: { seasonId: string
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (version) refetchSilently(); }, [version]);
   if (!data) return <Spinner />;
-  if (data.length === 0) return <p className="py-8 text-center font-body text-sm text-text-secondary">Todavía no hay goles en la temporada.</p>;
+  if (data.length === 0) return <p className={`py-8 text-center ${parrafoSecundario} text-text-secondary`}>Todavía no hay goles en la temporada.</p>;
   return <ScorersList scorers={data} clubHref={clubHref} />;
 }

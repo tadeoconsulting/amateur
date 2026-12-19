@@ -1,4 +1,5 @@
 import type { StandingsRow } from "@/_lib/types";
+import { etiqueta14 } from "@/_components/type-styles";
 
 export function CompactStandings({
   rows,
@@ -12,7 +13,7 @@ export function CompactStandings({
   return (
     <div className="rounded-xl border border-brand-200">
       <div className="px-4 pt-3 pb-2">
-        <p className="font-body text-sm font-semibold text-text-primary">Posiciones</p>
+        <p className={`${etiqueta14} text-text-primary`}>Posiciones</p>
       </div>
       <div className="px-4">
         <div className="flex items-center border-b border-brand-200 pb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">
