@@ -5,6 +5,7 @@ import { ClubCrest } from "@/_components/club-crest";
 import { PlayerAvatar } from "@/_components/player-avatar";
 import { LiveDot, LiveStandingsNotice, PlaceMove, PointsDelta } from "@/_components/live-standings";
 import { placeChanges } from "@/_lib/standings";
+import { etiqueta12, etiqueta14, metadato, parrafoSecundario } from "@/_components/type-styles";
 
 /**
  * Tabla de posiciones y goleadores tal como los ven el fan, el jugador y el club: una sola
@@ -52,19 +53,19 @@ export function StandingsTable({
     <>
       {anyLive && <LiveStandingsNotice />}
       <div className="overflow-x-auto rounded-xl border border-border-primary">
-        <table className="w-full text-left font-body text-xs">
+        <table className={`w-full text-left ${metadato}`}>
           <thead>
             <tr className="border-b border-border-primary bg-surface-alt">
-              <th className="px-2 py-2 font-body text-xs font-semibold text-text-secondary">#</th>
-              <th className="px-2 py-2 font-body text-xs font-semibold text-text-secondary">Equipo</th>
-              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">PJ</th>
-              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">G</th>}
-              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">E</th>}
-              {!compact && <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">P</th>}
-              {!compact && <th scope="col" title="Goles a favor" className="hidden px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
-              {!compact && <th scope="col" title="Goles en contra" className="hidden px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary md:table-cell"><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
-              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">DG</th>
-              <th className="px-2 py-2 text-center font-body text-xs font-semibold text-text-secondary">Pts</th>
+              <th className={`px-2 py-2 ${etiqueta12} text-text-secondary`}>#</th>
+              <th className={`px-2 py-2 ${etiqueta12} text-text-secondary`}>Equipo</th>
+              <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>PJ</th>
+              {!compact && <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>G</th>}
+              {!compact && <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>E</th>}
+              {!compact && <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>P</th>}
+              {!compact && <th scope="col" title="Goles a favor" className={`hidden px-2 py-2 text-center ${etiqueta12} text-text-secondary md:table-cell`}><abbr title="Goles a favor" className="no-underline">GF</abbr></th>}
+              {!compact && <th scope="col" title="Goles en contra" className={`hidden px-2 py-2 text-center ${etiqueta12} text-text-secondary md:table-cell`}><abbr title="Goles en contra" className="no-underline">GC</abbr></th>}
+              <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>DG</th>
+              <th className={`px-2 py-2 text-center ${etiqueta12} text-text-secondary`}>Pts</th>
             </tr>
           </thead>
           <tbody>
@@ -80,13 +81,13 @@ export function StandingsTable({
                   {clubHref ? (
                     <Link href={clubHref(row.clubId)} aria-label={`Ver a ${row.clubName}`} className="-mx-1 flex min-h-8 items-center gap-2 rounded px-1 transition-colors hover:bg-btn-regular focus-visible:outline-2 focus-visible:outline-text-primary">
                       <ClubCrest club={row} />
-                      <span className="truncate font-body text-sm font-semibold text-text-primary underline-offset-2 hover:underline">{displayShortName(row.shortName)}</span>
+                      <span className={`truncate ${etiqueta14} text-text-primary underline-offset-2 hover:underline`}>{displayShortName(row.shortName)}</span>
                       {row.live && <LiveDot />}
                     </Link>
                   ) : (
                     <div className="flex items-center gap-2">
                       <ClubCrest club={row} />
-                      <span className="truncate font-body text-xs font-semibold text-text-primary">{displayShortName(row.shortName)}</span>
+                      <span className={`truncate ${etiqueta12} text-text-primary`}>{displayShortName(row.shortName)}</span>
                       {row.live && <LiveDot />}
                     </div>
                   )}
@@ -104,12 +105,12 @@ export function StandingsTable({
           </tbody>
         </table>
         {standings.length === 0 && (
-          <p className="px-4 py-8 text-center font-body text-sm text-text-secondary">Todavía no hay partidos jugados.</p>
+          <p className={`px-4 py-8 text-center ${parrafoSecundario} text-text-secondary`}>Todavía no hay partidos jugados.</p>
         )}
       </div>
 
       {qualifyCount !== null && standings.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 font-body text-xs text-text-secondary">
+        <div className={`mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 ${metadato} text-text-secondary`}>
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-verification" aria-hidden="true" />
             Clasifica a {qualifyLabel} (los {qualifyCount} primeros)
@@ -137,10 +138,10 @@ export function ScorersList({ scorers, clubHref }: { scorers: ScorerRow[]; clubH
           </div>
           <PlayerAvatar avatarUrl={p.avatarUrl} size="h-8 w-8" iconSize={14} iconClass="text-text-secondary" />
           <div className="min-w-0 flex-1">
-            <p className="font-body text-sm font-semibold text-text-primary">
+            <p className={`${etiqueta14} text-text-primary`}>
               {p.firstName} {p.lastName}
             </p>
-            <p className="font-body text-xs text-text-secondary">
+            <p className={`${metadato} text-text-secondary`}>
               {clubHref && p.clubId ? (
                 <Link href={clubHref(p.clubId)} className="underline-offset-2 hover:text-text-primary hover:underline focus-visible:outline-2 focus-visible:outline-text-primary">{p.clubName}</Link>
               ) : (
@@ -154,11 +155,11 @@ export function ScorersList({ scorers, clubHref }: { scorers: ScorerRow[]; clubH
               <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1" />
               <path d="M7 1.75l1 2h-2l1-2zM3.5 5l2 1-1 2-2-1 1-2zM10.5 5l-2 1 1 2 2-1-1-2zM5 10.5l2-1 2 1-1 2H6l-1-2z" fill="currentColor" opacity="0.3" />
             </svg>
-            <span className="font-body text-sm font-semibold text-text-primary">{p.goals}</span>
+            <span className={`${etiqueta14} text-text-primary`}>{p.goals}</span>
           </div>
         </div>
       ))}
-      {scorers.length === 0 && <p className="py-8 text-center font-body text-sm text-text-secondary">Todavía no hay goles registrados.</p>}
+      {scorers.length === 0 && <p className={`py-8 text-center ${parrafoSecundario} text-text-secondary`}>Todavía no hay goles registrados.</p>}
     </div>
   );
 }

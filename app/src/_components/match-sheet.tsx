@@ -11,6 +11,7 @@ import { formatTime12, formatWhen, UNSCHEDULED_LABEL } from "@/_lib/match-format
 import { useMediaQuery } from "@/_lib/use-media-query";
 import { ClubCrest } from "@/_components/club-crest";
 import { StandingsTable } from "@/_components/tournament-results";
+import { clickeable16, etiqueta12, etiqueta14, metadato, titulo2 } from "@/_components/type-styles";
 
 /** Desde qué ancho de pantalla se usa la ficha de escritorio (coincide con la columna ancha de 896 px). */
 export function useWideSheet() {
@@ -77,7 +78,7 @@ export function MatchSheet({
     <div className="px-4 pb-10 pt-4">
       <Link
         href={backHref}
-        className="inline-flex min-h-11 items-center gap-1 font-body text-base font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+        className={`inline-flex min-h-11 items-center gap-1 ${clickeable16} text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary`}
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -95,7 +96,7 @@ export function MatchSheet({
         <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 py-10">
           <TeamBlock team={home} href={home && clubHref ? clubHref(home.id) : undefined} />
           <div className="flex min-w-40 flex-col items-center gap-2">
-            <p className="font-body text-xs text-white/80">{phase}</p>
+            <p className={`${metadato} text-white/80`}>{phase}</p>
             <div className="rounded-2xl bg-surface-secondary px-7 py-3 text-center font-heading font-bold tabular-nums text-text-invert">
               {played ? (
                 <span className="font-heading font-bold text-5xl md:text-6xl leading-none">
@@ -107,7 +108,7 @@ export function MatchSheet({
                 <span className="text-3xl">{formatTime12(match.time)}</span>
               )}
             </div>
-            <p className="font-body text-xs font-semibold">
+            <p className={etiqueta12}>
               {live ? (
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${MATCH_TONE[matchTone(match.status, match.period)].chip}`}>
                   <span className="h-2 w-2 animate-pulse rounded-full bg-current motion-reduce:animate-none" aria-hidden="true" />
@@ -120,7 +121,7 @@ export function MatchSheet({
               )}
             </p>
             {byPenalties && (
-              <p className="font-body text-xs text-white/80">
+              <p className={`${metadato} text-white/80`}>
                 Penales {match.penaltyHomeScore ?? 0}-{match.penaltyAwayScore ?? 0}
               </p>
             )}
@@ -134,10 +135,10 @@ export function MatchSheet({
 
         <aside aria-label="Contexto del partido" className="sticky top-20 flex flex-col gap-6">
           <section aria-labelledby="forma-titulo" className="rounded-xl border border-border-primary p-4">
-            <h2 id="forma-titulo" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
+            <h2 id="forma-titulo" className={`${titulo2} text-text-primary`}>
               Forma de los equipos
             </h2>
-            <p className="mt-0.5 font-body text-xs text-text-secondary">Últimos 5 partidos del torneo, de izquierda a derecha.</p>
+            <p className={`mt-0.5 ${metadato} text-text-secondary`}>Últimos 5 partidos del torneo, de izquierda a derecha.</p>
             <div className="mt-4 flex flex-col gap-5">
               <FormRow team={home} entries={home ? teamForm(matches ?? [], home.id, match) : []} loading={!matches} href={home && clubHref ? clubHref(home.id) : undefined} />
               <FormRow team={away} entries={away ? teamForm(matches ?? [], away.id, match) : []} loading={!matches} href={away && clubHref ? clubHref(away.id) : undefined} />
@@ -146,7 +147,7 @@ export function MatchSheet({
 
           {showTable && (
             <section aria-labelledby="tabla-titulo">
-              <h2 id="tabla-titulo" className="mb-3 font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
+              <h2 id="tabla-titulo" className={`mb-3 ${titulo2} text-text-primary`}>
                 Posiciones
               </h2>
               <StandingsTable standings={standings ?? []} qualifyCount={qualifyCount} compact highlightClubIds={[home?.id, away?.id].filter((x): x is string => !!x)} clubHref={clubHref} />
@@ -154,7 +155,7 @@ export function MatchSheet({
           )}
 
           <section aria-labelledby="info-titulo" className="rounded-xl border border-border-primary p-4">
-            <h2 id="info-titulo" className="font-heading text-xl md:text-2xl font-bold leading-tight text-text-primary">
+            <h2 id="info-titulo" className={`${titulo2} text-text-primary`}>
               Información del partido
             </h2>
             <dl className="mt-3 flex flex-col gap-3">
@@ -201,16 +202,16 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
       {href ? (
         <Link href={href} className="mb-2 flex w-fit max-w-full items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-text-primary">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-body text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className={`truncate ${etiqueta12} text-text-primary`}>{team?.name ?? UNSCHEDULED_LABEL}</span>
         </Link>
       ) : (
         <div className="mb-2 flex items-center gap-2">
           <ClubCrest club={team} size="h-6 w-6" textSize="text-[9px]" />
-          <span className="truncate font-body text-xs font-semibold text-text-primary">{team?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className={`truncate ${etiqueta12} text-text-primary`}>{team?.name ?? UNSCHEDULED_LABEL}</span>
         </div>
       )}
       {entries.length === 0 ? (
-        <p className="font-body text-xs text-text-secondary">{loading ? "Cargando..." : "Todavía no jugó."}</p>
+        <p className={`${metadato} text-text-secondary`}>{loading ? "Cargando..." : "Todavía no jugó."}</p>
       ) : (
         <ol className="flex gap-2">
           {entries.map((e) => (
@@ -219,9 +220,9 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
               aria-label={`${RESULT_STYLE[e.result].label} ${e.goalsFor} a ${e.goalsAgainst} ${e.home ? "contra" : "visitando a"} ${e.opponent?.name ?? "un rival"}`}
               className="flex w-11 flex-col items-center gap-1"
             >
-              <span className="font-body text-xs uppercase text-text-secondary">{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
-              <span className={`flex h-7 w-full items-center justify-center rounded-md font-body text-xs font-semibold  ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
-              <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">
+              <span className={`${metadato} uppercase text-text-secondary`}>{e.opponent?.shortName.slice(0, 3) ?? "?"}</span>
+              <span className={`flex h-7 w-full items-center justify-center rounded-md ${etiqueta12} ${RESULT_STYLE[e.result].chip}`}>{e.result}</span>
+              <span className={`${etiqueta12} tabular-nums text-text-secondary`}>
                 {e.goalsFor}-{e.goalsAgainst}
               </span>
             </li>
@@ -235,8 +236,8 @@ export function FormRow({ team, entries, loading, href }: { team: MatchListItem[
 function Info({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="font-body text-xs text-text-secondary">{label}</dt>
-      <dd className="font-body text-sm font-semibold text-text-primary">{children}</dd>
+      <dt className={`${metadato} text-text-secondary`}>{label}</dt>
+      <dd className={`${etiqueta14} text-text-primary`}>{children}</dd>
     </div>
   );
 }

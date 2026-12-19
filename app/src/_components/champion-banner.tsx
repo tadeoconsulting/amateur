@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ChampionClub } from "@/_lib/api";
 import { ClubCrest } from "./club-crest";
-import { display, metadato, parrafoSecundario, titulo1 } from "./type-styles";
+import { display, etiqueta12, metadato, parrafoSecundario, titulo1 } from "@/_components/type-styles";
 
 /** Trofeo (copa con asas). Hereda el color del texto. */
 export function TrophyIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -64,7 +64,7 @@ export function ChampionBanner({
           />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 font-body text-xs font-semibold uppercase tracking-wider text-campeon-oro">
+          <p className={`flex items-center gap-1.5 ${etiqueta12} uppercase tracking-wider text-campeon-oro`}>
             <TrophyIcon className="animate-champion-shine h-4 w-4" />
             {temporada ? "Campeón de la temporada" : "Campeón"}
           </p>

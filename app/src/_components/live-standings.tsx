@@ -1,4 +1,5 @@
 import { MATCH_TONE } from "@/_lib/match-tone";
+import { metadato } from "@/_components/type-styles";
 
 // Las marcas de la tabla en vivo: lo que se ve cuando algún equipo está jugando y la tabla ya cuenta su marcador de
 // ahora. Compartidas por todas las tablas de posiciones (fan, jugador, club y organizador).
@@ -36,7 +37,7 @@ export function PointsDelta({ delta }: { delta: number | undefined }) {
 /** El aviso sobre la tabla mientras hay algún partido en juego. */
 export function LiveStandingsNotice() {
   return (
-    <p role="status" className="mb-2 flex items-center gap-2 px-1 font-body text-xs text-text-secondary">
+    <p role="status" className={`mb-2 flex items-center gap-2 px-1 ${metadato} text-text-secondary`}>
       <span className={`h-2 w-2 shrink-0 animate-pulse rounded-full ${MATCH_TONE.live.dot} motion-reduce:animate-none`} aria-hidden="true" />
       <span>
         <strong className="text-text-primary">Tabla en vivo</strong>: cuenta los partidos que se están jugando con el marcador de ahora. Se confirma al finalizar.

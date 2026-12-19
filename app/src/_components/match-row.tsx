@@ -4,6 +4,7 @@ import type { MatchListItem } from "@/_lib/api";
 import { formatTime12, playedTimeLabel, UNSCHEDULED_LABEL } from "@/_lib/match-format";
 import { isUnscheduled } from "@/_lib/fixture";
 import { ClubCrest } from "@/_components/club-crest";
+import { etiqueta12, etiqueta14, metadato, parrafoSecundario } from "@/_components/type-styles";
 
 /**
  * La fila de un partido en las listas de fixture: los dos equipos con su escudo y marcador, y a la
@@ -39,16 +40,16 @@ export function MatchRow({
   // La hora a la que se jugó (la real de inicio o, si no hay, la programada), al final: estado, grupo (si hay) y hora.
   const playedAt = match.status === "finalizado" ? playedTimeLabel(match) : null;
   const statusLabel = live ? (
-    <span className={`inline-flex items-center gap-1 font-body text-xs font-semibold  ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
+    <span className={`inline-flex items-center gap-1 ${etiqueta12} ${MATCH_TONE[matchTone(match.status, match.period)].text}`}>
       <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${MATCH_TONE[matchTone(match.status, match.period)].dot} motion-reduce:animate-none`} aria-hidden="true" />
       {match.period === "descanso" ? "Descanso" : "En vivo"}
     </span>
   ) : match.status === "finalizado" ? (
-    <span className={`font-body text-xs font-semibold  ${MATCH_TONE.finished.text}`}>Final</span>
+    <span className={`${etiqueta12} ${MATCH_TONE.finished.text}`}>Final</span>
   ) : isUnscheduled(match) ? (
-    <span className="font-body text-xs text-text-secondary">{UNSCHEDULED_LABEL}</span>
+    <span className={`${metadato} text-text-secondary`}>{UNSCHEDULED_LABEL}</span>
   ) : (
-    <span className="font-body text-xs font-semibold tabular-nums text-text-primary">{formatTime12(match.time)}</span>
+    <span className={`${etiqueta12} tabular-nums text-text-primary`}>{formatTime12(match.time)}</span>
   );
 
   const content = (
@@ -58,43 +59,43 @@ export function MatchRow({
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
             <ClubCrest club={match.homeTeam} />
-            <span className="truncate font-body text-sm text-text-primary">{match.homeTeam?.name ?? UNSCHEDULED_LABEL}</span>
-            <span className="ml-auto shrink-0 font-body text-sm font-semibold tabular-nums text-text-primary">{match.homeScore ?? "-"}</span>
+            <span className={`truncate ${parrafoSecundario} text-text-primary`}>{match.homeTeam?.name ?? UNSCHEDULED_LABEL}</span>
+            <span className={`ml-auto shrink-0 ${etiqueta14} tabular-nums text-text-primary`}>{match.homeScore ?? "-"}</span>
           </div>
           <div className="flex items-center gap-2">
             <ClubCrest club={match.awayTeam} />
-            <span className="truncate font-body text-sm text-text-primary">{match.awayTeam?.name ?? UNSCHEDULED_LABEL}</span>
-            <span className="ml-auto shrink-0 font-body text-sm font-semibold tabular-nums text-text-primary">{match.awayScore ?? "-"}</span>
+            <span className={`truncate ${parrafoSecundario} text-text-primary`}>{match.awayTeam?.name ?? UNSCHEDULED_LABEL}</span>
+            <span className={`ml-auto shrink-0 ${etiqueta14} tabular-nums text-text-primary`}>{match.awayScore ?? "-"}</span>
           </div>
         </div>
         <div className="w-20 shrink-0 text-right">
           {statusLabel}
-          {match.groupName && <p className="mt-0.5 truncate font-body text-xs text-text-secondary">{match.groupName}</p>}
-          {playedAt && <p className="mt-0.5 font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</p>}
+          {match.groupName && <p className={`mt-0.5 truncate ${metadato} text-text-secondary`}>{match.groupName}</p>}
+          {playedAt && <p className={`mt-0.5 ${etiqueta12} tabular-nums text-text-secondary`}>{playedAt}</p>}
         </div>
       </div>
 
       {/* Tarjeta ancha (escritorio): simétrica — local, escudo, marcador u hora, escudo, visitante. */}
       <div className="mx-auto hidden max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-4 @xl:grid">
         <div className="flex min-w-0 items-center justify-end gap-3">
-          <span className="truncate text-right font-body text-sm text-text-primary">{match.homeTeam?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className={`truncate text-right ${parrafoSecundario} text-text-primary`}>{match.homeTeam?.name ?? UNSCHEDULED_LABEL}</span>
           <ClubCrest club={match.homeTeam} size="h-7 w-7" textSize="text-[9px]" />
         </div>
         <div className="flex min-w-24 flex-col items-center gap-0.5">
           <span
-            className={`rounded-md px-3 py-1 text-center font-body text-sm font-semibold tabular-nums ${
-              played ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
-            }`}
+            className={`rounded-md px-3 py-1 text-center ${etiqueta14} tabular-nums ${
+ played ? "bg-surface-secondary text-text-invert" : "border border-border-primary text-text-primary"
+ }`}
           >
             {played ? `${match.homeScore ?? "-"} - ${match.awayScore ?? "-"}` : isUnscheduled(match) ? "vs" : formatTime12(match.time)}
           </span>
           {(played || isUnscheduled(match)) && statusLabel}
-          {match.groupName && <span className="font-body text-xs text-text-secondary">{match.groupName}</span>}
-          {playedAt && <span className="font-body text-xs font-semibold tabular-nums text-text-secondary">{playedAt}</span>}
+          {match.groupName && <span className={`${metadato} text-text-secondary`}>{match.groupName}</span>}
+          {playedAt && <span className={`${etiqueta12} tabular-nums text-text-secondary`}>{playedAt}</span>}
         </div>
         <div className="flex min-w-0 items-center gap-3">
           <ClubCrest club={match.awayTeam} size="h-7 w-7" textSize="text-[9px]" />
-          <span className="truncate font-body text-sm text-text-primary">{match.awayTeam?.name ?? UNSCHEDULED_LABEL}</span>
+          <span className={`truncate ${parrafoSecundario} text-text-primary`}>{match.awayTeam?.name ?? UNSCHEDULED_LABEL}</span>
         </div>
       </div>
     </>

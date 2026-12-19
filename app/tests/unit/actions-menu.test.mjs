@@ -153,7 +153,7 @@ test("los botones van a 16 px negrita en DM Sans (clickeables, 2026-12-04); el n
   assert.match(botones, /font-body text-base font-bold/, "base de 16 px negrita");
   assert.doesNotMatch(botones, /md:text-base/, "un solo tamaño, sin cambio por pantalla");
   const equipos = readFileSync(new URL("../../src/_components/teams-list.tsx", import.meta.url), "utf8");
-  assert.match(equipos, /font-body text-sm font-semibold[^"]*">\{team\.club\.name\}/, "nombre del equipo: etiqueta de 14 px seminegrita");
+  assert.match(equipos, /(font-body text-sm font-semibold|\$\{etiqueta14\})[^"`]*[">`]\}?>\{team\.club\.name\}/, "nombre del equipo: etiqueta de 14 px seminegrita (etiqueta14)");
 });
 
 // Nombre del equipo en la tabla de posiciones del organizador: 12 px en el celular y 16 px en escritorio (2026-11-19).
