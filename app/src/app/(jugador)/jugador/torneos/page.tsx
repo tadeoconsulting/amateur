@@ -1,6 +1,5 @@
 "use client";
 
-import { TournamentLogo } from "@/_components/tournament-logo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getMatches, getUser, type MatchListItem } from "@/_lib/api";
@@ -12,45 +11,15 @@ import { useAuth } from "@/lib/auth-context";
 import { ClubCrest } from "@/_components/club-crest";
 import { ClubSwitcher, type PlayerClub } from "../../_components/club-switcher";
 import { MyClubCard } from "../../_components/my-club-card";
+import { TrainingCard } from "../../_components/training-card";
+import { Carrusel } from "@/_components/carrusel";
+import { peruToday } from "@/_lib/club-training";
 import { useClubProgress } from "@/_lib/club-progress-client";
-import { clickeable14, clickeable16, etiqueta12, etiqueta16, metadato, parrafoSecundario, titulo2, titulo4, tituloPaginaDelegado } from "@/_components/type-styles";
+import { clickeable14, etiqueta12, etiqueta16, metadato, parrafoSecundario, titulo2, tituloPaginaDelegado } from "@/_components/type-styles";
 import { PageSpinner } from "@/_components/spinner";
-
-type TournamentActivity = {
-  id: string;
-  name: string;
-  logoUrl: string | null;
-  /** El partido que mejor cuenta cómo va el torneo para este jugador. */
-  match: MatchListItem;
-};
 
 const byDateTime = (a: MatchListItem, b: MatchListItem) =>
   a.date.localeCompare(b.date) || a.time.localeCompare(b.time);
-
-/**
- * Un partido por torneo, el más relevante: el que se está jugando, si no el próximo, si no el
- * último que se jugó. Los torneos con algo en vivo van primero, luego los que tienen un partido
- * por venir y al final los que ya no tienen nada pendiente.
- */
-function activityByTournament(matches: MatchListItem[]): TournamentActivity[] {
-  const byTournament = new Map<string, MatchListItem[]>();
-  for (const m of matches) {
-    if (!m.tournament) continue;
-    byTournament.set(m.tournament.id, [...(byTournament.get(m.tournament.id) ?? []), m]);
-  }
-
-  const rank = (m: MatchListItem) => (m.status === "en_curso" ? 0 : m.status === "programado" ? 1 : 2);
-
-  return [...byTournament.values()]
-    .map((list) => {
-      const live = list.filter((m) => m.status === "en_curso");
-      const upcoming = list.filter((m) => m.status === "programado").sort(byDateTime);
-      const finished = list.filter((m) => m.status === "finalizado").sort(byDateTime);
-      const match = live[0] ?? upcoming[0] ?? finished[finished.length - 1];
-      return { id: match.tournament!.id, name: match.tournament!.name, logoUrl: match.tournament!.logoUrl ?? null, match };
-    })
-    .sort((a, b) => rank(a.match) - rank(b.match) || byDateTime(a.match, b.match));
-}
 
 function TeamRow({ team, score }: { team: MatchListItem["homeTeam"]; score: number | null }) {
   return (
@@ -66,15 +35,17 @@ function TeamRow({ team, score }: { team: MatchListItem["homeTeam"]; score: numb
 
 function MatchCard({ match, now }: { match: MatchListItem; now: number }) {
   const live = match.status === "en_curso";
-  const header = match.groupName || (match.decisive ? "Eliminación" : "General");
+  // En el carrusel cada tarjeta es de un torneo distinto: el encabezado es el torneo.
+  const header = match.tournament?.name ?? match.groupName ?? (match.decisive ? "Eliminación" : "General");
 
   return (
     <Link
       href={`/jugador/torneos/${match.tournamentId}`}
       className="block overflow-hidden rounded-xl border border-border-primary bg-surface-alt"
     >
-      <div className="border-b border-border-primary bg-btn-regular px-3 py-1.5">
-        <span className={`${etiqueta12} text-text-primary`}>{header}</span>
+      <div className="flex items-center justify-between gap-2 border-b border-border-primary bg-btn-regular px-3 py-1.5">
+        <span className={`truncate ${etiqueta12} text-text-primary`}>{header}</span>
+        {live && <span className={`shrink-0 ${etiqueta12} text-brand-700`}>En vivo</span>}
       </div>
       <div className="flex items-center gap-4 px-3 py-2">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
@@ -147,10 +118,20 @@ function JugadorTorneosContent({
     );
   }
 
-  const activity = activityByTournament(matches ?? []);
+  // Carrusel de partidos: el que se está jugando primero y luego los programados, por fecha y hora, en todos sus torneos.
+  const upcoming = [
+    ...(matches ?? []).filter((m) => m.status === "en_curso").sort(byDateTime),
+    ...(matches ?? []).filter((m) => m.status === "programado").sort(byDateTime),
+  ];
   const club = activeClub;
+  const today = peruToday(new Date());
   // Lo de su club (entrenamientos, asistencia y pagos), solo del equipo con el que sale hoy.
   const clubProgress = progress?.find((p) => p.club.id === club?.id) ?? null;
+  // Próximo entrenamiento: el primero que viene sin cancelar (la lista del club ya trae solo los próximos), por fecha y hora.
+  const nextTraining =
+    [...(clubProgress?.sessions ?? [])]
+      .filter((x) => x.status !== "cancelada")
+      .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time))[0] ?? null;
 
   return (
     <div className="w-full pb-8">
@@ -181,52 +162,52 @@ function JugadorTorneosContent({
         </div>
       )}
 
-      {activity.length === 0 ? (
+      {!club ? (
         <div className="flex flex-col items-center px-6 pt-24 text-center">
           <h2 className={`${titulo2} text-text-primary`}>Sin actividad</h2>
-          <p className={`mt-2 ${parrafoSecundario} text-text-secondary`}>
-            {club
-              ? "Tu equipo todavía no tiene partidos en ningún torneo."
-              : "Aún no tienes partidos programados. Únete a un equipo para empezar."}
-          </p>
+          <p className={`mt-2 ${parrafoSecundario} text-text-secondary`}>Aún no tienes partidos programados. Únete a un equipo para empezar.</p>
           <Link href="/jugador/equipos" className={`mt-4 ${clickeable14} text-text-primary underline`}>
             Ir a Mis Equipos
           </Link>
         </div>
       ) : (
-        <div className="mt-6 flex flex-col gap-4 px-4">
-          {activity.map((t) => (
-            <section key={t.id} className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 px-1">
-                {t.logoUrl ? (
-                  <TournamentLogo logoUrl={t.logoUrl} size="h-8 w-8" />
-                ) : (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-secondary text-text-invert">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path
-                        d="M6 3h12v5a6 6 0 01-12 0V3zM5 4H3a1 1 0 00-1 1v1.5a3 3 0 003 3h.5M19 4h2a1 1 0 011 1v1.5a3 3 0 01-3 3h-.5M8 14v3M16 14v3M7 17h10a1 1 0 011 1v2H6v-2a1 1 0 011-1z"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
+        <div className="mt-6 flex flex-col gap-6 px-4">
+          {clubProgress && (
+            <section className="flex flex-col gap-3" aria-labelledby="act-entrenamientos">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 id="act-entrenamientos" className={`${titulo2} text-text-primary`}>
+                  Próximo entrenamiento
+                </h2>
+                {nextTraining && (
+                  <Link href="/jugador/mi-club" className={`${clickeable14} shrink-0 text-text-primary underline`}>
+                    Ver todos
+                  </Link>
                 )}
-                <h3 className={`min-w-0 flex-1 truncate ${titulo4} text-text-primary`}>{t.name}</h3>
-                <Link
-                  href={`/jugador/torneos/${t.id}`}
-                  className={`flex shrink-0 items-center gap-1 ${clickeable16} text-text-primary underline`}
-                >
-                  Ver torneo
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Link>
               </div>
-              <MatchCard match={t.match} now={now} />
+              {nextTraining ? (
+                <Link href="/jugador/mi-club" className="block">
+                  <TrainingCard session={nextTraining} today={today} />
+                </Link>
+              ) : (
+                <p className={`${parrafoSecundario} text-text-secondary`}>Todavía no hay entrenamientos programados.</p>
+              )}
             </section>
-          ))}
+          )}
+
+          <section className="flex flex-col gap-3" aria-labelledby="act-partidos">
+            <h2 id="act-partidos" className={`${titulo2} text-text-primary`}>
+              Próximos partidos
+            </h2>
+            {upcoming.length === 0 ? (
+              <p className={`${parrafoSecundario} text-text-secondary`}>Tu equipo todavía no tiene partidos próximos.</p>
+            ) : (
+              <Carrusel label="Próximos partidos">
+                {upcoming.map((m) => (
+                  <MatchCard key={m.id} match={m} now={now} />
+                ))}
+              </Carrusel>
+            )}
+          </section>
         </div>
       )}
     </div>

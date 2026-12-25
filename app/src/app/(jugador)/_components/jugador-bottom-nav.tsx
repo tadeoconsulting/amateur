@@ -43,6 +43,7 @@ function NavIcon({ src }: { src: string }) {
 // también es de donde se llega a Mis equipos, por eso cubre /jugador/equipos.
 export const jugadorNavItems = [
   { href: "/jugador/torneos", label: "Actividad", icon: "/icons/jugador-nav/actividad.svg", match: ["/jugador/torneos"], exact: true },
+  { href: "/jugador/mi-club", label: "Club", icon: "/icons/jugador-nav/club.svg", match: ["/jugador/mi-club"] },
   { href: "/jugador/mis-torneos", label: "Torneos", icon: "/icons/jugador-nav/torneos.svg", match: ["/jugador/mis-torneos"] },
   { href: "/jugador/ajustes", label: "Perfil", icon: "/icons/jugador-nav/perfil.svg", match: ["/jugador/ajustes", "/jugador/equipos"] },
 ];
@@ -68,7 +69,7 @@ export function JugadorBottomNav({ invitesPending }: { invitesPending: number })
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={`flex min-h-11 w-[72px] flex-col items-center gap-0.5 ${clickeable16} transition-colors ${
-                active ? "text-text-primary" : "text-text-secondary"
+                active ? "text-brand-700" : "text-text-secondary"
               }`}
             >
               <span className="relative">

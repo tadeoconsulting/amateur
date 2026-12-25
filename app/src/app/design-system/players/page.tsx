@@ -8,6 +8,7 @@ import { Toast } from "@/_components/toast";
 import { StatTile } from "@/_components/stat-tile";
 import { Chip } from "@/_components/chip";
 import { BottomNav } from "@/_components/bottom-nav";
+import { Carrusel } from "@/_components/carrusel";
 import { rosterPlayers, playerCategories, communityPlayers } from "@/_lib/mock-data";
 import type { RosterPlayer } from "@/_lib/types";
 
@@ -217,6 +218,36 @@ export default function PlayersComponentsPage() {
           props={[
             "message: string",
             "onDismiss: () => void",
+          ]}
+        />
+      </Section>
+
+      {/* Carrusel */}
+      <Section title="Carrusel">
+        <div className="rounded-xl border border-brand-200 bg-white p-6">
+          <p className="mb-3 text-xs font-medium text-text-secondary uppercase tracking-wider">
+            Tarjetas de 296 px que se deslizan en horizontal y se ajustan a cada una (la siguiente asoma)
+          </p>
+          <div className="px-4">
+            <Carrusel label="Ejemplo de carrusel">
+              {["Jueves 24", "Martes 29", "Miércoles 30"].map((dia) => (
+                <div key={dia} className="rounded-xl border border-brand-200 bg-surface-alt p-4 text-sm font-semibold text-text-primary">
+                  {dia}
+                </div>
+              ))}
+            </Carrusel>
+          </div>
+          <p className="mt-3 text-xs text-text-secondary">
+            Margen de 16 px a los lados y 8 px entre tarjetas. Sin flechas ni puntos. Va dentro de un contenedor con{" "}
+            <code className="rounded bg-brand-300 px-1">px-4</code>.
+          </p>
+        </div>
+        <CodeRef
+          component="Carrusel"
+          path="@/_components/carrusel.tsx"
+          props={[
+            "label: string (nombre accesible de la región)",
+            "children: ReactNode (cada hijo es una tarjeta)",
           ]}
         />
       </Section>
