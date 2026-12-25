@@ -3,15 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatSolesAmount, monthLabel } from "@/_lib/club-fees";
-import { dayLabel, peruToday, timeRange, type AttendanceStatus } from "@/_lib/club-training";
+import { dayLabel, peruToday, type AttendanceStatus } from "@/_lib/club-training";
 import { useClubProgress, type ClubProgress } from "@/_lib/club-progress-client";
-import { ClubCrest } from "@/_components/club-crest";
+import { useApi } from "@/_lib/use-api";
+import { getUser } from "@/_lib/api";
+import { useAuth } from "@/lib/auth-context";
+import { TrainingCard } from "../../_components/training-card";
+import { ClubSwitcher } from "../../_components/club-switcher";
 import { FeeStatusChip } from "@/_components/fee-status";
 import { PageSpinner } from "@/_components/spinner";
 import { Tabs } from "@/_components/tabs";
 import { Chip, type ChipTone } from "@/_components/chip";
 import { StatTile } from "@/_components/stat-tile";
-import { etiqueta14, metadato, parrafoSecundario, titulo2, titulo3, titulo4, tituloPaginaDelegado } from "@/_components/type-styles";
+import { etiqueta14, metadato, parrafoSecundario, titulo2, titulo3, tituloPaginaDelegado } from "@/_components/type-styles";
 
 const ATTENDANCE: Record<AttendanceStatus | "none", { label: string; tone: ChipTone }> = {
   presente: { label: "Presente", tone: "exito" },
@@ -29,7 +33,6 @@ const addMonth = (month: string) => {
   const m = Number(month.slice(5, 7));
   return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
 };
-const WEEKDAYS_SHORT = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const SECCIONES: { key: SeccionClub; label: string }[] = [
   { key: "entrenamientos", label: "Entrenamientos" },
   { key: "asistencias", label: "Asistencias" },
@@ -37,18 +40,43 @@ const SECCIONES: { key: SeccionClub; label: string }[] = [
 ];
 
 export default function JugadorMiClubPage() {
-  const { clubs, error, loading } = useClubProgress();
-  const [chosen, setChosen] = useState<string | null>(null);
+  const { user, loading } = useAuth();
+  if (loading || !user) return <PageSpinner />;
+  // `key` remonta si cambia el usuario (mismo patrón que Actividad).
+  return <MiClubLoader key={user.id} userId={user.id} />;
+}
+
+/** Carga al jugador (sus clubes y con cuál sale hoy) y su progreso en cada club; muestra el del club activo. */
+function MiClubLoader({ userId }: { userId: string }) {
+  const { data: me, loading: loadingMe, refetch } = useApi(() => getUser(userId));
+  const { clubs, error, loading: loadingProgress } = useClubProgress();
+  const playerClubs = (me?.playerProfiles ?? []).flatMap((p) => (p.club ? [p.club] : []));
+  const activeClub = playerClubs.find((c) => c.id === me?.activeClubId) ?? playerClubs[0] ?? null;
+  const progress = clubs?.find((c) => c.club.id === activeClub?.id) ?? clubs?.[0] ?? null;
+  const loading = (loadingMe && !me) || loadingProgress;
 
   return (
     <div className="w-full pb-8">
-      <div className="flex items-center gap-1 px-4 pt-4">
-        <Link href="/jugador/torneos" aria-label="Volver a Actividad" className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center text-text-primary">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="rotate-180" aria-hidden="true">
-            <path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </Link>
-        <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Mi club</h1>
+      <div className="flex items-center justify-between gap-3 px-4 pt-4">
+        <div className="flex items-center gap-1">
+          <span
+            aria-hidden="true"
+            className="block size-5 bg-current text-text-primary"
+            style={{
+              maskImage: "url(/icons/jugador-nav/club.svg)",
+              WebkitMaskImage: "url(/icons/jugador-nav/club.svg)",
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskPosition: "center",
+              WebkitMaskPosition: "center",
+            }}
+          />
+          <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Club</h1>
+        </div>
+        {/* El selector de club solo aparece con más de un club (el mismo de Actividad: cambia el club con el que sale hoy). */}
+        {activeClub && playerClubs.length > 1 && <ClubSwitcher userId={userId} clubs={playerClubs} activeClubId={activeClub.id} onSwitched={refetch} />}
       </div>
 
       {loading && <PageSpinner />}
@@ -58,7 +86,7 @@ export default function JugadorMiClubPage() {
         </p>
       )}
 
-      {clubs && clubs.length === 0 && (
+      {!loading && !progress && !error && (
         <div className="px-6 pt-20 text-center">
           <h2 className={`${titulo2} text-text-primary`}>Todavía no estás en un club</h2>
           <p className={`mt-2 ${parrafoSecundario} text-text-secondary`}>Cuando te unas a un equipo verás aquí tus entrenamientos, tu asistencia y tus pagos.</p>
@@ -68,13 +96,12 @@ export default function JugadorMiClubPage() {
         </div>
       )}
 
-      {clubs && clubs.length > 0 && <ClubDetail clubs={clubs} chosen={chosen} onChoose={setChosen} />}
+      {progress && <ClubDetail key={progress.club.id} progress={progress} />}
     </div>
   );
 }
 
-function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen: string | null; onChoose: (id: string) => void }) {
-  const progress = clubs.find((c) => c.club.id === chosen) ?? clubs[0];
+function ClubDetail({ progress }: { progress: ClubProgress }) {
   const [tab, setTab] = useState<SeccionClub>("entrenamientos");
   const [filterChosen, setFilterChosen] = useState<FiltroEntrenamientos | null>(null);
   const today = peruToday(new Date());
@@ -94,25 +121,6 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
 
   return (
     <>
-      {clubs.length > 1 && (
-        <Tabs
-          variant="filters"
-          label="Elegir club"
-          value={progress.club.id}
-          onChange={onChoose}
-          tabs={clubs.map((c) => ({ key: c.club.id, label: c.club.name }))}
-          className="mt-3 px-4"
-        />
-      )}
-
-      <div className="mt-3 flex items-center gap-3 px-4">
-        <ClubCrest club={progress.club} size="h-12 w-12" textSize="text-sm" />
-        <div className="min-w-0">
-          <p className={`truncate ${titulo4} text-text-primary`}>{progress.club.name}</p>
-          <p className={`${metadato} text-text-secondary`}>{progress.categoryName ? `Categoría ${progress.categoryName}` : "Todo el club"}</p>
-        </div>
-      </div>
-
       {/* Secciones del club: nivel principal de la pantalla (`sections`); el selector de club de arriba es un filtro. */}
       <Tabs label="Secciones de Mi club" tabs={SECCIONES} value={tab} onChange={setTab} className="mt-4 px-4" />
 
@@ -129,31 +137,11 @@ function ClubDetail({ clubs, chosen, onChoose }: { clubs: ClubProgress[]; chosen
               <Tabs variant="filters" label="Filtrar entrenamientos" value={filter.key} onChange={setFilterChosen} tabs={filterItems.map(({ key, label }) => ({ key, label }))} className="mt-3" />
             )}
             <ul className="mt-3 flex flex-col gap-2">
-              {shown.map((x) => {
-                const d = new Date(`${x.date}T00:00:00Z`);
-                const cancelled = x.status === "cancelada";
-                return (
-                  <li key={x.id} className="flex items-center gap-3 rounded-xl border border-border-primary bg-surface-alt p-3">
-                    <span
-                      className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg ${x.date === today ? "bg-surface-secondary text-text-invert" : "bg-btn-regular text-text-primary"}`}
-                      aria-hidden="true"
-                    >
-                      <span className={`${metadato} uppercase`}>{WEEKDAYS_SHORT[d.getUTCDay()]}</span>
-                      <span className={titulo3}>{d.getUTCDate()}</span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className={`block ${etiqueta14} ${cancelled ? "text-text-secondary line-through" : "text-text-primary"}`}>
-                        {timeRange(x.time, x.durationMin).replace("–", " a ")}
-                      </span>
-                      <span className={`block truncate ${metadato} text-text-secondary`}>
-                        {x.placeName}
-                        {x.placeAddress ? ` · ${x.placeAddress}` : ""}
-                      </span>
-                    </span>
-                    {cancelled ? <Chip tone="error">Cancelado</Chip> : x.date === today ? <Chip tone="marca">Hoy</Chip> : null}
-                  </li>
-                );
-              })}
+              {shown.map((x) => (
+                <li key={x.id}>
+                  <TrainingCard session={x} today={today} />
+                </li>
+              ))}
             </ul>
           </>
         )}
