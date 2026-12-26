@@ -33,6 +33,10 @@ export default function NavigationPage() {
             <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#a3a3a3]">tono=&quot;blanco&quot; (landing)</p>
             <BrandLogo tono="blanco" />
           </div>
+          <div className="rounded-lg bg-[#0b0b0b] p-4">
+            <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#a3a3a3]">tono=&quot;blanco&quot; grande (ingreso del administrador)</p>
+            <BrandLogo tono="blanco" grande />
+          </div>
           <div className="text-text-primary">
             <p className="mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary">BrandIsotype (ícono de «Inicio»)</p>
             <BrandIsotype />
@@ -40,12 +44,12 @@ export default function NavigationPage() {
         </div>
         <p className="font-body text-sm text-text-secondary">
           Con el tema «Cancha» (oscuro) muestra el logo blanco; con el tema claro, el texto «Amateur» hasta que haya un logo oscuro.
-          Cambia el tema arriba para ver los dos. Alto: 20 px en el celular y 24 px desde 768 px.
+          Cambia el tema arriba para ver los dos. Alto: 20 px en el celular y 24 px desde 768 px; con `grande`, 40 px.
         </p>
         <CodeRef
           component="BrandLogo"
           path="@/_components/brand-logo.tsx"
-          props={['tono?: "auto" | "blanco"  // default: "auto"', "BrandIsotype size?: number  // default: 24"]}
+          props={['tono?: "auto" | "blanco"  // default: "auto"', "grande?: boolean  // default: false (40 px de alto)", "BrandIsotype size?: number  // default: 24"]}
         />
       </Section>
 
