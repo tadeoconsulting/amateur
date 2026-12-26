@@ -55,11 +55,13 @@ export function AdminLoginForm({ next }: { next: string | null }) {
   }
 
   return (
-    <div className="relative flex min-h-dvh bg-brand-900">
-      {/* Foto de fondo a pantalla completa (diseño de Figma «Ingreso»); el panel del formulario la oscurece a la izquierda. */}
-      <Image src="/brand/admin-login.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
-      <div className="relative flex w-full flex-col justify-center bg-brand-900/60 px-6 py-10 md:w-[560px] md:shrink-0 md:px-[110px]">
-        <div className="w-full max-w-[340px]">
+    <div className="relative flex min-h-dvh items-end justify-center bg-brand-900 md:items-center md:p-6">
+      {/* Foto de fondo a pantalla completa (diseño de Figma «Ingreso»). El formulario va en un panel oscuro translúcido:
+          en el celular, pegado abajo sobre el degradado de la imagen «imagen mobile» (24 px de margen interno y respeto del área segura); desde 768 px, centrado. */}
+      <Image src="/brand/admin-login-mobile.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 1px" className="object-cover object-top md:hidden" />
+      <Image src="/brand/admin-login.jpg" alt="" fill sizes="(min-width: 768px) 100vw, 1px" className="hidden object-cover md:block" />
+      <div className="relative w-full px-6 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:max-w-[440px] md:rounded-3xl md:bg-brand-900/70 md:p-10 md:backdrop-blur-sm">
+        <div className="w-full">
           <BrandLogo tono="blanco" grande />
           <h1 className="mt-6 font-heading text-4xl font-bold leading-tight text-brand-100">Administrador</h1>
           <p className="mt-1 font-body text-sm text-brand-100">Gestión de la plataforma.</p>
