@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { safeInternalPath } from "@/_lib/safe-next";
 import { PasswordInput } from "@/_components/password-input";
 import { TextField } from "@/_components/text-field";
+import { BrandLogo } from "@/_components/brand-logo";
+import { btnSolid } from "@/_components/button-styles";
 
 export function AdminLoginForm({ next }: { next: string | null }) {
   const router = useRouter();
@@ -52,40 +55,31 @@ export function AdminLoginForm({ next }: { next: string | null }) {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-brand-50 px-4">
-      <div className="w-full max-w-sm rounded-2xl bg-surface-primary px-6 py-8 shadow-xl">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-secondary">
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 2h8v4a4 4 0 01-8 0V2z" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M6 10v2M10 10v2M5 12h6a1 1 0 011 1v1H4v-1a1 1 0 011-1z" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <div>
-            <p className="font-body text-sm font-semibold text-text-primary">Amateur</p>
-            <p className="font-body text-xs text-text-secondary">Panel de administración</p>
-          </div>
+    <div className="relative flex min-h-dvh bg-brand-900">
+      {/* Foto de fondo a pantalla completa (diseño de Figma «Ingreso»); el panel del formulario la oscurece a la izquierda. */}
+      <Image src="/brand/admin-login.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+      <div className="relative flex w-full flex-col justify-center bg-brand-900/60 px-6 py-10 md:w-[560px] md:shrink-0 md:px-[110px]">
+        <div className="w-full max-w-[340px]">
+          <BrandLogo tono="blanco" grande />
+          <h1 className="mt-6 font-heading text-4xl font-bold leading-tight text-brand-100">Administrador</h1>
+          <p className="mt-1 font-body text-sm text-brand-100">Gestión de la plataforma.</p>
+
+          <form onSubmit={submit} className="mt-8 flex flex-col gap-3">
+            <TextField type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+            <PasswordInput placeholder="Contraseña" aria-label="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required maxLength={72} autoComplete="current-password" />
+            {error && (
+              <p role="alert" className="rounded-lg bg-surface-primary px-3 py-2 font-body text-sm leading-normal text-error">
+                {error}
+              </p>
+            )}
+            {/* Botón principal en lima: el color sale del tema «Cancha», sin tocar el fondo del contenedor. */}
+            <div className="tema-cancha !bg-transparent">
+              <button type="submit" disabled={submitting} className={`${btnSolid} w-full py-3`}>
+                {submitting ? "Ingresando..." : "Ingresar"}
+              </button>
+            </div>
+          </form>
         </div>
-
-        <h1 className="mb-1 font-heading text-4xl font-bold leading-tight text-text-primary">Ingreso de administrador</h1>
-        <p className="mb-6 font-body text-sm text-text-secondary">Solo para cuentas de administración.</p>
-
-        <form onSubmit={submit} className="flex flex-col gap-3">
-          <TextField type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
-          <PasswordInput placeholder="Contraseña" aria-label="Contraseña" value={password} onChange={(e) => setPassword(e.target.value)} required maxLength={72} autoComplete="current-password" />
-          {error && (
-            <p role="alert" className="font-body text-base leading-normal text-red-600">
-              {error}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full cursor-pointer rounded-lg bg-surface-secondary py-3 font-body text-base font-bold text-text-invert transition-colors hover:bg-brand-700 disabled:opacity-50"
-          >
-            {submitting ? "Ingresando..." : "Ingresar"}
-          </button>
-        </form>
       </div>
     </div>
   );
