@@ -100,3 +100,12 @@ El ámbito del **jugador** (`src/app/(jugador)/layout.tsx`) adopta «Cancha» (c
 - **Perfil del jugador** (`/jugador/ajustes/perfil`): ficha con foto, club y datos; pestañas Resumen, Partidos, Estadísticas y Club. La forma, el próximo partido y la actividad reciente salen de `GET /api/me/perfil-jugador`; los logros se calculan (`player-profile.ts`), nunca se guardan. **El pie hábil y la altura se muestran de ejemplo** (no existen en la ficha; se agregan al modelo y a «Editar perfil» en otra entrega).
 - Componentes nuevos documentados en el design system (página Players): `StatTile` y `Chip`.
 - `ClubCrest`: el texto de las iniciales se mezcla con el color del texto del tema (55 % del color del club) para que se lea sobre fondo oscuro.
+
+## Ajuste del 27/12/2026: color del ítem activo de la navegación
+
+**Pedido del usuario:** en la barra inferior el ítem activo del delegado salía blanco, el del jugador lima claro y el del organizador un lima distinto (`#c3fa73`). Todos deben ser del mismo tono.
+
+- Nuevo token **`nav-active`** (`--c-nav-active` → `text-nav-active`): `#d6ff94` en el tema «Cancha» (el lima del jugador) y `#1B1B1B` (texto principal) en el tema claro.
+- Un solo helper, **`navItemColor(active)`** (`src/_components/nav-styles.ts`): activo = `nav-active`, inactivo = `text-secondary`. Lo usan las barras de **jugador, delegado (club) y organizador** y el `BottomNav` compartido; ninguna barra define su propio color.
+- Es solo **color**, igual en celular y escritorio. El menú de escritorio (píldora de la superficie inversa) y el menú lateral del administrador no cambian.
+- Documentado en `/design-system/navigation` (con el componente real, en tema «Cancha» y claro) y en `/design-system/color` (token y tabla del tema).

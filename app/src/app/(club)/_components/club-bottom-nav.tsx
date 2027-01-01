@@ -6,6 +6,7 @@ import { useApi } from "@/_lib/use-api";
 import { getMyRequests } from "@/_lib/api";
 import { useRefetchOnChange } from "@/_lib/notifications-changed";
 import { BrandIsotype } from "@/_components/brand-logo";
+import { navItemColor } from "@/_components/nav-styles";
 
 interface StaffInvitationRow {
   token: string;
@@ -117,9 +118,7 @@ export function ClubBottomNav({ badges }: { badges: Record<string, number> }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1 font-body text-base font-bold transition-colors ${
-                active ? "text-text-primary" : "text-text-secondary"
-              }`}
+              className={`flex flex-col items-center gap-0.5 px-3 py-1 font-body text-base font-bold transition-colors ${navItemColor(active)}`}
             >
               <span className="relative">
                 {item.icon(active)}

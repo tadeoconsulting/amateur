@@ -5,6 +5,7 @@ import { BrandIsotype, BrandLogo } from "@/_components/brand-logo";
 import { NotificationsBell } from "@/_components/notifications-bell";
 import { MobileShell } from "@/_components/mobile-shell";
 import { AjustesShell } from "@/_components/ajustes-shell";
+import { navItemColor } from "@/_components/nav-styles";
 
 export default function NavigationPage() {
   return (
@@ -77,6 +78,28 @@ export default function NavigationPage() {
           path="@/_components/ajustes-shell.tsx"
           props={["basePath: string  // la lista del celular (/ajustes)", "grupos: { titulo?: string; items: { label, href, badge? }[] }[]", "encabezado?: ReactNode  // sobre el menú (p. ej. la tarjeta del club)", "children: ReactNode  // el panel"]}
         />
+      </Section>
+
+      {/* Estado activo de la navegación (ajuste del 27/12/2026) */}
+      <Section title="Navegación inferior · estado activo (navItemColor)">
+        <div className="rounded-xl border border-brand-200 bg-surface-primary p-4">
+          <p className="mb-3 text-xs font-medium uppercase tracking-wider text-text-secondary">Ítem activo: «Inicio». Cambia el tema arriba para ver el claro</p>
+          <div className="flex items-center justify-around rounded-lg border-t border-brand-200 py-2">
+            {["Inicio", "Seguimiento", "Equipo", "Torneos"].map((label, i) => (
+              <span key={label} className={`flex flex-col items-center gap-0.5 px-3 py-1 font-body text-base font-bold ${navItemColor(i === 0)}`}>
+                <BrandIsotype />
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+        <p className="font-body text-sm text-text-secondary">
+          Un solo color para el ítem activo en <strong>todas</strong> las barras inferiores (jugador, delegado y organizador): el token{" "}
+          <code className="rounded bg-brand-300 px-1">nav-active</code>, que en el tema «Cancha» es el lima claro (<code className="rounded bg-brand-300 px-1">#d6ff94</code>) y en el
+          claro el texto principal. El inactivo es <code className="rounded bg-brand-300 px-1">text-secondary</code>. Ninguna barra elige su propio color: todas usan{" "}
+          <code className="rounded bg-brand-300 px-1">navItemColor(active)</code>. Es solo color: aplica igual en celular y escritorio (el menú de escritorio usa la píldora de la superficie inversa).
+        </p>
+        <CodeRef component="navItemColor" path="@/_components/nav-styles.ts" props={["active: boolean  // devuelve las clases de color del ítem"]} />
       </Section>
 
       {/* NotificationsBell (especificación 028) */}

@@ -32,6 +32,7 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/view-toggle.tsx", pagina: "tabs" },
   { archivo: "_components/brand-logo.tsx", pagina: "navigation" },
   { archivo: "_components/ajustes-shell.tsx", pagina: "navigation" },
+  { archivo: "_components/nav-styles.ts", pagina: "navigation" },
   { archivo: "_components/type-styles.ts", pagina: "tipografias" },
   { archivo: "_components/champion-banner.tsx", pagina: "tournament" },
   { archivo: "_components/notifications-bell.tsx", pagina: "navigation" },
