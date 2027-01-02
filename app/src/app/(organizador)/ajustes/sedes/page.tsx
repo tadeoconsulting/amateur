@@ -15,9 +15,9 @@ export default function SedesPage() {
   const { data: sedes, loading } = useApi<SedeRow[]>(() => fetch("/api/sedes").then((r) => r.json()));
 
   return (
-    <div className="flex min-h-dvh flex-col pb-8">
+    <div className="flex min-h-dvh flex-col pb-8 md:min-h-0">
       {/* Header */}
-      <header className="px-4 py-3">
+      <header className="px-4 py-3 md:hidden">
         <Link
           href="/ajustes"
           className="flex items-center gap-1 font-body text-base font-bold text-text-primary"

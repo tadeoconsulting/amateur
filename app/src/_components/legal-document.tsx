@@ -11,6 +11,14 @@ export function LegalDocument({ title, sections }: { title: string; sections: Co
   return (
     <MobileShell>
       <BackHeader />
+      <LegalContenido title={title} sections={sections} />
+    </MobileShell>
+  );
+}
+
+/** El título y las secciones, sin el marco de la página: lo usa el panel de Ajustes en escritorio (especificación 031). */
+export function LegalContenido({ title, sections }: { title: string; sections: ContentSection[] }) {
+  return (
       <section className="px-4 pt-4 pb-10">
         <h1 className="font-heading text-4xl font-bold leading-tight text-text-primary">{title}</h1>
 
@@ -29,6 +37,5 @@ export function LegalDocument({ title, sections }: { title: string; sections: Co
           )}
         </div>
       </section>
-    </MobileShell>
   );
 }

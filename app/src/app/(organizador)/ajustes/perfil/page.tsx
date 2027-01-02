@@ -75,11 +75,11 @@ export default function PerfilPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col pb-8">
+    <div className="flex min-h-dvh flex-col pb-8 md:min-h-0">
       {toast && <Toast message={toast} onDismiss={() => setToast(null)} />}
 
       {/* Header */}
-      <header className="px-4 py-3">
+      <header className="px-4 py-3 md:hidden">
         <Link
           href="/ajustes"
           className="flex items-center gap-1 font-body text-base font-bold text-text-primary"

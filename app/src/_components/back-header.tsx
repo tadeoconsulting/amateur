@@ -1,8 +1,12 @@
 "use client";
 
-export function BackHeader({ onBack, label }: { onBack?: () => void; label?: string }) {
+/**
+ * La flecha «Volver» de las pantallas de detalle. `soloCelular` la oculta desde 768 px: en las pantallas de Ajustes el
+ * escritorio ya tiene el menú lateral y no necesita volver.
+ */
+export function BackHeader({ onBack, label, soloCelular = false }: { onBack?: () => void; label?: string; soloCelular?: boolean }) {
   return (
-    <header className="px-4 py-3">
+    <header className={`px-4 py-3 ${soloCelular ? "md:hidden" : ""}`.trim()}>
       <button
         onClick={onBack ?? (() => window.history.back())}
         className="flex items-center gap-1 font-body text-base font-bold max-md:text-sm text-text-primary"
