@@ -31,6 +31,7 @@ export const documentados: { archivo: string; pagina: string }[] = [
   { archivo: "_components/tabs.tsx", pagina: "tabs" },
   { archivo: "_components/view-toggle.tsx", pagina: "tabs" },
   { archivo: "_components/brand-logo.tsx", pagina: "navigation" },
+  { archivo: "_components/ajustes-shell.tsx", pagina: "navigation" },
   { archivo: "_components/type-styles.ts", pagina: "tipografias" },
   { archivo: "_components/champion-banner.tsx", pagina: "tournament" },
   { archivo: "_components/notifications-bell.tsx", pagina: "navigation" },
@@ -56,6 +57,7 @@ export const pendientes: string[] = [
 ];
 
 export const dominio: string[] = [
+  "_components/ajustes-paneles.tsx",
   "_components/avatar-cropper.tsx",
   "_components/change-password-form.tsx",
   "_components/club-avatar.tsx",

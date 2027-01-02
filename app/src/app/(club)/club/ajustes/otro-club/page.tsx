@@ -11,7 +11,7 @@ const otherClubs = [
 export default function OtroClubPage() {
   return (
     <div className="w-full">
-      <BackHeader />
+      <BackHeader soloCelular />
 
       <div className="px-4">
         {otherClubs.map((club) => (

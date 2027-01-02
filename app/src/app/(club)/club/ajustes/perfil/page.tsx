@@ -125,7 +125,7 @@ export default function ClubPerfilPage() {
   if (!club) {
     return (
       <div className="w-full pb-8">
-        <BackHeader label="Editar ajustes" />
+        <BackHeader label="Editar ajustes" soloCelular />
         <p className="px-4 py-12 text-center font-body text-sm text-text-secondary">
           Todavía no tienes un club para editar.
         </p>
@@ -137,7 +137,7 @@ export default function ClubPerfilPage() {
     <div className="w-full pb-8">
       {toast && <Toast message={toast} onDismiss={() => setToast(null)} />}
 
-      <BackHeader label="Editar ajustes" />
+      <BackHeader label="Editar ajustes" soloCelular />
 
       {/* Avatar */}
       <div className="flex justify-center">

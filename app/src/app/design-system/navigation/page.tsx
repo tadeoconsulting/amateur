@@ -4,6 +4,7 @@ import { BackHeader } from "@/_components/back-header";
 import { BrandIsotype, BrandLogo } from "@/_components/brand-logo";
 import { NotificationsBell } from "@/_components/notifications-bell";
 import { MobileShell } from "@/_components/mobile-shell";
+import { AjustesShell } from "@/_components/ajustes-shell";
 
 export default function NavigationPage() {
   return (
@@ -50,6 +51,31 @@ export default function NavigationPage() {
           component="BrandLogo"
           path="@/_components/brand-logo.tsx"
           props={['tono?: "auto" | "blanco"  // default: "auto"', "grande?: boolean  // default: false (40 px de alto)", "BrandIsotype size?: number  // default: 24"]}
+        />
+      </Section>
+
+      {/* Ajustes en escritorio (especificación 031) */}
+      <Section title="AjustesShell (menú lateral de Ajustes)">
+        <div className="rounded-xl border border-brand-200 bg-surface-primary pb-6">
+          <AjustesShell
+            basePath="/design-system/ajustes-demo"
+            grupos={[
+              { items: [{ label: "Mi Perfil", href: "#perfil" }, { label: "Cambiar contraseña", href: "#contrasena" }, { label: "Centro de ayuda", href: "#ayuda" }] },
+              { titulo: "Cambiar de perfil", items: [{ label: "Jugador", href: "#jugador" }, { label: "Crear nuevo perfil", href: "#nuevo" }] },
+            ]}
+          >
+            <p className="font-body text-sm text-text-secondary">Aquí va el contenido de la opción elegida (Perfil, Sedes, Contraseña, Ayuda…).</p>
+          </AjustesShell>
+        </div>
+        <p className="font-body text-sm text-text-secondary">
+          Desde 768 px las pantallas de Ajustes de jugador, delegado y organizador llevan el menú a la izquierda (la opción activa en la píldora de la
+          superficie inversa, como el menú del administrador) y el contenido de la opción a la derecha; cada opción tiene su URL. En el celular no cambia:
+          <code className="rounded bg-brand-300 px-1">/ajustes</code> sigue siendo la lista. El menú mide 240 px y el panel un máximo de 576 px. Solo escritorio; en el celular no se ve el menú.
+        </p>
+        <CodeRef
+          component="AjustesShell"
+          path="@/_components/ajustes-shell.tsx"
+          props={["basePath: string  // la lista del celular (/ajustes)", "grupos: { titulo?: string; items: { label, href, badge? }[] }[]", "encabezado?: ReactNode  // sobre el menú (p. ej. la tarjeta del club)", "children: ReactNode  // el panel"]}
         />
       </Section>
 

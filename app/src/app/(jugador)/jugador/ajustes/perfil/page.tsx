@@ -62,7 +62,7 @@ function JugadorPerfilContent({ userId }: { userId: string }) {
     <div className="w-full pb-8">
       {/* Esta pantalla no lleva la barra inferior: sin esto no había cómo volver. Va a Ajustes (de ahí
           se llega) y no a "atrás", que fallaría si se abrió el link directo. */}
-      <BackHeader onBack={() => router.push("/jugador/ajustes")} />
+      <BackHeader onBack={() => router.push("/jugador/ajustes")} soloCelular />
 
       <div className="flex items-center justify-between px-4">
         <h1 className={`${tituloPaginaDelegado} text-text-primary`}>Mi Perfil</h1>

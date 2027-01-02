@@ -14,7 +14,7 @@ import { Label } from "@/_components/label";
 
 
 /** "Cambiar mi contraseña" — la misma pantalla para organizador, club y jugador (POST /api/auth/password). */
-export function ChangePasswordForm() {
+export function ChangePasswordForm({ soloCelular = false }: { soloCelular?: boolean } = {}) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -56,7 +56,7 @@ export function ChangePasswordForm() {
   return (
     <div className="w-full pb-8">
       {toast && <Toast message={toast} onDismiss={() => setToast(null)} />}
-      <BackHeader />
+      <BackHeader soloCelular={soloCelular} />
 
       <form onSubmit={submit} className="px-4">
         <h2 className={`${titulo2} text-text-primary`}>Cambiar contraseña</h2>
