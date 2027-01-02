@@ -62,6 +62,10 @@ const semanticGroups: { title: string; tokens: ColorToken[] }[] = [
       { name: "verification", cssVar: "--color-verification", hex: "#00CA81" },
     ],
   },
+  {
+    title: "Navigation",
+    tokens: [{ name: "nav-active", cssVar: "--color-nav-active", hex: "#1B1B1B" }],
+  },
 ];
 
 function isLight(hex: string): boolean {
@@ -155,6 +159,7 @@ const canchaTokens: [string, string, string][] = [
   ["brand-300", "#EBEBEB", "#232c26"],
   ["brand-500", "#6D6D6D", "#7c887e"],
   ["brand-700 (hover de la inversa)", "#4D4D4D", "#d6ff94"],
+  ["nav-active (ítem activo de la navegación)", "#1B1B1B", "#d6ff94"],
   ["ink (texto sobre verde/amarillo)", "#1B1B1B", "#132016"],
 ];
 

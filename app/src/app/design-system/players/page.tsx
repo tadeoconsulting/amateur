@@ -8,6 +8,7 @@ import { Toast } from "@/_components/toast";
 import { StatTile } from "@/_components/stat-tile";
 import { Chip } from "@/_components/chip";
 import { BottomNav } from "@/_components/bottom-nav";
+import { navItemColor } from "@/_components/nav-styles";
 import { Carrusel } from "@/_components/carrusel";
 import { rosterPlayers, playerCategories, communityPlayers } from "@/_lib/mock-data";
 import type { RosterPlayer } from "@/_lib/types";
@@ -265,7 +266,7 @@ export default function PlayersComponentsPage() {
                   <div
                     key={label}
                     className={`flex flex-col items-center gap-0.5 px-3 py-1 ${
-                      label === "Jugadores" ? "text-text-primary" : "text-text-secondary"
+                      navItemColor(label === "Jugadores")
                     }`}
                   >
                     <div className="h-6 w-6 rounded bg-brand-200" />

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clickeable16, parrafo10 } from "@/_components/type-styles";
+import { navItemColor } from "@/_components/nav-styles";
 
 function NavBadge({ count }: { count: number }) {
   if (count === 0) return null;
@@ -68,9 +69,7 @@ export function JugadorBottomNav({ invitesPending }: { invitesPending: number })
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-11 w-[72px] flex-col items-center gap-0.5 ${clickeable16} transition-colors ${
-                active ? "text-brand-700" : "text-text-secondary"
-              }`}
+              className={`flex min-h-11 w-[72px] flex-col items-center gap-0.5 ${clickeable16} transition-colors ${navItemColor(active)}`}
             >
               <span className="relative">
                 <NavIcon src={item.icon} />

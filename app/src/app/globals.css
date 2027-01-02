@@ -10,6 +10,8 @@
   --c-brand-500: #6D6D6D;
   --c-brand-700: #4D4D4D;
   --c-brand-900: #1B1B1B;
+  /* Ítem activo de la navegación (barras inferiores): en claro, el texto principal; en «Cancha», el lima claro. */
+  --c-nav-active: #1B1B1B;
   --c-text-primary: #1B1B1B;
   --c-text-secondary: #6D6D6D;
   --c-text-invert: #FAFAFA;
@@ -46,6 +48,7 @@
   --c-brand-500: #7c887e;
   --c-brand-700: #d6ff94;
   --c-brand-900: #f3f4ed;
+  --c-nav-active: #d6ff94;
   --c-text-primary: #f3f4ed;
   --c-text-secondary: #adb5ad;
   --c-text-invert: #132016;
@@ -85,6 +88,7 @@
   --color-brand-500: var(--c-brand-500);
   --color-brand-700: var(--c-brand-700);
   --color-brand-900: var(--c-brand-900);
+  --color-nav-active: var(--c-nav-active);
 
   /* Crono DS — Complementary */
   --color-green: #00CA81;

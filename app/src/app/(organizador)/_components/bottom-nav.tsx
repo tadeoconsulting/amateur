@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { navItemColor } from "@/_components/nav-styles";
 
 export const organizadorNavItems = [
   {
@@ -79,9 +80,7 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1 font-body text-base font-bold transition-colors ${
-                active ? "text-text-primary cancha:text-surface-secondary" : "text-text-secondary"
-              }`}
+              className={`flex flex-col items-center gap-0.5 px-3 py-1 font-body text-base font-bold transition-colors ${navItemColor(active)}`}
             >
               {item.icon(active)}
               <span>{item.label}</span>

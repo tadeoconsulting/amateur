@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { navItemColor } from "@/_components/nav-styles";
 
 const items = [
   { href: "/torneos", label: "Torneos", icon: TrophyIcon },
@@ -22,9 +23,7 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1 ${
-                active ? "text-text-primary" : "text-text-secondary"
-              }`}
+              className={`flex flex-col items-center gap-0.5 px-3 py-1 ${navItemColor(active)}`}
             >
               <item.icon active={active} />
               <span className={`text-base ${active ? "font-semibold" : "font-medium"}`}>
